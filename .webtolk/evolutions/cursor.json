@@ -1,0 +1,263 @@
+{
+  "last_patch_id": "pkg-wtllms-0.1.30-rest-auth-route-defaults-2026-06-29",
+  "last_evolution_id": "pkg-wtllms-0.1.30-rest-auth-route-defaults-2026-06-29",
+  "updated_at": "2026-06-29T20:57:04+04:00",
+  "applied_updates": [
+    {
+      "id": "pkg-wtllms-0.1.30-rest-auth-route-defaults-2026-06-29",
+      "stage": "release",
+      "summary": "Fixed unauthenticated protected WT LLMs REST requests returning HTTP 500 by aligning webservices route defaults with Joomla core conventions: protected routes explicitly set `public => false`, the public schema route overrides to `public => true` through `array_merge`, and the custom `format` route default was removed. Rebuilt `.packages/pkg_wtllms_0.1.30.zip` SHA256 `8DECDC38214353E2BE9247D2F3EAA06DEFC6FC5456ECD371FE16697DB74AFBD7`, browser-installed it on `joomla.local`, verified protected unauthenticated `/profile` returns HTTP 401, public `/llms.json/schema` returns HTTP 200, removed `/schema` returns HTTP 404, and restored Joomla debug settings."
+    },
+    {
+      "id": "pkg-wtllms-0.1.30-toolbar-generate-language-key-cleanup-2026-06-29",
+      "stage": "release",
+      "summary": "Removed orphaned `COM_WTLLMS_TOOLBAR_GENERATE` EN/RU administrator language constants, reconciled `.webtolk` artifacts with the actual codebase state, kept P1 admin-generation-entrypoint cleanup open because `DocumentController::generate()` still exists, rebuilt `.packages/pkg_wtllms_0.1.30.zip` SHA256 `C9665FA89BD0E22E3BCA3DD52773EE16D70344631A71C5670A56BE630472FBB6`, browser-installed it on `joomla.local`, and verified source/package/installed language files."
+    },
+    {
+      "id": "pkg-wtllms-0.1.30-api-admin-model-bridge-cleanup-2026-06-29",
+      "stage": "release",
+      "summary": "Removed the extra WT LLMs API model wrapper surface, changed REST controllers to resolve administrator models directly through Joomla MVCFactory, kept public `llms.json/schema`, added installer postflight cleanup for obsolete installed API models, rebuilt `.packages/pkg_wtllms_0.1.30.zip` SHA256 `A0838EA774A69C846A5A5B64E6F112F7F1EC9D4577FAE1E7E480327EA870B9F4`, browser-installed it on `joomla.local`, and verified schema, protected REST endpoints, document generation, and generated `llms.json`."
+    },
+    {
+      "id": "pkg-wtllms-0.1.30-llms-json-multiline-arrays-pre-trigger-2026-06-28",
+      "stage": "release",
+      "summary": "Moved multiline `llms.json` rule-field assembly into a pre-trigger `applyMultilineRuleFields()` step, removed the extra post-trigger normalization layer, realigned manifests/build configs on `0.1.30`, built `.packages/pkg_wtllms_0.1.30.zip` SHA256 `A1424BC281330FD8633902D48D58B056BE23DDC29A2BA800AF836D4C160E6F54`, installed it on `joomla.local`, and verified disk plus HTTP `llms.json` now render `fallback_behavior` as an array."
+    },
+    {
+      "id": "pkg-wtllms-0.1.29-office-nested-list-generated-at-iso-2026-06-28",
+      "stage": "release",
+      "summary": "Changed generated `llms.txt` offices to nested Markdown lists, changed `llms.json.generated_at` to ISO datetime with timezone offset, updated the public schema descriptor, built `.packages/pkg_wtllms_0.1.29.zip` SHA256 `FAD8CF4DAE3E90CF43CA732EA3E273719FFE051FF9CA748FD1A6BEC73C24B0D9`, installed it on `joomla.local`, and verified disk plus HTTP output."
+    },
+    {
+      "id": "pkg-wtllms-0.1.28-llmstxt-fallback-multiline-2026-06-28",
+      "stage": "release",
+      "summary": "Fixed multiline `fallback_behavior` rendering in generated `llms.txt`, bumped package/component/plugin/build metadata to `0.1.28`, built `.packages/pkg_wtllms_0.1.28.zip` SHA256 `DD556E70A1A31F34929E8DD4C63DF5472B1B5BF07FFF1835313A9B5725020BDB`, installed it on `joomla.local`, and verified the corrected HTTP `llms.txt` output."
+    },
+    {
+      "id": "pkg-wtllms-0.1.0-2026-06-15",
+      "stage": "release",
+      "summary": "Implemented Joomla package pkg_wtllms with com_wtllms and plg_system_wtmdsitealternateversion; verified package install/update and llms.txt/json generation on Joomla 6.1.0."
+    },
+    {
+      "id": "pkg-wtllms-joomla6-assurance-2026-06-15",
+      "stage": "evolve",
+      "summary": "Captured Joomla 6.1 compatibility and package child archive lessons in evolution-report."
+    },
+    {
+      "id": "pkg-wtllms-0.1.0-rebuild-2026-06-16",
+      "stage": "release",
+      "summary": "Rebuilt pkg_wtllms 0.1.0 with manifest creationDate 16.06.2026 and author WebTolk; verified archive and child manifests."
+    },
+    {
+      "id": "pkg-wtllms-0.1.1-llms-txt-drift-status-2026-06-16",
+      "stage": "release",
+      "summary": "Added llms.txt DB/root-file drift status, persisted semver-compatible V.R.M rule, rebuilt and browser-verified pkg_wtllms 0.1.1 on Joomla 6.1.0."
+    },
+    {
+      "id": "pkg-wtllms-0.1.2-flat-package-layout-2026-06-16",
+      "stage": "release",
+      "summary": "Changed package child layout to flat extension directories, verified Joomla 6.1 PackageAdapter support, and browser-verified pkg_wtllms 0.1.2 on Joomla 6.1.0."
+    },
+    {
+      "id": "pkg-wtllms-0.1.3-simplify-singleton-form-2026-06-16",
+      "stage": "release",
+      "summary": "Removed alias, state, and language from the singleton document admin form, kept compatible model defaults, rebuilt and browser-verified pkg_wtllms 0.1.3 on Joomla 6.1.0."
+    },
+    {
+      "id": "pkg-wtllms-0.1.4-split-admin-views-2026-06-16",
+      "stage": "release",
+      "summary": "Split com_wtllms into llms.txt, llms-full.txt, and llms.json administrator views/menu links; added llms_full_txt storage/generation; removed title and Save & Close; browser-verified pkg_wtllms 0.1.4 on Joomla 6.1.0."
+    },
+    {
+      "id": "pkg-wtllms-0.1.5-preview-toolbar-2026-06-16",
+      "stage": "release",
+      "summary": "Added a Просмотреть toolbar link to each com_wtllms administrator view, mapped to the corresponding root file; browser-installed and DOM/HTTP-verified pkg_wtllms 0.1.5 on Joomla 6.1.0."
+    },
+    {
+      "id": "pkg-wtllms-0.1.6-parentclass-stack-2026-06-20",
+      "stage": "release",
+      "summary": "Delivered the main edit-zone parentclass=\"stack\" form layout change as pkg_wtllms 0.1.6; browser-installed package on Joomla 6.1.0 and verified installed versions, installed form XML, admin views, stack wrappers, and frontend endpoints."
+    },
+    {
+      "id": "pkg-wtllms-0.1.7-toolbar-menu-generation-ui-2026-06-20",
+      "stage": "release",
+      "summary": "Removed Cancel and visible cache-cleaner buttons from the WT LLMs edit toolbar, restored the Joomla admin menu by removing hidemainmenu, removed the Last Generation Result field from the form UI, rebuilt pkg_wtllms 0.1.7, and browser-verified all three edit views."
+    },
+    {
+      "id": "pkg-wtllms-0.1.8-llmsjson-subform-fieldsets-2026-06-20",
+      "stage": "release",
+      "summary": "Grouped llms.json section and link subforms into Joomla core groupByFieldset two-column layouts, rebuilt pkg_wtllms 0.1.8, installed it on Joomla 6.1.0, and browser-verified the rendered subform groups plus retained toolbar/menu UI behavior."
+    },
+    {
+      "id": "pkg-wtllms-0.1.9-structured-llms-json-api-2026-06-22",
+      "stage": "assurance",
+      "summary": "Delivered structured profile/intents/pages admin and REST API, owner UI corrections, browser generation, frontend checks, REST Basic Auth CRUD checks, and edit-form main-card correction for pkg_wtllms 0.1.9."
+    },
+    {
+      "id": "pkg-wtllms-0.1.10-link-source-switchers-2026-06-22",
+      "stage": "release",
+      "summary": "Replaced all link source selectors with Use Menu Item switchers, removed legacy source_type handling, normalized manual relative URLs with Uri::root(), used Joomla menuitem/MenuItem and Joomla\\Filesystem\\File APIs, rebuilt pkg_wtllms 0.1.10, and verified browser/UI/REST/generation cleanup on Joomla 6.1.0."
+    },
+    {
+      "id": "pkg-wtllms-0.1.11-language-plugininfo-2026-06-22",
+      "stage": "release",
+      "summary": "Added English/Russian language constants and files for component/package/plugins, inserted global PlugininfoField into both plugins with required PLG_*_DESC constants, removed WebTolk metadata and monument examples except the copied Plugininfo template, rebuilt pkg_wtllms 0.1.11, browser-installed it on the Joomla test stand, and verified both plugin edit forms render Plugininfo."
+    },
+    {
+      "id": "pkg-wtllms-0.1.12-view-info-blocks-2026-06-22",
+      "stage": "release",
+      "summary": "Added pre-form info blocks to all WT LLMs component form/list views, clarified profile field descriptions and preferred fact-source wording, rebuilt pkg_wtllms 0.1.12, installed it through Joomla administrator, and browser-verified the info blocks on the Joomla test stand."
+    },
+    {
+      "id": "pkg-wtllms-0.1.13-view-info-headings-2026-06-22",
+      "stage": "release",
+      "summary": "Changed file-view info block headings from generic wording to section names llms.txt, llms-full.txt, and llms.json; rebuilt pkg_wtllms 0.1.13, installed it through Joomla administrator, and browser-verified the headings."
+    },
+    {
+      "id": "pkg-wtllms-0.1.14-page-intents-fancy-select-2026-06-22",
+      "stage": "release",
+      "summary": "Changed canonical page intent_ids to Joomla core fancy select layout, kept intent IDs as submitted values and intent_key - title as visible text, rebuilt pkg_wtllms 0.1.14, installed it through Joomla administrator, and browser-verified the rendered Choices field."
+    },
+    {
+      "id": "pkg-wtllms-0.1.15-rest-llms-txt-endpoint-2026-06-22",
+      "stage": "release",
+      "summary": "Added REST Basic Auth compatible GET/PATCH /api/index.php/v1/wtllms/llms.txt for persisted llms_txt Markdown, rebuilt pkg_wtllms 0.1.15, installed it through Joomla administrator, and verified schema/PATCH/GET on the Joomla test stand."
+    },
+    {
+      "id": "pkg-wtllms-0.1.18-rest-admin-llms-txt-singleton-sync-2026-06-22",
+      "stage": "release",
+      "summary": "Fixed REST/admin llms.txt sync by making REST default to singleton id 1, document file views default to id 1, and DocumentModel form loading use the database item; rebuilt pkg_wtllms 0.1.18, browser-installed it, and verified REST-to-admin-form synchronization."
+    },
+    {
+      "id": "pkg-wtllms-0.1.20-rest-generate-llms-txt-json-2026-06-22",
+      "stage": "release",
+      "summary": "Added REST Basic Auth generation endpoints for llms.txt and llms.json, defaulting to singleton id 1 and writing root files through Joomla filesystem API; rebuilt pkg_wtllms 0.1.20, browser-installed it, and verified schema, REST generation, frontend files, and JSON validity."
+    },
+    {
+      "id": "pkg-wtllms-0.1.21-rest-llms-json-ai-agent-schema-2026-06-22",
+      "stage": "release",
+      "summary": "Added REST Basic Auth endpoint GET /api/index.php/v1/wtllms/llms.json/schema with a detailed AI-agent fill-in contract; rebuilt pkg_wtllms 0.1.21, browser-installed it, and verified schema pointer, JSON validity, and installed route."
+    },
+    {
+      "id": "pkg-wtllms-0.1.22-public-llms-json-ai-agent-schema-2026-06-22",
+      "stage": "release",
+      "summary": "Made GET /api/index.php/v1/wtllms/llms.json/schema public through Joomla route defaults while keeping the rest of WT LLMs REST protected; rebuilt pkg_wtllms 0.1.22, browser-installed it, and verified unauthenticated access plus protected /schema control."
+    },
+    {
+      "id": "pkg-wtllms-0.1.23-profile-driven-generation-2026-06-22",
+      "stage": "release",
+      "summary": "Added shared Profile-driven localized txt generation, mutual AI-file links, generation language option, and llms.json ai_files; rebuilt pkg_wtllms 0.1.23, browser-installed it, and verified REST/browser generation on the Joomla test stand."
+    },
+    {
+      "id": "pkg-wtllms-0.1.24-profile-menu-same-as-rest-2026-06-22",
+      "stage": "release",
+      "summary": "Moved Profile to the first top-level WT LLMs submenu item via component manifest, clarified the Profile info block, normalized REST same_as arrays to newline text, rebuilt pkg_wtllms 0.1.24, browser-reinstalled it, and verified browser/REST behavior on the Joomla test stand."
+    },
+    {
+      "id": "pkg-wtllms-0.1.25-import-view-audience-help-2026-06-22",
+      "stage": "release",
+      "summary": "Clarified Profile audience help text, moved raw llms.json override fields into a nested Import administrator view under llms.json, documented import behavior in the public AI-agent schema, rebuilt pkg_wtllms 0.1.25, browser-installed it, and verified browser/REST behavior on the Joomla test stand."
+    },
+    {
+      "id": "pkg-wtllms-package-root-layout-2026-06-23",
+      "stage": "implementation",
+      "summary": "Migrated the repository to package-root layout: root payload directories and manifest are authoritative, technical folders are excluded by Phing config, old duplicate `administrator`, `api`, `plugins`, and `pkg_wtllms` trees were removed after hash parity checks, and final Phing ZIP verification remains pending."
+    },
+    {
+      "id": "pkg-wtllms-0.1.25-package-root-build-install-2026-06-23",
+      "stage": "release",
+      "summary": "Built `.packages/pkg_wtllms_0.1.25.zip` from the root-layout repo with Phing, verified ZIP contents and SHA256 `4EAEF2E95B3EED1FB637C1980A4513F42527DEB398CD5EE40283438E54FE0537`, installed it on `joomla.local` via Joomla CLI fallback, and confirmed installed component/package/plugin metadata at version `0.1.25`."
+    },
+    {
+      "id": "pkg-wtllms-profile-fieldsets-bootstrap-tabs-2026-06-23",
+      "stage": "implementation",
+      "summary": "Updated the Profile administrator edit template so the `profile`, `geo`, `contacts`, and `ai_rules` fieldsets render as separate Joomla core Bootstrap 5 tabs via `HTMLHelper::_('uitab.*')`; static PHP lint and PhpStorm build passed."
+    },
+    {
+      "id": "pkg-wtllms-profile-tabs-browser-install-2026-06-23",
+      "stage": "release",
+      "summary": "Rebuilt `.packages/pkg_wtllms_0.1.25.zip` SHA256 `701F822D7012984133630920A04E212BC4D4FD6464C1431B9DD4B714A5A5B78A`, installed it through the Joomla administrator browser installer on `joomla.local`, confirmed installed metadata at version `0.1.25`, and browser-verified Profile fieldset tabs including switching to `География`."
+    },
+    {
+      "id": "pkg-wtllms-php81-compat-typed-constants-2026-06-23",
+      "stage": "release",
+      "summary": "Closed audit point 2 by removing PHP 8.3 typed class constants from the active payload, verifying all 62 active PHP files with PHP 8.1.34 lint, and rebuilding `.packages/pkg_wtllms_0.1.25.zip` SHA256 `507E3F9AC8E80BBFD11C936FC2CC3A5E902290E7FA9F380EE20E695C0AEEC10F`; browser reinstall of this exact rebuild remains pending."
+    },
+    {
+      "id": "pkg-wtllms-audit-point-3-remove-legacy-llms-json-fields-2026-06-23",
+      "stage": "release",
+      "summary": "Closed audit point 3 by removing obsolete `json_header`, `json_sections`, `json_footer`, and `buildLegacyLlmsJson()` from the active package; rebuilt `.packages/pkg_wtllms_0.1.25.zip` SHA256 `31234285AFD73F0A0BA8BB9D412FC6FC7F1FC4A81811BC7AAB227774CA34D77D`, browser-installed it on `joomla.local`, and verified the installed `llms.json` view has no legacy fields."
+    },
+    {
+      "id": "pkg-wtllms-audit-point-4-rest-admin-acl-2026-06-23",
+      "stage": "release",
+      "summary": "Closed audit point 4 by adding Joomla ACL checks to REST operations and administrator generation, adding custom `wtllms.generate`, rebuilding `.packages/pkg_wtllms_0.1.25.zip` SHA256 `CB83C893C0C62219ED6CB3ED7CF13D6848DBC9DAA1A8DF4771FDB3D887044A5B`, browser-installing it on `joomla.local`, and verifying protected endpoints return 403 for a temporary authenticated user without component permissions while Super User access still works."
+    },
+    {
+      "id": "pkg-wtllms-audit-point-5-remove-force-update-2026-06-23",
+      "stage": "release",
+      "summary": "Closed audit point 5 by removing public `force_update=1` cache-bypass behavior from the Markdown alternate system plugin, rebuilding `.packages/pkg_wtllms_0.1.25.zip` SHA256 `702B872237968C42F4B2BABF941D9B1201BA8B9A6D58E8A1C6569D40200B7661`, browser-installing it on `joomla.local`, and verifying `?markdown=1` and `?markdown=1&force_update=1` return identical markdown output while the plugin is restored to disabled after smoke."
+    },
+    {
+      "id": "pkg-wtllms-0.1.26-joomla-canonical-api-rewrite-2026-06-23",
+      "stage": "release",
+      "summary": "Rebuilt WT LLMs API around Joomla administrator logic, replaced the old private REST contract with singleton/profile/document/import routes plus CRUD intents/pages and `POST /document/generate`, kept only public `llms.json/schema`, built `.packages/package-final-direct-0.1.26/pkg_wtllms_0.1.26.zip` SHA256 `F331341365883D44FFF8C38DD3BAC922495031F2525A7A358280E5092DD456DC`, browser-installed it on `joomla.local`, and verified administrator plus REST behavior end to end."
+    },
+    {
+      "id": "pkg-wtllms-0.1.27-public-urls-remove-last-generation-result-2026-06-23",
+      "stage": "release",
+      "summary": "Closed audit points 9, 11, and 12 by adding shared Joomla-router-based public URL generation, removing `last_generation_result` from the active document contract and install schema, building `.packages/package-final-direct-0.1.27/pkg_wtllms_0.1.27.zip` SHA256 `2593DB397167AE68357748193CC847A4706D522D29C5FB30F7E012DDDBF580FE`, browser-installing it on `joomla.local`, and verifying administrator/REST generation plus canonical-page router output."
+    },
+    {
+      "id": "pkg-wtllms-llmsfull-stub-view-mvc-2026-06-23",
+      "stage": "implementation",
+      "summary": "Turned `llmsfull` into a temporary placeholder screen, blocked direct save/generate from that view, switched generated `llms-full.txt` content to a technical stub, and removed manual REST writes to `llms_full_txt`; PHP lint passed and package/runtime verification is pending."
+    },
+    {
+      "id": "pkg-wtllms-0.1.27-llmsfull-stub-install-2026-06-23",
+      "stage": "release",
+      "summary": "Built `.packages/package-final-direct-0.1.27-llmsfull-stub/pkg_wtllms_0.1.27.zip` SHA256 `78F6FEA85CC1EF3261DE1F22A17266FCCEE7BBE76C3274AFC7499D893A21B05D`, installed it on `joomla.local`, and verified that `view=llmsfull` now renders the placeholder without `Generate Files` while installed metadata remains at version `0.1.27`."
+    },
+    {
+      "id": "pkg-wtllms-0.1.27-import-submenu-last-2026-06-28",
+      "stage": "release",
+      "summary": "Moved `Import` to the end of the `llms.json` submenu through the component manifest, rebuilt `.packages/pkg_wtllms_0.1.27.zip` SHA256 `0F977B332F4C7D51E2182883059EC578942BF9A5621EF668D501A600D58FAFF3`, installed it on `joomla.local` through Joomla CLI fallback, and verified installed menu order `Intents`, `Pages`, `Import`."
+    },
+    {
+      "id": "pkg-wtllms-0.1.27-main-dashboard-first-menu-2026-06-28",
+      "stage": "release",
+      "summary": "Added a new default WT LLMs `view=main` dashboard inspired by JL Sitemap, rebuilt `.packages/pkg_wtllms_0.1.27.zip` SHA256 `4C0A77B0F74662F0316316A3E2FEE47D4E426544A71ADBF64C9FA54CAF6FA100`, installed it on `joomla.local` through Joomla CLI fallback, and verified installed files plus `#__menu` order now place `Main` before `Profile`."
+    },
+    {
+      "id": "pkg-wtllms-0.1.27-main-dashboard-layout-refine-2026-06-28",
+      "stage": "release",
+      "summary": "Refined the WT LLMs main dashboard layout to a full-width top generate row and three equal second-row cards, turned `llms-full.txt` into a future-versions placeholder card, rebuilt `.packages/pkg_wtllms_0.1.27.zip` SHA256 `37AC238FDE33C1E6EBE7AB3D29A6E1681C2B4724418AA4F1B9FF39DF245D938C`, and reinstalled it on `joomla.local`."
+    },
+    {
+      "id": "pkg-wtllms-0.1.27-main-dashboard-btn-success-2026-06-28",
+      "stage": "release",
+      "summary": "Removed the custom gradient from the WT LLMs dashboard generate action, switched it to Joomla `btn-success`, rebuilt `.packages/pkg_wtllms_0.1.27.zip` SHA256 `7F71821CBD005C9386E90DD9A657F2392A29AFD0FB9F48F96EAEB019A5F183CC`, and reinstalled it on `joomla.local`."
+    },
+    {
+      "id": "pkg-wtllms-0.1.27-main-dashboard-no-custom-css-2026-06-28",
+      "stage": "release",
+      "summary": "Removed the remaining custom CSS from the WT LLMs main dashboard, rebuilt `.packages/pkg_wtllms_0.1.27.zip` SHA256 `45EE940D684242728F23E98D2CFF5396ACCA8381E943077A659B46E95813C196`, reinstalled it on `joomla.local`, and verified that the installed dashboard now relies only on Joomla/Bootstrap utility classes."
+    },
+    {
+      "id": "pkg-wtllms-0.1.27-main-dashboard-placeholder-opacity-2026-06-28",
+      "stage": "release",
+      "summary": "Changed the `llms-full.txt` placeholder card in the WT LLMs main dashboard so it no longer uses `bg-light` in dark theme and instead keeps the same card surface as the other tiles with `opacity-50`, rebuilt `.packages/pkg_wtllms_0.1.27.zip` SHA256 `A349254363710F8C6AAF93874B9EDCA04942E814A1B7E31D5DA8447982522F7B`, and reinstalled it on `joomla.local`."
+    },
+    {
+      "id": "pkg-wtllms-0.1.27-main-dashboard-btn-success-text-2026-06-28",
+      "stage": "release",
+      "summary": "Removed the inner `h4` and `.small` text classes from the WT LLMs main-dashboard generate button so the label now inherits standard Joomla `btn-success` text styling, rebuilt `.packages/pkg_wtllms_0.1.27.zip` SHA256 `162322B0B2423C6962DC19E1ED2605A3386B0CBF0AADAA3C0A66E19F8DA77FB8`, and reinstalled it on `joomla.local`."
+    },
+    {
+      "id": "pkg-wtllms-0.1.27-toolbar-generate-main-only-2026-06-28",
+      "stage": "release",
+      "summary": "Removed the `Generate Files` toolbar action from all component edit views by deleting the shared `document.generate` button from `DocumentEditView`, kept generation only in `view=main`, rebuilt `.packages/pkg_wtllms_0.1.27.zip` SHA256 `0FE9CF1F64CD4A1B23FA78BA83DF613BBE7A46A9848F767EF035FF119DC3717D`, and reinstalled it on `joomla.local`."
+    }
+  ],
+  "pending_patches": []
+}

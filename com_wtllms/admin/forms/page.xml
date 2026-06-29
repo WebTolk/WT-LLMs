@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form>
+    <fieldset name="details" label="COM_WTLLMS_FIELDSET_DETAILS">
+        <field name="id" type="hidden" />
+        <field name="page_key" type="text" label="COM_WTLLMS_FIELD_PAGE_KEY_LABEL" description="COM_WTLLMS_FIELD_PAGE_KEY_DESC" hint="COM_WTLLMS_FIELD_PAGE_KEY_HINT" required="true" filter="cmd" />
+        <field name="title" type="text" label="COM_WTLLMS_FIELD_PAGE_TITLE_LABEL" description="COM_WTLLMS_FIELD_PAGE_TITLE_DESC" hint="COM_WTLLMS_FIELD_PAGE_TITLE_HINT" required="true" filter="string" />
+        <field name="use_menu_item" type="radio" label="COM_WTLLMS_FIELD_USE_MENU_ITEM_LABEL" description="COM_WTLLMS_FIELD_USE_MENU_ITEM_DESC" layout="joomla.form.field.radio.switcher" default="1" filter="integer">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="menu_item_id" type="menuitem" label="COM_WTLLMS_FIELD_MENU_ITEM_LABEL" description="COM_WTLLMS_FIELD_MENU_ITEM_DESC" client_id="0" published="1" filter="integer" showon="use_menu_item:1" />
+        <field name="url" type="text" label="COM_WTLLMS_FIELD_PAGE_URL_LABEL" description="COM_WTLLMS_FIELD_PAGE_URL_DESC" hint="COM_WTLLMS_FIELD_PAGE_URL_HINT" filter="string" showon="use_menu_item:0" />
+        <field name="summary" type="textarea" label="COM_WTLLMS_FIELD_PAGE_SUMMARY_LABEL" description="COM_WTLLMS_FIELD_PAGE_SUMMARY_DESC" rows="4" filter="string" />
+        <field name="page_type" type="text" label="COM_WTLLMS_FIELD_PAGE_TYPE_LABEL" description="COM_WTLLMS_FIELD_PAGE_TYPE_DESC" hint="COM_WTLLMS_FIELD_PAGE_TYPE_HINT" filter="string">
+            <option value="home">home</option>
+            <option value="service">service</option>
+            <option value="product">product</option>
+            <option value="catalog">catalog</option>
+            <option value="about">about</option>
+            <option value="contact">contact</option>
+            <option value="document">document</option>
+            <option value="faq">faq</option>
+            <option value="article">article</option>
+            <option value="profile">profile</option>
+            <option value="portfolio">portfolio</option>
+            <option value="government_service">government_service</option>
+        </field>
+        <field name="intent_ids" type="sql" label="COM_WTLLMS_FIELD_PAGE_INTENTS_LABEL" description="COM_WTLLMS_FIELD_PAGE_INTENTS_DESC" multiple="true" layout="joomla.form.field.list-fancy-select" query="SELECT id AS value, CONCAT(intent_key, ' - ', title) AS text FROM #__wtllms_intents WHERE state = 1 ORDER BY ordering ASC, title ASC" key_field="value" value_field="text" />
+        <field name="priority" type="list" label="COM_WTLLMS_FIELD_PRIORITY_LABEL" description="COM_WTLLMS_FIELD_PRIORITY_DESC" default="medium" validate="options">
+            <option value="high">COM_WTLLMS_OPTION_PRIORITY_HIGH</option>
+            <option value="medium">COM_WTLLMS_OPTION_PRIORITY_MEDIUM</option>
+            <option value="low">COM_WTLLMS_OPTION_PRIORITY_LOW</option>
+        </field>
+        <field name="is_primary" type="radio" label="COM_WTLLMS_FIELD_PAGE_PRIMARY_LABEL" description="COM_WTLLMS_FIELD_PAGE_PRIMARY_DESC" layout="joomla.form.field.radio.switcher" default="0" filter="integer">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="state" type="list" label="JSTATUS" default="1" validate="options">
+            <option value="1">JPUBLISHED</option>
+            <option value="0">JUNPUBLISHED</option>
+            <option value="-2">JTRASHED</option>
+        </field>
+    </fieldset>
+</form>

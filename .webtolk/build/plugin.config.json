@@ -1,0 +1,29 @@
+{
+  "name": "plg_system_wtmdsitealternateversion",
+  "version": "0.1.30",
+  "root": "../../plg_system_wtmdsitealternateversion",
+  "author": "AI Content Tools",
+  "authorEmail": "",
+  "link": "",
+  "copyright": "Copyright (c) %s. All rights reserved.",
+  "projectDateStart": "2026",
+  "packageDir": "../../.packages/package-parts",
+  "stageDir": "../../.packages/.stage",
+  "packageNamePattern": "{name}.zip",
+  "exclude": [
+    ".packages/"
+  ],
+  "replace": {
+    "versionDocblock": false,
+    "versionPackageJson": false,
+    "dateDocblock": false,
+    "dateXml": false,
+    "package": false,
+    "versionXml": true,
+    "creationDateXml": true,
+    "author": true,
+    "authorEmail": true,
+    "link": true,
+    "copyright": true
+  }
+}

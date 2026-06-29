@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form>
+    <fieldset name="details" label="COM_WTLLMS_FIELDSET_DETAILS">
+        <field name="id" type="hidden" />
+        <field name="intent_key" type="text" label="COM_WTLLMS_FIELD_INTENT_KEY_LABEL" description="COM_WTLLMS_FIELD_INTENT_KEY_DESC" hint="COM_WTLLMS_FIELD_INTENT_KEY_HINT" required="true" filter="cmd" />
+        <field name="title" type="text" label="COM_WTLLMS_FIELD_INTENT_TITLE_LABEL" description="COM_WTLLMS_FIELD_INTENT_TITLE_DESC" hint="COM_WTLLMS_FIELD_INTENT_TITLE_HINT" required="true" filter="string" />
+        <field name="category" type="text" label="COM_WTLLMS_FIELD_INTENT_CATEGORY_LABEL" description="COM_WTLLMS_FIELD_INTENT_CATEGORY_DESC" hint="COM_WTLLMS_FIELD_INTENT_CATEGORY_HINT" filter="string">
+            <option value="commercial">commercial</option>
+            <option value="informational">informational</option>
+            <option value="support">support</option>
+            <option value="trust">trust</option>
+            <option value="navigation">navigation</option>
+            <option value="legal">legal</option>
+            <option value="government_service">government_service</option>
+            <option value="personal">personal</option>
+        </field>
+        <field name="user_questions" type="textarea" label="COM_WTLLMS_FIELD_USER_QUESTIONS_LABEL" description="COM_WTLLMS_FIELD_USER_QUESTIONS_DESC" rows="7" filter="raw" />
+        <field name="priority" type="list" label="COM_WTLLMS_FIELD_PRIORITY_LABEL" description="COM_WTLLMS_FIELD_PRIORITY_DESC" default="medium" validate="options">
+            <option value="high">COM_WTLLMS_OPTION_PRIORITY_HIGH</option>
+            <option value="medium">COM_WTLLMS_OPTION_PRIORITY_MEDIUM</option>
+            <option value="low">COM_WTLLMS_OPTION_PRIORITY_LOW</option>
+        </field>
+        <field name="notes" type="textarea" label="COM_WTLLMS_FIELD_INTENT_NOTES_LABEL" description="COM_WTLLMS_FIELD_INTENT_NOTES_DESC" rows="4" filter="string" />
+        <field name="state" type="list" label="JSTATUS" default="1" validate="options">
+            <option value="1">JPUBLISHED</option>
+            <option value="0">JUNPUBLISHED</option>
+            <option value="-2">JTRASHED</option>
+        </field>
+    </fieldset>
+</form>

@@ -1,0 +1,438 @@
+# Change Summary
+
+## 2026-06-29 - REST auth route-defaults cleanup
+
+- Diagnosed the unauthenticated protected REST HTTP 500 with Joomla debug enabled on the test stand.
+- Confirmed Joomla core protected API routes return HTTP 401 and WT LLMs protected routes diverged because their route defaults included a non-core custom `format` default; the public schema override also must explicitly override the protected default.
+- Changed `plg_webservices_wtllms/src/Extension/Wtllms.php` so protected route defaults are `['component' => 'com_wtllms', 'public' => false]`.
+- Changed public schema defaults to `array_merge($defaults, ['public' => true])` so the schema route actually overrides protected defaults.
+- Removed the custom `format` route default to match Joomla core webservices route definitions.
+- Added a short Russian `README.md` for GitHub with component purpose, capabilities, REST API overview, installation notes, and system requirements.
+- Rebuilt `.packages/pkg_wtllms_0.1.30.zip` with SHA256 `8DECDC38214353E2BE9247D2F3EAA06DEFC6FC5456ECD371FE16697DB74AFBD7`.
+- Browser-installed the rebuilt package on `joomla.local`, verified protected unauthenticated `/profile` returns HTTP 401, public `/llms.json/schema` remains HTTP 200, removed `/schema` returns HTTP 404, authenticated `/profile` returns HTTP 200, and restored Joomla debug settings.
+
+## 2026-06-29 - P3 toolbar-generate language key cleanup and artifact reconciliation
+
+- Removed orphaned `COM_WTLLMS_TOOLBAR_GENERATE` from EN/RU administrator component language files.
+- Kept `COM_WTLLMS_TOOLBAR_PREVIEW` because it is still used by the main dashboard file cards.
+- Rebuilt `.packages/pkg_wtllms_0.1.30.zip` with SHA256 `C9665FA89BD0E22E3BCA3DD52773EE16D70344631A71C5670A56BE630472FBB6`.
+- Browser-installed the rebuilt package on `joomla.local` and verified installed language files.
+- Reconciled TODO/state artifacts with the codebase: P3 is closed; the admin-generation-entrypoint P1 remains open because `DocumentController::generate()` still exists even though `document.generate` references are gone and `main.generate` is the visible dashboard entrypoint.
+
+## 2026-06-29 - P2 API administrator model bridge cleanup
+
+- Removed the redundant `com_wtllms/api/src/Model` transport wrapper layer.
+- REST controllers now resolve administrator models through the Joomla component MVC factory and call explicit administrator API methods.
+- Kept the schema endpoint outside the model bridge: `SchemaController` still returns `SchemaDescriptorService::getLlmsJsonAgentSchema()`, and the webservices route `v1/wtllms/llms.json/schema` remains present and public.
+- Added administrator-model API helpers where the removed wrappers previously carried behavior: document generation response shaping and import get/save.
+- Added Joomla installer `postflight()` cleanup for the obsolete installed `api/components/com_wtllms/src/Model` directory because Joomla extension updates do not automatically delete orphaned files.
+- Built `.packages/pkg_wtllms_0.1.30.zip` with SHA256 `A0838EA774A69C846A5A5B64E6F112F7F1EC9D4577FAE1E7E480327EA870B9F4`.
+- Installed through the Joomla administrator browser installer path and verified schema, protected REST endpoints, generation, installed cleanup, and generated `/llms.json`.
+
+## 2026-06-28 - llms.json multiline rule arrays before plugin trigger
+
+- Moved multiline rule-field handling in `JsonBuilderService` into one explicit pre-trigger step instead of keeping ad hoc field writes plus a second normalization layer after plugin trigger.
+- Added `applyMultilineRuleFields()` to populate `ai_usage_guidelines`, `do_not_claim`, `preferred_sources`, and `fallback_behavior` as arrays before `onWtllmsBeforeGenerateJson`.
+- Removed the extra post-trigger normalization path that had been added during an unfinished unreleased attempt and conflicted with the requested clean contract.
+- Corrected the accidental unreleased version drift by aligning package, component, and plugin manifests back to the intended `0.1.30`, matching `.webtolk/build/{package,component,plugin}.json`.
+- Built `.packages/pkg_wtllms_0.1.30.zip` with SHA256 `A1424BC281330FD8633902D48D58B056BE23DDC29A2BA800AF836D4C160E6F54`.
+- Installed and regenerated on `joomla.local`; runtime verification passed:
+  - installed `JsonBuilderService.php` contains `applyMultilineRuleFields()` and no `normalizeMultilineRuleFields()`;
+  - disk and HTTP `/llms.json` now expose `fallback_behavior` as a JSON array instead of one multiline string.
+
+## 2026-06-28 - Nested office list and ISO generated_at
+
+- Changed generated `llms.txt` contact offices from one flat semicolon-joined line per office to a nested Markdown list.
+- Added `TxtBuilderService::appendOfficeRows()` so office name stays on the parent bullet and phone/email/address/working-hours render as child bullets.
+- Changed generated `llms.json.generated_at` from date-only to ISO 8601 datetime with timezone offset.
+- Updated the public AI-agent schema descriptor so `generated_at` now documents the real datetime shape instead of `YYYY-MM-DD`.
+- Because both `llms.txt` and `llms.json` public outputs changed, the release line was bumped from `0.1.28` to `0.1.29`.
+- Built `.packages/pkg_wtllms_0.1.29.zip` with SHA256 `FAD8CF4DAE3E90CF43CA732EA3E273719FFE051FF9CA748FD1A6BEC73C24B0D9`.
+- Installed and regenerated on `joomla.local`; runtime verification passed:
+  - disk and HTTP `/llms.txt` now show each office as a nested list;
+  - disk and HTTP `/llms.json` now show `generated_at` as `2026-06-28T18:22:29+00:00`.
+
+## 2026-06-28 - llms.txt fallback multiline formatting fix
+
+- Fixed the generated `llms.txt` AI-rules section when `fallback_behavior` contains multiple lines.
+- `TxtBuilderService` now keeps one-line fallback rules as a single row, but renders multi-line fallback rules as a nested Markdown list.
+- Because this is real content behavior change, the release line was correctly bumped from `0.1.27` to `0.1.28` across package/component/plugin/build metadata.
+- Built `.packages/pkg_wtllms_0.1.28.zip` with SHA256 `DD556E70A1A31F34929E8DD4C63DF5472B1B5BF07FFF1835313A9B5725020BDB`.
+- Installed evidence on `joomla.local` passed:
+  - installed component/plugin/package manifests are `0.1.28`;
+  - installed `administrator/components/com_wtllms/src/Service/TxtBuilderService.php` contains `appendMultilineRule()`;
+  - regenerated `http://joomla.local/llms.txt` now renders `When data is missing:` with two nested bullet items.
+- Tooling note: in this run `php cli\\joomla.php extension:list` lagged behind and still showed `0.1.27`, while installed manifest XML files and `#__extensions.manifest_cache` already reflected `0.1.28`.
+
+## 2026-06-28 - Canonical page form save validation fix
+
+- Removed the unconditional `required="true"` flag from `com_wtllms/admin/forms/page.xml` field `url`.
+- Kept the real conditional requirement in `PageTable::check()`:
+  - when `Use Menu Item = Yes`, `menu_item_id` must be selected;
+  - when `Use Menu Item = No`, `url` must be filled.
+- This avoids the Joomla form-validation conflict where a hidden `showon="use_menu_item:0"` field was still treated as required during `page.save`.
+- Static verification passed: `page.xml` parses as valid XML, the `required + showon` conflict is gone from the page form, and conditional link validation still exists in `PageTable`.
+- Rebuilt and reinstalled `.packages/pkg_wtllms_0.1.27.zip` on `joomla.local` through Joomla CLI fallback.
+- Installed payload verification passed: `administrator/components/com_wtllms/forms/page.xml` on the stand matches the fixed package entry and no longer marks `url` as unconditionally required.
+
+## 2026-06-28 - llms.json Import submenu order
+
+- Moved `COM_WTLLMS_MENU_LLMS_JSON_IMPORT` to the end of the `llms.json` submenu in `com_wtllms/wtllms.xml`.
+- Kept installer script free of explicit menu-order rewrites per owner instruction; `com_wtllms/script.php` was not left with `ordering`/nested-set order mutation.
+- Rebuilt `.packages/pkg_wtllms_0.1.27.zip` with SHA256 `0F977B332F4C7D51E2182883059EC578942BF9A5621EF668D501A600D58FAFF3`.
+- Installed the rebuilt package on `joomla.local` through Joomla CLI fallback after browser installer tab interaction became unstable.
+- Verified installed manifest and `#__menu` nested-set order under `llms.json`: `Intents`, `Pages`, `Import`.
+
+## 2026-06-28 - Profile singleton recovery and toolbar cleanup
+
+- Removed the remaining `Profile` toolbar regression vector by explicitly keeping only `Apply` in `com_wtllms/admin/src/View/Profile/HtmlView.php`.
+- Hardened `ProfileModel::save()` when the singleton row `#__wtllms_profiles.id = 1` is missing:
+  - resolved `ParameterType` import;
+  - fixed JSON helper return handling for non-string payloads;
+  - fixed malformed return paths (`decodeJsonObject`) that could return `null`;
+  - changed empty JSON normalization to persist canonical empty JSON values;
+  - added deterministic singleton-id recovery flow that updates an existing first row to `id = 1` before save when `id=1` is missing;
+  - made save fail instead of continuing under a non-singleton id if that recovery update cannot be applied.
+- Verified with PHP syntax lint for both touched files.
+
+## 2026-06-23 - 0.1.26 Joomla-canonical API rewrite
+
+- Superseded the earlier partial audit-point-6 notes with the final source and runtime state now installed on `joomla.local`.
+- Rebuilt WT LLMs REST around the administrator domain layer instead of keeping bespoke API-only behavior:
+  - singleton surfaces: `profile`, `document`, `import`;
+  - collection surfaces: `intents`, `pages`;
+  - generation surface: `POST /api/index.php/v1/wtllms/document/generate`;
+  - public schema surface only: `GET /api/index.php/v1/wtllms/llms.json/schema`.
+- Added `AbstractApiController` as the shared thin-controller base for ACL checks, strict JSON-object parsing, id guards, model lookup, and real `application/json` responses.
+- Added API transport models (`ProfileModel`, `DocumentModel`, `ImportModel`, `IntentModel`, `IntentsModel`, `PageModel`, `PagesModel`) that adapt the administrator models instead of introducing a second business-logic layer.
+- Updated administrator models to expose normalized REST helpers and removed `final` where API transport inheritance is now intentional.
+- Replaced the old ad hoc route map in `plg_webservices_wtllms` with canonical Joomla CRUD routing for `intents` and `pages`, plus explicit singleton/generate/schema routes.
+- Removed obsolete API surfaces and contracts:
+  - `JsonController.php`;
+  - `JsonControllerTrait.php`;
+  - `/api/index.php/v1/wtllms/schema`;
+  - `/api/index.php/v1/wtllms/json`;
+  - `/api/index.php/v1/wtllms/llms.txt`;
+  - `/api/index.php/v1/wtllms/llms.txt/generate`;
+  - `/api/index.php/v1/wtllms/llms.json/generate`.
+- Rewrote `SchemaDescriptorService` so the public llms.json schema documents the new `profile -> document -> import -> intents -> canonical_pages -> generate` workflow and the new endpoint names.
+- Rebuilt package `0.1.26`, browser-installed it on `joomla.local`, and verified administrator forms plus the full REST contract end to end.
+
+## 2026-06-23 - API surface cleanup after route audit
+
+- Rechecked `/api` against the active Joomla webservices routes before deleting anything.
+- Confirmed that all API controller classes are still route-bound through `plg_webservices_wtllms/src/Extension/Wtllms.php`, so no class-level deletion is safe in this slice.
+- Removed one genuinely unused API-surface branch from `JsonControllerTrait`: `getJsonInput()` no longer exposes the unused `allowEmpty` toggle and now has a single behavior for write payload validation.
+- Removed one redundant Joomla-application call from `sendJson()`: `setBody()` was unnecessary in the current response path because the helper already sends headers, echoes the JSON body, and immediately closes the application.
+- Kept the rest of the API controller/class surface intact because those classes and tasks are part of live route contracts.
+
+## 2026-06-23 - Audit point 6 admin-model-backed REST canon
+
+- Reworked WT LLMs REST controllers so they no longer write directly through ad hoc SQL. `ProfileController`, `IntentsController`, `PagesController`, and `DocumentController` now use the canonical administrator MVC layer through `bootComponent(...)->getMVCFactory()->createModel(..., 'Administrator')`.
+- Moved REST write logic into administrator models:
+  - `ProfileModel`: `getApiData()` and `saveApi()`;
+  - `IntentModel` / `PageModel`: `getApiData()`, `saveApi()`, `deleteApi()`;
+  - `DocumentModel`: `getApiData()`, `saveApi()`, `generateLlmsTxtApi()`, `generateLlmsJsonApi()`;
+  - `IntentsModel` / `PagesModel`: `getApiItems()` for normalized collection output.
+- Tightened request parsing in `JsonControllerTrait`:
+  - empty body -> `400`;
+  - malformed JSON -> `400`;
+  - non-object top-level JSON -> `400`;
+  - empty object for write actions -> `400`.
+- Corrected JSON response semantics so the application sends actual headers before close; the custom helper now emits a real status code and `application/json; charset=utf-8`.
+- Added explicit `id` requirement for `PATCH` / `DELETE` on intents and pages, preventing the previous accidental create-on-edit path when `id` was absent.
+- Normalized API field shapes at the model boundary:
+  - `same_as` and `user_questions` as arrays on read, newline text in storage;
+  - `intent_ids` and `offices_json` as arrays on read, JSON in storage;
+  - `extensions_json` may be supplied as a decoded object/array and is stored as JSON text.
+- Static assurance for this slice passed via PHP lint on all changed controllers/models. Package rebuild, Joomla install, and live REST regression are still pending.
+
+## 2026-06-23 - Audit point 5 public force_update removal
+
+- Removed public `force_update=1` cache-bypass behavior from the Markdown alternate system plugin.
+- `handleAfterRender()` now always uses the normal guest-cache read path when cache is enabled.
+- Kept `getCanonicalUrl()` and `getMarkdownUrl()` cleanup of `force_update`, so the parameter remains ignored and does not change canonical links or alternate Markdown URLs.
+- Reviewed Joomla core Pagination allowed-parameter behavior: it uses a filtered allowlist, not raw query propagation. This was documented as local platform reference only; no cache-key normalization change was made in this slice.
+- Rebuilt and browser-installed `.packages/pkg_wtllms_0.1.25.zip`; temporary runtime smoke enabled the system plugin, verified identical markdown output for `?markdown=1` and `?markdown=1&force_update=1`, then restored the plugin to disabled state.
+
+## 2026-06-23 - Audit point 4 REST/admin ACL checks
+
+- Added custom Joomla ACL action `wtllms.generate` to the component access contract for root-file generation.
+- Added REST ACL checks through the shared JSON controller trait using Joomla `User::authorise()` and core `NotAllowed` exceptions.
+- Mapped REST operations to Joomla permissions:
+  - read endpoints: `core.manage`;
+  - profile/document edit: `core.edit`;
+  - intents/pages create: `core.create`;
+  - intents/pages edit: `core.edit`;
+  - intents/pages delete: `core.delete`;
+  - root-file generation: `wtllms.generate`.
+- Kept public unauthenticated access for `GET /api/index.php/v1/wtllms/llms.json/schema`.
+- Added administrator generation checks: `DocumentController::generate()` now requires both `core.edit` and `wtllms.generate` before saving and generating files.
+- Rebuilt and browser-installed `.packages/pkg_wtllms_0.1.25.zip` on `joomla.local`; SHA256 `CB83C893C0C62219ED6CB3ED7CF13D6848DBC9DAA1A8DF4771FDB3D887044A5B`.
+
+## 2026-06-23 - Audit point 3 legacy llms.json fields removal
+
+- Removed the obsolete manual `llms.json` editor fields `json_header`, `json_sections`, and `json_footer` from active document form XML.
+- Removed the unused legacy builder path `DocumentModel::buildLegacyLlmsJson()` and helper code that only served those removed fields.
+- Consolidated the install SQL schema by removing the obsolete columns from `#__wtllms_documents`; no update SQL migration was added because there has been no public release and the project rule forbids empty/development-only migrations.
+- Removed legacy content-history field mappings and language strings for the deleted manual JSON editor fields.
+- Kept the product contract: generated `llms.json` is built from Profile, Intents, Canonical Pages, `extensions_json`, and extension events; complete raw JSON replacement remains isolated in the Import view.
+- Rebuilt and browser-installed `.packages/pkg_wtllms_0.1.25.zip` on `joomla.local`; SHA256 `31234285AFD73F0A0BA8BB9D412FC6FC7F1FC4A81811BC7AAB227774CA34D77D`.
+
+## 2026-06-23 - Audit point 2 PHP 8.1 compatibility
+
+- Lowered code syntax requirements to the minimum Joomla 5 PHP level by removing PHP 8.3 typed class constants.
+- Replaced `private const string CATEGORY` with `private const CATEGORY` in the component log service.
+- Replaced `private const string CACHE_GROUP` with `private const CACHE_GROUP` in the Markdown alternate system plugin.
+- No behavior or constant values were changed.
+
+## 2026-06-23 - Profile fieldsets Bootstrap tabs
+
+- Changed the Profile administrator edit template so each Profile form fieldset renders in its own Joomla/Bootstrap 5 tab.
+- Used Joomla core `HTMLHelper::_('uitab.*')` helpers instead of custom tab markup.
+- Preserved existing fieldset names, labels, field rendering, form action, token, validation, and keepalive behavior.
+
+## 2026-06-23 - Package root migration and Phing exclusions
+
+- Migrated the repository layout to the package-root model: the repository root now contains the package manifest and package payload directories directly.
+- Kept technical/project-flow directories in the repository and in packager exclusions so they do not enter the final ZIP.
+- Changed `.webtolk/build/package.config.json` to build from the repository root with `.packages` as the output/stage base.
+- Updated auxiliary part configs to point at the new root payload paths instead of the removed `pkg_wtllms` wrapper.
+- Verified file hashes before cleanup: wrapper payload files matched the new root payload files.
+- Removed old duplicate package source trees from the working layout: `administrator/`, `api/`, `plugins/`, and `pkg_wtllms/`.
+- Confirmed the active package payload remains in `pkg_wtllms.xml`, `language/`, `com_wtllms/`, `plg_system_wtmdsitealternateversion/`, and `plg_webservices_wtllms/`.
+
+## 2026-06-23 - SQL migration consolidation before public release
+
+- Added project rule: do not create empty SQL migrations when there are no real database schema changes or intentional data-structure/data transformations.
+- Added project rule: before the first public release, development-only SQL update migrations may be consolidated into install SQL and removed from the release payload.
+- Removed all active component update SQL migration files from source and package payload because this package has not had a public release line yet.
+- Removed the component manifest `<update><schemas>` declarations so the future package does not advertise an empty update path.
+- Removed `ensureStructuredJsonSchema()` and its SQL-file parser helpers from source and package installer scripts.
+- Kept `install.mysql.utf8.sql` and `uninstall.mysql.utf8.sql`; these are required install/uninstall schema files, not release-line update migrations.
+
+## 2026-06-22 - 0.1.25 Import view and audience help
+
+- Clarified `jform[audience]` in English and Russian as the target audience of the site/store, with examples for retail, wholesale, service, education, residents/applicants, and business representatives.
+- Moved `raw_json_override` and `raw_json` out of Profile into a separate singleton Import view with its own form, controller, model, view, template, toolbar, menu entry, and info block.
+- Nested the `Import` admin menu item under `llms.json` before `Intents` and `Pages` through the component manifest and installer menu repair script.
+- Removed raw JSON write fields from REST ProfileController and ProfileModel validation while keeping generation support through the Import model.
+- Extended the public llms.json AI-agent schema with `import_fields`, import workflow notes, and explicit behavior for schema mismatches.
+- Built and browser-installed `pkg_wtllms_0.1.25.zip` on `joomla.local`.
+
+## Package Conversion
+- Converted the extension delivery from a single system plugin ZIP to Joomla package `pkg_wtllms`.
+- Package contains:
+  - administrator component `com_wtllms`;
+  - renamed system plugin `plg_system_wtmdsitealternateversion`.
+- Added package build script `scripts/build-package.ps1` that builds child archives and then the installable package.
+
+## Component Added
+- Added `com_wtllms` administrator component with a single edit screen.
+- `llms.txt` is a standalone raw Markdown textarea intended for copy-paste from AI chat output.
+- The `llms.txt` fieldset now shows a passive file-status alert comparing the root `JPATH_ROOT/llms.txt` file to the saved database version.
+- `llms.json` is a one-page manual form:
+  - raw JSON header;
+  - repeatable sections with `title`, `intent`;
+  - nested repeatable links using menu item or custom URL;
+  - raw JSON footer.
+- Generate action writes `JPATH_ROOT/llms.txt` and `JPATH_ROOT/llms.json`.
+- `llms-full.txt` is intentionally out of MVP scope.
+
+## Joomla Versioning
+- Added Joomla content history support through `VersionableModelTrait`, `VersionableTableInterface`, component params, and `#__content_types` registration.
+- Browser/runtime evidence on Joomla 6.1.0 shows history rows for:
+  - `current version browser test`;
+  - `changed version browser test`.
+
+## Plugin Rename
+- Renamed plugin element from `mdsitealternateversion` to `wtmdsitealternateversion`.
+- Updated namespace, class name, manifest, language keys, cache group, service provider, and package child metadata.
+
+## Runtime Fixes From Stand Assurance
+- Removed Joomla 5-era `setRegistry()` call from component service provider; Joomla 6.1 `MVCComponent` does not provide it.
+- Changed `DocumentTable::$typeAlias` to untyped public property to match Joomla `Table`.
+- Prevented empty generated readonly fields from being saved as invalid MySQL datetime values.
+- Translated fieldset legends in the component edit template with `Text::_()`.
+- Changed custom link field from `url` to `text` so relative URLs such as `/services` are accepted.
+
+## Build Fixes
+- Package child archives now use `.zip` filenames because Joomla `PackageAdapter` calls `InstallerHelper::unpack()` for non-directory child files.
+- Package config excludes generated `packages/install_*` and legacy extensionless child archives.
+- Build script uses unique output directories to avoid Windows file-lock collisions.
+
+## 0.1.1 Release Update
+- Added root-file drift detection for `llms.txt` with `missing`, `different`, `in_sync`, and `unreadable` states.
+- Bumped package, component, plugin and build config versions to `0.1.1`.
+- Persisted the project rule that release naming follows semver-compatible V.R.M (`MAJOR.MINOR.PATCH`).
+
+## 0.1.2 Release Update
+- Bumped package, component, plugin, build configs, and build script to `0.1.2`.
+- Changed `pkg_wtllms` package manifest from child archive entries under `packages/` to flat child extension directories:
+  - `com_wtllms/`;
+  - `plg_system_wtmdsitealternateversion/`.
+- Updated the package build to exclude generated child ZIP staging and produce the flat package archive.
+- Verified through local Joomla 6.1 `PackageAdapter` source that directory child entries are a supported install path.
+- Browser installer verified `.packages/package-final-75945df0/pkg_wtllms_0.1.2.zip` on Joomla 6.1.0.
+
+## 0.1.3 Release Update
+- Removed `alias`, `state`, and `language` from the `com_wtllms` singleton document edit form in source and package copies.
+- Kept compatible internal defaults in `DocumentModel::save()`:
+  - alias is generated from title when missing;
+  - state defaults to published (`1`);
+  - language defaults to all languages (`*`).
+- Bumped package, component, plugin, build configs, and build script to `0.1.3`.
+- Browser installer verified `.packages/package-final-f8d2cbb6/pkg_wtllms_0.1.3.zip` on Joomla 6.1.0.
+
+## 0.1.4 Release Update
+- Added separate administrator views and templates:
+  - `view=llmstxt`;
+  - `view=llmsfull`;
+  - `view=llmsjson`.
+- Added component administrator menu links for all three views and postflight normalization for existing menu rows.
+- Added `llms_full_txt` storage and SQL update `0.1.4.sql`.
+- Added generation of `/llms-full.txt`.
+- Removed owner-facing `title` field from the edit form; title remains an internal compatibility default.
+- Changed edit layout to a wide main content column plus right metadata/generation column.
+- Removed the `Save & Close` toolbar button.
+- Fixed the package component manifest to use `files folder="admin"` for the flat package layout.
+- Bumped package, component, plugin, build configs, and build script to `0.1.4`.
+- Browser installer verified `.packages/package-final-bb97450c/pkg_wtllms_0.1.4.zip` on Joomla 6.1.0.
+
+## 0.1.5 Release Update
+- Added a `Просмотреть` toolbar link to the shared document edit view.
+- The preview link opens the matching frontend root file in a new tab:
+  - `view=llmstxt` -> `/llms.txt`;
+  - `view=llmsfull` -> `/llms-full.txt`;
+  - `view=llmsjson` -> `/llms.json`.
+- Implemented the link with Joomla core `Toolbar::linkButton()` and `target="_blank"` / `rel="noopener noreferrer"`.
+- Bumped package, component, plugin, build configs, and build script to `0.1.5`.
+- Browser installer verified `.packages/package-final-e8a0f7f3/pkg_wtllms_0.1.5.zip` on Joomla 6.1.0.
+
+## 2026-06-17 Main Field Parent Stack
+- Added `parentclass="stack"` to the top-level fields rendered in the main edit column:
+  - `llms_txt`;
+  - `llms_full_txt`;
+  - `json_header`;
+  - `json_sections`;
+  - `json_footer`.
+- Applied the same form XML change to the source component form and both package payload form copies.
+- No package rebuild or browser reinstall was performed in this narrow implementation pass.
+
+## 0.1.6 Parent Stack Delivery
+- Rebuilt the `parentclass="stack"` form XML change as `pkg_wtllms 0.1.6`.
+- Browser-installed `.packages/package-final-33c3ecb9/pkg_wtllms_0.1.6.zip` on Joomla 6.1.0 fallback stand.
+- Verified installed component/plugin/package versions are `0.1.6`.
+- Verified installed form XML and administrator DOM rendering for the stacked main edit-zone fields.
+
+## 0.1.7 Toolbar, Menu, And Generation UI
+- Removed the `Cancel` toolbar action from WT LLMs edit views.
+- Restored Joomla admin menu visibility by removing the `hidemainmenu` flag.
+- Hid the RegularLabs cache-cleaner toolbar button inside the component toolbar.
+- Removed `Last Generation Result` from the form UI while keeping stored/runtime generation result handling intact.
+- Rebuilt and browser-installed `.packages/package-final-fb3c392b/pkg_wtllms_0.1.7.zip` on Joomla 6.1.0 fallback stand.
+
+## 0.1.8 llms.json Subform Fieldsets
+- Changed `json_sections` to Joomla core `groupByFieldset` repeatable-table layout.
+- Grouped section `title` and `intent` into the `Section` fieldset.
+- Grouped the nested `links` subform into the `Links` fieldset.
+- Changed nested `links` to Joomla core `groupByFieldset` repeatable-table layout.
+- Grouped link source type plus `menu_item_id` / `custom_url` `showon` fields into `Link Target`.
+- Moved `title_override` into `Link Title`.
+- Added fieldset language strings to source and package payload language files.
+- Bumped package, component, plugin, build configs, and build script to `0.1.8`.
+- Strengthened the RegularLabs cache-cleaner toolbar hiding selector after browser verification of the first `0.1.8` archive exposed the retained-toolbar regression.
+- Rebuilt and browser-installed `.packages/package-final-cdbbb7d8/pkg_wtllms_0.1.8.zip` on Joomla 6.1.0 fallback stand.
+
+## 0.1.9 Structured llms.json, API, And Owner Corrections
+- Added structured `llms.json` administration for profile, intents, and canonical pages.
+- Added REST webservices for schema, generated JSON preview, profile, intents, and pages.
+- Added component logging for generation and REST write/delete operations.
+- Applied owner UI corrections through the `0.1.9` cycle: nested admin menu under `llms.json`, hidden profile site/language fields with model defaults, profile placeholder defaults, Schema.org / Same As showon ordering, list-view Joomla `main-card` wrappers, plain Offices repeatable subform, Contacts Page menu/manual URL mode, and Russian fallback hint.
+- Browser and REST Basic Auth assurance passed on 2026-06-22. Open release risk: REST bodies are valid JSON, but Basic Auth responses still use `Content-Type: text/html; charset=UTF-8`.
+
+## 0.1.9 Edit Form Main-card Layout Correction
+- Removed `.main-card` wrappers from edit-form templates so Joomla `fieldset.options-form` blocks are not visually nested too deeply.
+- Affected edit views: `profile`, `intent`, `page`, and shared document edit layout for `llmstxt`, `llmsfull`, and `llmsjson`.
+- Retained `.main-card` on list views only: `intents` and `pages` still wrap their table views in Joomla main-card.
+- Rebuilt and browser-installed `.packages/package-final-3bc2d8e1/pkg_wtllms_0.1.9.zip` on Joomla 6.1.0; installed DOM confirms edit views have `0` `.main-card` wrappers and list views still have table-in-main-card.
+
+## 0.1.10 Link Source Switchers
+- Replaced the old link-source selector with a consistent `Use Menu Item` Joomla radio switcher everywhere a link is entered:
+  document `llms.json` links, profile contacts link, and canonical pages.
+- Menu mode uses Joomla `menuitem` fields and resolves the selected site menu item through `Factory::getApplication()->getMenu('site')->getItem()`.
+- Manual mode stores a text URL so relative paths such as `/services` are accepted; generated JSON converts relative URLs to absolute URLs with `Uri::root()`.
+- Removed legacy `source_type` handling and old schema compatibility branches because there have been no releases requiring migration support.
+- Replaced raw file writes in document generation with `Joomla\Filesystem\File::write()` after checking local Joomla 6.1 source.
+- Added canonical-page schema columns `use_menu_item` and `menu_item_id`, SQL update `0.1.10.sql`, installer schema normalization, table validation, model casts, list display, API read/write fields, and REST validation.
+- Added the project rule that local Joomla knowledge and local Joomla source are the first source of truth for Joomla API decisions.
+- Bumped package, component, system plugin, webservices plugin, build configs, and build script to semver patch version `0.1.10`.
+- Rebuilt and browser-installed `.packages/package-final-4a1c94f7/pkg_wtllms_0.1.10.zip`; SHA256 `FF00D25042DCF7B05D100E783B535FE8B5CE84C73E2C0A7A253E9B173EDBD354`.
+
+## 0.1.11 Language Constants And Plugininfo
+- Added Russian language files for the administrator component, package, system plugin, and webservices plugin.
+- Added missing English language keys for form hints, runtime errors, REST errors, and component log messages.
+- Replaced direct form hints and runtime user-facing/log messages with Joomla language constants.
+- Added `PlugininfoField` to both plugins from the global Joomla template, preserving the template logo and markup as requested.
+- Added `PLG_WTMDSITEALTERNATEVERSION_DESC` and `PLG_WTLLMS_DESC` in English and Russian so the global `PlugininfoField` can render plugin descriptions.
+- Removed visible WebTolk metadata from manifests/build configs and removed domain-specific monument examples; the only remaining WebTolk URL is inside the copied `PlugininfoField` template.
+- Bumped package, component, system plugin, webservices plugin, build configs, and build script to semver patch version `0.1.11`.
+- Built `.packages/package-final-030380a8/pkg_wtllms_0.1.11.zip`; SHA256 `69D85B5BBE4E9EBCF54DF47E67F43BE4ED9D416E117C3BCA72124126912F5F67`.
+
+## 0.1.27 Public URLs And URL Normalization
+- Added a shared administrator-side `PublicUrlService` so generated file links, menu item links, and internal/manual site URLs resolve to public URLs through Joomla routing.
+- Changed document generation to return public URLs instead of server filesystem paths in both the administrator workflow and REST `document/generate`.
+- Removed `last_generation_result` from the active document contract and new-install schema; unreleased dead helper methods were deleted.
+- Rebuilt and browser-installed `pkg_wtllms 0.1.27`; runtime verification passed for admin generation, REST document routes, and canonical-page router output.
+
+## 2026-06-23 llms-full Temporary Stub
+- Converted the `llmsfull` administrator screen into a placeholder view instead of the old manual textarea workflow.
+- Disabled direct save/generate actions from the `llmsfull` view and redirected manual task hits with a warning.
+- Replaced the current `llms-full.txt` builder with a temporary technical stub and stopped REST/manual writes to `llms_full_txt`.
+- Static verification, package rebuild, browser install, and placeholder-view runtime verification passed on `joomla.local`.
+
+## 2026-06-28 Duplicate `forms/forms` Cleanup
+- Removed the stale duplicate `com_wtllms/admin/forms/forms/document.xml` left from the old wrapper/package-copy layout.
+- Removed the obsolete `com_wtllms/admin/forms/forms/` exclude from `.webtolk/build/package.config.json`.
+- Static verification confirmed that the active source/package path now relies only on `com_wtllms/admin/forms/document.xml`.
+
+## 2026-06-28 Main Dashboard View
+- Added a new administrator `view=main` as the default WT LLMs entry screen and made it the first submenu item before `Profile`.
+- Used the JL Sitemap control-panel idea as UI reference, but implemented a WT LLMs-specific dashboard with one large `Generate Files` action and two file cards for `llms.txt` and `llms.json`.
+- Added a dedicated `MainController` generation action for the dashboard and reused the existing document generation pipeline instead of adding parallel generation logic.
+- Added dashboard file metadata in `DocumentModel` so each file card can show generation date and file size directly from the current root files.
+- Rebuilt `.packages/pkg_wtllms_0.1.27.zip`, installed it on `joomla.local`, and verified the installed menu tree now starts with `Main`, then `Profile`, while the nested `llms.json` order remains `Intents`, `Pages`, `Import`.
+
+## 2026-06-28 Main Dashboard Layout Refinement
+- Refined the dashboard layout so the `Generate Files` action is now a narrow full-width first row instead of a tall left-side card.
+- Changed the second row to three equal `col-12 col-md` file cards.
+- Removed card corner rounding.
+- Added a non-clickable `llms-full.txt` placeholder card that says it will be implemented in future versions instead of showing file metadata.
+
+## 2026-06-28 Main Dashboard Generate Button Joomla Styling
+- Removed the custom green gradient from the top generate action.
+- Switched the action to Joomla-style `btn-success`.
+- Removed the card-style hover transform/shadow from the generate action so it behaves like a normal admin button row.
+
+## 2026-06-28 Main Dashboard Custom CSS Removal
+- Removed the remaining inline/custom CSS from the `view=main` dashboard.
+- Dropped `HtmlView` inline-style injection and the private dashboard CSS helper.
+- Rewrote the dashboard template to rely on Joomla/Bootstrap utility classes only.
+- Kept the same dashboard structure and `btn-success` action while normalizing the surface to Joomla-style admin markup.
+- Rebuilt `.packages/pkg_wtllms_0.1.27.zip` with SHA256 `45EE940D684242728F23E98D2CFF5396ACCA8381E943077A659B46E95813C196` and reinstalled it on `joomla.local`.
+
+## 2026-06-28 Main Dashboard Placeholder Opacity Follow-up
+- Removed `bg-light` from the non-clickable `llms-full.txt` placeholder card so it does not invert in dark theme.
+- Kept the placeholder on the same base `card` surface as the other tiles and lowered it with `opacity-50`.
+- Rebuilt `.packages/pkg_wtllms_0.1.27.zip` with SHA256 `A349254363710F8C6AAF93874B9EDCA04942E814A1B7E31D5DA8447982522F7B` and reinstalled it on `joomla.local`.
+
+## 2026-06-28 Main Dashboard btn-success Text Follow-up
+- Removed the inner `h4` and `.small` text classes from the top `Generate Files` button in `view=main`.
+- Left the button itself as standard Joomla `btn-success` and let the label/subtitle inherit its default text styling.
+- Rebuilt `.packages/pkg_wtllms_0.1.27.zip` with SHA256 `162322B0B2423C6962DC19E1ED2605A3386B0CBF0AADAA3C0A66E19F8DA77FB8` and reinstalled it on `joomla.local`.
+
+## 2026-06-28 Toolbar Generate Cleanup
+- Removed the shared `document.generate` toolbar action from component edit views.
+- `Generate Files` now remains only in `view=main` as the dashboard action `main.generate`.
+- Removed the no-longer-used `allowGenerate` flags from the shared edit-view layer.
+- Rebuilt `.packages/pkg_wtllms_0.1.27.zip` with SHA256 `0FE9CF1F64CD4A1B23FA78BA83DF613BBE7A46A9848F767EF035FF119DC3717D` and reinstalled it on `joomla.local`.

@@ -1,0 +1,142 @@
+# Implementation Plan
+
+## 2026-06-23 - Audit point 6 implementation slice
+- Refactor `JsonControllerTrait::getJsonInput()` into a strict request-body decoder for write actions.
+- Decode with `json_decode($raw, true, 512, JSON_THROW_ON_ERROR)`.
+- Reject these cases with client-request exceptions and status `400`:
+  - empty raw body;
+  - malformed JSON;
+  - non-object top-level JSON;
+  - empty object `{}` for current write endpoints.
+- Replace controller-local body-only request-error responses with exceptions:
+  - `DocumentController::edit()` missing content;
+  - `PagesController::validateLinkData()` invalid link payload;
+  - any similar write-path validation branch.
+- Repair the shared JSON responder so real HTTP status and `application/json` content type are emitted before application shutdown.
+- Keep successful custom JSON payloads for this slice; do not mix this fix with the broader `ApiController`/Model/Table rewrite.
+- Rebuild `.packages/pkg_wtllms_0.1.25.zip`.
+- Browser-install the rebuilt package on `joomla.local`.
+- Run focused malformed-JSON runtime checks for write endpoints and verify actual status/header/body semantics.
+- Update flow artifacts, logs, context, cursor, and handoff toward audit point 6 closure or audit point 7 follow-up.
+
+## 2026-06-23 - Audit point 5 implementation slice
+- Remove public `force_update` read from `handleAfterRender()` in the Markdown alternate system plugin.
+- Keep `getCanonicalUrl()` and `getMarkdownUrl()` cleanup of `force_update` so the parameter remains a no-op if externally present.
+- Rebuild `.packages/pkg_wtllms_0.1.25.zip`.
+- Browser-install the rebuilt package on `joomla.local`.
+- Temporarily enable the system plugin for focused runtime smoke of `?markdown=1` and `?markdown=1&force_update=1`, then restore the default disabled state.
+- Update flow artifacts, logs, cursor, and handoff to point at audit point 6 as the next likely task.
+
+## Slice 1: Source Skeleton
+Create Joomla plugin manifest, service provider, extension class, language files.
+
+## Slice 2: Request And Head Behavior
+Implement `.md` route normalization, markdown request detection, alternate link generation.
+
+## Slice 3: Conversion
+Implement DOM cleanup, URL absolutization, selector extraction, HTML-to-Markdown conversion, frontmatter, JSON-LD extraction.
+
+## Slice 4: Cache And Headers
+Implement Joomla cache group, logged-in bypass, content invalidation, headers/body replacement.
+
+## Slice 5: Build Setup
+Add `.webtolk/build/package.config.json` and `phing.xml` for shared packager.
+
+## Slice 6: Assurance
+Run PHP syntax checks, PhpStorm inspections where useful, XML parse, package build, ZIP content check, browser install/runtime tests.
+
+## Next Iteration: Package And WT LLMs Component
+
+### Slice A: Flow And Rename Preparation
+- Update package/component/plugin scope artifacts.
+- Rename plugin identity from `mdsitealternateversion` to `wtmdsitealternateversion`.
+- Preserve existing Markdown alternate behavior.
+
+### Slice B: Package Skeleton
+- Add package manifest `pkg_wtllms`.
+- Configure package build to include component and plugin.
+- Keep manifest/package versions synchronized.
+
+### Slice C: Component Skeleton
+- Add administrator component `com_wtllms`.
+- Add service provider, MVC structure, language files, access/config files, and SQL install/update files.
+- Add a versionable llms document/profile entity.
+
+### Slice D: Intent Map Admin Form
+- Add a standalone manual `llms.txt` Markdown textarea/editor for copy-pasting ready AI-generated content.
+- Add a single-page `llms.json` form with no tabs.
+- Add raw JSON header textarea.
+- Add repeatable sections subform with `title`, `intent`, and nested links subform.
+- Add link rows with menu item selection or custom URL.
+- Add raw JSON footer textarea.
+- Keep nested data to a maximum of three levels: top-level form data, section row, link row.
+- Store `llms.txt` content and `llms.json` form data in the versionable component entity.
+
+### Slice E: File Generators
+- Generate `llms.txt`.
+- Generate `llms-full.txt` since `0.1.4`.
+- Generate `llms.json` from raw header JSON, manual sections/links, and raw footer JSON.
+
+## 0.1.4 Implementation Addendum
+- Add `llms_full_txt` to install SQL and update SQL `0.1.4.sql`.
+- Add `view=llmstxt`, `view=llmsfull`, and `view=llmsjson` administrator views and templates.
+- Keep one shared `DocumentModel` and one `com_wtllms.document` content-history type.
+- Remove `title` from the form XML and keep model/table defaults for internal title/alias compatibility.
+- Move the edit template to a wide main column plus right metadata column.
+- Remove toolbar `Save & Close`.
+- Add postflight menu-link normalization for existing administrator menu rows.
+
+## 0.1.5 Implementation Addendum
+- Add shared preview toolbar button in `DocumentEditView`.
+- Use Joomla core `Toolbar::linkButton()` for the preview link.
+- Add per-view preview target mapping:
+  - `llmstxt` -> `/llms.txt`;
+  - `llmsfull` -> `/llms-full.txt`;
+  - `llmsjson` -> `/llms.json`.
+- Open preview links in a new tab with `target="_blank"` and `rel="noopener noreferrer"`.
+
+### Slice F: Optional Statistics Design
+- Do not block MVP on request statistics.
+- Define whether stats are gathered by runtime plugin, Joomla-routed files, or access-log import.
+
+### Slice G: Assurance
+- Verify package install/update.
+- Verify component admin edit/versioning.
+- Verify root file creation.
+- Verify JSON validity and contract shape.
+- Verify renamed plugin still serves Markdown alternate responses.
+
+## 0.1.23 Implementation Addendum
+- Inspect current Profile, Document, JSON builder, REST controller, and webservices route contracts through PhpStorm MCP/Serena.
+- Add a Joomla component option for generation language.
+- Add a txt builder/generation path that prepends localized Profile Markdown to `llms.txt` and `llms-full.txt`.
+- Add mutual cross-links in generated txt files and generated `llms.json`.
+- Keep Profile REST as the single API surface for profile data; remove only actual duplicate profile fields if present in other schemas.
+- Update English/Russian language constants in source and package copies.
+- Bump package/component/plugin versions to `0.1.23`.
+- Run static checks, build package, install through Joomla administrator, then verify browser/frontend/REST generation.
+
+## 2026-06-23 - WT LLMs API rewrite implementation slice
+- Remove the old custom REST route set from `plg_webservices_wtllms` and register the new surface:
+  - singleton `profile`;
+  - singleton `document`;
+  - singleton `import`;
+  - CRUD `intents`;
+  - CRUD `pages`;
+  - public `llms.json/schema`.
+- Replace the old API controller set with a new thin-controller layer:
+  - shared abstract API controller helper;
+  - singleton controllers for `profile`, `document`, `import`, and public schema;
+  - CRUD controllers for `intents` and `pages`.
+- Introduce `com_wtllms/api/src/Model` classes that inherit administrator behavior and own only REST request/response normalization.
+- Remove the old preview and split-generate API endpoints from controller code and from the schema descriptor output.
+- Repoint REST generation to one source of truth: `DocumentModel::generateFiles(1)`.
+- Update the public `llms.json` schema descriptor so its workflow and endpoint catalog match the rewritten API.
+- Delete unused `/api` classes/helpers left by the old endpoint design.
+- Bump package/component/plugin/build versions for the new API release.
+- Run static checks, rebuild the package, browser-install it on `joomla.local`, and verify:
+  - administrator views still work;
+  - REST singleton/profile/import/document flows work;
+  - REST CRUD for intents/pages works;
+  - `POST /api/index.php/v1/wtllms/document/generate` writes all files;
+  - public `GET /api/index.php/v1/wtllms/llms.json/schema` still works without authentication.

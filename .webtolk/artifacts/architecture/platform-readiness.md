@@ -1,0 +1,113 @@
+# Platform Readiness
+
+## 2026-06-23 - Audit point 6 platform notes
+- Local Joomla framework input class `Joomla\Input\Json` decodes raw request JSON eagerly and normalizes non-array results to `[]`; invalid JSON is therefore not rejected automatically at the input layer.
+- Local Joomla `ApiController::save()` also starts from decoded request data, but the canonical core path continues through model/form validation and framework exception handling instead of custom body-only responses.
+- WT LLMs API controllers use `BaseController` plus a custom `JsonControllerTrait`, so this repo owns malformed-body detection and response semantics explicitly.
+- Local Joomla application `AbstractApplication::close()` exits immediately; custom controllers that only queue headers and then call `close()` need explicit response-lifecycle care.
+
+## 2026-06-23 - API rewrite platform notes
+- Local Joomla REST architecture splits responsibilities across:
+  - `webservices` plugins for route registration;
+  - API controllers for route/task entry;
+  - API/Admin models for persistence and validation;
+  - optional API views when using JSON:API output.
+- Local Joomla `ApiMVCFactory` allows API models/tables to reuse administrator models/tables when appropriate, but controllers themselves still belong to the API layer.
+- Joomla core uses `createCRUDRoutes()` for normal CRUD resources and manual `Route` objects only for singleton or custom-task endpoints.
+- Therefore the canonical WT LLMs rewrite should:
+  - keep controllers in `/api`;
+  - move transport-specific mapping out of administrator controllers;
+  - reuse administrator models/services as the domain source of truth.
+
+## 2026-06-23 - Audit point 5 platform notes
+- Joomla request input for public query parameters must be treated as untrusted and non-authoritative for expensive regeneration paths.
+- Joomla core Pagination in 6.1 uses an explicit allowlist (`paramsFromRequest`) before propagating request parameters into generated links; this was reviewed as local platform reference.
+- No Joomla core API gap blocks this slice; the change is local to plugin runtime control flow.
+
+## Platform
+Joomla package extension targeting Joomla 5/6.
+
+## Platform Contract
+Loaded `E:/.agents/platforms/joomla/platform.json`.
+
+## Required Knowledge Sources
+- `E:/.agents/docs/joomla-toolkit/README.md`
+- `E:/.agents/docs/joomla-toolkit/joomla-architecture-rules.md`
+
+## Loaded Knowledge Sources
+- `E:/.agents/platforms/joomla/platform.json`
+- `E:/.agents/docs/joomla-toolkit/README.md`
+- `E:/.agents/docs/joomla-toolkit/joomla-architecture-rules.md`
+- `E:/.agents/docs/joomla-toolkit/joomla-extension-structures.md`
+- `E:/.agents/docs/Joomla-core/5.x/5.4.5/`
+- `E:/.agents/docs/Joomla-core/6.x/6.1.0/`
+- `E:/.agents/docs/Joomla-core/6.x/6.1.0/libraries/src/Installer/Adapter/PackageAdapter.php`
+- Context7 `/joomla/manual` package/component/form/content-history references.
+
+## 2026-06-22T23:29:38+04:00 Refresh
+- Reloaded the project AGENTS contract, `.webtolk` flow config/rules/context, shared Joomla platform contract, and Joomla toolkit architecture/extension-structure docs before completing `0.1.25`.
+- Applied Joomla patterns already used by the component: AdminModel/FormController/HtmlView for singleton admin views, Joomla form XML, language constants, manifest menu entries, and postflight menu normalization for installed updates.
+- No Joomla core edits were made.
+
+## Platform Checks Required
+- core-first-decision-making
+- service-provider-and-di-patterns
+- thin-controllers-and-model-service-boundaries
+- acl-for-state-changing-actions
+- webassetmanager-usage
+- install-update-uninstall-safety
+- deprecated-api-review
+- child-extension-manifest-contract
+- content-history-contract
+- explicit-event-contracts
+- typed-or-modern-event-patterns
+
+## Platform Checks Applied
+- Package manifest uses flat child extension directories in `0.1.2`, matching Joomla `PackageAdapter::copyBaseFiles()` directory branch.
+- Package child ZIP archives remain valid when the child entry is an archive; Joomla passes non-directory child entries to `InstallerHelper::unpack()`.
+- Component manifest file is `wtllms.xml`, not `com_wtllms.xml`.
+- Component configuration is in separate `config.xml`.
+- Component service provider registers MVC and dispatcher factories.
+- Component view uses direct model calls and loads `form.validate`.
+- Component controller uses Joomla `checkToken()` and typed input access through Joomla input.
+- Component model uses Joomla `AdminModel`, not a repository layer.
+- Component table implements `VersionableTableInterface` and matches Joomla core `Table::$typeAlias` visibility/type.
+- Joomla content type `com_wtllms.document` is registered for content history.
+- Plugin keeps modern service provider and subscriber/event pattern.
+
+## Joomla 6 Compatibility Findings
+- `MVCComponent::setRegistry()` is not available in Joomla 6.1 and was removed from the provider.
+- `Table::$typeAlias` is public and untyped in Joomla 6.1; child table property must match.
+
+## Evidence
+- Context7 `/joomla/manual` was consulted for package/component/form examples.
+- Local Joomla core `PackageAdapter`, `MVCComponent`, `ContentType`, `ContentHistory`, and `Versioning` files were checked.
+- Browser verification passed on Joomla 6.1.0 fallback stand `http://joomla.local`.
+- Browser package update for `.packages/package-final-75945df0/pkg_wtllms_0.1.2.zip` passed and installed component/plugin/package versions `0.1.2`.
+- For `0.1.5`, local Joomla 6.1 toolbar core was checked for `LinkButton::url()`, `LinkButton::target()`, and inherited `ToolbarButton::attributes()`.
+- Browser package update for `.packages/package-final-e8a0f7f3/pkg_wtllms_0.1.5.zip` passed and installed component/plugin/package versions `0.1.5`.
+
+## Status
+Loaded and applied for architecture, implementation, assurance, and release on 2026-06-15 after context compaction.
+
+Reloaded for status recovery on 2026-06-16T11:02:58+04:00 from the shared Joomla platform contract, local Joomla toolkit files, and Context7 `/joomla/manual`.
+
+Reloaded for `0.1.2` assurance on 2026-06-16T14:52:15+04:00 from the shared Joomla platform contract, local Joomla toolkit files, and local Joomla 6.1.0 `PackageAdapter`.
+
+Reloaded for `0.1.5` implementation/assurance on 2026-06-16T17:30:00+04:00 from the shared Joomla platform contract, local Joomla toolkit files, and local Joomla 6.1.0 toolbar classes.
+
+Reloaded for `0.1.23` profile-driven generation on 2026-06-22T19:20:00+04:00 from:
+- `E:/.agents/platforms/joomla/platform.json`;
+- `E:/.agents/docs/joomla-toolkit/README.md`;
+- `E:/.agents/docs/joomla-toolkit/joomla-architecture-rules.md`;
+- `E:/.agents/docs/joomla-toolkit/joomla6-rest-api-core-full.md`;
+- `E:/.agents/docs/joomla-toolkit/joomla-extension-structures.md`.
+
+Additional current-cycle checks:
+- use Joomla component params for generation language;
+- use Joomla language API and component language constants for txt prose;
+- use Joomla URI/filesystem APIs for root links/files;
+- keep REST route auth/public flags inside the webservices plugin route definitions.
+
+## Blockers
+None.

@@ -1,0 +1,150 @@
+# Evolution Report
+
+## 2026-06-29 - REST auth route-defaults cleanup
+
+- Durable learning: for Joomla webservices plugins, keep route defaults aligned with core route definitions. Do not add custom route defaults such as `format` unless local Joomla core behavior has been checked.
+- Durable learning: when a protected route and public route share a defaults array, PHP array union (`$defaults + ['public' => true]`) does not override existing keys; use an explicit override merge.
+- Project rule impact: future WT LLMs route additions must preserve public schema explicitly and leave all other routes protected by default.
+- Reusable layer update: no global Joomla rule update was made in this pass; the knowledge is recorded in project artifacts and cursor because the issue was project route metadata specific.
+
+## 2026-06-29 - P3 toolbar-generate language key cleanup and artifact reconciliation
+
+- Stable artifact rule: do not mark a cleanup TODO closed only because UI references are gone; if a callable controller path remains, the artifact must keep the task open or explicitly document the compatibility reason.
+- Stable language rule: after toolbar/action cleanup, search both source and packaged/installed language files for orphan constants; keep language keys that still have template usage, such as `COM_WTLLMS_TOOLBAR_PREVIEW`.
+- Stable release rule: even language-only cleanup changes the package hash; update context/cursor/release artifacts after rebuild and browser install.
+
+## 2026-06-29 - P2 API administrator model bridge cleanup
+
+- Stable project rule: WT LLMs REST API must not grow a parallel model layer when administrator models already expose the required operation contract; keep REST as controller transport plus ACL/request/response shaping.
+- Stable Joomla update rule: if a package removes payload files or directories, add explicit installer `postflight()` cleanup because Joomla extension updates do not remove orphaned installed files automatically.
+- Preserved invariant: public `GET /api/index.php/v1/wtllms/llms.json/schema` is a required AI-agent contract endpoint and must be guarded in future API simplifications.
+- Reusable check: every API-surface reduction must verify source, package archive, installed payload, route registration, and runtime HTTP behavior.
+
+## 2026-06-28 - 0.1.30 llms.json multiline rule arrays before trigger
+
+- Stable project rule reinforced: if the owner rejects compatibility theater on a private pre-release line, remove the extra fallback layer instead of normalizing the same data twice.
+- Reusable generator rule: multiline structured rule fields should be assembled once before extension events, so plugins receive the intended normalized shape rather than a half-built intermediate contract.
+- Release-discipline lesson: when an unreleased version bump is interrupted, realign manifests and build configs before the next package build instead of carrying accidental version drift forward.
+
+## 2026-06-28 - 0.1.29 nested office list and ISO generated_at
+
+- Stable project rule reinforced: if a generated public artifact changes shape or formatting in a way consumers can observe, it is a patch release, not a same-version rebuild.
+- Reusable rendering rule: text builders must not flatten structured contact groups into ad hoc delimiter strings when Markdown can express a proper nested list.
+- Contract lesson: runtime field descriptors such as `generated_at` in the public schema must be updated in the same patch as the actual serializer, otherwise the published AI-agent contract drifts immediately.
+
+## 2026-06-28 - 0.1.28 llms.txt fallback multiline formatting
+
+- Stable project rule reinforced: content-affecting output changes are patch releases, not same-version rebuilds. The `llms.txt` formatting fix required a bump from `0.1.27` to `0.1.28`.
+- Reusable rendering rule: profile fields that can legally store multiple lines must not be emitted through scalar row helpers in Markdown builders; use a helper that distinguishes one-line and multi-line cases.
+- Stand-verification lesson: in this environment `php cli\\joomla.php extension:list` may lag behind the real installed state; installed manifest XML, `#__extensions.manifest_cache`, installed source files, and final HTTP bodies are stronger truth signals.
+
+## 2026-06-23 - 0.1.26 Joomla-canonical API rewrite
+
+- Stable project rule reinforced: in this package, the API layer is transport only. Joomla administrator models/services own the domain behavior, normalization, and persistence rules.
+- Stable project rule reinforced: when the package has no public release line yet, replace a bad private REST contract instead of preserving ad hoc endpoints for compatibility theater.
+- Reusable Joomla note: `createCRUDRoutes()` is the preferred route surface for standard entity collections; singleton and special-task endpoints should stay explicit around it.
+- Product rule for this slice: only `GET /api/index.php/v1/wtllms/llms.json/schema` is public; document generation is one authenticated `POST /document/generate` operation that writes all three root AI files together.
+
+## 2026-06-23 - audit point 5 force_update removal
+
+- Stable project rule reinforced: public query parameters must not act as unauthenticated expensive-regeneration toggles for frontend markdown output.
+- Reusable Joomla note: core Pagination in 6.1 propagates only an explicit allowlist of request parameters (`paramsFromRequest`) into generated links; this is a useful reference pattern when reasoning about query-surface control.
+- Product rule for this slice: `force_update` is ignored if present; broader query normalization remains deferred until explicitly requested.
+
+## 2026-06-23 - audit cleanup and handoff sync
+
+- Stable project rule reinforced: for this package, the active release truth is the root payload plus `.packages/pkg_wtllms_0.1.25.zip`; old wrapper/source-layout trees must not remain in parallel once root-layout parity is verified.
+- Stable project rule reinforced: when a Joomla package has not yet entered a public release line, development-only update SQL can be consolidated into install SQL instead of shipping fake release migrations.
+- Stable project rule reinforced: WT LLMs generation is permission-sensitive. REST and administrator generation must check Joomla ACL explicitly; authenticated transport alone is not an authorization model.
+- Stable project rule reinforced: for this product, full raw `llms.json` replacement is an advanced Import concern, while the main JSON contract stays structured through Profile, Intents, Canonical Pages, `extensions_json`, and extension events.
+- Recovery lesson: `evolutions/cursor.json` may be ahead of `evolution-report.md`; during flow recovery, compare cursor, release notes, stage decision, and verification logs before declaring the stop point.
+- Tooling note: PhpStorm MCP is the preferred project file/document reader in this repo; shell fallback should stay limited to package hash, time, lint/build, and runtime evidence outside MCP coverage.
+
+## 2026-06-22 - 0.1.25 import view
+
+- Stable project rule reinforced: raw full-document override is an advanced llms.json import concern and should not live in the shared Profile form.
+- The public AI-agent schema must document administrator-only import fields separately from REST profile fields to avoid agents trying to write unsupported profile payload keys.
+- Tooling note: Serena instructions were loaded, but symbol extraction reported `Active languages: []`; PhpStorm MCP remained the primary project-aware code tool, with shell fallback recorded for lint/XML/runtime checks.
+
+## Reusable Learnings
+- For Joomla package child extensions, package manifest child files should use `.zip` filenames when the child is an archive; Joomla `PackageAdapter` passes non-directory files to `InstallerHelper::unpack()`.
+- Joomla package child extensions can also be flat directories; Joomla 6.1 `PackageAdapter::copyBaseFiles()` installs child directories directly through `Installer::install($package['dir'])`.
+- Joomla 6.1 `MVCComponent` does not provide `setRegistry()`; component providers should only call methods actually present on the target core class.
+- Joomla `Table::$typeAlias` is public and untyped; child table declarations must not narrow visibility or add a PHP property type.
+- Readonly form fields still submit values. Empty generated fields should be unset before `AdminModel::save()` when DB columns are nullable datetime/text managed by post-save actions.
+- Joomla fieldset labels returned from `$form->getFieldsets()` need explicit `Text::_()` in custom templates.
+- For manually entered links, `type="url"` can be too strict for relative URLs. Use text/string and normalize in the model when relative URLs are valid business input.
+- On Windows, shared packager can create valid ZIPs but fail during cleanup. Verify expected ZIP existence and archive content before treating cleanup warnings as build failure.
+- For singleton Joomla component profiles that are not routed content items, keep conventional DB fields such as `alias`, `state`, and `language` internal and supply model defaults instead of exposing them in the edit form.
+- Package component manifests for flat package layout must keep `files folder="admin"` when the component payload stores administrator files under `com_component/admin/`; copying the source manifest into the package payload can break installer file paths.
+- Joomla administrator submenu rows may keep old links on update; postflight normalization is appropriate when introducing new component admin views for an existing installed component.
+- Joomla core `Toolbar::linkButton()` is suitable for administrator preview links; `target()` and `attributes()` provide new-tab and rel behavior without custom toolbar HTML.
+- `parentclass="stack"` is the correct Joomla form XML control for making large main edit-zone fields render as stacked field blocks without broad template changes.
+- Singleton admin tools that are edited repeatedly should keep Joomla navigation visible; avoid `hidemainmenu` unless the form truly needs modal-like edit isolation.
+- Third-party toolbar injections such as RegularLabs cache cleaner can be hidden in the component toolbar without touching global Joomla header controls.
+- Joomla core `SubformField` `groupByFieldset` works with `repeatable-table` for two-column grouping when the subform inner `<form>` contains fieldsets; this changes administrator layout without changing stored field names.
+- Browser verification should include previous UI requirements after layout-only releases because a package with the same target version can still reveal a retained-behavior regression before final packaging.
+
+## Candidate Future Enhancements
+- Add optional statistics plugin for `llms.txt`, `llms-full.txt`, and `llms.json` requests.
+- Add Russian language files.
+- Add admin preview of generated `llms.json` before writing files.
+- Add explicit old-plugin migration script if production sites already have `plg_system_mdsitealternateversion`.
+
+## Current Status
+- `.webtolk` is the active project-local development-flow root.
+- `pkg_wtllms` package implementation is built and runtime-verified on `joomla.local`.
+- Current verified package path: `.packages/pkg_wtllms_0.1.30.zip`.
+- Current verified package SHA256: `A1424BC281330FD8633902D48D58B056BE23DDC29A2BA800AF836D4C160E6F54`.
+- Latest closed cursor/evolution id: `pkg-wtllms-0.1.30-llms-json-multiline-arrays-pre-trigger-2026-06-28`.
+- No active implementation handoff remains for the multiline `llms.json` fix; the next work should start from a fresh intake or a separately requested raw-import contract change.
+
+## 0.1.1 Learnings
+- `llms.txt` DB/file drift is component-owned runtime state, not a template override concern.
+- `com_templates` override scanner is a useful UI pattern but not a reusable data model for root-file checks.
+- Semver-compatible V.R.M release naming is now a project rule: feature/fix work bumps patch version, metadata-only rebuilds stay on the same version with date/hash evidence.
+
+## 0.1.2 Learnings
+- The earlier project rule that package child extensions must always be ZIP archives was too narrow.
+- The accurate rule is: child archive entries must be valid archives, while child directory entries are also supported and installed directly by Joomla `PackageAdapter`.
+- Browser installer remains the authoritative Windows stand verification path; direct CLI/API installer helpers can fail because of environment-specific cache/plugin issues even when the browser installer succeeds.
+
+## 0.1.3 Learnings
+- Owner-facing singleton document editing should show only fields that map to a meaningful workflow.
+- `alias`, `state`, and `language` remain useful as compatibility/storage fields, but for this component they are not user decisions.
+- Hiding those fields requires save-layer defaults, because Joomla `AdminModel::save()` no longer receives them from the form POST.
+
+## 0.1.4 Learnings
+- Splitting a singleton editor into multiple views can still preserve one shared `AdminModel` and content-history type when the views edit one logical generation profile.
+- For persistent singleton tools, `Save & Close` is usually the wrong toolbar affordance because there is no useful list view to close into.
+- A package build can be archive-valid but installer-invalid when the package-specific component manifest layout is overwritten by the source-layout manifest.
+
+## 0.1.5 Learnings
+- View-specific toolbar actions can stay in the shared edit view when each concrete view supplies only a small target property.
+- For generated physical files, DOM verification of the anchor plus HTTP verification of the target is sufficient evidence when popup handling is unstable in the browser automation layer.
+
+## 0.1.6 Learnings
+- For this split-view singleton editor, the main form XML is shared across all views, so layout-only field wrapper changes must be synchronized in source and package payload copies before packaging.
+- Installed form XML plus DOM `.stack` wrapper checks are enough to verify a Joomla form layout XML change when no save/generate behavior changed.
+
+## 0.1.7 Learnings
+- For persistent singleton edit screens, Joomla's default edit-form `Cancel` and `hidemainmenu` conventions can be counterproductive because the user stays in the same tool rather than returning to a list.
+- If a generated diagnostic field is not part of the normal operator workflow, keep it as stored/runtime state but remove it from the form UI.
+
+## 0.1.8 Learnings
+- For nested Joomla subforms, prefer core `groupByFieldset` over custom template work when the desired layout is column grouping by semantic fieldsets.
+- Keep the source component form XML and both package payload form XML copies synchronized before build; the installed stand should be checked against the payload result, not only source.
+- CSS `:has()` selectors around toolbar web components can be brittle in injected third-party toolbar buttons; combine a stable generated toolbar id selector with an onclick fallback when browser evidence exposes a miss.
+
+## 0.1.27 Learnings
+- From administrator context, public site URLs for generated content should be built through Joomla routing primitives, not by concatenating server paths or raw menu routes.
+- A small shared URL service is enough here; introducing DTOs or a second API-specific normalization layer would only duplicate the administrator generation logic.
+- For an unreleased REST contract, removing dead fields such as `last_generation_result` from code, schema, and docs immediately is cleaner than preserving non-canonical transitional payloads.
+
+## 2026-06-28 Main Dashboard Learnings
+- For Joomla administrator dashboards, prefer Joomla/Bootstrap utility classes over view-local inline CSS when the layout can be expressed with existing utility markup.
+- If a purely visual follow-up stays within the same unreleased version line, record it as a rebuild with a new package hash instead of inventing a version bump.
+- When PhpStorm MCP is unavailable due to repeated timeouts, Serena plus targeted shell verification is an acceptable documented fallback for artifact synchronization and installed-file guards.
+- For placeholder tiles in Joomla dark theme, avoid `bg-light` when the intent is only visual de-emphasis; standard card surface plus opacity is the safer cross-theme choice.
+- For `btn-success` in Joomla admin, avoid nested heading/text utility classes when the goal is to keep the default button foreground color; plain inline text inherits the intended theme styling more reliably.
+- For this component’s singleton/document workflow, generation belongs on the dedicated dashboard rather than in every edit toolbar; centralizing it avoids repeated entry points and keeps edit views focused on persistence plus preview/history.

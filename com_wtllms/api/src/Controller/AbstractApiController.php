@@ -1,0 +1,111 @@
+<?php
+
+namespace Webtolk\Component\Wtllms\Api\Controller;
+
+defined('_JEXEC') or die;
+
+use Joomla\CMS\Access\Exception\NotAllowed;
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\MVC\Controller\BaseController;
+use Joomla\CMS\MVC\Model\BaseDatabaseModel;
+use JsonException;
+use RuntimeException;
+use Throwable;
+
+abstract class AbstractApiController extends BaseController
+{
+    protected function assertAccess(string $action, string $message = 'JERROR_ALERTNOAUTHOR'): void
+    {
+        if (!$this->app->getIdentity()->authorise($action, 'com_wtllms')) {
+            throw new NotAllowed($message, 403);
+        }
+    }
+
+    protected function getAdministratorModel(string $name, string $expectedClass, array $config = ['ignore_request' => true]): object
+    {
+        $model = $this->app->bootComponent('com_wtllms')->getMVCFactory()->createModel($name, 'Administrator', $config);
+
+        if (!$model instanceof BaseDatabaseModel || !$model instanceof $expectedClass) {
+            throw new RuntimeException(Text::_('JLIB_APPLICATION_ERROR_MODEL_CREATE'), 500);
+        }
+
+        return $model;
+    }
+
+    protected function getJsonInput(): array
+    {
+        $raw = $this->input->json->getRaw();
+
+        if (!is_string($raw) || trim($raw) === '') {
+            $this->failJson(Text::_('COM_WTLLMS_ERROR_REST_JSON_BODY_REQUIRED'), 400);
+        }
+
+        try {
+            $decoded = json_decode($raw, true, 512, JSON_THROW_ON_ERROR);
+        } catch (JsonException) {
+            $this->failJson(Text::_('COM_WTLLMS_ERROR_REST_INVALID_JSON_BODY'), 400);
+        }
+
+        if (!is_array($decoded) || array_is_list($decoded)) {
+            $this->failJson(Text::_('COM_WTLLMS_ERROR_REST_JSON_OBJECT_REQUIRED'), 400);
+        }
+
+        if ($decoded === []) {
+            $this->failJson(Text::_('COM_WTLLMS_ERROR_REST_JSON_FIELDS_REQUIRED'), 400);
+        }
+
+        return $decoded;
+    }
+
+    protected function requireId(): int
+    {
+        $id = $this->input->getInt('id');
+
+        if ($id <= 0) {
+            $this->failJson(Text::_('COM_WTLLMS_ERROR_REST_ID_REQUIRED'), 400);
+        }
+
+        return $id;
+    }
+
+    protected function sendJson(array $data, int $status = 200): void
+    {
+        $body = json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+
+        if (!is_string($body)) {
+            throw new RuntimeException(Text::_('JERROR_AN_ERROR_HAS_OCCURRED'), 500);
+        }
+
+        $this->app->setHeader('status', (string) $status, true);
+        $this->app->setHeader('Content-Type', 'application/json; charset=utf-8', true);
+        $this->app->sendHeaders();
+        echo $body;
+        $this->app->close();
+    }
+
+    protected function failJson(string $message, int $status = 400): void
+    {
+        $this->sendJson(['error' => $message], $status);
+    }
+
+    protected function getModelError(object $model, string $fallback = 'JERROR_AN_ERROR_HAS_OCCURRED'): string
+    {
+        if (method_exists($model, 'getError')) {
+            $error = $model->getError();
+
+            if ($error instanceof Throwable) {
+                return $error->getMessage();
+            }
+
+            if (is_array($error)) {
+                $error = reset($error);
+            }
+
+            if (is_scalar($error) && trim((string) $error) !== '') {
+                return (string) $error;
+            }
+        }
+
+        return Text::_($fallback);
+    }
+}

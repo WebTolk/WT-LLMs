@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form>
+    <fieldset name="details" label="COM_WTLLMS_FIELDSET_DETAILS">
+        <field name="id" type="hidden" default="1" />
+        <field name="asset_id" type="hidden" filter="unset" />
+        <field name="note" type="text" label="JFIELD_NOTE_LABEL" maxlength="255" />
+        <field name="version_note" type="text" label="JGLOBAL_FIELD_VERSION_NOTE_LABEL" maxlength="255" />
+    </fieldset>
+    <fieldset name="llms_txt" label="COM_WTLLMS_FIELDSET_LLMS_TXT">
+        <field
+            name="llms_txt"
+            type="textarea"
+            label="COM_WTLLMS_FIELD_LLMS_TXT_LABEL"
+            description="COM_WTLLMS_FIELD_LLMS_TXT_DESC"
+            parentclass="stack"
+            rows="22"
+            filter="raw"
+        />
+    </fieldset>
+    <fieldset name="llms_full_txt" label="COM_WTLLMS_FIELDSET_LLMS_FULL_TXT">
+        <field
+            name="llms_full_txt"
+            type="textarea"
+            label="COM_WTLLMS_FIELD_LLMS_FULL_TXT_LABEL"
+            description="COM_WTLLMS_FIELD_LLMS_FULL_TXT_DESC"
+            parentclass="stack"
+            rows="28"
+            filter="raw"
+        />
+    </fieldset>
+    <fieldset name="generation" label="COM_WTLLMS_FIELDSET_GENERATION">
+        <field name="last_generated_at" type="text" label="COM_WTLLMS_FIELD_LAST_GENERATED_AT_LABEL" readonly="true" />
+    </fieldset>
+</form>

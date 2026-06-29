@@ -1,0 +1,138 @@
+# Test Plan
+
+## 2026-06-29 - REST auth route-defaults cleanup
+
+- Enable Joomla debug temporarily on `joomla.local` to capture the protected unauthenticated REST failure.
+- Compare WT LLMs webservices route defaults against Joomla core webservices route definitions.
+- Patch only WT LLMs webservices route defaults, preserving public `llms.json/schema`.
+- Run PhpStorm build diagnostics for `plg_webservices_wtllms/src/Extension/Wtllms.php`.
+- Run `php -l` for the changed webservices plugin file.
+- Build package with the shared Phing packager.
+- Install the rebuilt package through the Joomla administrator browser installer.
+- Verify installed route defaults on the test stand.
+- Verify unauthenticated protected `/api/index.php/v1/wtllms/profile` returns a controlled Joomla API auth response.
+- Verify public `/api/index.php/v1/wtllms/llms.json/schema` returns HTTP 200.
+- Verify removed legacy `/api/index.php/v1/wtllms/schema` returns HTTP 404.
+- Verify authenticated `/api/index.php/v1/wtllms/profile` still returns HTTP 200.
+- Restore Joomla debug settings after diagnosis.
+
+## 2026-06-29 - P3 toolbar-generate language key cleanup and artifact reconciliation
+
+- Use PhpStorm MCP to verify `COM_WTLLMS_TOOLBAR_GENERATE` occurrences before and after cleanup.
+- Use PhpStorm MCP to verify `COM_WTLLMS_TOOLBAR_PREVIEW` still has an active template usage.
+- Use PhpStorm MCP to reconcile P1 state: `document.generate` references, `main.generate` references, and controller `generate()` methods.
+- Run PhpStorm build diagnostics for changed language files.
+- Build the package with the shared Phing packager.
+- Inspect package archive language files to confirm the removed key is absent.
+- Install the rebuilt package through Joomla administrator browser installer.
+- Inspect installed EN/RU language files on `joomla.local` to confirm the removed key is absent and preview key remains.
+- Validate `.webtolk/evolutions/cursor.json` after artifact updates.
+
+## 2026-06-29 - P2 API administrator model bridge cleanup
+
+- Verify source architecture with PhpStorm MCP: no `Webtolk\Component\Wtllms\Api\Model` references, no `com_wtllms/api/src/Model/*.php` files, and the `llms.json/schema` route remains registered.
+- Run PhpStorm build/inspections for changed PHP files and resolve any errors.
+- Run `php -l` on changed PHP files.
+- Build the Joomla package ZIP with the shared Phing packager.
+- Inspect the ZIP to confirm API models are absent and schema/webservices/script files are present.
+- Install the package through the Joomla administrator browser installer path on `joomla.local`.
+- Verify installed payload cleanup: obsolete `api/components/com_wtllms/src/Model` is gone and installed controllers contain the administrator-model bridge.
+- Runtime-smoke public schema endpoint unauthenticated.
+- Runtime-smoke protected REST endpoints with Basic Auth: `/profile`, `/document`, `/import`, `/intents`, `/pages`, and `POST /document/generate`.
+- Verify generated frontend `/llms.json` remains valid JSON and includes the expected generated fields.
+
+## 2026-06-28 - llms.json multiline rule arrays before plugin trigger
+- Verify `JsonBuilderService` no longer normalizes multiline rule fields after `onWtllmsBeforeGenerateJson`.
+- Verify one explicit pre-trigger helper populates `ai_usage_guidelines`, `do_not_claim`, `preferred_sources`, and `fallback_behavior`.
+- Verify package/component/plugin manifests and `.webtolk/build/*.json` are aligned on `0.1.30`.
+- Rebuild `.packages/pkg_wtllms_0.1.30.zip`.
+- Install the rebuilt package on `joomla.local`.
+- Run `POST /api/index.php/v1/wtllms/document/generate`.
+- Verify installed `administrator/components/com_wtllms/src/Service/JsonBuilderService.php` contains `applyMultilineRuleFields()` and no `normalizeMultilineRuleFields()`.
+- Verify disk and HTTP `/llms.json` expose `fallback_behavior` as an array with one item per stored line.
+- Verify residual import behavior is unchanged: raw JSON override remains passthrough and does not repair custom imported JSON.
+
+## 2026-06-23 - Audit point 6 malformed JSON handling
+- Verify `JsonControllerTrait` uses strict JSON decoding with `JSON_THROW_ON_ERROR`.
+- Verify malformed JSON no longer degrades to `[]`.
+- Verify empty raw body is rejected for WT LLMs REST write actions.
+- Verify top-level JSON arrays/scalars are rejected for WT LLMs REST write actions.
+- Verify empty object `{}` is rejected for WT LLMs REST write actions.
+- Verify invalid request input branches no longer call `sendJson(..., 400)` style body-only responses.
+- Rebuild `.packages/pkg_wtllms_0.1.25.zip`.
+- Install the rebuilt package through Joomla administrator browser installer on `joomla.local`.
+- Verify malformed JSON against:
+  - `PATCH /api/index.php/v1/wtllms/profile`;
+  - `PATCH /api/index.php/v1/wtllms/llms.txt`;
+  - `POST /api/index.php/v1/wtllms/intents`;
+  - `POST /api/index.php/v1/wtllms/pages`.
+- Verify each malformed/invalid-body request returns:
+  - `HTTP 400`;
+  - `Content-Type: application/json; charset=utf-8` or the effective Joomla API JSON error type chosen by the implementation;
+  - a clear message explaining the request-body problem.
+- Verify valid write requests still succeed with the expected success payloads.
+
+## 2026-06-23 - Audit point 5 public force_update removal
+- Verify `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php` no longer reads `force_update` from public input in `handleAfterRender()`.
+- Verify canonical and alternate Markdown URL helpers still strip `force_update`.
+- Rebuild `.packages/pkg_wtllms_0.1.25.zip`.
+- Install the rebuilt package through Joomla administrator browser installer on `joomla.local`.
+- Temporarily enable the installed system plugin.
+- Verify `?markdown=1` and `?markdown=1&force_update=1` both return `text/markdown`.
+- Verify the two markdown responses are byte-identical.
+- Restore the installed system plugin to disabled state after runtime smoke.
+
+## 0.1.25 Import View And Audience Help
+- Verify `jform[audience]` help text in Profile describes target audience of the site/store and gives concrete examples.
+- Verify Profile form and REST ProfileController no longer expose or accept raw JSON override fields.
+- Verify the new Import view renders before-form schema guidance, links to the public llms.json schema, and contains only the raw JSON override controls.
+- Verify the admin menu nests Import under `llms.json` before Intents and Pages.
+- Verify public `/api/index.php/v1/wtllms/llms.json/schema` includes `import_fields` and mismatch behavior text.
+- Verify browser save of raw JSON override and REST Basic Auth generation output imported JSON plus enforced `ai_files`.
+- Disable raw JSON override after smoke testing and regenerate final structured `/llms.json`.
+
+## Static Checks
+- PHP syntax check for all component and plugin PHP files.
+- XML parse check for component, plugin, package, form, ACL, and config XML files.
+- Guard search for stale Joomla 6 incompatible patterns: `setRegistry()`, typed `$typeAlias`, and `type="url"` custom link field.
+- Guard release version alignment across package, component, plugin, build configs, and build script.
+- Guard singleton form simplification for `0.1.3`: `alias`, `state`, and `language` must be absent from source/package form XML while model defaults remain present.
+
+## Build Checks
+- Build component child ZIP.
+- Build renamed plugin child ZIP.
+- Build package ZIP.
+- Verify package archive contains `pkg_wtllms.xml`, package languages, and the expected child extension layout for the release.
+- For `0.1.1`, expected child layout is `packages/com_wtllms.zip` and `packages/plg_system_wtmdsitealternateversion.zip`.
+- For `0.1.2`, expected child layout is flat directories `com_wtllms/` and `plg_system_wtmdsitealternateversion/`.
+- For `0.1.3`, expected child layout remains flat directories and `com_wtllms/admin/forms/document.xml` must not contain `alias`, `state`, or `language` fields.
+- For `0.1.4`, expected child layout remains flat directories; package component manifest must use `files folder="admin"` and include `llmstxt`, `llmsfull`, and `llmsjson` view/templates plus SQL update `0.1.4.sql`.
+- For `0.1.5`, expected child layout remains flat directories and changed view classes/language files must be present in both source and package trees.
+- Verify child extension payloads contain expected manifests, language files, services, source files, SQL, forms, and templates.
+
+## Joomla Runtime Checks
+- Install package through Joomla administrator browser installer on fallback stand `http://joomla.local` / Joomla 6.1.0.
+- Verify installed extensions: `COM_WTLLMS`, `PLG_SYSTEM_WTMDSITEALTERNATEVERSION`, `PKG_WTLLMS`.
+- Open component admin form.
+- Verify `0.1.3` admin form DOM does not render `jform_alias`, `jform_state`, or `jform_language`.
+- Verify `0.1.4` admin views:
+  - default component URL opens `llms.txt`;
+  - `view=llmstxt`, `view=llmsfull`, and `view=llmsjson` open separately;
+  - no `jform_title` field is rendered;
+  - no `Save & Close` toolbar button is rendered;
+  - layout has main `.col-lg-9` and side `.col-lg-3` columns.
+- Verify administrator menu links point to the three separate views.
+- Verify `0.1.5` preview toolbar links:
+  - `view=llmstxt` has `Просмотреть` pointing to `/llms.txt`;
+  - `view=llmsfull` has `Просмотреть` pointing to `/llms-full.txt`;
+  - `view=llmsjson` has `Просмотреть` pointing to `/llms.json`;
+  - each preview link uses `target="_blank"` and `rel="noopener noreferrer"`.
+- Verify `llms.txt` status alert for root-file/database mismatch.
+- Verify `llms.txt` status alert for missing root file.
+- Verify `llms.txt` status alert after generation reports file/database match.
+- Create/save/generate initial `llms.txt` and `llms.json`.
+- Verify `/llms.txt` and `/llms.json` from frontend.
+- Verify `/llms-full.txt` from frontend.
+- Modify content, regenerate, and verify changed frontend files.
+- Verify Joomla content history has both current and changed version notes.
+- Update package through browser installer and re-check component/front/history.

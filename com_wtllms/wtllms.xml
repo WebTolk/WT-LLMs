@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="component" method="upgrade">
+    <name>COM_WTLLMS</name>
+    <author>AI Content Tools</author>
+    <creationDate>21.06.2026</creationDate>
+    <copyright>Copyright (c) 2026. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <version>0.1.30</version>
+    <description>COM_WTLLMS_XML_DESCRIPTION</description>
+    <namespace path="src">Webtolk\Component\Wtllms</namespace>
+    <scriptfile>script.php</scriptfile>
+    <install>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file>
+        </sql>
+    </install>
+    <uninstall>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/uninstall.mysql.utf8.sql</file>
+        </sql>
+    </uninstall>
+    <administration>
+        <menu img="class:file-alt">COM_WTLLMS</menu>
+        <submenu>
+            <menu link="option=com_wtllms&amp;view=main" img="class:home">COM_WTLLMS_MENU_MAIN</menu>
+            <menu link="option=com_wtllms&amp;view=profile" img="class:address">COM_WTLLMS_MENU_LLMS_JSON_PROFILE</menu>
+            <menu link="option=com_wtllms" view="llmstxt" img="class:file-alt">COM_WTLLMS_MENU_LLMS_TXT</menu>
+            <menu link="option=com_wtllms" view="llmsfull" img="class:file-alt">COM_WTLLMS_MENU_LLMS_FULL_TXT</menu>
+            <menu link="option=com_wtllms" view="llmsjson" img="class:code">COM_WTLLMS_MENU_LLMS_JSON</menu>
+            <menu link="option=com_wtllms&amp;view=intents" img="class:list">COM_WTLLMS_MENU_LLMS_JSON_INTENTS</menu>
+            <menu link="option=com_wtllms&amp;view=pages" img="class:file-alt">COM_WTLLMS_MENU_LLMS_JSON_PAGES</menu>
+            <menu link="option=com_wtllms&amp;view=import" img="class:upload">COM_WTLLMS_MENU_LLMS_JSON_IMPORT</menu>
+        </submenu>
+        <files folder="admin">
+            <filename>access.xml</filename>
+            <filename>config.xml</filename>
+            <folder>forms</folder>
+            <folder>language</folder>
+            <folder>services</folder>
+            <folder>sql</folder>
+            <folder>src</folder>
+            <folder>tmpl</folder>
+        </files>
+        <languages folder="admin">
+            <language tag="en-GB">language/en-GB/com_wtllms.ini</language>
+            <language tag="en-GB">language/en-GB/com_wtllms.sys.ini</language>
+        </languages>
+    </administration>
+    <api>
+        <files folder="api">
+            <folder>src</folder>
+        </files>
+    </api>
+</extension>

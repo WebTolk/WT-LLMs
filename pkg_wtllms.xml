@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="package" method="upgrade">
+    <name>PKG_WTLLMS</name>
+    <packagename>wtllms</packagename>
+    <version>0.1.30</version>
+    <creationDate>21.06.2026</creationDate>
+    <author>AI Content Tools</author>
+    <copyright>Copyright (c) 2026. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <description>PKG_WTLLMS_XML_DESCRIPTION</description>
+    <languages folder="language">
+        <language tag="en-GB">en-GB/pkg_wtllms.ini</language>
+        <language tag="en-GB">en-GB/pkg_wtllms.sys.ini</language>
+        <language tag="ru-RU">ru-RU/pkg_wtllms.ini</language>
+        <language tag="ru-RU">ru-RU/pkg_wtllms.sys.ini</language>
+    </languages>
+    <files>
+        <folder type="component" id="com_wtllms">com_wtllms</folder>
+        <folder type="plugin" id="wtmdsitealternateversion" group="system" method="upgrade">plg_system_wtmdsitealternateversion</folder>
+        <folder type="plugin" id="wtllms" group="webservices" method="upgrade">plg_webservices_wtllms</folder>
+    </files>
+</extension>

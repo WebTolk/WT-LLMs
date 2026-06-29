@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form>
+    <fieldset name="profile" label="COM_WTLLMS_FIELDSET_PROFILE">
+        <field name="id" type="hidden" default="1" />
+        <field name="profile_name" type="text" label="COM_WTLLMS_FIELD_PROFILE_NAME_LABEL" description="COM_WTLLMS_FIELD_PROFILE_NAME_DESC" hint="COM_WTLLMS_FIELD_PROFILE_NAME_HINT" filter="string" />
+        <field name="profile_description" type="textarea" label="COM_WTLLMS_FIELD_PROFILE_DESCRIPTION_LABEL" description="COM_WTLLMS_FIELD_PROFILE_DESCRIPTION_DESC" hint="COM_WTLLMS_FIELD_PROFILE_DESCRIPTION_HINT" rows="4" filter="string" />
+        <field name="profile_type" type="text" label="COM_WTLLMS_FIELD_PROFILE_TYPE_LABEL" description="COM_WTLLMS_FIELD_PROFILE_TYPE_DESC" hint="COM_WTLLMS_FIELD_PROFILE_TYPE_HINT" filter="string">
+            <option value="commercial">commercial</option>
+            <option value="services">services</option>
+            <option value="government">government</option>
+            <option value="personal">personal</option>
+            <option value="nonprofit">nonprofit</option>
+            <option value="education">education</option>
+            <option value="media">media</option>
+        </field>
+        <field name="audience" type="text" label="COM_WTLLMS_FIELD_AUDIENCE_LABEL" description="COM_WTLLMS_FIELD_AUDIENCE_DESC" hint="COM_WTLLMS_FIELD_AUDIENCE_HINT" filter="string" />
+        <field name="use_schema_org" type="radio" label="COM_WTLLMS_FIELD_USE_SCHEMA_ORG_LABEL" description="COM_WTLLMS_FIELD_USE_SCHEMA_ORG_DESC" layout="joomla.form.field.radio.switcher" default="0" filter="integer">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="same_as" type="textarea" label="COM_WTLLMS_FIELD_SAME_AS_LABEL" description="COM_WTLLMS_FIELD_SAME_AS_DESC" rows="5" filter="raw" showon="use_schema_org:0" />
+    </fieldset>
+    <fieldset name="geo" label="COM_WTLLMS_FIELDSET_GEO">
+        <field name="is_location_bound" type="radio" label="COM_WTLLMS_FIELD_LOCATION_BOUND_LABEL" description="COM_WTLLMS_FIELD_LOCATION_BOUND_DESC" layout="joomla.form.field.radio.switcher" default="0" filter="integer">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="country" type="text" label="COM_WTLLMS_FIELD_COUNTRY_LABEL" description="COM_WTLLMS_FIELD_COUNTRY_DESC" hint="COM_WTLLMS_FIELD_COUNTRY_HINT" filter="string" />
+        <field name="regions" type="text" label="COM_WTLLMS_FIELD_REGIONS_LABEL" description="COM_WTLLMS_FIELD_REGIONS_DESC" hint="COM_WTLLMS_FIELD_REGIONS_HINT" filter="string" />
+        <field name="cities" type="text" label="COM_WTLLMS_FIELD_CITIES_LABEL" description="COM_WTLLMS_FIELD_CITIES_DESC" hint="COM_WTLLMS_FIELD_CITIES_HINT" filter="string" />
+        <field name="service_area" type="text" label="COM_WTLLMS_FIELD_SERVICE_AREA_LABEL" description="COM_WTLLMS_FIELD_SERVICE_AREA_DESC" hint="COM_WTLLMS_FIELD_SERVICE_AREA_HINT" filter="string" />
+    </fieldset>
+    <fieldset name="contacts" label="COM_WTLLMS_FIELDSET_CONTACTS">
+        <field name="contacts_use_menu_item" type="radio" label="COM_WTLLMS_FIELD_CONTACTS_USE_MENU_ITEM_LABEL" description="COM_WTLLMS_FIELD_CONTACTS_USE_MENU_ITEM_DESC" layout="joomla.form.field.radio.switcher" default="0" filter="integer">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="contacts_menu_item" type="menuitem" label="COM_WTLLMS_FIELD_CONTACTS_MENU_ITEM_LABEL" description="COM_WTLLMS_FIELD_CONTACTS_MENU_ITEM_DESC" client_id="0" published="1" filter="integer" showon="contacts_use_menu_item:1" />
+        <field name="contacts_primary_url" type="text" label="COM_WTLLMS_FIELD_CONTACTS_URL_LABEL" description="COM_WTLLMS_FIELD_CONTACTS_URL_DESC" hint="COM_WTLLMS_FIELD_CONTACTS_URL_HINT" filter="string" showon="contacts_use_menu_item:0" />
+        <field name="offices_json" type="subform" label="COM_WTLLMS_FIELD_OFFICES_LABEL" description="COM_WTLLMS_FIELD_OFFICES_DESC" multiple="true" layout="joomla.form.field.subform.repeatable">
+            <form>
+                <field name="name" type="text" label="COM_WTLLMS_FIELD_OFFICE_NAME_LABEL" description="COM_WTLLMS_FIELD_OFFICE_NAME_DESC" filter="string" />
+                <field name="phone" type="text" label="COM_WTLLMS_FIELD_OFFICE_PHONE_LABEL" description="COM_WTLLMS_FIELD_OFFICE_PHONE_DESC" filter="raw" />
+                <field name="email" type="text" label="COM_WTLLMS_FIELD_OFFICE_EMAIL_LABEL" description="COM_WTLLMS_FIELD_OFFICE_EMAIL_DESC" filter="raw" />
+                <field name="address" type="text" label="COM_WTLLMS_FIELD_OFFICE_ADDRESS_LABEL" description="COM_WTLLMS_FIELD_OFFICE_ADDRESS_DESC" filter="raw" />
+                <field name="working_hours" type="text" label="COM_WTLLMS_FIELD_OFFICE_HOURS_LABEL" description="COM_WTLLMS_FIELD_OFFICE_HOURS_DESC" filter="raw" />
+            </form>
+        </field>
+    </fieldset>
+    <fieldset name="ai_rules" label="COM_WTLLMS_FIELDSET_AI_RULES">
+        <field name="ai_usage_guidelines" type="textarea" label="COM_WTLLMS_FIELD_AI_GUIDELINES_LABEL" description="COM_WTLLMS_FIELD_AI_GUIDELINES_DESC" rows="6" filter="raw" />
+        <field name="do_not_claim" type="textarea" label="COM_WTLLMS_FIELD_DO_NOT_CLAIM_LABEL" description="COM_WTLLMS_FIELD_DO_NOT_CLAIM_DESC" rows="5" filter="raw" />
+        <field name="preferred_sources" type="textarea" label="COM_WTLLMS_FIELD_PREFERRED_SOURCES_LABEL" description="COM_WTLLMS_FIELD_PREFERRED_SOURCES_DESC" rows="4" filter="raw" />
+        <field name="fallback_behavior" type="textarea" label="COM_WTLLMS_FIELD_FALLBACK_BEHAVIOR_LABEL" description="COM_WTLLMS_FIELD_FALLBACK_BEHAVIOR_DESC" hint="COM_WTLLMS_FIELD_FALLBACK_BEHAVIOR_HINT" rows="4" filter="string" />
+        <field name="extensions_json" type="textarea" label="COM_WTLLMS_FIELD_EXTENSIONS_JSON_LABEL" description="COM_WTLLMS_FIELD_EXTENSIONS_JSON_DESC" rows="8" filter="raw" />
+    </fieldset>
+</form>

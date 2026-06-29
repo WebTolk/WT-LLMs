@@ -1,0 +1,1445 @@
+# Changed Files
+
+## 2026-06-29 - REST auth route-defaults cleanup and repository initialization
+
+- `plg_webservices_wtllms/src/Extension/Wtllms.php`
+- `README.md`
+- `.gitignore`
+- `.packages/pkg_wtllms_0.1.30.zip` (rebuilt, ignored by Git)
+- `.webtolk/context/project-context.yaml`
+- `.webtolk/evolutions/cursor.json`
+- `.webtolk/artifacts/implementation/changed-files.md`
+- `.webtolk/artifacts/implementation/change-summary.md`
+- `.webtolk/artifacts/assurance/review-findings.md`
+- `.webtolk/artifacts/assurance/test-plan.md`
+- `.webtolk/artifacts/assurance/test-cases.md`
+- `.webtolk/artifacts/assurance/browser-verification-report.md`
+- `.webtolk/artifacts/assurance/full-user-browser-rest-ai-agent-report-2026-06-29.md`
+- `.webtolk/artifacts/release/release-notes.md`
+- `.webtolk/artifacts/release/migration-notes.md`
+- `.webtolk/artifacts/release/patch.md`
+- `.webtolk/artifacts/orchestration/stage-decision.md`
+- `.webtolk/artifacts/orchestration/next-skill-handoff.md`
+- `.webtolk/artifacts/orchestration/todo.md`
+- `.webtolk/artifacts/evolve/evolution-report.md`
+- `.webtolk/logs/task-log.md`
+- `.webtolk/logs/agent-log.md`
+- `.webtolk/logs/verification-log.md`
+- `.webtolk/logs/tool-telemetry.ndjson`
+
+## 2026-06-29 - P3 toolbar-generate language key cleanup and artifact reconciliation
+
+- `com_wtllms/admin/language/en-GB/com_wtllms.ini`
+- `com_wtllms/admin/language/ru-RU/com_wtllms.ini`
+- `.packages/pkg_wtllms_0.1.30.zip`
+- `.webtolk/context/project-context.yaml`
+- `.webtolk/evolutions/cursor.json`
+- `.webtolk/artifacts/implementation/changed-files.md`
+- `.webtolk/artifacts/implementation/change-summary.md`
+- `.webtolk/artifacts/assurance/review-findings.md`
+- `.webtolk/artifacts/assurance/test-plan.md`
+- `.webtolk/artifacts/assurance/test-cases.md`
+- `.webtolk/artifacts/assurance/browser-verification-report.md`
+- `.webtolk/artifacts/release/release-notes.md`
+- `.webtolk/artifacts/release/migration-notes.md`
+- `.webtolk/artifacts/release/patch.md`
+- `.webtolk/artifacts/orchestration/stage-decision.md`
+- `.webtolk/artifacts/orchestration/next-skill-handoff.md`
+- `.webtolk/artifacts/orchestration/todo.md`
+- `.webtolk/artifacts/evolve/evolution-report.md`
+- `.webtolk/logs/task-log.md`
+- `.webtolk/logs/agent-log.md`
+- `.webtolk/logs/verification-log.md`
+- `.webtolk/logs/tool-telemetry.ndjson`
+
+## 2026-06-29 - P2 API administrator model bridge cleanup
+
+- `com_wtllms/api/src/Controller/AbstractApiController.php`
+- `com_wtllms/api/src/Controller/DocumentController.php`
+- `com_wtllms/api/src/Controller/ProfileController.php`
+- `com_wtllms/api/src/Controller/ImportController.php`
+- `com_wtllms/api/src/Controller/IntentsController.php`
+- `com_wtllms/api/src/Controller/PagesController.php`
+- `com_wtllms/admin/src/Model/DocumentModel.php`
+- `com_wtllms/admin/src/Model/ImportModel.php`
+- `com_wtllms/script.php`
+- Deleted `com_wtllms/api/src/Model/DocumentModel.php`
+- Deleted `com_wtllms/api/src/Model/ImportModel.php`
+- Deleted `com_wtllms/api/src/Model/IntentModel.php`
+- Deleted `com_wtllms/api/src/Model/IntentsModel.php`
+- Deleted `com_wtllms/api/src/Model/PageModel.php`
+- Deleted `com_wtllms/api/src/Model/PagesModel.php`
+- Deleted `com_wtllms/api/src/Model/ProfileModel.php`
+- `.packages/pkg_wtllms_0.1.30.zip`
+- `.webtolk/context/project-context.yaml`
+- `.webtolk/evolutions/cursor.json`
+- `.webtolk/artifacts/implementation/changed-files.md`
+- `.webtolk/artifacts/implementation/change-summary.md`
+- `.webtolk/artifacts/assurance/review-findings.md`
+- `.webtolk/artifacts/assurance/test-plan.md`
+- `.webtolk/artifacts/assurance/test-cases.md`
+- `.webtolk/artifacts/assurance/browser-verification-report.md`
+- `.webtolk/artifacts/release/release-notes.md`
+- `.webtolk/artifacts/release/migration-notes.md`
+- `.webtolk/artifacts/release/patch.md`
+- `.webtolk/artifacts/orchestration/stage-decision.md`
+- `.webtolk/artifacts/orchestration/next-skill-handoff.md`
+- `.webtolk/artifacts/orchestration/todo.md`
+- `.webtolk/artifacts/evolve/evolution-report.md`
+- `.webtolk/logs/task-log.md`
+- `.webtolk/logs/agent-log.md`
+- `.webtolk/logs/verification-log.md`
+- `.webtolk/logs/tool-telemetry.ndjson`
+
+## 2026-06-28 - llms.json multiline rule arrays before plugin trigger
+
+- `com_wtllms/admin/src/Service/JsonBuilderService.php`
+- `pkg_wtllms.xml`
+- `com_wtllms/wtllms.xml`
+- `plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `plg_webservices_wtllms/wtllms.xml`
+- `.packages/pkg_wtllms_0.1.30.zip`
+- `.webtolk/context/project-context.yaml`
+- `.webtolk/artifacts/implementation/changed-files.md`
+- `.webtolk/artifacts/implementation/change-summary.md`
+- `.webtolk/artifacts/assurance/review-findings.md`
+- `.webtolk/artifacts/assurance/test-plan.md`
+- `.webtolk/artifacts/assurance/test-cases.md`
+- `.webtolk/artifacts/assurance/browser-verification-report.md`
+- `.webtolk/artifacts/release/release-notes.md`
+- `.webtolk/artifacts/release/migration-notes.md`
+- `.webtolk/artifacts/release/patch.md`
+- `.webtolk/artifacts/orchestration/stage-decision.md`
+- `.webtolk/artifacts/orchestration/next-skill-handoff.md`
+- `.webtolk/artifacts/evolve/evolution-report.md`
+- `.webtolk/evolutions/cursor.json`
+- `.webtolk/logs/task-log.md`
+- `.webtolk/logs/agent-log.md`
+- `.webtolk/logs/verification-log.md`
+- `.webtolk/logs/tool-telemetry.ndjson`
+
+## 2026-06-28 - Nested office list and ISO generated_at
+
+- `com_wtllms/admin/src/Service/TxtBuilderService.php`
+- `com_wtllms/admin/src/Service/JsonBuilderService.php`
+- `com_wtllms/admin/src/Service/SchemaDescriptorService.php`
+- `pkg_wtllms.xml`
+- `com_wtllms/wtllms.xml`
+- `plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `plg_webservices_wtllms/wtllms.xml`
+- `.webtolk/build/package.config.json`
+- `.webtolk/build/component.config.json`
+- `.webtolk/build/plugin.config.json`
+- `.packages/pkg_wtllms_0.1.29.zip`
+- `.webtolk/context/project-context.yaml`
+- `.webtolk/artifacts/implementation/changed-files.md`
+- `.webtolk/artifacts/implementation/change-summary.md`
+- `.webtolk/artifacts/assurance/test-cases.md`
+- `.webtolk/artifacts/assurance/browser-verification-report.md`
+- `.webtolk/artifacts/release/release-notes.md`
+- `.webtolk/artifacts/release/migration-notes.md`
+- `.webtolk/artifacts/release/patch.md`
+- `.webtolk/artifacts/orchestration/stage-decision.md`
+- `.webtolk/artifacts/orchestration/next-skill-handoff.md`
+- `.webtolk/artifacts/evolve/evolution-report.md`
+- `.webtolk/evolutions/cursor.json`
+- `.webtolk/logs/task-log.md`
+- `.webtolk/logs/agent-log.md`
+- `.webtolk/logs/verification-log.md`
+- `.webtolk/logs/tool-telemetry.ndjson`
+
+## 2026-06-28 - llms.txt fallback multiline formatting fix
+
+- `com_wtllms/admin/src/Service/TxtBuilderService.php`
+- `pkg_wtllms.xml`
+- `com_wtllms/wtllms.xml`
+- `plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `plg_webservices_wtllms/wtllms.xml`
+- `.webtolk/build/package.config.json`
+- `.webtolk/build/component.config.json`
+- `.webtolk/build/plugin.config.json`
+- `.packages/pkg_wtllms_0.1.28.zip`
+- `.webtolk/context/project-context.yaml`
+- `.webtolk/artifacts/implementation/changed-files.md`
+- `.webtolk/artifacts/implementation/change-summary.md`
+- `.webtolk/artifacts/assurance/review-findings.md`
+- `.webtolk/artifacts/assurance/test-cases.md`
+- `.webtolk/artifacts/assurance/browser-verification-report.md`
+- `.webtolk/artifacts/release/release-notes.md`
+- `.webtolk/artifacts/release/migration-notes.md`
+- `.webtolk/artifacts/release/patch.md`
+- `.webtolk/artifacts/orchestration/stage-decision.md`
+- `.webtolk/artifacts/orchestration/next-skill-handoff.md`
+- `.webtolk/artifacts/evolve/evolution-report.md`
+- `.webtolk/evolutions/cursor.json`
+- `.webtolk/logs/task-log.md`
+- `.webtolk/logs/agent-log.md`
+- `.webtolk/logs/verification-log.md`
+- `.webtolk/logs/tool-telemetry.ndjson`
+
+## 2026-06-28 - Canonical page form save validation fix
+
+- `com_wtllms/admin/forms/page.xml`
+- `.packages/pkg_wtllms_0.1.27.zip`
+- `.webtolk/context/project-context.yaml`
+- `.webtolk/artifacts/implementation/changed-files.md`
+- `.webtolk/artifacts/implementation/change-summary.md`
+- `.webtolk/artifacts/assurance/review-findings.md`
+- `.webtolk/artifacts/assurance/test-cases.md`
+- `.webtolk/artifacts/assurance/browser-verification-report.md`
+- `.webtolk/artifacts/release/release-notes.md`
+- `.webtolk/artifacts/release/migration-notes.md`
+- `.webtolk/artifacts/release/patch.md`
+- `.webtolk/artifacts/orchestration/stage-decision.md`
+- `.webtolk/artifacts/orchestration/next-skill-handoff.md`
+- `.webtolk/logs/task-log.md`
+- `.webtolk/logs/agent-log.md`
+- `.webtolk/logs/verification-log.md`
+- `.webtolk/logs/tool-telemetry.ndjson`
+
+## 2026-06-28 - llms.json Import submenu order
+
+- `com_wtllms/wtllms.xml`
+- `.packages/pkg_wtllms_0.1.27.zip`
+- `.webtolk/context/project-context.yaml`
+- `.webtolk/artifacts/implementation/changed-files.md`
+- `.webtolk/artifacts/implementation/change-summary.md`
+- `.webtolk/artifacts/assurance/test-cases.md`
+- `.webtolk/artifacts/assurance/browser-verification-report.md`
+- `.webtolk/artifacts/orchestration/stage-decision.md`
+- `.webtolk/artifacts/orchestration/next-skill-handoff.md`
+- `.webtolk/logs/task-log.md`
+- `.webtolk/logs/agent-log.md`
+- `.webtolk/logs/verification-log.md`
+- `.webtolk/logs/tool-telemetry.ndjson`
+
+## 2026-06-28 - Profile toolbar cleanup and singleton-id recovery
+
+- `com_wtllms/admin/src/View/Profile/HtmlView.php`
+- `com_wtllms/admin/src/Model/ProfileModel.php`
+- `.webtolk/artifacts/implementation/changed-files.md`
+- `.webtolk/artifacts/implementation/change-summary.md`
+- `.webtolk/artifacts/assurance/review-findings.md`
+- `.webtolk/artifacts/assurance/test-cases.md`
+- `.webtolk/artifacts/assurance/browser-verification-report.md`
+- `.webtolk/logs/task-log.md`
+- `.webtolk/logs/agent-log.md`
+- `.webtolk/logs/verification-log.md`
+- `.webtolk/artifacts/orchestration/stage-decision.md`
+- `.webtolk/artifacts/orchestration/next-skill-handoff.md`
+- `.webtolk/logs/tool-telemetry.ndjson`
+
+## 2026-06-23 - 0.1.26 Joomla-canonical API rewrite
+
+- `com_wtllms/api/src/Controller/AbstractApiController.php`
+- `com_wtllms/api/src/Controller/DocumentController.php`
+- `com_wtllms/api/src/Controller/ImportController.php`
+- `com_wtllms/api/src/Controller/IntentsController.php`
+- `com_wtllms/api/src/Controller/PagesController.php`
+- `com_wtllms/api/src/Controller/ProfileController.php`
+- `com_wtllms/api/src/Controller/SchemaController.php`
+- `com_wtllms/api/src/Controller/JsonController.php` (deleted)
+- `com_wtllms/api/src/Controller/JsonControllerTrait.php` (deleted)
+- `com_wtllms/api/src/Model/DocumentModel.php`
+- `com_wtllms/api/src/Model/ImportModel.php`
+- `com_wtllms/api/src/Model/IntentModel.php`
+- `com_wtllms/api/src/Model/IntentsModel.php`
+- `com_wtllms/api/src/Model/PageModel.php`
+- `com_wtllms/api/src/Model/PagesModel.php`
+- `com_wtllms/api/src/Model/ProfileModel.php`
+- `com_wtllms/admin/src/Model/DocumentModel.php`
+- `com_wtllms/admin/src/Model/ImportModel.php`
+- `com_wtllms/admin/src/Model/IntentModel.php`
+- `com_wtllms/admin/src/Model/IntentsModel.php`
+- `com_wtllms/admin/src/Model/PageModel.php`
+- `com_wtllms/admin/src/Model/PagesModel.php`
+- `com_wtllms/admin/src/Model/ProfileModel.php`
+- `com_wtllms/admin/src/Service/SchemaDescriptorService.php`
+- `plg_webservices_wtllms/src/Extension/Wtllms.php`
+- `pkg_wtllms.xml`
+- `com_wtllms/wtllms.xml`
+- `plg_webservices_wtllms/wtllms.xml`
+- `plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `.webtolk/build/package.config.json`
+- `.webtolk/build/component.config.json`
+- `.webtolk/build/plugin.config.json`
+- `.webtolk/artifacts/implementation/change-summary.md`
+- `.webtolk/artifacts/implementation/changed-files.md`
+- `.webtolk/artifacts/assurance/review-findings.md`
+- `.webtolk/artifacts/assurance/test-cases.md`
+- `.webtolk/artifacts/assurance/browser-verification-report.md`
+- `.webtolk/artifacts/orchestration/stage-decision.md`
+- `.webtolk/artifacts/orchestration/next-skill-handoff.md`
+- `.webtolk/artifacts/release/patch.md`
+- `.webtolk/artifacts/release/release-notes.md`
+- `.webtolk/artifacts/release/migration-notes.md`
+- `.webtolk/artifacts/evolve/evolution-report.md`
+- `.webtolk/context/project-context.yaml`
+- `.webtolk/evolutions/cursor.json`
+- `.webtolk/logs/task-log.md`
+- `.webtolk/logs/agent-log.md`
+- `.webtolk/logs/verification-log.md`
+- `.webtolk/logs/tool-telemetry.ndjson`
+
+## 2026-06-23 - API surface cleanup after route audit
+
+- `com_wtllms/api/src/Controller/JsonControllerTrait.php`
+- `.webtolk/artifacts/implementation/change-summary.md`
+- `.webtolk/artifacts/implementation/changed-files.md`
+- `.webtolk/artifacts/assurance/review-findings.md`
+- `.webtolk/artifacts/assurance/test-cases.md`
+- `.webtolk/logs/task-log.md`
+- `.webtolk/logs/agent-log.md`
+- `.webtolk/logs/verification-log.md`
+- `.webtolk/logs/tool-telemetry.ndjson`
+
+## 2026-06-23 - Audit point 6 admin-model-backed REST canon
+
+- `com_wtllms/api/src/Controller/JsonControllerTrait.php`
+- `com_wtllms/api/src/Controller/ProfileController.php`
+- `com_wtllms/api/src/Controller/IntentsController.php`
+- `com_wtllms/api/src/Controller/PagesController.php`
+- `com_wtllms/api/src/Controller/DocumentController.php`
+- `com_wtllms/admin/src/Model/ProfileModel.php`
+- `com_wtllms/admin/src/Model/IntentModel.php`
+- `com_wtllms/admin/src/Model/IntentsModel.php`
+- `com_wtllms/admin/src/Model/PageModel.php`
+- `com_wtllms/admin/src/Model/PagesModel.php`
+- `com_wtllms/admin/src/Model/DocumentModel.php`
+- `com_wtllms/admin/language/en-GB/com_wtllms.ini`
+- `com_wtllms/admin/language/ru-RU/com_wtllms.ini`
+- `.webtolk/artifacts/implementation/change-summary.md`
+- `.webtolk/artifacts/implementation/changed-files.md`
+- `.webtolk/artifacts/assurance/review-findings.md`
+- `.webtolk/artifacts/assurance/test-cases.md`
+- `.webtolk/artifacts/assurance/browser-verification-report.md`
+- `.webtolk/artifacts/orchestration/stage-decision.md`
+- `.webtolk/artifacts/orchestration/next-skill-handoff.md`
+- `.webtolk/logs/task-log.md`
+- `.webtolk/logs/agent-log.md`
+- `.webtolk/logs/verification-log.md`
+- `.webtolk/logs/tool-telemetry.ndjson`
+- `.webtolk/evolutions/cursor.json`
+
+## 2026-06-23 - Audit point 5 public force_update removal
+
+- `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`
+- `.packages/pkg_wtllms_0.1.25.zip`
+- `.webtolk/context/project-context.yaml`
+- `.webtolk/evolutions/cursor.json`
+- updated flow artifacts and logs for audit point 5 closure
+
+## 2026-06-23 - Audit point 4 REST/admin ACL checks
+
+- `com_wtllms/admin/access.xml`
+- `com_wtllms/admin/src/Controller/DocumentController.php`
+- `com_wtllms/api/src/Controller/JsonControllerTrait.php`
+- `com_wtllms/api/src/Controller/DocumentController.php`
+- `com_wtllms/api/src/Controller/ProfileController.php`
+- `com_wtllms/api/src/Controller/IntentsController.php`
+- `com_wtllms/api/src/Controller/PagesController.php`
+- `com_wtllms/api/src/Controller/JsonController.php`
+- `com_wtllms/api/src/Controller/SchemaController.php`
+- `com_wtllms/admin/language/en-GB/com_wtllms.ini`
+- `com_wtllms/admin/language/ru-RU/com_wtllms.ini`
+- `.packages/pkg_wtllms_0.1.25.zip`
+- `.webtolk/context/project-context.yaml`
+- `.webtolk/artifacts/implementation/change-summary.md`
+- `.webtolk/artifacts/implementation/changed-files.md`
+- `.webtolk/artifacts/assurance/test-cases.md`
+- `.webtolk/artifacts/assurance/review-findings.md`
+- `.webtolk/artifacts/release/patch.md`
+- `.webtolk/artifacts/release/release-notes.md`
+- `.webtolk/artifacts/release/migration-notes.md`
+- `.webtolk/logs/task-log.md`
+- `.webtolk/logs/agent-log.md`
+- `.webtolk/logs/verification-log.md`
+- `.webtolk/logs/tool-telemetry.ndjson`
+- `.webtolk/evolutions/cursor.json`
+
+## 2026-06-23 - Audit point 3 legacy llms.json fields removal
+
+- `com_wtllms/admin/forms/document.xml`
+- `com_wtllms/admin/forms/forms/document.xml`
+- `com_wtllms/admin/src/Model/DocumentModel.php`
+- `com_wtllms/admin/src/View/Llmsjson/HtmlView.php`
+- `com_wtllms/admin/sql/install.mysql.utf8.sql`
+- `com_wtllms/admin/language/en-GB/com_wtllms.ini`
+- `com_wtllms/admin/language/ru-RU/com_wtllms.ini`
+- `com_wtllms/script.php`
+- `.packages/pkg_wtllms_0.1.25.zip`
+- `.webtolk/context/project-context.yaml`
+- `.webtolk/artifacts/implementation/change-summary.md`
+- `.webtolk/artifacts/implementation/changed-files.md`
+- `.webtolk/artifacts/assurance/test-cases.md`
+- `.webtolk/artifacts/assurance/review-findings.md`
+- `.webtolk/artifacts/release/patch.md`
+- `.webtolk/artifacts/release/release-notes.md`
+- `.webtolk/artifacts/release/migration-notes.md`
+- `.webtolk/logs/task-log.md`
+- `.webtolk/logs/agent-log.md`
+- `.webtolk/logs/verification-log.md`
+- `.webtolk/logs/tool-telemetry.ndjson`
+- `.webtolk/evolutions/cursor.json`
+
+## 2026-06-23 - Audit point 2 PHP 8.1 compatibility
+
+- `com_wtllms/admin/src/Service/ComponentLogService.php`
+- `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`
+
+## 2026-06-23 - Profile fieldsets Bootstrap tabs
+
+- `com_wtllms/admin/tmpl/profile/edit.php`
+
+## 2026-06-23 - Package root migration and Phing exclusions
+
+- `.webtolk/build/package.config.json`
+- `.webtolk/build/component.config.json`
+- `.webtolk/build/plugin.config.json`
+- `pkg_wtllms.xml`
+- `language/`
+- `com_wtllms/`
+- `plg_system_wtmdsitealternateversion/`
+- `plg_webservices_wtllms/`
+- deleted `administrator/`
+- deleted `api/`
+- deleted `plugins/`
+- deleted `pkg_wtllms/`
+
+## 2026-06-23 - SQL migration consolidation before public release
+
+- `.webtolk/rules/base.md`
+- `administrator/components/com_wtllms/script.php`
+- `pkg_wtllms/com_wtllms/script.php`
+- `administrator/components/com_wtllms/wtllms.xml`
+- `pkg_wtllms/com_wtllms/wtllms.xml`
+- deleted `administrator/components/com_wtllms/sql/updates/mysql/0.1.0.sql`
+- deleted `administrator/components/com_wtllms/sql/updates/mysql/0.1.4.sql`
+- deleted `administrator/components/com_wtllms/sql/updates/mysql/0.1.9.sql`
+- deleted `administrator/components/com_wtllms/sql/updates/mysql/0.1.10.sql`
+- deleted `pkg_wtllms/com_wtllms/admin/sql/updates/mysql/0.1.0.sql`
+- deleted `pkg_wtllms/com_wtllms/admin/sql/updates/mysql/0.1.4.sql`
+- deleted `pkg_wtllms/com_wtllms/admin/sql/updates/mysql/0.1.9.sql`
+- deleted `pkg_wtllms/com_wtllms/admin/sql/updates/mysql/0.1.10.sql`
+
+## 2026-06-22 - 0.1.25 Import view and audience help
+
+- `administrator/components/com_wtllms/forms/import.xml`
+- `pkg_wtllms/com_wtllms/admin/forms/import.xml`
+- `administrator/components/com_wtllms/forms/profile.xml`
+- `pkg_wtllms/com_wtllms/admin/forms/profile.xml`
+- `administrator/components/com_wtllms/src/Controller/ImportController.php`
+- `pkg_wtllms/com_wtllms/admin/src/Controller/ImportController.php`
+- `administrator/components/com_wtllms/src/Model/ImportModel.php`
+- `pkg_wtllms/com_wtllms/admin/src/Model/ImportModel.php`
+- `administrator/components/com_wtllms/src/View/Import/HtmlView.php`
+- `pkg_wtllms/com_wtllms/admin/src/View/Import/HtmlView.php`
+- `administrator/components/com_wtllms/tmpl/import/edit.php`
+- `pkg_wtllms/com_wtllms/admin/tmpl/import/edit.php`
+- `administrator/components/com_wtllms/src/Controller/DisplayController.php`
+- `pkg_wtllms/com_wtllms/admin/src/Controller/DisplayController.php`
+- `administrator/components/com_wtllms/src/Model/ProfileModel.php`
+- `pkg_wtllms/com_wtllms/admin/src/Model/ProfileModel.php`
+- `api/components/com_wtllms/src/Controller/ProfileController.php`
+- `pkg_wtllms/com_wtllms/api/src/Controller/ProfileController.php`
+- `administrator/components/com_wtllms/src/Service/SchemaDescriptorService.php`
+- `pkg_wtllms/com_wtllms/admin/src/Service/SchemaDescriptorService.php`
+- `administrator/components/com_wtllms/language/en-GB/com_wtllms.ini`
+- `administrator/components/com_wtllms/language/en-GB/com_wtllms.sys.ini`
+- `administrator/components/com_wtllms/language/ru-RU/com_wtllms.ini`
+- `administrator/components/com_wtllms/language/ru-RU/com_wtllms.sys.ini`
+- `pkg_wtllms/com_wtllms/admin/language/en-GB/com_wtllms.ini`
+- `pkg_wtllms/com_wtllms/admin/language/en-GB/com_wtllms.sys.ini`
+- `pkg_wtllms/com_wtllms/admin/language/ru-RU/com_wtllms.ini`
+- `pkg_wtllms/com_wtllms/admin/language/ru-RU/com_wtllms.sys.ini`
+- `administrator/components/com_wtllms/wtllms.xml`
+- `pkg_wtllms/com_wtllms/wtllms.xml`
+- `administrator/components/com_wtllms/script.php`
+- `pkg_wtllms/com_wtllms/script.php`
+- `pkg_wtllms/pkg_wtllms.xml`
+- `plugins/system/wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `pkg_wtllms/plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `plugins/webservices/wtllms/wtllms.xml`
+- `pkg_wtllms/plg_webservices_wtllms/wtllms.xml`
+- `.webtolk/build/component.config.json`
+- `.webtolk/build/package.config.json`
+- `.webtolk/build/plugin.config.json`
+- `scripts/build-package.ps1`
+- `.packages/package-final-direct-0.1.25/pkg_wtllms_0.1.25.zip`
+
+## 2026-06-22 - 0.1.24 Profile menu and REST same_as
+
+- `administrator/components/com_wtllms/wtllms.xml`
+- `pkg_wtllms/com_wtllms/wtllms.xml`
+- `administrator/components/com_wtllms/script.php`
+- `pkg_wtllms/com_wtllms/script.php`
+- `api/components/com_wtllms/src/Controller/ProfileController.php`
+- `pkg_wtllms/com_wtllms/api/src/Controller/ProfileController.php`
+- `administrator/components/com_wtllms/language/en-GB/com_wtllms.ini`
+- `administrator/components/com_wtllms/language/ru-RU/com_wtllms.ini`
+- `pkg_wtllms/com_wtllms/admin/language/en-GB/com_wtllms.ini`
+- `pkg_wtllms/com_wtllms/admin/language/ru-RU/com_wtllms.ini`
+- `pkg_wtllms/pkg_wtllms.xml`
+- `pkg_wtllms/plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `pkg_wtllms/plg_webservices_wtllms/wtllms.xml`
+- `.webtolk/build/*.json`
+- `scripts/build-package.ps1`
+- `.webtolk/tmp/rest-profile-same-as-0.1.24.json`
+- `.packages/package-final-direct-0.1.24c/pkg_wtllms_0.1.24.zip`
+
+## Package
+- `pkg_wtllms/pkg_wtllms.xml`
+- `pkg_wtllms/language/en-GB/pkg_wtllms.ini`
+- `pkg_wtllms/language/en-GB/pkg_wtllms.sys.ini`
+- `pkg_wtllms/packages/com_wtllms.zip` *(generated child archive)*
+- `pkg_wtllms/packages/plg_system_wtmdsitealternateversion.zip` *(generated child archive)*
+
+## Component
+- `administrator/components/com_wtllms/wtllms.xml`
+- `administrator/components/com_wtllms/access.xml`
+- `administrator/components/com_wtllms/config.xml`
+- `administrator/components/com_wtllms/script.php`
+- `administrator/components/com_wtllms/services/provider.php`
+- `administrator/components/com_wtllms/forms/document.xml`
+- `administrator/components/com_wtllms/sql/install.mysql.utf8.sql`
+- `administrator/components/com_wtllms/sql/uninstall.mysql.utf8.sql`
+- `administrator/components/com_wtllms/sql/updates/mysql/0.1.0.sql`
+- `administrator/components/com_wtllms/src/Controller/DisplayController.php`
+- `administrator/components/com_wtllms/src/Controller/DocumentController.php`
+- `administrator/components/com_wtllms/src/Extension/WtllmsComponent.php`
+- `administrator/components/com_wtllms/src/Model/DebugErrorAwareTrait.php`
+- `administrator/components/com_wtllms/src/Model/DocumentModel.php`
+- `administrator/components/com_wtllms/src/Table/DocumentTable.php`
+- `administrator/components/com_wtllms/src/View/Document/HtmlView.php`
+- `administrator/components/com_wtllms/tmpl/document/edit.php`
+- `administrator/components/com_wtllms/language/en-GB/com_wtllms.ini`
+- `administrator/components/com_wtllms/language/en-GB/com_wtllms.sys.ini`
+
+## Renamed Plugin
+- `plugins/system/wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `plugins/system/wtmdsitealternateversion/services/provider.php`
+- `plugins/system/wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`
+- `plugins/system/wtmdsitealternateversion/language/en-GB/plg_system_wtmdsitealternateversion.ini`
+- `plugins/system/wtmdsitealternateversion/language/en-GB/plg_system_wtmdsitealternateversion.sys.ini`
+
+## Removed/Renamed Source Paths
+- `plugins/system/mdsitealternateversion/*` renamed to `plugins/system/wtmdsitealternateversion/*`
+
+## Build
+- `.webtolk/build/component.config.json`
+- `.webtolk/build/plugin.config.json`
+- `.webtolk/build/package.config.json`
+- `scripts/build-package.ps1`
+- `.packages/package-final-0d90ba52/pkg_wtllms_0.1.0.zip` *(verified fresh package)*
+- `.packages/package-final-c9c5c279/pkg_wtllms_0.1.0.zip` *(rebuilt on 2026-06-16 with current manifest dates)*
+- `.packages/pkg_wtllms_0.1.0.zip` *(canonical copy of the latest rebuilt package)*
+- `.packages/package-final-a4a64fa2/pkg_wtllms_0.1.1.zip` *(browser-verified package with `llms.txt` drift status)*
+- `.packages/pkg_wtllms_0.1.1.zip` *(canonical copy of the latest `0.1.1` package)*
+- `.packages/package-final-75945df0/pkg_wtllms_0.1.2.zip` *(browser-verified flat child-directory package)*
+- `.packages/pkg_wtllms_0.1.2.zip` *(canonical copy of the latest `0.1.2` package)*
+
+## 0.1.2 Version/Layout Update
+- `pkg_wtllms/pkg_wtllms.xml`
+- `pkg_wtllms/com_wtllms/**`
+- `pkg_wtllms/plg_system_wtmdsitealternateversion/**`
+- `administrator/components/com_wtllms/wtllms.xml`
+- `plugins/system/wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `.webtolk/build/component.config.json`
+- `.webtolk/build/plugin.config.json`
+- `.webtolk/build/package.config.json`
+- `scripts/build-package.ps1`
+
+## 0.1.3 Singleton Form Simplification
+- `administrator/components/com_wtllms/forms/document.xml`
+- `administrator/components/com_wtllms/src/Model/DocumentModel.php`
+- `administrator/components/com_wtllms/wtllms.xml`
+- `pkg_wtllms/com_wtllms/admin/forms/document.xml`
+- `pkg_wtllms/com_wtllms/admin/forms/forms/document.xml`
+- `pkg_wtllms/com_wtllms/admin/src/Model/DocumentModel.php`
+- `pkg_wtllms/com_wtllms/wtllms.xml`
+- `pkg_wtllms/pkg_wtllms.xml`
+- `pkg_wtllms/plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `plugins/system/wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `.webtolk/build/component.config.json`
+- `.webtolk/build/plugin.config.json`
+- `.webtolk/build/package.config.json`
+- `scripts/build-package.ps1`
+- `.packages/package-final-f8d2cbb6/pkg_wtllms_0.1.3.zip` *(browser-verified package)*
+- `.packages/pkg_wtllms_0.1.3.zip` *(canonical copy of the latest `0.1.3` package)*
+
+## 0.1.4 Split Admin Views And llms-full
+- `administrator/components/com_wtllms/forms/document.xml`
+- `administrator/components/com_wtllms/sql/install.mysql.utf8.sql`
+- `administrator/components/com_wtllms/sql/updates/mysql/0.1.4.sql`
+- `administrator/components/com_wtllms/script.php`
+- `administrator/components/com_wtllms/src/Controller/DisplayController.php`
+- `administrator/components/com_wtllms/src/Controller/DocumentController.php`
+- `administrator/components/com_wtllms/src/Model/DocumentModel.php`
+- `administrator/components/com_wtllms/src/View/DocumentEditView.php`
+- `administrator/components/com_wtllms/src/View/Llmstxt/HtmlView.php`
+- `administrator/components/com_wtllms/src/View/Llmsfull/HtmlView.php`
+- `administrator/components/com_wtllms/src/View/Llmsjson/HtmlView.php`
+- `administrator/components/com_wtllms/src/View/Document/HtmlView.php`
+- `administrator/components/com_wtllms/tmpl/_document_edit.php`
+- `administrator/components/com_wtllms/tmpl/llmstxt/edit.php`
+- `administrator/components/com_wtllms/tmpl/llmsfull/edit.php`
+- `administrator/components/com_wtllms/tmpl/llmsjson/edit.php`
+- `administrator/components/com_wtllms/tmpl/document/edit.php`
+- `administrator/components/com_wtllms/language/en-GB/com_wtllms.ini`
+- `administrator/components/com_wtllms/language/en-GB/com_wtllms.sys.ini`
+- `administrator/components/com_wtllms/wtllms.xml`
+- `pkg_wtllms/com_wtllms/**`
+- `plugins/system/wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `pkg_wtllms/plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `pkg_wtllms/pkg_wtllms.xml`
+- `.webtolk/build/component.config.json`
+- `.webtolk/build/plugin.config.json`
+- `.webtolk/build/package.config.json`
+- `scripts/build-package.ps1`
+- `.packages/package-final-bb97450c/pkg_wtllms_0.1.4.zip` *(browser-verified package)*
+- `.packages/pkg_wtllms_0.1.4.zip` *(canonical copy of the latest `0.1.4` package)*
+
+## 0.1.5 Preview Toolbar
+- `administrator/components/com_wtllms/src/View/DocumentEditView.php`
+- `administrator/components/com_wtllms/src/View/Llmstxt/HtmlView.php`
+- `administrator/components/com_wtllms/src/View/Llmsfull/HtmlView.php`
+- `administrator/components/com_wtllms/src/View/Llmsjson/HtmlView.php`
+- `administrator/components/com_wtllms/language/en-GB/com_wtllms.ini`
+- `administrator/components/com_wtllms/wtllms.xml`
+- `pkg_wtllms/com_wtllms/admin/src/View/DocumentEditView.php`
+- `pkg_wtllms/com_wtllms/admin/src/View/Llmstxt/HtmlView.php`
+- `pkg_wtllms/com_wtllms/admin/src/View/Llmsfull/HtmlView.php`
+- `pkg_wtllms/com_wtllms/admin/src/View/Llmsjson/HtmlView.php`
+- `pkg_wtllms/com_wtllms/admin/language/en-GB/com_wtllms.ini`
+- `pkg_wtllms/com_wtllms/wtllms.xml`
+- `plugins/system/wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `pkg_wtllms/plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `pkg_wtllms/pkg_wtllms.xml`
+- `.webtolk/build/component.config.json`
+- `.webtolk/build/plugin.config.json`
+- `.webtolk/build/package.config.json`
+- `scripts/build-package.ps1`
+- `.packages/package-final-e8a0f7f3/pkg_wtllms_0.1.5.zip` *(browser-installed package)*
+- `.packages/pkg_wtllms_0.1.5.zip` *(canonical copy of the latest `0.1.5` package)*
+
+## 2026-06-17 Main Field Parent Stack
+- `administrator/components/com_wtllms/forms/document.xml`
+- `pkg_wtllms/com_wtllms/admin/forms/document.xml`
+- `pkg_wtllms/com_wtllms/admin/forms/forms/document.xml`
+
+## 0.1.6 Parent Stack Delivery
+- `pkg_wtllms/pkg_wtllms.xml`
+- `pkg_wtllms/com_wtllms/wtllms.xml`
+- `administrator/components/com_wtllms/wtllms.xml`
+- `pkg_wtllms/plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `plugins/system/wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `.webtolk/build/component.config.json`
+- `.webtolk/build/plugin.config.json`
+- `.webtolk/build/package.config.json`
+- `scripts/build-package.ps1`
+- `.packages/package-final-33c3ecb9/pkg_wtllms_0.1.6.zip` *(browser-installed package)*
+- `.packages/pkg_wtllms_0.1.6.zip` *(canonical copy of the latest `0.1.6` package)*
+
+## 0.1.7 Toolbar, Menu, And Generation UI
+- `administrator/components/com_wtllms/src/View/DocumentEditView.php`
+- `pkg_wtllms/com_wtllms/admin/src/View/DocumentEditView.php`
+- `administrator/components/com_wtllms/forms/document.xml`
+- `pkg_wtllms/com_wtllms/admin/forms/document.xml`
+- `pkg_wtllms/com_wtllms/admin/forms/forms/document.xml`
+- `administrator/components/com_wtllms/language/en-GB/com_wtllms.ini`
+- `pkg_wtllms/com_wtllms/admin/language/en-GB/com_wtllms.ini`
+- `pkg_wtllms/pkg_wtllms.xml`
+- `administrator/components/com_wtllms/wtllms.xml`
+- `pkg_wtllms/com_wtllms/wtllms.xml`
+- `plugins/system/wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `pkg_wtllms/plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `.webtolk/build/component.config.json`
+- `.webtolk/build/plugin.config.json`
+- `.webtolk/build/package.config.json`
+- `scripts/build-package.ps1`
+- `.packages/package-final-fb3c392b/pkg_wtllms_0.1.7.zip` *(browser-installed package)*
+- `.packages/pkg_wtllms_0.1.7.zip` *(canonical copy of the latest `0.1.7` package)*
+
+## 0.1.8 llms.json Subform Fieldsets
+- `administrator/components/com_wtllms/forms/document.xml`
+- `pkg_wtllms/com_wtllms/admin/forms/document.xml`
+- `pkg_wtllms/com_wtllms/admin/forms/forms/document.xml`
+- `administrator/components/com_wtllms/language/en-GB/com_wtllms.ini`
+- `pkg_wtllms/com_wtllms/admin/language/en-GB/com_wtllms.ini`
+- `administrator/components/com_wtllms/src/View/DocumentEditView.php`
+- `pkg_wtllms/com_wtllms/admin/src/View/DocumentEditView.php`
+- `pkg_wtllms/pkg_wtllms.xml`
+- `administrator/components/com_wtllms/wtllms.xml`
+- `pkg_wtllms/com_wtllms/wtllms.xml`
+- `plugins/system/wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `pkg_wtllms/plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `.webtolk/build/component.config.json`
+- `.webtolk/build/plugin.config.json`
+- `.webtolk/build/package.config.json`
+- `scripts/build-package.ps1`
+- `.packages/package-final-cdbbb7d8/pkg_wtllms_0.1.8.zip` *(browser-installed package)*
+- `.packages/pkg_wtllms_0.1.8.zip` *(canonical copy of the latest `0.1.8` package)*
+
+## 0.1.9 Structured llms.json, API, Logging, And Webservices
+- `administrator/components/com_wtllms/forms/profile.xml`
+- `administrator/components/com_wtllms/forms/intent.xml`
+- `administrator/components/com_wtllms/forms/page.xml`
+- `administrator/components/com_wtllms/sql/updates/mysql/0.1.9.sql`
+- `administrator/components/com_wtllms/src/Controller/ProfileController.php`
+- `administrator/components/com_wtllms/src/Controller/IntentController.php`
+- `administrator/components/com_wtllms/src/Controller/IntentsController.php`
+- `administrator/components/com_wtllms/src/Controller/PageController.php`
+- `administrator/components/com_wtllms/src/Controller/PagesController.php`
+- `administrator/components/com_wtllms/src/Model/ProfileModel.php`
+- `administrator/components/com_wtllms/src/Model/IntentModel.php`
+- `administrator/components/com_wtllms/src/Model/IntentsModel.php`
+- `administrator/components/com_wtllms/src/Model/PageModel.php`
+- `administrator/components/com_wtllms/src/Model/PagesModel.php`
+- `administrator/components/com_wtllms/src/Table/ProfileTable.php`
+- `administrator/components/com_wtllms/src/Table/IntentTable.php`
+- `administrator/components/com_wtllms/src/Table/PageTable.php`
+- `administrator/components/com_wtllms/src/View/Profile/HtmlView.php`
+- `administrator/components/com_wtllms/src/View/Intent/HtmlView.php`
+- `administrator/components/com_wtllms/src/View/Intents/HtmlView.php`
+- `administrator/components/com_wtllms/src/View/Page/HtmlView.php`
+- `administrator/components/com_wtllms/src/View/Pages/HtmlView.php`
+- `administrator/components/com_wtllms/src/Service/ComponentLogService.php`
+- `administrator/components/com_wtllms/src/Service/JsonBuilderService.php`
+- `administrator/components/com_wtllms/src/Service/SchemaDescriptorService.php`
+- `administrator/components/com_wtllms/api/src/Controller/ProfileController.php`
+- `administrator/components/com_wtllms/api/src/Controller/IntentsController.php`
+- `administrator/components/com_wtllms/api/src/Controller/PagesController.php`
+- `administrator/components/com_wtllms/api/src/Controller/JsonController.php`
+- `administrator/components/com_wtllms/api/src/Controller/JsonControllerTrait.php`
+- `administrator/components/com_wtllms/api/src/Controller/SchemaController.php`
+- `plugins/webservices/wtllms/**`
+- `pkg_wtllms/com_wtllms/**`
+- `pkg_wtllms/plg_webservices_wtllms/**`
+- `.packages/package-final-d7d52b00/pkg_wtllms_0.1.9.zip` *(built package, browser/runtime verification blocked)*
+- `.packages/pkg_wtllms_0.1.9.zip` *(canonical package copy)*
+
+## 0.1.9 Owner Corrections 2026-06-21
+- `administrator/components/com_wtllms/script.php`
+- `pkg_wtllms/com_wtllms/script.php`
+- `administrator/components/com_wtllms/forms/profile.xml`
+- `pkg_wtllms/com_wtllms/admin/forms/profile.xml`
+- `administrator/components/com_wtllms/src/Model/ProfileModel.php`
+- `pkg_wtllms/com_wtllms/admin/src/Model/ProfileModel.php`
+- `administrator/components/com_wtllms/language/en-GB/com_wtllms.sys.ini`
+- `pkg_wtllms/com_wtllms/admin/language/en-GB/com_wtllms.sys.ini`
+- `.packages/package-final-36e6646e/pkg_wtllms_0.1.9.zip` *(browser-installed corrected package)*
+
+## 0.1.9 Profile Name Default 2026-06-21
+- `administrator/components/com_wtllms/forms/profile.xml`
+- `pkg_wtllms/com_wtllms/admin/forms/profile.xml`
+- `administrator/components/com_wtllms/src/Model/ProfileModel.php`
+- `pkg_wtllms/com_wtllms/admin/src/Model/ProfileModel.php`
+- `.packages/package-final-5c08b485/pkg_wtllms_0.1.9.zip` *(browser-installed corrected package)*
+
+## 0.1.9 Profile Description Default 2026-06-21
+- `administrator/components/com_wtllms/forms/profile.xml`
+- `pkg_wtllms/com_wtllms/admin/forms/profile.xml`
+- `administrator/components/com_wtllms/src/Model/ProfileModel.php`
+- `pkg_wtllms/com_wtllms/admin/src/Model/ProfileModel.php`
+- `.packages/package-final-00f206bd/pkg_wtllms_0.1.9.zip` *(browser-installed corrected package)*
+
+## 0.1.9 Schema.org Same As Visibility 2026-06-21
+- `administrator/components/com_wtllms/forms/profile.xml`
+- `pkg_wtllms/com_wtllms/admin/forms/profile.xml`
+- `.packages/package-final-60be175e/pkg_wtllms_0.1.9.zip` *(browser-installed corrected package)*
+
+## 0.1.9 Joomla Main Card List Views 2026-06-21
+- `administrator/components/com_wtllms/tmpl/intents/default.php`
+- `administrator/components/com_wtllms/tmpl/pages/default.php`
+- `pkg_wtllms/com_wtllms/admin/tmpl/intents/default.php`
+- `pkg_wtllms/com_wtllms/admin/tmpl/pages/default.php`
+- `.packages/package-final-b2f8b6e8/pkg_wtllms_0.1.9.zip` *(browser-installed corrected package)*
+
+## 0.1.9 Offices Plain Subform 2026-06-21
+- `administrator/components/com_wtllms/forms/profile.xml`
+- `pkg_wtllms/com_wtllms/admin/forms/profile.xml`
+- `.packages/package-final-03431766/pkg_wtllms_0.1.9.zip` *(browser-installed corrected package)*
+
+## 0.1.9 Contacts Page Menu Item Mode And Fallback Hint 2026-06-21
+- `administrator/components/com_wtllms/forms/profile.xml`
+- `pkg_wtllms/com_wtllms/admin/forms/profile.xml`
+- `administrator/components/com_wtllms/language/en-GB/com_wtllms.ini`
+- `pkg_wtllms/com_wtllms/admin/language/en-GB/com_wtllms.ini`
+- `administrator/components/com_wtllms/sql/install.mysql.utf8.sql`
+- `pkg_wtllms/com_wtllms/admin/sql/install.mysql.utf8.sql`
+- `administrator/components/com_wtllms/sql/updates/mysql/0.1.9.sql`
+- `pkg_wtllms/com_wtllms/admin/sql/updates/mysql/0.1.9.sql`
+- `administrator/components/com_wtllms/script.php`
+- `pkg_wtllms/com_wtllms/script.php`
+- `administrator/components/com_wtllms/src/Model/ProfileModel.php`
+- `pkg_wtllms/com_wtllms/admin/src/Model/ProfileModel.php`
+- `administrator/components/com_wtllms/src/Service/JsonBuilderService.php`
+- `pkg_wtllms/com_wtllms/admin/src/Service/JsonBuilderService.php`
+- `.packages/package-final-66a6c171/pkg_wtllms_0.1.9.zip` *(browser-installed corrected package)*
+
+## 0.1.9 Edit Form Main-card Layout Correction 2026-06-22
+- `administrator/components/com_wtllms/tmpl/profile/edit.php`
+- `administrator/components/com_wtllms/tmpl/intent/edit.php`
+- `administrator/components/com_wtllms/tmpl/page/edit.php`
+- `administrator/components/com_wtllms/tmpl/_document_edit.php`
+- `pkg_wtllms/com_wtllms/admin/tmpl/profile/edit.php`
+- `pkg_wtllms/com_wtllms/admin/tmpl/intent/edit.php`
+- `pkg_wtllms/com_wtllms/admin/tmpl/page/edit.php`
+- `pkg_wtllms/com_wtllms/admin/tmpl/_document_edit.php`
+- `.packages/package-final-3bc2d8e1/pkg_wtllms_0.1.9.zip` *(browser-installed corrected package)*
+- `.packages/pkg_wtllms_0.1.9.zip` *(canonical copy of latest corrected `0.1.9` package; SHA256 `AD3010CA9F8F8FDCADDFBD464BCAC74BADF7CA24CD5B2C32F708A2C4E8D86EBC`)*
+
+## 0.1.10 Link Source Switchers 2026-06-22
+- `.webtolk/rules/base.md`
+- `administrator/components/com_wtllms/forms/document.xml`
+- `administrator/components/com_wtllms/forms/profile.xml`
+- `administrator/components/com_wtllms/forms/page.xml`
+- `administrator/components/com_wtllms/src/Model/DocumentModel.php`
+- `administrator/components/com_wtllms/src/Model/PageModel.php`
+- `administrator/components/com_wtllms/src/Model/PagesModel.php`
+- `administrator/components/com_wtllms/src/Table/PageTable.php`
+- `administrator/components/com_wtllms/src/Service/JsonBuilderService.php`
+- `administrator/components/com_wtllms/src/Service/SchemaDescriptorService.php`
+- `administrator/components/com_wtllms/tmpl/pages/default.php`
+- `administrator/components/com_wtllms/sql/install.mysql.utf8.sql`
+- `administrator/components/com_wtllms/sql/updates/mysql/0.1.10.sql`
+- `administrator/components/com_wtllms/script.php`
+- `administrator/components/com_wtllms/language/en-GB/com_wtllms.ini`
+- matching `pkg_wtllms/com_wtllms/admin/**` package payload copies
+- `pkg_wtllms/com_wtllms/api/src/Controller/ProfileController.php`
+- `pkg_wtllms/com_wtllms/api/src/Controller/PagesController.php`
+- `administrator/components/com_wtllms/wtllms.xml`
+- `pkg_wtllms/com_wtllms/wtllms.xml`
+- `plugins/system/wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `pkg_wtllms/plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `plugins/webservices/wtllms/wtllms.xml`
+- `pkg_wtllms/plg_webservices_wtllms/wtllms.xml`
+- `pkg_wtllms/pkg_wtllms.xml`
+- `.webtolk/build/component.config.json`
+- `.webtolk/build/package.config.json`
+- `.webtolk/build/plugin.config.json`
+- `scripts/build-package.ps1`
+- `.packages/package-final-4a1c94f7/pkg_wtllms_0.1.10.zip` *(browser-installed verified package)*
+- `.packages/pkg_wtllms_0.1.10.zip` *(canonical copy of latest `0.1.10` package; SHA256 `FF00D25042DCF7B05D100E783B535FE8B5CE84C73E2C0A7A253E9B173EDBD354`)*
+
+## 0.1.11 Language Constants And Plugininfo 2026-06-22
+- `administrator/components/com_wtllms/forms/document.xml`
+- `administrator/components/com_wtllms/forms/profile.xml`
+- `administrator/components/com_wtllms/forms/intent.xml`
+- `administrator/components/com_wtllms/forms/page.xml`
+- `administrator/components/com_wtllms/language/en-GB/com_wtllms.ini`
+- `administrator/components/com_wtllms/language/en-GB/com_wtllms.sys.ini`
+- `administrator/components/com_wtllms/language/ru-RU/com_wtllms.ini`
+- `administrator/components/com_wtllms/language/ru-RU/com_wtllms.sys.ini`
+- `administrator/components/com_wtllms/src/Model/DocumentModel.php`
+- `administrator/components/com_wtllms/src/Model/ProfileModel.php`
+- `administrator/components/com_wtllms/src/Model/IntentModel.php`
+- `administrator/components/com_wtllms/src/Model/PageModel.php`
+- `administrator/components/com_wtllms/src/Service/JsonBuilderService.php`
+- `administrator/components/com_wtllms/src/Service/ComponentLogService.php`
+- `administrator/components/com_wtllms/src/Extension/WtllmsComponent.php`
+- `administrator/components/com_wtllms/services/provider.php`
+- `administrator/components/com_wtllms/script.php`
+- `administrator/components/com_wtllms/wtllms.xml`
+- `plugins/system/wtmdsitealternateversion/src/Fields/PlugininfoField.php`
+- `plugins/system/wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `plugins/system/wtmdsitealternateversion/language/en-GB/plg_system_wtmdsitealternateversion.ini`
+- `plugins/system/wtmdsitealternateversion/language/en-GB/plg_system_wtmdsitealternateversion.sys.ini`
+- `plugins/system/wtmdsitealternateversion/language/ru-RU/plg_system_wtmdsitealternateversion.ini`
+- `plugins/system/wtmdsitealternateversion/language/ru-RU/plg_system_wtmdsitealternateversion.sys.ini`
+- `plugins/webservices/wtllms/src/Fields/PlugininfoField.php`
+- `plugins/webservices/wtllms/wtllms.xml`
+- `plugins/webservices/wtllms/language/en-GB/plg_webservices_wtllms.ini`
+- `plugins/webservices/wtllms/language/en-GB/plg_webservices_wtllms.sys.ini`
+- `plugins/webservices/wtllms/language/ru-RU/plg_webservices_wtllms.ini`
+- `plugins/webservices/wtllms/language/ru-RU/plg_webservices_wtllms.sys.ini`
+- matching `pkg_wtllms/**` package payload copies
+- `pkg_wtllms/language/ru-RU/pkg_wtllms.ini`
+- `pkg_wtllms/language/ru-RU/pkg_wtllms.sys.ini`
+- `.webtolk/build/component.config.json`
+- `.webtolk/build/package.config.json`
+- `.webtolk/build/plugin.config.json`
+- `scripts/build-package.ps1`
+- `.packages/package-final-030380a8/pkg_wtllms_0.1.11.zip` *(built package; SHA256 `69D85B5BBE4E9EBCF54DF47E67F43BE4ED9D416E117C3BCA72124126912F5F67`)*
+- `.packages/pkg_wtllms_0.1.11.zip` *(canonical copy; same SHA256)*
+
+## Accumulated Profile Wording Edits 2026-06-22
+
+Status: source/package-payload language changes only; package rebuild and Joomla install intentionally deferred by owner instruction.
+
+- `administrator/components/com_wtllms/language/ru-RU/com_wtllms.ini`
+  - Changed Same As wording from "социальные страницы" to "ссылки на социальные сети".
+  - Changed city examples from "Саратов, Энгельс" to "Москва, Саратов".
+  - Changed office example from "Главный офис" to "центральный офис".
+  - Clarified AI guidelines and recommended fact sources.
+- `administrator/components/com_wtllms/language/en-GB/com_wtllms.ini`
+  - Changed city examples from "Саратов, Энгельс" to "Москва, Саратов".
+  - Clarified Same As, AI guidelines, and recommended fact sources.
+- `pkg_wtllms/com_wtllms/admin/language/ru-RU/com_wtllms.ini`
+  - Synced the same Russian wording changes into the package payload.
+- `pkg_wtllms/com_wtllms/admin/language/en-GB/com_wtllms.ini`
+  - Synced the same English wording changes into the package payload.
+
+Verification:
+
+- PhpStorm MCP inspections found no errors in the edited language files.
+- Static guards found no active `социальные страницы`, `Саратов, Энгельс`, `Главный офис`, old preferred-source wording, or accidental `0.1.12` version bump.
+- No package was built and no Joomla install/update was run for these accumulated edits.
+
+## 0.1.12 View Info Blocks And Profile Wording 2026-06-22
+
+- `administrator/components/com_wtllms/tmpl/_document_edit.php`
+  - Added an info block before the form for `llmstxt`, `llmsfull`, and `llmsjson`.
+- `administrator/components/com_wtllms/tmpl/profile/edit.php`
+  - Added an info block before the profile form.
+- `administrator/components/com_wtllms/tmpl/intent/edit.php`
+  - Added an info block before the intent form.
+- `administrator/components/com_wtllms/tmpl/page/edit.php`
+  - Added an info block before the canonical page form.
+- `administrator/components/com_wtllms/tmpl/intents/default.php`
+  - Added an info block before the intents list form.
+- `administrator/components/com_wtllms/tmpl/pages/default.php`
+  - Added an info block before the pages list form.
+- `administrator/components/com_wtllms/language/en-GB/com_wtllms.ini`
+- `administrator/components/com_wtllms/language/ru-RU/com_wtllms.ini`
+  - Added `COM_WTLLMS_VIEWINFO_*` constants and retained accumulated profile wording edits.
+- `pkg_wtllms/com_wtllms/admin/tmpl/_document_edit.php`
+- `pkg_wtllms/com_wtllms/admin/tmpl/profile/edit.php`
+- `pkg_wtllms/com_wtllms/admin/tmpl/intent/edit.php`
+- `pkg_wtllms/com_wtllms/admin/tmpl/page/edit.php`
+- `pkg_wtllms/com_wtllms/admin/tmpl/intents/default.php`
+- `pkg_wtllms/com_wtllms/admin/tmpl/pages/default.php`
+- `pkg_wtllms/com_wtllms/admin/language/en-GB/com_wtllms.ini`
+- `pkg_wtllms/com_wtllms/admin/language/ru-RU/com_wtllms.ini`
+  - Synced source changes into package payload.
+- `administrator/components/com_wtllms/wtllms.xml`
+- `plugins/system/wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `plugins/webservices/wtllms/wtllms.xml`
+- `pkg_wtllms/pkg_wtllms.xml`
+- `pkg_wtllms/com_wtllms/wtllms.xml`
+- `pkg_wtllms/plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `pkg_wtllms/plg_webservices_wtllms/wtllms.xml`
+- `.webtolk/build/package.config.json`
+- `.webtolk/build/component.config.json`
+- `.webtolk/build/plugin.config.json`
+- `scripts/build-package.ps1`
+  - Bumped package/component/plugin/build metadata to `0.1.12`.
+- `.packages/package-final-f66ddc5f/pkg_wtllms_0.1.12.zip`
+- `.packages/pkg_wtllms_0.1.12.zip`
+  - Built package; SHA256 `BB8616A9423A54FFFF340521221F87CB5A44CE14682DD60E5804F6738A131288`.
+
+Verification:
+
+- PHP lint passed for changed administrator templates.
+- PhpStorm MCP inspections found no errors in changed template/language/package manifest files.
+- Archive checks confirmed package version `0.1.12`, ru-RU language files, and view-info constants.
+- Joomla administrator browser install passed; installed metadata shows component, package, system plugin, and webservices plugin version `0.1.12`.
+- Browser DOM checks confirmed `.wtllms-view-info` appears immediately before `form#adminForm` in `llmstxt`, `llmsfull`, `llmsjson`, `profile`, `intents`, `pages`, `intent.add`, and `page.add`.
+
+## 0.1.13 View Info Headings 2026-06-22
+
+- `administrator/components/com_wtllms/language/ru-RU/com_wtllms.ini`
+- `administrator/components/com_wtllms/language/en-GB/com_wtllms.ini`
+- `pkg_wtllms/com_wtllms/admin/language/ru-RU/com_wtllms.ini`
+- `pkg_wtllms/com_wtllms/admin/language/en-GB/com_wtllms.ini`
+  - Changed file-view info block titles from generic wording to `llms.txt`, `llms-full.txt`, and `llms.json`.
+- `administrator/components/com_wtllms/wtllms.xml`
+- `plugins/system/wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `plugins/webservices/wtllms/wtllms.xml`
+- `pkg_wtllms/pkg_wtllms.xml`
+- `pkg_wtllms/com_wtllms/wtllms.xml`
+- `pkg_wtllms/plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `pkg_wtllms/plg_webservices_wtllms/wtllms.xml`
+- `.webtolk/build/package.config.json`
+- `.webtolk/build/component.config.json`
+- `.webtolk/build/plugin.config.json`
+- `scripts/build-package.ps1`
+  - Bumped package/component/plugin/build metadata to `0.1.13`.
+- `.packages/package-final-687fd74a/pkg_wtllms_0.1.13.zip`
+- `.packages/pkg_wtllms_0.1.13.zip`
+  - Built package; SHA256 `A5BAADB5237B5453D38A585315D5A97175ABFB5C367CA1CFB612736A2C43F054`.
+
+Verification:
+
+- Static guards found no active generic "Что создаёт этот раздел" / "What this section creates" headings and no active `0.1.12` package metadata.
+- Archive checks confirmed package version `0.1.13` and file-view titles.
+- Joomla administrator browser install passed; installed metadata shows component, package, system plugin, and webservices plugin version `0.1.13`.
+- Browser DOM checks confirmed headings `llms.txt`, `llms-full.txt`, and `llms.json` in the three file views.
+
+## 0.1.14 Page Intents Fancy Select 2026-06-22
+
+- `administrator/components/com_wtllms/forms/page.xml`
+- `pkg_wtllms/com_wtllms/admin/forms/page.xml`
+  - Added Joomla core `layout="joomla.form.field.list-fancy-select"` to the `intent_ids` SQL multiselect.
+  - Kept `id AS value` for saved page-intent links and `CONCAT(intent_key, ' - ', title) AS text` for visible option labels.
+- `administrator/components/com_wtllms/wtllms.xml`
+- `plugins/system/wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `plugins/webservices/wtllms/wtllms.xml`
+- `pkg_wtllms/pkg_wtllms.xml`
+- `pkg_wtllms/com_wtllms/wtllms.xml`
+- `pkg_wtllms/plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `pkg_wtllms/plg_webservices_wtllms/wtllms.xml`
+- `.webtolk/build/package.config.json`
+- `.webtolk/build/component.config.json`
+- `.webtolk/build/plugin.config.json`
+- `scripts/build-package.ps1`
+  - Bumped package/component/plugin/build metadata to `0.1.14`.
+- `.packages/package-final-aea09906/pkg_wtllms_0.1.14.zip`
+- `.packages/pkg_wtllms_0.1.14.zip`
+  - Built package; SHA256 `D2294B34FBADB6544AE0526D8704190D89D5747DAEF0F2AA06F9F64759D7F68C`.
+
+Verification:
+
+- Local Joomla 6.1.0 core check confirmed `FormField` honors the XML `layout` attribute and `list-fancy-select` loads `choicesjs` plus `webcomponent.field-fancy-select`.
+- PhpStorm MCP inspections found no errors in the edited page form XML and package manifest.
+- Archive checks confirmed package version `0.1.14` and the `intent_ids` fancy-select layout in `com_wtllms/admin/forms/page.xml`.
+- Joomla administrator browser install passed; installed metadata shows component, package, system plugin, and webservices plugin version `0.1.14`.
+- Browser DOM check confirmed `jform[intent_ids][]` is a multiple select wrapped by `joomla-field-fancy-select` and initialized with Choices.
+- Stand data check found `#__wtllms_intents` empty, so no option labels are currently visible on the add form; the SQL field definition stores IDs as values and would display `intent_key - title` as labels when intents exist.
+
+## Flow Artifacts
+- `.webtolk/context/project-context.yaml`
+- `.webtolk/artifacts/**`
+- `.webtolk/logs/task-log.md`
+- `.webtolk/logs/agent-log.md`
+- `.webtolk/logs/verification-log.md`
+- `.webtolk/rules/base.md`
+- `.webtolk/tmp/wtllms-stand-state.php` *(test helper, excluded from package roots)*
+
+## 0.1.15 REST llms.txt Save Endpoint 2026-06-22
+
+- `api/components/com_wtllms/src/Controller/DocumentController.php`
+- `pkg_wtllms/com_wtllms/api/src/Controller/DocumentController.php`
+  - Added `GET`/`PATCH` API controller for saved `llms_txt` content.
+  - `PATCH` accepts JSON `llms_txt` or `content`, optional `id`, and writes to `#__wtllms_documents.llms_txt`.
+  - Without `id`, the endpoint resolves the latest modified document row.
+- `plugins/webservices/wtllms/src/Extension/Wtllms.php`
+- `pkg_wtllms/plg_webservices_wtllms/src/Extension/Wtllms.php`
+  - Added routes `GET /api/index.php/v1/wtllms/llms.txt` and `PATCH /api/index.php/v1/wtllms/llms.txt`.
+- `administrator/components/com_wtllms/src/Service/SchemaDescriptorService.php`
+- `pkg_wtllms/com_wtllms/admin/src/Service/SchemaDescriptorService.php`
+  - Added `rest_api.llms_txt` and the `llms_txt` field descriptor.
+- `administrator/components/com_wtllms/language/en-GB/com_wtllms.ini`
+- `administrator/components/com_wtllms/language/ru-RU/com_wtllms.ini`
+- `pkg_wtllms/com_wtllms/admin/language/en-GB/com_wtllms.ini`
+- `pkg_wtllms/com_wtllms/admin/language/ru-RU/com_wtllms.ini`
+  - Added REST save log/error constants.
+- `administrator/components/com_wtllms/wtllms.xml`
+- `plugins/system/wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `plugins/webservices/wtllms/wtllms.xml`
+- `pkg_wtllms/pkg_wtllms.xml`
+- `pkg_wtllms/com_wtllms/wtllms.xml`
+- `pkg_wtllms/plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `pkg_wtllms/plg_webservices_wtllms/wtllms.xml`
+- `.webtolk/build/package.config.json`
+- `.webtolk/build/component.config.json`
+- `.webtolk/build/plugin.config.json`
+- `scripts/build-package.ps1`
+  - Bumped package/component/plugin/build metadata to `0.1.15`.
+- `.webtolk/tmp/rest-seed/llms-txt-endpoint-test.json`
+  - Added REST endpoint verification payload.
+- `.packages/package-final-425bd43e/pkg_wtllms_0.1.15.zip`
+  - Built and browser-installed package; SHA256 `18C31E75B9DD924BF8BBA8D09768FA9ADDF0052C1CE7831082AB18CC599DFFE5`.
+- `.packages/pkg_wtllms_0.1.15.zip`
+  - Canonical package copy; SHA256 `18C31E75B9DD924BF8BBA8D09768FA9ADDF0052C1CE7831082AB18CC599DFFE5`.
+
+Verification:
+
+- PhpStorm MCP inspections found no errors in `DocumentController.php`.
+- PHP lint passed for the new API controller and touched webservices/schema files.
+- Archive checks confirmed package version `0.1.15`, routes, and controller payload.
+- Joomla administrator browser install passed; installed metadata shows component, package, system plugin, and webservices plugin version `0.1.15`.
+- REST Basic Auth `codex:codexcodexcodex`:
+  - `PATCH /api/index.php/v1/wtllms/llms.txt` returned `success=true`, `id=3`, `bytes=160` for the endpoint test payload;
+  - cleanup PATCH restored the previously published demo `/llms.txt` content and returned `success=true`, `id=3`, `bytes=507`;
+  - final `GET /api/index.php/v1/wtllms/llms.txt` returned restored `# Demo AI Services` Markdown and `modified=2026-06-22 13:51:20`;
+  - `GET /api/index.php/v1/wtllms/schema` includes `rest_api.llms_txt`.
+
+## 0.1.18 REST/Admin llms.txt Singleton Sync 2026-06-22
+
+- `api/components/com_wtllms/src/Controller/DocumentController.php`
+- `pkg_wtllms/com_wtllms/api/src/Controller/DocumentController.php`
+  - Fixed default REST document resolution: without explicit `id`, `GET/PATCH /v1/wtllms/llms.txt` now uses singleton document `id=1`, matching the administrator form.
+- `administrator/components/com_wtllms/src/Model/DocumentModel.php`
+- `pkg_wtllms/com_wtllms/admin/src/Model/DocumentModel.php`
+  - `loadFormData()` now loads the current singleton document from the database instead of stale `com_wtllms.edit.document.data` user-state.
+- `administrator/components/com_wtllms/src/Controller/DisplayController.php`
+- `pkg_wtllms/com_wtllms/admin/src/Controller/DisplayController.php`
+  - Fixed document view default ids: `document`, `llmstxt`, `llmsfull`, `llmsjson`, and `profile` default to `id=1`; new intent/page forms still default to `id=0`.
+- Manifests/build configs/scripts
+  - Bumped package/component/plugin/build metadata to `0.1.18`.
+- `.webtolk/tmp/rest-seed/llms-txt-singleton-sync-test.json`
+  - Added REST/admin sync verification payload.
+- `.packages/package-final-61590339/pkg_wtllms_0.1.18.zip`
+- `.packages/pkg_wtllms_0.1.18.zip`
+  - Built and browser-installed package; SHA256 `8BF6B9EA2EA45E5CF9E9D766A4112C27F0A05BCB50CB463C29ADE549A6D6900A`.
+
+Investigation result:
+
+- The `0.1.15` endpoint did write to the database, but selected the latest modified document row (`id=3`) while the admin singleton form uses `id=1`.
+- After changing REST to `id=1`, the form still looked empty because `DisplayController` was injecting `id=0` for file views and `DocumentModel::loadFormData()` could also prefer stale user-state.
+- Final `0.1.18` closes all three causes.
+
+Verification:
+
+- PHP lint passed for changed controllers/models.
+- PhpStorm MCP inspections found no errors in changed source files.
+- Archive checks confirmed package version `0.1.18` and the corrected DisplayController payload.
+- Joomla administrator browser install passed; installed metadata shows component, package, system plugin, and webservices plugin version `0.1.18`.
+- REST Basic Auth `PATCH /api/index.php/v1/wtllms/llms.txt` without `id` returned `success=true`, `id=1`, `bytes=145`.
+- Direct DB check confirmed row `id=1` contains `# REST singleton sync 0.1.17`.
+- Browser admin check on `view=llmstxt` confirmed:
+  - `jform[id] = 1`;
+  - `#jform_llms_txt` contains `# REST singleton sync 0.1.17`;
+  - file-status alert reports database size `145` bytes.
+
+## 0.1.20 REST Generate Endpoints For llms.txt And llms.json 2026-06-22
+
+- `api/components/com_wtllms/src/Controller/DocumentController.php`
+- `pkg_wtllms/com_wtllms/api/src/Controller/DocumentController.php`
+  - Added `POST /api/index.php/v1/wtllms/llms.txt/generate` controller task.
+  - Added `POST /api/index.php/v1/wtllms/llms.json/generate` controller task.
+  - Both tasks default to singleton document `id=1`, write root files through Joomla filesystem API, update generation metadata, and return JSON with `success`, `id`, `path`, and `bytes`.
+  - `llms.txt` writes persisted DB `llms_txt`; `llms.json` uses `JsonBuilderService`.
+- `plugins/webservices/wtllms/src/Extension/Wtllms.php`
+- `pkg_wtllms/plg_webservices_wtllms/src/Extension/Wtllms.php`
+  - Added manual Joomla API routes for `document.generate` and `document.generateJson`.
+- `administrator/components/com_wtllms/src/Service/SchemaDescriptorService.php`
+- `pkg_wtllms/com_wtllms/admin/src/Service/SchemaDescriptorService.php`
+  - Added `rest_api.llms_txt_generate` and `rest_api.llms_json_generate`.
+- `administrator/components/com_wtllms/language/en-GB/com_wtllms.ini`
+- `administrator/components/com_wtllms/language/ru-RU/com_wtllms.ini`
+- `pkg_wtllms/com_wtllms/admin/language/en-GB/com_wtllms.ini`
+- `pkg_wtllms/com_wtllms/admin/language/ru-RU/com_wtllms.ini`
+  - Added REST generation log constants.
+- Manifests/build configs/scripts
+  - Bumped package/component/plugin/build metadata to `0.1.20`.
+- `.packages/package-final-2eba9e1d/pkg_wtllms_0.1.20.zip`
+- `.packages/pkg_wtllms_0.1.20.zip`
+  - Built and browser-installed package; SHA256 `A459C358D34FE6C3662F6DB49288AE56E59B584FED7DF796FC020A1EB4A892E4`.
+
+Verification:
+
+- PhpStorm MCP inspections found no errors in the REST controller and webservices plugin.
+- PHP lint passed for changed REST controller and webservices route files.
+- Archive checks confirmed package version `0.1.20`.
+- Joomla administrator browser install passed; installed metadata shows component, package, system plugin, and webservices plugin version `0.1.20`.
+- REST Basic Auth `codex:codexcodexcodex`:
+  - `POST /api/index.php/v1/wtllms/llms.txt/generate` returned `success=true`, `id=1`, `bytes=221`;
+  - `POST /api/index.php/v1/wtllms/llms.json/generate` returned `success=true`, `id=1`, `bytes=4065`;
+  - frontend `/llms.txt` returns the current singleton DB marker;
+  - frontend `/llms.json` is valid JSON and contains `profile.name = Demo AI Services`;
+  - schema includes `llms_txt_generate` and `llms_json_generate`.
+- Scope note: `llms-full.txt` REST generation was intentionally not added in this patch.
+
+## 0.1.21 REST llms.json AI Agent Schema Endpoint 2026-06-22
+
+- `api/components/com_wtllms/src/Controller/JsonController.php`
+- `pkg_wtllms/com_wtllms/api/src/Controller/JsonController.php`
+  - Added `schema()` task that returns a detailed AI-agent fill-in schema.
+- `plugins/webservices/wtllms/src/Extension/Wtllms.php`
+- `pkg_wtllms/plg_webservices_wtllms/src/Extension/Wtllms.php`
+  - Added `GET /api/index.php/v1/wtllms/llms.json/schema` as `json.schema`.
+- `administrator/components/com_wtllms/src/Service/SchemaDescriptorService.php`
+- `pkg_wtllms/com_wtllms/admin/src/Service/SchemaDescriptorService.php`
+  - Added `rest_api.llms_json_schema`.
+  - Added `getLlmsJsonAgentSchema()` with workflow, generation rules, profile field descriptions, intent field descriptions, canonical page field descriptions, generated document shape, and AI quality rules.
+- Manifests/build configs/scripts
+  - Bumped package/component/plugin/build metadata to `0.1.21`.
+- `.packages/package-final-a5dace7e/pkg_wtllms_0.1.21.zip`
+- `.packages/pkg_wtllms_0.1.21.zip`
+  - Built and browser-installed package; SHA256 `0BD921CC0B1BF8D65DA5FDCF669D66095BEC385BBE3BFB5ED10E980BD03CACEA`.
+
+Verification:
+
+- PhpStorm MCP inspections found no errors in the changed REST controller, schema service, and webservices plugin.
+- PHP lint passed for changed source/package REST controller, schema service, and webservices plugin files.
+- Archive checks confirmed the expected controller/service/route payload and package version `0.1.21`.
+- Joomla administrator browser install passed; installed metadata shows component, package, system plugin, and webservices plugin version `0.1.21`.
+- REST Basic Auth `GET /api/index.php/v1/wtllms/llms.json/schema` returned valid JSON and includes `profile_fields`, `intent_fields`, `canonical_page_fields`, `workflow`, and `quality_rules_for_agents`.
+- REST Basic Auth `GET /api/index.php/v1/wtllms/schema` includes `llms_json_schema`.
+
+## 0.1.22 Public REST llms.json AI Agent Schema 2026-06-22
+
+- `plugins/webservices/wtllms/src/Extension/Wtllms.php`
+- `pkg_wtllms/plg_webservices_wtllms/src/Extension/Wtllms.php`
+  - Added `$publicDefaults = $defaults + ['public' => true]`.
+  - Changed only `GET /api/index.php/v1/wtllms/llms.json/schema` to use `$publicDefaults`.
+  - Other WT LLMs REST routes continue to use the protected `$defaults`.
+- Manifests/build configs/scripts
+  - Bumped package/component/plugin/build metadata to `0.1.22`.
+- `.packages/package-final-34303f65/pkg_wtllms_0.1.22.zip`
+- `.packages/pkg_wtllms_0.1.22.zip`
+  - Built and browser-installed package; SHA256 `218094A3BCA25C302F7F3B806C92FBBDB73E948192010BAE40BC393B712CD60D`.
+
+Verification:
+
+- PhpStorm MCP inspection found no errors in the webservices plugin route file.
+- PHP lint passed for source/package webservices plugin route files.
+- Joomla administrator browser install passed; installed metadata shows component, package, system plugin, and webservices plugin version `0.1.22`.
+- Installed route file contains `$publicDefaults` and `llms.json/schema` uses it.
+- Unauthenticated `GET /api/index.php/v1/wtllms/llms.json/schema` returns valid JSON with `profile_fields`, `intent_fields`, `canonical_page_fields`, `workflow`, and `quality_rules_for_agents`.
+- Unauthenticated `GET /api/index.php/v1/wtllms/schema` remains blocked, confirming only the requested full schema endpoint was made public.
+
+## 0.1.23 Profile-Driven Txt/Json Generation 2026-06-22
+
+- `administrator/components/com_wtllms/src/Service/TxtBuilderService.php`
+- `pkg_wtllms/com_wtllms/admin/src/Service/TxtBuilderService.php`
+  - Added profile-driven Markdown generation for `llms.txt` and `llms-full.txt`.
+  - Prepends the shared Profile title, quoted description, localized profile/geo/contact/AI-rule sections, manual content, and mutual AI-file links.
+  - Uses Joomla component params for generation language and Joomla `ContentPrepareEvent` for content-plugin rendering.
+  - Normalizes stored JSON-array strings into readable txt list rows.
+- `administrator/components/com_wtllms/src/Model/DocumentModel.php`
+- `pkg_wtllms/com_wtllms/admin/src/Model/DocumentModel.php`
+  - Changed administrator generation and root-file status comparison to use generated txt content, not only raw DB fields.
+- `api/components/com_wtllms/src/Controller/DocumentController.php`
+- `pkg_wtllms/com_wtllms/api/src/Controller/DocumentController.php`
+  - Changed REST `POST /llms.txt/generate` to write the same generated txt content as the administrator workflow.
+- `administrator/components/com_wtllms/src/Service/JsonBuilderService.php`
+- `pkg_wtllms/com_wtllms/admin/src/Service/JsonBuilderService.php`
+  - Added `ai_files` with absolute URLs for `llms.txt`, `llms-full.txt`, and `llms.json`.
+  - Adds `ai_files` even when `raw_json_override` is enabled.
+  - Updated content-plugin rendering to Joomla `ContentPrepareEvent`.
+- `administrator/components/com_wtllms/src/Service/SchemaDescriptorService.php`
+- `pkg_wtllms/com_wtllms/admin/src/Service/SchemaDescriptorService.php`
+  - Added `ai_files` to the schema descriptor and public AI-agent schema shape.
+- `administrator/components/com_wtllms/config.xml`
+- `pkg_wtllms/com_wtllms/admin/config.xml`
+  - Added component option `generation_language`.
+- `administrator/components/com_wtllms/language/en-GB/com_wtllms.ini`
+- `administrator/components/com_wtllms/language/ru-RU/com_wtllms.ini`
+- `pkg_wtllms/com_wtllms/admin/language/en-GB/com_wtllms.ini`
+- `pkg_wtllms/com_wtllms/admin/language/ru-RU/com_wtllms.ini`
+  - Added generation-language and txt prose constants in English and Russian.
+- Manifests/build configs/scripts
+  - Bumped package/component/plugin/build metadata to `0.1.23`.
+- `.packages/package-final-direct-0.1.23d/pkg_wtllms_0.1.23.zip`
+- `.packages/pkg_wtllms_0.1.23.zip`
+  - Built and browser-installed package; SHA256 `75EC7AA99CBFFAB2514DC1E39EDEB5AE5B3E0E7B62B0707B4BB59729C95BFA09`.
+
+Verification:
+
+- PHP lint passed for changed source/package services, model, and REST controller.
+- PhpStorm MCP inspections found no errors in changed source services and `DocumentModel`.
+- XML parse passed for config/manifests.
+- Browser installer uploaded and installed the final `0.1.23` ZIP on `joomla.local`.
+- Installed metadata shows component, package, system plugin, and webservices plugin version `0.1.23`.
+- REST Basic Auth `POST /api/index.php/v1/wtllms/llms.txt/generate` returned success and wrote `/llms.txt`.
+- REST Basic Auth `POST /api/index.php/v1/wtllms/llms.json/generate` returned success and wrote `/llms.json`.
+- Browser administrator `Generate Files` from `view=llmsfull` generated `llms.txt`, `llms-full.txt`, and `llms.json` and made `llms-full.txt` status in sync.
+- Frontend `/llms.txt` and `/llms-full.txt` include shared Profile data and mutual AI-file links.
+- Frontend `/llms.json` is valid JSON and contains `ai_files.llms_full_txt = http://joomla.local/llms-full.txt`.
+- Public `GET /api/index.php/v1/wtllms/llms.json/schema` still works and includes `ai_files`; unauthenticated generic `/schema` remains blocked.
+
+## 0.1.27 Public URLs And Document Contract Cleanup
+
+- `com_wtllms/admin/src/Service/PublicUrlService.php`
+  - Added a shared Joomla-aware public URL builder for generated root files, menu items, and internal site routes.
+- `com_wtllms/admin/src/Service/JsonBuilderService.php`
+  - Switched `ai_files`, menu item URL resolution, and manual/internal URL normalization to the shared public URL service.
+- `com_wtllms/admin/src/Service/TxtBuilderService.php`
+  - Switched generated AI-file links, menu item URL resolution, and manual/internal URL normalization to the shared public URL service.
+- `com_wtllms/admin/src/Model/DocumentModel.php`
+  - Changed administrator generation to return public root-file URLs instead of filesystem paths.
+  - Removed active use of `last_generation_result`.
+  - Removed dead unreleased generation helper methods no longer used after the admin-first API rewrite.
+- `com_wtllms/api/src/Model/DocumentModel.php`
+  - Removed `last_generation_result` from the REST document contract.
+  - Kept `document/generate` shape but now returns public URLs under `data.paths`.
+- `com_wtllms/admin/src/Service/SchemaDescriptorService.php`
+  - Updated generation rules to describe public URL output and Joomla router-based normalization.
+- `com_wtllms/admin/sql/install.mysql.utf8.sql`
+  - Removed the unused `last_generation_result` column from the install schema for new installs.
+- `com_wtllms/script.php`
+  - Removed `last_generation_result` from content-history ignoreChanges.
+- `pkg_wtllms.xml`
+- `com_wtllms/wtllms.xml`
+- `plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `plg_webservices_wtllms/wtllms.xml`
+- `.webtolk/build/package.config.json`
+- `.webtolk/build/component.config.json`
+- `.webtolk/build/plugin.config.json`
+- `scripts/build-package.ps1`
+  - Bumped package/component/plugin/build metadata and package script references to `0.1.27`.
+- `.packages/package-final-direct-0.1.27/pkg_wtllms_0.1.27.zip`
+- `.packages/pkg_wtllms_0.1.27.zip`
+  - Built, browser-installed, and runtime-verified `0.1.27`; SHA256 `2593DB397167AE68357748193CC847A4706D522D29C5FB30F7E012DDDBF580FE`.
+
+Verification:
+
+- PHP lint passed for changed administrator and API model/service files.
+- Browser installer uploaded and installed `.packages/package-final-direct-0.1.27/pkg_wtllms_0.1.27.zip` on `joomla.local`.
+- Administrator `Generate Files` now reports public `http://joomla.local/...` URLs.
+- REST `GET /api/index.php/v1/wtllms/document` and `POST /api/index.php/v1/wtllms/document/generate` no longer expose `last_generation_result`.
+- Runtime router smoke with temporary menu item page confirmed generated canonical URL `http://joomla.local/ru/materialy`; cleanup deleted the temporary page and restored the baseline `llms.json`.
+
+## 2026-06-23 llms-full Stub View And MVC Placeholder
+
+- `com_wtllms/admin/src/View/DocumentEditView.php`
+  - Added toolbar capability flags for per-view stub handling.
+- `com_wtllms/admin/src/View/Llmsfull/HtmlView.php`
+  - Switched `llmsfull` to a stub view with disabled apply/generate/history actions.
+- `com_wtllms/admin/tmpl/llmsfull/edit.php`
+  - Replaced the shared document edit form with a dedicated placeholder screen for `llms-full.txt`.
+- `com_wtllms/admin/src/Controller/DocumentController.php`
+  - Added guards so direct `apply`, `save`, and `generate` calls from the `llmsfull` view redirect with a stub warning instead of using the old manual workflow.
+- `com_wtllms/admin/src/Service/TxtBuilderService.php`
+  - Replaced the current `llms-full.txt` builder with a technical placeholder output and retained AI-file cross-links.
+- `com_wtllms/admin/src/Model/DocumentModel.php`
+  - Retired manual `llms_full_txt` saving, exposed stub content for model/API consumers, and kept generation/status checks aligned to the placeholder output.
+- `com_wtllms/api/src/Model/DocumentModel.php`
+  - Removed `llms_full_txt` from REST writable fields and now returns the placeholder content instead of DB-backed manual content.
+- `com_wtllms/admin/language/ru-RU/com_wtllms.ini`
+- `com_wtllms/admin/language/en-GB/com_wtllms.ini`
+  - Added stub-view and stub-file language strings for `llms-full.txt`.
+
+Verification:
+
+- PHP lint passed for changed view, controller, service, and model files.
+- Active API writable fields no longer include `llms_full_txt`.
+- Direct packager CLI produced `.packages/package-final-direct-0.1.27-llmsfull-stub/pkg_wtllms_0.1.27.zip`; the known Windows cleanup warning remained non-fatal after ZIP creation.
+- Browser installer updated `joomla.local` to the new `0.1.27` rebuild and `view=llmsfull` now renders the placeholder without `Generate Files`.
+
+## 2026-06-28 Duplicate `forms/forms` Cleanup
+
+- `.webtolk/build/package.config.json`
+  - Removed the obsolete exclude entry for `com_wtllms/admin/forms/forms/`.
+- `com_wtllms/admin/forms/forms/document.xml`
+  - Deleted the stale duplicate form XML left from the old package-wrapper layout.
+
+## 2026-06-28 Main Dashboard View
+
+- `com_wtllms/admin/src/Controller/DisplayController.php`
+  - Switched the component default administrator view to `main` and bound `main` to the singleton `Document` model.
+- `com_wtllms/admin/src/Controller/MainController.php`
+  - Added a dedicated dashboard generation task that reuses the document generation pipeline and redirects back to `view=main`.
+- `com_wtllms/admin/src/View/Main/HtmlView.php`
+  - Added the dashboard view model, file-card preparation, formatted date/size labels, and inline dashboard styling.
+- `com_wtllms/admin/tmpl/main/default.php`
+  - Added the dashboard template with one large generate card and two preview cards for `llms.txt` and `llms.json`.
+- `com_wtllms/admin/src/Model/DocumentModel.php`
+  - Added dashboard file metadata helpers for public URL, file status, generation timestamp, and size.
+- `com_wtllms/wtllms.xml`
+  - Added `view=main` as the first submenu item before `Profile`.
+- `com_wtllms/script.php`
+  - Updated postflight admin menu link normalization so the component root and `COM_WTLLMS_MENU_MAIN` point to `view=main`.
+- `com_wtllms/admin/language/en-GB/com_wtllms.ini`
+- `com_wtllms/admin/language/ru-RU/com_wtllms.ini`
+- `com_wtllms/admin/language/en-GB/com_wtllms.sys.ini`
+- `com_wtllms/admin/language/ru-RU/com_wtllms.sys.ini`
+  - Added dashboard menu, title, action, and file-metadata language strings.
+
+## 2026-06-28 Main Dashboard Layout Refinement
+
+- `com_wtllms/admin/src/View/Main/HtmlView.php`
+  - Refined the dashboard card layout/styling, removed corner rounding, and added the planned `llms-full.txt` placeholder card behavior.
+- `com_wtllms/admin/src/Model/DocumentModel.php`
+  - Added a planned `llms-full.txt` dashboard card entry without preview URL or file metadata.
+- `com_wtllms/admin/tmpl/main/default.php`
+  - Rearranged the dashboard into a full-width top generate row plus a second row of three `col-12 col-md` file cards.
+- `com_wtllms/admin/language/en-GB/com_wtllms.ini`
+- `com_wtllms/admin/language/ru-RU/com_wtllms.ini`
+  - Added the future-versions placeholder text for the `llms-full.txt` card.
+
+## 2026-06-28 Main Dashboard Generate Button Joomla Styling
+
+- `com_wtllms/admin/src/View/Main/HtmlView.php`
+  - Removed the custom gradient styling from the generate action and disabled card-style hover transform/shadow for that button.
+- `com_wtllms/admin/tmpl/main/default.php`
+  - Switched the generate action class from `btn-link` to Joomla-style `btn-success`.
+
+## 2026-06-28 Main Dashboard Custom CSS Removal
+
+- `com_wtllms/admin/src/View/Main/HtmlView.php`
+  - Removed `addInlineStyle()` usage and deleted the private dashboard CSS helper.
+- `com_wtllms/admin/tmpl/main/default.php`
+  - Replaced the remaining `wtllms-dashboard*` custom classes with Joomla/Bootstrap utility classes.
+- `.packages/pkg_wtllms_0.1.27.zip`
+- `.webtolk/context/project-context.yaml`
+- `.webtolk/artifacts/implementation/change-summary.md`
+- `.webtolk/artifacts/implementation/changed-files.md`
+- `.webtolk/artifacts/assurance/review-findings.md`
+- `.webtolk/artifacts/assurance/test-cases.md`
+- `.webtolk/artifacts/assurance/browser-verification-report.md`
+- `.webtolk/artifacts/orchestration/stage-decision.md`
+- `.webtolk/artifacts/orchestration/next-skill-handoff.md`
+- `.webtolk/artifacts/release/release-notes.md`
+- `.webtolk/artifacts/release/patch.md`
+- `.webtolk/artifacts/release/migration-notes.md`
+- `.webtolk/artifacts/evolve/evolution-report.md`
+- `.webtolk/evolutions/cursor.json`
+- `.webtolk/logs/task-log.md`
+- `.webtolk/logs/agent-log.md`
+- `.webtolk/logs/verification-log.md`
+- `.webtolk/logs/tool-telemetry.ndjson`
+
+## 2026-06-28 Main Dashboard Placeholder Opacity Follow-up
+
+- `com_wtllms/admin/tmpl/main/default.php`
+  - Removed `bg-light` from the non-clickable placeholder card and changed it to the same base card surface with conditional `opacity-50`.
+- `.packages/pkg_wtllms_0.1.27.zip`
+- `.webtolk/context/project-context.yaml`
+- `.webtolk/artifacts/implementation/change-summary.md`
+- `.webtolk/artifacts/implementation/changed-files.md`
+- `.webtolk/artifacts/assurance/review-findings.md`
+- `.webtolk/artifacts/assurance/test-cases.md`
+- `.webtolk/artifacts/assurance/browser-verification-report.md`
+- `.webtolk/artifacts/orchestration/stage-decision.md`
+- `.webtolk/artifacts/orchestration/next-skill-handoff.md`
+- `.webtolk/artifacts/release/release-notes.md`
+- `.webtolk/artifacts/release/patch.md`
+- `.webtolk/artifacts/release/migration-notes.md`
+- `.webtolk/artifacts/evolve/evolution-report.md`
+- `.webtolk/evolutions/cursor.json`
+- `.webtolk/logs/task-log.md`
+- `.webtolk/logs/agent-log.md`
+- `.webtolk/logs/verification-log.md`
+- `.webtolk/logs/tool-telemetry.ndjson`
+
+## 2026-06-28 Main Dashboard btn-success Text Follow-up
+
+- `com_wtllms/admin/tmpl/main/default.php`
+  - Removed the inner `h4`, `.small`, and `gap-1` text styling from the top generate button so the text inherits standard `btn-success` styles.
+- `.packages/pkg_wtllms_0.1.27.zip`
+- `.webtolk/context/project-context.yaml`
+- `.webtolk/artifacts/implementation/change-summary.md`
+- `.webtolk/artifacts/implementation/changed-files.md`
+- `.webtolk/artifacts/assurance/review-findings.md`
+- `.webtolk/artifacts/assurance/test-cases.md`
+- `.webtolk/artifacts/assurance/browser-verification-report.md`
+- `.webtolk/artifacts/orchestration/stage-decision.md`
+- `.webtolk/artifacts/orchestration/next-skill-handoff.md`
+- `.webtolk/artifacts/release/release-notes.md`
+- `.webtolk/artifacts/release/patch.md`
+- `.webtolk/artifacts/release/migration-notes.md`
+- `.webtolk/artifacts/evolve/evolution-report.md`
+- `.webtolk/evolutions/cursor.json`
+- `.webtolk/logs/task-log.md`
+- `.webtolk/logs/agent-log.md`
+- `.webtolk/logs/verification-log.md`
+- `.webtolk/logs/tool-telemetry.ndjson`
+
+## 2026-06-28 Toolbar Generate Cleanup
+
+- `com_wtllms/admin/src/View/DocumentEditView.php`
+  - Removed the shared `document.generate` toolbar button from component edit views and deleted the unused `allowGenerate` property.
+- `com_wtllms/admin/src/View/Llmsfull/HtmlView.php`
+  - Removed the obsolete `allowGenerate = false` override.
+- `.packages/pkg_wtllms_0.1.27.zip`
+- `.webtolk/context/project-context.yaml`
+- `.webtolk/artifacts/implementation/change-summary.md`
+- `.webtolk/artifacts/implementation/changed-files.md`
+- `.webtolk/artifacts/assurance/review-findings.md`
+- `.webtolk/artifacts/assurance/test-cases.md`
+- `.webtolk/artifacts/assurance/browser-verification-report.md`
+- `.webtolk/artifacts/orchestration/stage-decision.md`
+- `.webtolk/artifacts/orchestration/next-skill-handoff.md`
+- `.webtolk/artifacts/release/release-notes.md`
+- `.webtolk/artifacts/release/patch.md`
+- `.webtolk/artifacts/release/migration-notes.md`
+- `.webtolk/artifacts/evolve/evolution-report.md`
+- `.webtolk/evolutions/cursor.json`
+- `.webtolk/logs/task-log.md`
+- `.webtolk/logs/agent-log.md`
+- `.webtolk/logs/verification-log.md`
+- `.webtolk/logs/tool-telemetry.ndjson`

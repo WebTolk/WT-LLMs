@@ -1,0 +1,920 @@
+# Verification Log
+
+## 2026-06-29T18:50:00+04:00 - Full browser, REST, and AI-agent assurance
+- Browser UI passed: profile fill/save, intent create, canonical page create, dashboard generation, profile edit, and regeneration.
+- REST API passed for public schema, authenticated singleton GET/PATCH, import GET/PATCH, intents/pages CRUD, document generation, raw import override enable/disable, and legacy route removal.
+- REST API finding: unauthenticated protected `GET /profile` returned HTTP 500 with empty error JSON instead of controlled 401/403.
+- Generated AI files passed structured checks: `/llms.json` parsed as JSON, contains `ai_files`, `canonical_pages`, `intents`, array `fallback_behavior`, browser-created page/intent, and REST-updated profile marker.
+- `/llms.txt` contains the REST profile marker and document seed; `/llms-full.txt` is still the known technical stub.
+- Joomla content history check passed for `com_wtllms.document.1`: 10 versions, latest save `2026-06-29 14:48:00`.
+- Detailed report: `.webtolk/artifacts/assurance/full-user-browser-rest-ai-agent-report-2026-06-29.md`.
+
+## 2026-06-29T18:14:24+04:00 - P3 toolbar-generate language key cleanup and artifact reconciliation
+- PhpStorm source search before cleanup found `COM_WTLLMS_TOOLBAR_GENERATE` only in `com_wtllms/admin/language/en-GB/com_wtllms.ini` and `com_wtllms/admin/language/ru-RU/com_wtllms.ini`.
+- PhpStorm source search after cleanup found no `COM_WTLLMS_TOOLBAR_GENERATE` occurrences in `com_wtllms`.
+- Preview key guard: `COM_WTLLMS_TOOLBAR_PREVIEW` remains in source and installed EN/RU language files and is still used by the main dashboard template.
+- P1 reconciliation: no `document.generate` references; one `main.generate` reference in `com_wtllms/admin/tmpl/main/default.php`; `generate()` methods still exist in both `DocumentController.php` and `MainController.php`.
+- PhpStorm build for changed EN/RU language files returned success with limited diagnostics.
+- Package build passed: `.packages/pkg_wtllms_0.1.30.zip` SHA256 `C9665FA89BD0E22E3BCA3DD52773EE16D70344631A71C5670A56BE630472FBB6`.
+- Archive guard passed: package EN/RU language files contain no `COM_WTLLMS_TOOLBAR_GENERATE`.
+- Browser install passed: Joomla administrator installer displayed `Установка компонента успешно завершена.`
+- Installed payload guard passed: installed EN/RU component language files contain no `COM_WTLLMS_TOOLBAR_GENERATE`; installed `COM_WTLLMS_TOOLBAR_PREVIEW` remains present.
+
+## 2026-06-29T17:51:47+04:00 - P2 API administrator model bridge cleanup
+- PhpStorm source guard: no `Webtolk\Component\Wtllms\Api\Model` references and no `com_wtllms/api/src/Model/*.php` files.
+- PhpStorm route guard: `plg_webservices_wtllms/src/Extension/Wtllms.php` still registers `v1/wtllms/llms.json/schema`.
+- Static syntax: `php -l` passed for changed API controllers, admin models, webservices plugin, and installer script.
+- Package guard: `.packages/pkg_wtllms_0.1.30.zip` SHA256 `A0838EA774A69C846A5A5B64E6F112F7F1EC9D4577FAE1E7E480327EA870B9F4`; archive has no `com_wtllms/api/src/Model`.
+- Browser install: Joomla administrator package upload path completed with success; installed-file guards confirmed the applied payload.
+- Installed cleanup: `E:/OSPanel/home/joomla.local/public/api/components/com_wtllms/src/Model` is absent after update.
+- Runtime REST: unauthenticated `/api/index.php/v1/wtllms/llms.json/schema` returned HTTP 200 JSON; authenticated `/profile`, `/document`, `/import`, `/intents`, `/pages`, and `POST /document/generate` returned HTTP 200 JSON.
+- Frontend output: `http://joomla.local/llms.json` returned valid generated JSON.
+- Flow cursor: `.webtolk/evolutions/cursor.json` parsed successfully with `ConvertFrom-Json` after artifact updates.
+- VCS check: `git diff --check` is not applicable because the project directory is not a git repository; PhpStorm `get_repositories` returned no VCS roots.
+
+## 2026-06-29T11:35:11+04:00 - Development-flow status recovery
+- task: verify the current `.webtolk` stop point and required artifact presence after reloading Joomla platform knowledge.
+- files: `.webtolk/context/project-context.yaml`; `.webtolk/evolutions/cursor.json`; `.webtolk/artifacts/orchestration/stage-decision.md`; `.webtolk/artifacts/orchestration/next-skill-handoff.md`; `.webtolk/artifacts/investigation/status-recovery-2026-06-29.md`; `.webtolk/artifacts/architecture/platform-readiness.md`.
+- tools: Serena instructions/project activation; shared Joomla platform/toolkit reads; shell fallback artifact inventory and file reads.
+- status: passed
+- evidence: `project-context.yaml` and cursor point to `.packages/pkg_wtllms_0.1.30.zip` SHA256 `A1424BC281330FD8633902D48D58B056BE23DDC29A2BA800AF836D4C160E6F54`; `cursor.json` has `pending_patches: []`; required artifact files exist for every configured stage; platform readiness records Joomla platform contract and required knowledge sources.
+- risks: no runtime/browser check was rerun in this pass; this verification relies on the existing 2026-06-28 package/install/runtime evidence already recorded in `.webtolk`.
+
+## 2026-06-28T23:10:15+04:00 - llms.json multiline rule arrays before plugin trigger
+- task: verify package/install/runtime for pre-trigger multiline rule-field generation in `llms.json`.
+- files: `com_wtllms/admin/src/Service/JsonBuilderService.php`; version-bearing manifests; `.packages/pkg_wtllms_0.1.30.zip`; installed `administrator/components/com_wtllms/src/Service/JsonBuilderService.php`; stand root `llms.json`; frontend `http://joomla.local/llms.json`.
+- tools: PHP lint; Phing package build; `Get-FileHash`; Joomla CLI install; installed-file reads; `curl.exe` POST generate and GET `llms.json`.
+- status: passed
+- evidence: package `.packages/pkg_wtllms_0.1.30.zip` SHA256 `A1424BC281330FD8633902D48D58B056BE23DDC29A2BA800AF836D4C160E6F54` was built and installed; installed component manifest is `0.1.30`; installed `JsonBuilderService.php` contains `applyMultilineRuleFields()` and no longer contains `normalizeMultilineRuleFields`; `POST /api/index.php/v1/wtllms/document/generate` returned success; stand root `llms.json` and fresh HTTP `http://joomla.local/llms.json` both contain `fallback_behavior` as a JSON array with two items.
+- risks: `raw_json_override` remains an intentional passthrough import contract and still does not normalize custom imported JSON fields.
+
+## 2026-06-28T22:25:08+04:00 - Nested office list and ISO generated_at
+- task: verify package/install/runtime for nested office rendering in `llms.txt` and ISO datetime `generated_at` in `llms.json`.
+- files: `com_wtllms/admin/src/Service/TxtBuilderService.php`; `com_wtllms/admin/src/Service/JsonBuilderService.php`; `com_wtllms/admin/src/Service/SchemaDescriptorService.php`; `.packages/pkg_wtllms_0.1.29.zip`; installed service files; stand root `llms.txt`; stand root `llms.json`; frontend `http://joomla.local/llms.txt`; frontend `http://joomla.local/llms.json`.
+- tools: PHP lint; Phing package build; `Get-FileHash`; Joomla CLI install; installed-file reads; `curl.exe` POST generate; `curl.exe -i` GET root files.
+- status: passed
+- evidence: package `.packages/pkg_wtllms_0.1.29.zip` SHA256 `FAD8CF4DAE3E90CF43CA732EA3E273719FFE051FF9CA748FD1A6BEC73C24B0D9` was built and installed; installed `TxtBuilderService.php` contains `appendOfficeRows()`; installed `JsonBuilderService.php` contains `Factory::getDate()->format(DATE_ATOM)`; stand root `llms.txt` and fresh HTTP `http://joomla.local/llms.txt` both render nested office bullets; stand root `llms.json` and fresh HTTP `http://joomla.local/llms.json` both contain `generated_at = 2026-06-28T18:22:29+00:00`.
+- risks: none for the delivered scope; the remaining unrelated runtime question is only the current generation-language choice on the stand.
+
+## 2026-06-28T21:19:16+04:00 - llms.txt fallback multiline formatting fix
+- task: verify the package/install/runtime fix for the broken multiline fallback rule in `joomla.local/llms.txt`.
+- files: `com_wtllms/admin/src/Service/TxtBuilderService.php`; version-bearing manifests/configs; `.packages/pkg_wtllms_0.1.28.zip`; installed manifest XML files; installed `administrator/components/com_wtllms/src/Service/TxtBuilderService.php`; frontend `http://joomla.local/llms.txt`.
+- tools: PHP lint; Phing package build; `Get-FileHash`; Joomla CLI install; DB query against `#__extensions.manifest_cache`; installed-file reads; `curl.exe` POST generate and GET `llms.txt`.
+- status: passed
+- evidence: package `.packages/pkg_wtllms_0.1.28.zip` SHA256 `DD556E70A1A31F34929E8DD4C63DF5472B1B5BF07FFF1835313A9B5725020BDB` was built; installed manifest XML files for package/component/plugins are `0.1.28`; `#__extensions.manifest_cache` for `pkg_wtllms`, `com_wtllms`, `wtllms`, and `wtmdsitealternateversion` contains version `0.1.28`; installed `TxtBuilderService.php` contains `appendMultilineRule()`; `POST /api/index.php/v1/wtllms/document/generate` returned success; final `http://joomla.local/llms.txt` renders `When data is missing:` with two nested bullet items.
+- risks: `php cli\\joomla.php extension:list` lagged and still reported `0.1.27` during this cycle, so it is not reliable evidence for this specific stand run.
+
+## 2026-06-28T20:41:34+04:00 - Canonical page save fix package reinstall
+- task: verify rebuild/install of the canonical page save fix on `joomla.local`.
+- files: `.packages/pkg_wtllms_0.1.27.zip`; installed `administrator/components/com_wtllms/forms/page.xml`; `.webtolk/context/project-context.yaml`.
+- tools: Phing package build; `Get-FileHash`; Joomla CLI `extension:install`; Joomla CLI `extension:list`; installed-file reads.
+- status: passed with CLI fallback
+- evidence: Phing rebuilt `.packages/pkg_wtllms_0.1.27.zip`; SHA256 is `0FE9CF1F64CD4A1B23FA78BA83DF613BBE7A46A9848F767EF035FF119DC3717D`; Joomla CLI installer returned `[OK] Extension installed successfully.`; installed metadata shows WT LLMs package/component/plugins at `0.1.27`; installed `administrator/components/com_wtllms/forms/page.xml` confirms field `url` now has `filter="string" showon="use_menu_item:0"` without unconditional `required="true"`.
+- risks: this pass verified deployment and installed payload but did not execute an interactive browser save of `view=page&layout=edit`.
+
+## 2026-06-28T18:53:59+04:00 - Canonical page save validation fix
+- task: verify the source-side fix for the `view=page&layout=edit` save error.
+- files: `com_wtllms/admin/forms/page.xml`; `com_wtllms/admin/src/Table/PageTable.php`.
+- tools: shell fallback `rg`; PowerShell `Get-Content`; PHP `simplexml_load_file`; local Joomla admin-form diagnostics by HTTP probe.
+- status: passed static
+- evidence: `page.xml` parses successfully after removing the unconditional `required="true"` from field `url`; search confirms no `required + showon` combination remains in the page form; `PageTable::check()` still enforces `menu_item_id` when `use_menu_item = 1` and `url` when `use_menu_item = 0`.
+- risks: runtime browser save was not re-verified because automated administrator login with the surfaced `codex` credentials did not succeed in this environment.
+
+## 2026-06-28T18:16:02+04:00 - Read-only codebase audit artifact sync
+- task: verify and persist the completed static audit for overengineering, obsolete methods, dead surface, and PHP 8.1 compatibility into the project artifact set.
+- files: `com_wtllms/admin/src/Controller/DocumentController.php`; `com_wtllms/admin/src/Controller/MainController.php`; `com_wtllms/admin/src/Service/JsonBuilderService.php`; `com_wtllms/admin/src/Service/TxtBuilderService.php`; `com_wtllms/api/src/Model/*.php`; `com_wtllms/admin/language/*/com_wtllms.ini`; `.webtolk/artifacts/assurance/review-findings.md`; `.webtolk/artifacts/orchestration/todo.md`.
+- tools: Serena instructions; PhpStorm MCP attempted artifact read; shell fallback `rg`, `Get-Content`, and PHP 8.1 lint over active payload PHP files.
+- status: passed read-only
+- evidence: active payload count under `com_wtllms`, `plg_system_wtmdsitealternateversion`, and `plg_webservices_wtllms` was 97 files; PHP 8.1 lint passed for all active payload PHP files; no obvious active `JFactory`, raw superglobal hot-path handling, `jexit()`, or typed class constants were found in the reviewed payload; persisted findings are limited to one orphaned controller action, one duplicated builder-helper surface, one architectural wrapper-layer question, and one orphaned language key.
+- risks: this pass did not rebuild/install the package or re-run browser/runtime checks; the API adapter-model point may be intentional and should be confirmed before cleanup.
+
+## 2026-06-28T14:17:33+04:00 - llms.json Import submenu order
+- task: verify package rebuild/install and installed menu order after moving `Import` to the end of the `llms.json` submenu.
+- files: `com_wtllms/wtllms.xml`; `com_wtllms/script.php`; `.packages/pkg_wtllms_0.1.27.zip`; installed `administrator/components/com_wtllms/wtllms.xml`; installed `#__menu`.
+- tools: `php -l`; PowerShell XML parse; Phing package build; `tar` archive reads; `Get-FileHash`; Playwright browser installer attempt; Joomla CLI `extension:install`; Joomla CLI `extension:list`; read-only mysqli query.
+- status: passed with browser-installer fallback.
+- evidence: manifest order is `Intents`, `Pages`, `Import`; `script.php` has no explicit `:ordering` update; package SHA256 is `0F977B332F4C7D51E2182883059EC578942BF9A5621EF668D501A600D58FAFF3`; Joomla CLI installer returned success; installed metadata shows WT LLMs extensions at `0.1.27`; installed DB menu children under `llms.json` ordered by `lft` are `Intents`, `Pages`, `Import`.
+- risks: browser installer upload-tab interaction was unstable in Playwright; install used Joomla CLI fallback after successful administrator login.
+
+## 2026-06-28T16:55:00+04:00 - Profile id=1 recovery logic and toolbar cleanup
+- task: verify source-level correctness of `view=profile` action set and singleton recovery when row `#__wtllms_profiles.id=1` is missing.
+- files: `com_wtllms/admin/src/View/Profile/HtmlView.php`; `com_wtllms/admin/src/Model/ProfileModel.php`.
+- tools: `php -l com_wtllms/admin/src/Model/ProfileModel.php`; `php -l com_wtllms/admin/src/View/Profile/HtmlView.php`.
+- status: passed
+- evidence: both files linted successfully. `ProfileModel` now includes `ensureProfileSingletonId()`, mixed-safe JSON helper handling, deterministic move-to-`id=1` recovery, and a hard save failure if an existing row cannot be moved to `id=1`.
+- risks: runtime verification on `joomla.local` is pending for this pass due no package rebuild/install in this cycle.
+
+## 2026-06-23T15:33:10+04:00 - 0.1.26 Joomla-canonical API rewrite
+- task: Verify the final WT LLMs API rewrite package on `joomla.local`, including browser install, installed metadata, administrator smoke, public schema, authenticated REST contract, and legacy-route removal.
+- files: rewritten API controllers/models; administrator models; `SchemaDescriptorService.php`; `plg_webservices_wtllms/src/Extension/Wtllms.php`; manifests/build configs at `0.1.26`; `.packages/package-final-direct-0.1.26/pkg_wtllms_0.1.26.zip`.
+- tools: PhpStorm MCP reads; `E:\\OSPanel\\modules\\PHP-8.3\\php.exe -l`; direct shared packager CLI; Playwright browser installer/runtime DOM checks; `curl.exe` Basic Auth and public HTTP probes; Joomla CLI `extension:list`; `Get-FileHash`.
+- status: passed
+- evidence: package SHA256 `F331341365883D44FFF8C38DD3BAC922495031F2525A7A358280E5092DD456DC`; browser installer returned `Установка компонента успешно завершена.`; Joomla CLI shows `COM_WTLLMS`, `PLG_SYSTEM_WTMDSITEALTERNATEVERSION`, `PLG_WEBSERVICES_WTLLMS`, and `PKG_WTLLMS` at `0.1.26`; browser administrator smoke passed for `profile`, `llmstxt`, `import`, `intents`, and `pages`; public `/api/index.php/v1/wtllms/llms.json/schema` returned `HTTP 200` with `application/json; charset=utf-8`; old `/schema` and `/llms.txt` probes returned `406 Could not match accept header`; malformed `PATCH /profile` with `[]` returned `HTTP 400`; profile/import/document patch flows passed; `POST /document/generate` wrote all three root files; frontend `/llms.txt`, `/llms-full.txt`, and `/llms.json` returned `HTTP 200`; intents/pages CRUD created, updated, and deleted temporary rows successfully.
+- risks: Old private development consumers of the unreleased WT LLMs REST contract must switch to the new `0.1.26` endpoints. No public backward-compatibility obligation exists for this line.
+
+## 2026-06-23T14:41:10+04:00 - API cleanup after route audit
+- task: Verify that only genuinely unnecessary API surface was removed and that no live route-bound controller class was deleted.
+- files: `plg_webservices_wtllms/src/Extension/Wtllms.php`; `com_wtllms/api/src/Controller/JsonControllerTrait.php`.
+- tools: PhpStorm MCP route/code reads and text searches; `E:\\OSPanel\\modules\\PHP-8.3\\php.exe -l`; `Get-Date`.
+- status: passed
+- evidence: route file still maps live tasks to `profile`, `document`, `json`, `schema`, `intents`, and `pages`; `JsonControllerTrait::getJsonInput()` no longer exposes `allowEmpty`; API callers still call `getJsonInput()` without arguments; `sendJson()` no longer contains `setBody()`; PHP 8.3 lint returned `No syntax errors detected in com_wtllms\\api\\src\\Controller\\JsonControllerTrait.php`.
+- risks: This is a narrow static cleanup only; no runtime package/install cycle was needed because no route contract or behavior changed.
+
+## 2026-06-23T14:27:53+04:00 - Joomla.local admin and REST retest
+- task: Verify the current WT LLMs administrator and REST API behavior on `joomla.local` and compare it with the current source tree.
+- files: current source `com_wtllms/api/src/Controller/JsonControllerTrait.php`; `ProfileController.php`; `IntentsController.php`; `PagesController.php`; `DocumentController.php`; `.webtolk/artifacts/assurance/*`; `.webtolk/artifacts/orchestration/*`.
+- tools: Playwright browser navigation/runtime DOM checks; PhpStorm MCP file reads; `curl.exe` public/authenticated REST probes; `Get-Date`.
+- status: passed runtime assurance, open architecture finding
+- evidence: browser administrator session was already authenticated; `profile`, `intents`, `pages`, and `llmsjson` all opened with `form#adminForm`; `intents` and `pages` rendered tables; `llmsjson` rendered `Сгенерировать файлы`; public `GET /api/index.php/v1/wtllms/llms.json/schema` returned `HTTP 200` and `application/json; charset=utf-8`; authenticated `GET /profile` returned `HTTP 200` and normalized JSON; malformed `PATCH /profile` and malformed `PATCH /llms.txt` both returned `HTTP 400` and `application/json; charset=utf-8`; authenticated intents/pages `POST`, `PATCH`, `GET`, `DELETE` all succeeded and final `GET /intents` / `GET /pages` returned empty arrays; `POST /llms.txt/generate` returned `bytes=491`; `POST /llms.json/generate` returned `bytes=443`; current source inspection shows API controllers still contain controller-local SQL/write logic rather than thin administrator-model delegation.
+- risks: This pass tested the currently installed stand behavior only; it did not rebuild/reinstall a new package because the request was runtime verification rather than implementation.
+
+## 2026-06-23T13:27:13+04:00 - Audit point 6 implementation static assurance
+- task: Verify the source implementation of the Joomla-canonical REST rewrite for audit point 6.
+- files: changed WT LLMs API controllers, administrator models, language files, `.webtolk` artifacts, and `.webtolk/evolutions/cursor.json`.
+- tools: PhpStorm MCP read/search; `E:\\OSPanel\\modules\\PHP-8.3\\php.exe -l`; `Get-Date`.
+- status: passed static assurance
+- evidence: all changed PHP files passed syntax lint; `JsonControllerTrait` now contains strict JSON decoding and a response helper that sends headers; REST controllers no longer contain direct SQL write/delete branches for profile/intents/pages/document; administrator models now expose API-oriented helpers for normalized read/write/delete/generate behavior; this pass intentionally did not rebuild/install the package or run live REST probes.
+- risks: runtime assurance on `joomla.local` is still pending for this implementation slice.
+
+## 2026-06-23T12:50:00+04:00 - Audit point 6 malformed JSON investigation
+- task: Verify the real malformed-JSON behavior of WT LLMs REST controllers and compare it with Joomla core request/response patterns.
+- files: `com_wtllms/api/src/Controller/JsonControllerTrait.php`; `com_wtllms/api/src/Controller/DocumentController.php`; `com_wtllms/api/src/Controller/ProfileController.php`; `com_wtllms/api/src/Controller/IntentsController.php`; `com_wtllms/api/src/Controller/PagesController.php`; local Joomla core `libraries/vendor/joomla/input/src/Json.php`; local Joomla core `libraries/src/MVC/Controller/ApiController.php`; local Joomla `AbstractApplication.php`.
+- tools: PhpStorm MCP search/read; local Joomla core reads; `curl.exe` Basic Auth requests to `joomla.local`.
+- status: passed investigation
+- evidence: static code shows `getJsonInput()` returns `[]` for malformed JSON and is used by all custom WT LLMs REST controllers; local Joomla input layer also normalizes invalid JSON to `[]`, while core `ApiController` continues through model/form validation and throws `InvalidParameterException` for invalid data; malformed-JSON `PATCH /api/index.php/v1/wtllms/profile` returned `HTTP 200 OK` with `{\"success\": true}`; malformed-JSON `PATCH /api/index.php/v1/wtllms/llms.txt` returned `HTTP 200 OK` with `{\"success\": false, \"error\": \"llms_txt or content is required.\"}`; local Joomla `AbstractApplication::close()` immediately calls `exit()`.
+- risks: This investigation did not execute mutating malformed-JSON create requests, so the blank-row insertion path for `IntentsController::add()` is confirmed statically rather than by runtime mutation.
+
+## 2026-06-23T12:17:17+04:00 - Audit point 5 public force_update removal
+- task: Verify removal of public `force_update=1` cache-bypass behavior after package rebuild and browser install.
+- files: `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`; `.packages/pkg_wtllms_0.1.25.zip`; installed plugin on `joomla.local`; `.webtolk/tmp/force-update-enabled-baseline.headers.txt`; `.webtolk/tmp/force-update-enabled-baseline.md`; `.webtolk/tmp/force-update-enabled-ignored.headers.txt`; `.webtolk/tmp/force-update-enabled-ignored.md`.
+- tools: PhpStorm MCP search/read/build; local Joomla core Pagination read; `E:\OSPanel\modules\PHP-8.1\php.exe -l`; Phing package build; Playwright browser installer and plugin save flow; `curl.exe` runtime smoke; Joomla CLI `extension:list`.
+- status: passed
+- evidence: PHP 8.1 lint returned no syntax errors for the changed plugin file; Phing rebuilt `.packages/pkg_wtllms_0.1.25.zip`; SHA256 `702B872237968C42F4B2BABF941D9B1201BA8B9A6D58E8A1C6569D40200B7661`; Joomla browser installer returned `Установка компонента успешно завершена.`; installed metadata shows WT LLMs extensions at `0.1.25`; with temporary plugin enablement both `?markdown=1` and `?markdown=1&force_update=1` returned `Content-Type: text/markdown; charset=utf-8`, `X-Markdown-Tokens: 110`, and identical body SHA256 `A8FF72C1650408632C7882797C36A37C4E3DBDF4AE7D552C354B40273A619B46`; plugin state was restored to disabled.
+- risks: Cache-key normalization by allowed query parameters is intentionally deferred to a later slice; this verification covers only removal of the public bypass behavior.
+
+## 2026-06-23T11:13:24+04:00 - Recovery artifact sync
+- task: Verify the current development-flow stop point and synchronize recovery artifacts to the latest closed cycle.
+- files: `.webtolk/evolutions/cursor.json`; `.webtolk/context/project-context.yaml`; `.webtolk/artifacts/investigation/status-recovery-2026-06-23.md`; `.webtolk/artifacts/orchestration/stage-decision.md`; `.webtolk/artifacts/orchestration/next-skill-handoff.md`; `.webtolk/artifacts/evolve/evolution-report.md`; `.packages/pkg_wtllms_0.1.25.zip`.
+- tools: PhpStorm MCP artifact reads; Serena activation; shared Joomla platform knowledge reload; `Get-Date`; `Get-FileHash`.
+- status: passed
+- evidence: `cursor.json` shows `pending_patches: []` and latest patch/evolution `pkg-wtllms-audit-point-4-rest-admin-acl-2026-06-23`; project context points to `.packages/pkg_wtllms_0.1.25.zip`; `Get-FileHash` returned SHA256 `CB83C893C0C62219ED6CB3ED7CF13D6848DBC9DAA1A8DF4771FDB3D887044A5B`; required stage artifacts for intake, investigation, domain, architecture, implementation, assurance, release, and evolve are present and the recovery artifacts now reference the same stop point.
+- risks: This recovery pass did not rerun browser or REST runtime checks; it relies on the latest verified 2026-06-23 evidence already recorded in the release and assurance artifacts.
+
+## 2026-06-23T10:40:00+04:00 - Audit point 4 REST/admin ACL checks
+- task: Verify operation-specific ACL checks for REST and administrator generation after package install.
+- files: changed admin/API controllers, `access.xml`, language files, `.packages/pkg_wtllms_0.1.25.zip`, installed `joomla.local` package.
+- tools: PhpStorm MCP build/search; `E:\OSPanel\modules\PHP-8.1\php.exe -l`; PowerShell XML parse; Phing package build; ZIP content/hash guard; Playwright browser installer; Joomla CLI `user:add`, `user:delete`, `extension:list`; `curl.exe` Basic Auth REST checks.
+- status: passed
+- evidence: PhpStorm build succeeded; PHP 8.1 lint passed for changed controllers and trait; XML parse passed; package SHA256 `CB83C893C0C62219ED6CB3ED7CF13D6848DBC9DAA1A8DF4771FDB3D887044A5B`; browser installer returned `Установка компонента успешно завершена.`; installed metadata shows WT LLMs extensions at `0.1.25`; unauthenticated public `/v1/wtllms/llms.json/schema` returned `200`; temporary Registered API user without `com_wtllms` permissions returned `403` for protected read/write/delete/generate endpoints; Super User `codex` returned `200` for protected read/generate checks.
+- risks: The smoke test intentionally covered component-level ACL, not every possible custom role permutation.
+
+## 2026-06-23T10:20:00+04:00 - Audit point 3 legacy llms.json fields removal
+- task: Verify removal of obsolete manual `llms.json` fields and browser-installed package behavior.
+- files: `com_wtllms/admin/forms/document.xml`; `com_wtllms/admin/forms/forms/document.xml`; `com_wtllms/admin/src/Model/DocumentModel.php`; `com_wtllms/script.php`; `.packages/pkg_wtllms_0.1.25.zip`; installed `view=llmsjson` on `joomla.local`.
+- tools: PhpStorm MCP regex search/build; `E:\OSPanel\modules\PHP-8.1\php.exe -l`; PowerShell XML parse; Phing package build; ZIP content/hash guard; Playwright browser installer and DOM check; Joomla CLI `extension:list`.
+- status: passed
+- evidence: active payload search found no legacy JSON fields/builders/removed language keys; PHP 8.1 lint passed for changed PHP files; form and manifest XML parsed; ZIP guard found 91 entries, required payload present, no technical/source-layout folders, and no legacy matches inside PHP/XML/INI/SQL entries; SHA256 `31234285AFD73F0A0BA8BB9D412FC6FC7F1FC4A81811BC7AAB227774CA34D77D`; browser installer returned `Установка компонента успешно завершена.`; installed metadata shows component/package/plugins version `0.1.25`; browser `view=llmsjson` reports zero legacy inputs/texts and still exposes generation.
+- risks: Existing private development databases may retain unused obsolete columns until reinstall or manual cleanup; no public release-line migration is required yet.
+
+## 2026-06-23T10:00:00+04:00 - Audit point 2 PHP 8.1 compatibility
+- task: Verify removal of PHP 8.3-only typed class constants and PHP 8.1 parse compatibility.
+- files: `com_wtllms/admin/src/Service/ComponentLogService.php`; `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`; `.packages/pkg_wtllms_0.1.25.zip`.
+- tools: PhpStorm MCP search/build; `E:\OSPanel\modules\PHP-8.1\php.exe -l`; Phing package build; archive listing/extraction/hash guard.
+- status: passed static/package assurance
+- evidence: active payload searches under `com_wtllms`, `plg_system_wtmdsitealternateversion`, and `plg_webservices_wtllms` found no typed class constants; PHP 8.1.34 lint passed all 62 active payload PHP files; Phing created `.packages/pkg_wtllms_0.1.25.zip`; archive guard confirmed corrected files contain no `private const string`, required payload exists, and technical/source-layout folders are absent; SHA256 `507E3F9AC8E80BBFD11C936FC2CC3A5E902290E7FA9F380EE20E695C0AEEC10F`.
+- risks: Runtime/browser install of this exact rebuild was not run in this pass.
+
+## 2026-06-23T09:25:00+04:00 - Browser install Profile tabs package
+- task: Rebuild and browser-install the Profile tabs package on `joomla.local`.
+- files: `.packages/pkg_wtllms_0.1.25.zip`; source `com_wtllms/admin/tmpl/profile/edit.php`; installed `administrator/components/com_wtllms/tmpl/profile/edit.php`.
+- tools: Phing global packager; archive guard; Playwright browser login/upload/install/Profile check; Joomla CLI `extension:list`; installed file string check.
+- status: passed
+- evidence: package SHA256 `701F822D7012984133630920A04E212BC4D4FD6464C1431B9DD4B714A5A5B78A`; Joomla browser installer returned `Установка компонента успешно завершена.`; installed metadata shows `COM_WTLLMS`, `PLG_SYSTEM_WTMDSITEALTERNATEVERSION`, `PLG_WEBSERVICES_WTLLMS`, and `PKG_WTLLMS` at `0.1.25`; installed Profile template contains `uitab` and `wtllms-profile-tabs`; browser Profile view shows tablist with `Профиль`, `География`, `Контакты`, `Правила и ограничения AI`; after switching, `География` is active/selected and its tabpanel is visible.
+- risks: Browser console still reports unrelated existing console errors on administrator pages; they did not block login, install, or Profile tab interaction.
+
+## 2026-06-23T09:05:00+04:00 - Profile fieldsets Bootstrap tabs
+- task: Verify Profile fieldsets tab rendering change.
+- files: `com_wtllms/admin/tmpl/profile/edit.php`.
+- tools: PhpStorm MCP project search/read/apply_patch/build; local Joomla core pattern search; `php -l`.
+- status: passed static assurance
+- evidence: Template uses `HTMLHelper::_('uitab.startTabSet', 'wtllms-profile-tabs', ['active' => $availableFieldsets[0], 'recall' => true, 'breakpoint' => 768])`, wraps each available fieldset in `uitab.addTab/endTab`, and closes with `uitab.endTabSet`; PHP lint returned no syntax errors; PhpStorm build returned success with limited diagnostics.
+- risks: Browser UI verification was not run because the current browser administrator session requires login.
+
+## 2026-06-23T08:45:00+04:00 - Package build and Joomla.local install
+- task: Build the package from the root-layout repo and install it on `joomla.local`.
+- files: `.packages/pkg_wtllms_0.1.25.zip`; `phing.xml`; `.webtolk/build/package.config.json`; Joomla stand `E:\OSPanel\home\joomla.local\public`.
+- tools: Phing global packager; `tar -tf`; `Get-FileHash`; Playwright browser navigation; Joomla CLI `extension:install`; Joomla CLI `extension:list`.
+- status: passed with CLI install fallback
+- evidence: Phing created `.packages/pkg_wtllms_0.1.25.zip`; archive content guard passed with 91 entries and no `.webtolk/`, `.packages/`, `.playwright-mcp/`, `.serena/`, `.idea/`, `scripts/`, `administrator/`, `api/`, `plugins/`, `pkg_wtllms/`, or `phing.xml`; SHA256 `4EAEF2E95B3EED1FB637C1980A4513F42527DEB398CD5EE40283438E54FE0537`; Joomla CLI installer returned `[OK] Extension installed successfully.`; `extension:list` shows `COM_WTLLMS`, `PLG_SYSTEM_WTMDSITEALTERNATEVERSION`, `PLG_WEBSERVICES_WTLLMS`, and `PKG_WTLLMS` at `0.1.25`.
+- risks: Browser installer was not completed because administrator URL opened the login form and no admin credentials were available in surfaced project artifacts.
+
+## 2026-06-23T08:20:00+04:00 - Package root migration structure
+- task: Verify package-root migration state after wrapper/source-layout cleanup.
+- files: `.webtolk/build/package.config.json`; `.webtolk/build/component.config.json`; `.webtolk/build/plugin.config.json`; root payload directories and package manifest.
+- tools: PhpStorm MCP search/read; PowerShell filesystem checks and SHA256 comparison as fallback.
+- status: passed structure and parity checks; final archive check pending
+- evidence: pre-cleanup hash parity passed for wrapper vs root payload: `language` 4 files, `com_wtllms` 71 files, `plg_system_wtmdsitealternateversion` 8 files, `plg_webservices_wtllms` 8 files, and `pkg_wtllms.xml`; post-cleanup existence check returned `False` for `administrator`, `api`, `plugins`, `pkg_wtllms` and `True` for root payload directories, `.webtolk`, `.packages`, `scripts`, `phing.xml`, and `pkg_wtllms.xml`.
+- risks: Phing package rebuild and ZIP content verification still need to be run after artifact update.
+
+## 2026-06-23T07:49:45+04:00 - SQL migration consolidation before public release
+- task: Verify removal of development-only SQL update migrations and MySQL 8 install-risk cleanup.
+- files: `.webtolk/rules/base.md`; `administrator/components/com_wtllms/script.php`; `pkg_wtllms/com_wtllms/script.php`; `administrator/components/com_wtllms/wtllms.xml`; `pkg_wtllms/com_wtllms/wtllms.xml`; source/package `sql/updates/mysql` directories; source/package `install.mysql.utf8.sql`.
+- tools: PhpStorm MCP search/read/replace; filesystem checks; `php -l`; PowerShell XML parse.
+- status: passed static assurance
+- risks: Browser/Joomla installer was not rerun in this pass.
+- evidence: source and package payload update migration directories contain no files; both `script.php` files pass PHP lint and no longer reference `ensureStructuredJsonSchema`; both component manifests parse as XML and no longer contain `schemapath`; install SQL contains current consolidated `#__wtllms_pages.use_menu_item` and `menu_item_id` columns.
+
+## 2026-06-23T07:49:45+04:00 - status recovery
+- task: Verify current `.webtolk` recovery state and latest package hash.
+- files: `.webtolk/evolutions/cursor.json`; `.webtolk/context/project-context.yaml`; `.webtolk/artifacts/release/release-notes.md`; `.webtolk/artifacts/evolve/evolution-report.md`; `.packages/package-final-direct-0.1.25/pkg_wtllms_0.1.25.zip`.
+- tools: Serena activation; Joomla platform knowledge reload; `.webtolk` artifact reads; `Get-FileHash`.
+- status: passed
+- risks: No fresh browser/runtime verification was executed in this recovery pass.
+- evidence: `cursor.json` has `pending_patches: []`; latest patch/evolution id is `pkg-wtllms-0.1.25-import-view-audience-help-2026-06-22`; `Get-FileHash` returned SHA256 `DE1A834811E1A0896F07F3B1C66401FEB63C2E32F93290030DC12165536DE861`, matching project context and release notes.
+
+## 2026-06-22T23:29:38+04:00 - 0.1.25
+- PhpStorm MCP build action returned success with limited diagnostics.
+- PHP lint passed for source/package Import controller/model/view/template and SchemaDescriptorService.
+- XML parse passed for source/package `forms/import.xml`, component manifests, and package manifest.
+- Static guards passed: Profile form and REST ProfileController contain no `raw_json`/`raw_json_override`; active release files no longer contain `0.1.24`.
+- Direct shared packager CLI built `.packages/package-final-direct-0.1.25/pkg_wtllms_0.1.25.zip`; SHA256 `DE1A834811E1A0896F07F3B1C66401FEB63C2E32F93290030DC12165536DE861`.
+- Browser installer showed `Установка компонента успешно завершена.` for `0.1.25`.
+- Joomla CLI metadata shows `COM_WTLLMS`, `PKG_WTLLMS`, `PLG_SYSTEM_WTMDSITEALTERNATEVERSION`, and `PLG_WEBSERVICES_WTLLMS` version `0.1.25`.
+- Browser Profile view has no raw JSON fields; audience description says it is the target audience of the site/store and includes concrete examples.
+- Browser Import view renders info before `form#adminForm`, links to `http://joomla.local/api/index.php/v1/wtllms/llms.json/schema`, and contains `raw_json_override` plus `raw_json`.
+- Admin menu DB rows show `COM_WTLLMS_MENU_LLMS_JSON_IMPORT` as level 3 under `COM_WTLLMS_MENU_LLMS_JSON`, before Intents and Pages.
+- Public unauthenticated `/api/index.php/v1/wtllms/llms.json/schema` returns valid JSON and includes `import_fields`.
+- Browser save of raw JSON override plus REST Basic Auth `POST /api/index.php/v1/wtllms/llms.json/generate` wrote `/llms.json` with the imported document and enforced `ai_files`; override was then disabled and REST generation restored structured `/llms.json`.
+
+## 2026-06-22T22:36:00+04:00 - 0.1.24
+
+- PHP lint passed for source/package REST `ProfileController.php` and source/package installer `script.php`.
+- PhpStorm MCP build action returned success for the changed PHP files; project diagnostics are limited.
+- Component/package manifests parse as XML and use version `0.1.24`.
+- Direct shared packager CLI built `.packages/package-final-direct-0.1.24c/pkg_wtllms_0.1.24.zip`.
+- SHA256: `6FC48BC2686BCA5990FDB6A21B2E47AF257D2F4B8D175794079C416AFE5976DC`.
+- Browser/UI uninstall of the previous partial package completed; warnings were caused by the earlier failed `0.1.24b` partial state.
+- Browser installer installed `0.1.24c`; Joomla CLI metadata shows `COM_WTLLMS`, `PKG_WTLLMS`, `PLG_SYSTEM_WTMDSITEALTERNATEVERSION`, and `PLG_WEBSERVICES_WTLLMS` version `0.1.24`.
+- Webservices plugin was enabled for REST verification after clean reinstall.
+- Admin menu DB rows show `Profile` as the first level-2 WT LLMs submenu item, followed by `llms.txt`, `llms-full.txt`, and `llms.json`; `Intents` and `Pages` remain nested below `llms.json`.
+- Browser profile view shows the Profile info block before `form#adminForm`.
+- REST Basic Auth `PATCH /api/index.php/v1/wtllms/profile` with `same_as` as an array returned `success=true` and stored `https://example.com/company\nhttps://social.example.com/company`.
+- REST Basic Auth `GET /api/index.php/v1/wtllms/profile` returns `same_as` as newline-separated text, not a JSON array.
+- Browser profile form loads `jform[same_as]` as newline-separated text and `sameAsStartsWithJsonArray=false`.
+- Public `/api/index.php/v1/wtllms/llms.json/schema` still returns valid JSON.
+
+## 2026-06-22T21:55:00+04:00 - 0.1.23
+
+- PHP lint passed for changed source/package services, model, and REST controller.
+- PhpStorm MCP inspections found no errors in changed source services and `DocumentModel`.
+- XML parse and active-version guards passed.
+- Direct shared packager CLI built `.packages/package-final-direct-0.1.23d/pkg_wtllms_0.1.23.zip`.
+- SHA256: `75EC7AA99CBFFAB2514DC1E39EDEB5AE5B3E0E7B62B0707B4BB59729C95BFA09`.
+- Browser installer showed `Установка компонента успешно завершена.`
+- Joomla CLI installed metadata shows `0.1.23` for component, package, system plugin, and webservices plugin.
+- REST Basic Auth `POST /api/index.php/v1/wtllms/llms.txt/generate` succeeded.
+- REST Basic Auth `POST /api/index.php/v1/wtllms/llms.json/generate` succeeded.
+- Browser admin `Generate Files` from `view=llmsfull` succeeded and made `llms-full.txt` status in sync.
+- Frontend `/llms.txt` and `/llms-full.txt` include generated profile sections and mutual links.
+- Frontend `/llms.json` passed JSON decode and contains `ai_files.llms_full_txt`.
+- Public `/api/index.php/v1/wtllms/llms.json/schema` includes `ai_files`; generic `/schema` remains protected.
+
+Use `templates/logs/verification-log.template.md` for each appended entry.
+
+## 2026-06-22T13:27:00+04:00 - Test data seeding verification
+- task: Verify WT LLMs REST API seeded profile/intents/pages/raw JSON data and generated root files.
+- files: `.webtolk/tmp/rest-seed/*.json`; test stand `http://joomla.local`; `administrator/logs/com_wtllms.php`.
+- tools: `curl.exe` with Basic Auth `codex:codexcodexcodex`; Playwright administrator form save/generate; frontend HTTP checks; component log read.
+- status: passed
+- risks: The current REST API does not expose a write endpoint for `llms.txt` or a generate endpoint for root-file writes. A direct structured `/json` build without raw override hit a system content plugin event type mismatch on the stand; raw JSON override was used through supported profile REST fields to seed `llms.json` without editing Joomla core.
+- evidence: REST created intents `3` and `4`, pages `4`, `5`, and `6`, patched profile and raw JSON override, and REST `/json` returns the demo JSON. Administrator generation wrote `llms.txt`, `llms-full.txt`, and `llms.json`; frontend `/llms.txt` returns HTTP 200 text/plain with `# Demo AI Services`; frontend `/llms.json` returns HTTP 200 application/json with `canonical_pages`, `intents`, `preferred_sources`, and `fallback_behavior`; post-seed page form shows intent option values `3/4` and visible texts `compare_services - Compare demo services` / `contact_office - Contact the central office`.
+
+## 2026-06-22T12:50:00+04:00 - Runtime verification for `pkg_wtllms 0.1.14`
+- task: Verify package build, Joomla administrator install/update, installed metadata, and canonical page `intent_ids` fancy-select rendering.
+- files: `.packages/package-final-aea09906/pkg_wtllms_0.1.14.zip`; source/package page form XML; installed component on `joomla.local`.
+- tools: PhpStorm MCP inspections; local Joomla core layout check; `rg`; `tar`; `Get-FileHash`; Playwright MCP browser install and DOM checks; Joomla CLI extension metadata; read-only stand DB query.
+- status: passed
+- risks: Shared packager emitted the known Windows post-ZIP cleanup warning after creating a valid archive. Joomla installer page also displayed a stale empty-file warning alongside the success message; installed metadata and DOM checks are retained as authority.
+- evidence: SHA256 `D2294B34FBADB6544AE0526D8704190D89D5747DAEF0F2AA06F9F64759D7F68C`; installed WT LLMs component/package/plugins are version `0.1.14`; installed page form XML contains `layout="joomla.form.field.list-fancy-select"` for `intent_ids`; browser DOM confirms `jform[intent_ids][]`, `multiple=true`, `joomla-field-fancy-select`, and Choices markup; current `#__wtllms_intents` table is empty, so no intent labels are visible on the add form.
+
+## 2026-06-22T11:45:00+04:00 - Runtime verification for `pkg_wtllms 0.1.13`
+- task: Verify package build, Joomla administrator install/update, installed metadata, and file-view info headings.
+- files: `.packages/package-final-687fd74a/pkg_wtllms_0.1.13.zip`; source/package language files; installed component on `joomla.local`.
+- tools: PhpStorm MCP inspections; `rg`; `tar`; `Get-FileHash`; Playwright MCP browser install and DOM checks; Joomla CLI extension metadata.
+- status: passed
+- risks: Shared packager emitted the known Windows post-ZIP cleanup warning after creating a valid archive. Joomla installer page also displayed a stale empty-file warning alongside the success message; installed metadata and DOM checks are retained as authority.
+- evidence: SHA256 `A5BAADB5237B5453D38A585315D5A97175ABFB5C367CA1CFB612736A2C43F054`; installed WT LLMs component/package/plugins are version `0.1.13`; active/archive language files contain titles `llms.txt`, `llms-full.txt`, and `llms.json`; browser DOM checks confirmed these headings and `.wtllms-view-info + form#adminForm` in all three file views.
+
+## 2026-06-22T11:35:00+04:00 - Runtime verification for `pkg_wtllms 0.1.12`
+- task: Verify package build, Joomla administrator install/update, installed metadata, and pre-form info blocks for component views.
+- files: `.packages/package-final-f66ddc5f/pkg_wtllms_0.1.12.zip`; changed component templates and language files; installed component on `joomla.local`.
+- tools: PhpStorm MCP inspections; PHP lint; `rg`; `tar`; `Get-FileHash`; Playwright MCP browser install and DOM checks; Joomla CLI extension metadata.
+- status: passed
+- risks: Shared packager emitted the known Windows post-ZIP cleanup warning after creating a valid archive. Joomla installer page also displayed a stale empty-file warning alongside the success message; installed metadata and DOM checks are retained as authority.
+- evidence: SHA256 `BB8616A9423A54FFFF340521221F87CB5A44CE14682DD60E5804F6738A131288`; installed `COM_WTLLMS`, `PLG_SYSTEM_WTMDSITEALTERNATEVERSION`, `PLG_WEBSERVICES_WTLLMS`, and `PKG_WTLLMS` are version `0.1.12`; `.wtllms-view-info + form#adminForm` is true for `llmstxt`, `llmsfull`, `llmsjson`, `profile`, `intents`, `pages`, `intent.add`, and `page.add`; profile view shows `Рекомендуемые источники фактов` with `/prices` and `/contacts` examples.
+
+## 2026-06-22T11:10:00+04:00 - Static verification for accumulated profile wording edits
+- task: Verify edited profile-form language strings remain synchronized and unbuilt.
+- files: source and package-payload `com_wtllms.ini` files for `en-GB` and `ru-RU`.
+- tools: PhpStorm MCP inspections; `rg` guards.
+- status: passed static-only
+- risks: No package was rebuilt and no Joomla runtime install was run by owner instruction; installed stand still has the previously verified `0.1.11` package until the accumulated wording edits are packaged later.
+- evidence: Edited files contain `ссылки на социальные сети`, `Москва, Саратов`, `центральный офис`, clarified AI guidelines, and `Рекомендуемые источники фактов` / `Recommended Fact Sources`; old active strings and accidental `0.1.12` version metadata were not found; PhpStorm reported no errors in edited INI files.
+
+## 2026-06-22T10:50:00+04:00 - Runtime install verification for `pkg_wtllms 0.1.11`
+- task: Verify Joomla administrator install/update and plugin edit-form rendering for `pkg_wtllms 0.1.11`.
+- files: `.packages/package-final-030380a8/pkg_wtllms_0.1.11.zip`; installed component/system-plugin/webservices-plugin manifests; `.webtolk/artifacts/assurance/browser-verification-report.md`.
+- tools: Playwright MCP browser navigation, file chooser upload, Joomla installer submit, DOM checks; Joomla CLI `extension:list`; shell fallback installed manifest reads.
+- status: passed
+- risks: Playwright screenshot capture timed out while waiting for fonts after successful DOM checks; DOM/runtime evidence and installed metadata are retained.
+- evidence: Browser installer returned success message `Установка компонента успешно завершена.`; Joomla CLI lists `COM_WTLLMS`, `PLG_SYSTEM_WTMDSITEALTERNATEVERSION`, `PLG_WEBSERVICES_WTLLMS`, and `PKG_WTLLMS` as version `0.1.11`; system plugin edit form extension id `390` and webservices plugin edit form extension id `391` both open and render one SVG plus `https://web-tolk.ru/` Plugininfo link.
+
+## Entry
+
+- timestamp: 2026-06-21T22:08:50+04:00
+- task: Verify `Contacts Page` menu-item/manual mode and `Fallback Behavior` hint.
+- files: `administrator/components/com_wtllms/forms/profile.xml`; `pkg_wtllms/com_wtllms/admin/forms/profile.xml`; profile language files; profile SQL/update scripts; component installer scripts; `ProfileModel.php`; `JsonBuilderService.php`; `.packages/package-final-66a6c171/pkg_wtllms_0.1.9.zip`.
+- tools: PHP lint; XML parse; archive guard; Joomla administrator browser installer; Playwright DOM/showon/save/generate checks; PHP JSON/file and DB evidence checks.
+- status: passed
+- risks: Full `0.1.9` REST/API and component-log assurance remains pending.
+- evidence: Package SHA256 `FD0C8E92BF569D28C3FAE31079D6CE64678A38D4E8752AEAC08DB1F4A6FBAACD`; browser installer returned `Установка компонента успешно завершена.`; profile DOM has switcher, menu item select, manual URL input, and fallback placeholder `Если данных нет, предложи связаться с офисом. Не придумывай цены и сроки без подтверждения.`; `showon` toggles menu/manual fields; saving menu mode with `contacts_menu_item=113` stores the mode and generates `/llms.json` with `contacts.primary_url` `http://joomla.local/joomshopping`; manual mode generated `https://example.com/manual-contacts`; stand was returned to menu mode and regenerated.
+
+## Entry
+
+- timestamp: 2026-06-21T21:50:00+04:00
+- task: Verify `Offices` uses plain Joomla repeatable subform instead of table layout.
+- files: `administrator/components/com_wtllms/forms/profile.xml`; `pkg_wtllms/com_wtllms/admin/forms/profile.xml`; `.packages/package-final-03431766/pkg_wtllms_0.1.9.zip`.
+- tools: Joomla platform/core layout check; XML parse; archive guard; Joomla administrator browser installer; Playwright DOM/add-row check.
+- status: passed
+- risks: Full `0.1.9` generation and REST/API assurance remains pending.
+- evidence: Package SHA256 `6A734418EFD8D8AB4339E051C64D4D34C6B23794756051258E0E0CDB90A24BB5`; browser installer returned `Установка компонента успешно завершена.`; `view=profile` renders `subform-repeatable-wrapper subform-layout`, no `subform-table-layout`, no `subform-repeatable-table`, no `<table>`; add button creates one `div.subform-repeatable-group` and zero `tr.subform-repeatable-group`.
+
+## Entry
+
+- timestamp: 2026-06-21T21:48:00+04:00
+- task: Verify Joomla `main-card` wrappers for intents and pages list views.
+- files: `administrator/components/com_wtllms/tmpl/intents/default.php`; `administrator/components/com_wtllms/tmpl/pages/default.php`; `pkg_wtllms/com_wtllms/admin/tmpl/intents/default.php`; `pkg_wtllms/com_wtllms/admin/tmpl/pages/default.php`; `.packages/package-final-b2f8b6e8/pkg_wtllms_0.1.9.zip`.
+- tools: PHP lint; archive guard; Joomla administrator browser installer; Playwright DOM checks.
+- status: passed
+- risks: Full `0.1.9` generation and REST/API assurance remains pending.
+- evidence: Package SHA256 `61A49B827C535B89BC3187ECC97488E2E312E84D90E8EE21743A81703126A161`; browser installer returned `Установка компонента успешно завершена.`; `view=intents` and `view=pages` both report `hasMainCard=true` and `hasTableInMainCard=true`.
+
+## Entry
+
+- timestamp: 2026-06-21T21:37:00+04:00
+- task: Verify `Use Joomla Schema.org Data` order and `Same As URLs` showon behavior.
+- files: `administrator/components/com_wtllms/forms/profile.xml`; `pkg_wtllms/com_wtllms/admin/forms/profile.xml`; `.packages/package-final-60be175e/pkg_wtllms_0.1.9.zip`.
+- tools: XML parse; archive guard; Joomla administrator browser installer; Playwright DOM toggle check.
+- status: passed
+- risks: Full `0.1.9` generation and REST/API assurance remains pending.
+- evidence: Package SHA256 `77AD11ECFD1AAF3C418C7EAF2BF7A031F34DC4A19AF53A2DB4C6129AD0D09ED8`; browser installer returned `Установка компонента успешно завершена.`; `Use Joomla Schema.org Data` label precedes `Same As URLs`; `Same As URLs` is visible for `No`, hidden for `Yes`, and visible again after switching back to `No`.
+
+## Entry
+
+- timestamp: 2026-06-21T21:35:00+04:00
+- task: Verify `Profile Description` empty-value default to Joomla global site description.
+- files: `administrator/components/com_wtllms/forms/profile.xml`; `pkg_wtllms/com_wtllms/admin/forms/profile.xml`; `administrator/components/com_wtllms/src/Model/ProfileModel.php`; `pkg_wtllms/com_wtllms/admin/src/Model/ProfileModel.php`; `.packages/package-final-00f206bd/pkg_wtllms_0.1.9.zip`.
+- tools: PHP lint; XML parse; archive guards; Joomla administrator browser installer; Playwright DOM/save check; database/config evidence query.
+- status: passed
+- risks: Current stand has empty Joomla `MetaDesc`, so default behavior is confirmed as an empty configured value; full `0.1.9` generation and REST/API assurance remains pending.
+- evidence: Package SHA256 `2432A585EBBD14BD73A554D1F086B43FD3EEA23CECF3DF593BAF077689742F81`; browser installer returned `Установка компонента успешно завершена.`; `#jform_profile_description` placeholder is `По умолчанию - описание сайта`; saving an empty description stores the configured Joomla `MetaDesc`.
+
+## Entry
+
+- timestamp: 2026-06-21T21:30:00+04:00
+- task: Verify `Profile Name` empty-value default to Joomla site name.
+- files: `administrator/components/com_wtllms/forms/profile.xml`; `pkg_wtllms/com_wtllms/admin/forms/profile.xml`; `administrator/components/com_wtllms/src/Model/ProfileModel.php`; `pkg_wtllms/com_wtllms/admin/src/Model/ProfileModel.php`; `.packages/package-final-5c08b485/pkg_wtllms_0.1.9.zip`.
+- tools: PHP lint; XML parse; archive guards; Joomla administrator browser installer; Playwright DOM/save check; database evidence query.
+- status: passed
+- risks: Full `0.1.9` generation and REST/API assurance remains pending.
+- evidence: Package SHA256 `438EE65B3624E32543866E4005EEEEF1F0561C1BCC41354B5D27C1B84C783EDD`; browser installer returned `Установка компонента успешно завершена.`; `#jform_profile_name` placeholder is `По умолчанию - имя сайта`; saving an empty profile name stores `WebTolk Local Test`, matching Joomla `sitename`.
+
+## Entry
+
+- timestamp: 2026-06-21T21:25:00+04:00
+- task: Verify corrected `0.1.9` browser install, nested `llms.json` menu, and profile auto-filled site/language.
+- files: `administrator/components/com_wtllms/script.php`; `pkg_wtllms/com_wtllms/script.php`; `administrator/components/com_wtllms/forms/profile.xml`; `pkg_wtllms/com_wtllms/admin/forms/profile.xml`; `administrator/components/com_wtllms/src/Model/ProfileModel.php`; `pkg_wtllms/com_wtllms/admin/src/Model/ProfileModel.php`; `.packages/package-final-36e6646e/pkg_wtllms_0.1.9.zip`.
+- tools: Joomla administrator browser installer; Joomla plugin edit UI; Playwright DOM checks; PHP lint; XML parse; archive guards; installed metadata query; database evidence query.
+- status: passed-partial
+- risks: Full `0.1.9` generation and REST/API assurance remains pending.
+- evidence: Browser installer returned `Установка компонента успешно завершена.`; DB menu rows show `Profile`, `Intents`, and `Canonical Pages` at level `3` under `llms.json`; profile DOM has no `#jform_site` and no `#jform_language`; profile save wrote `site=http://joomla.local`, `language=*`.
+
+## Entry
+
+- timestamp: 2026-06-21T21:12:00+04:00
+- task: Recover and verify current `0.1.9` handoff state.
+- files: `.webtolk/context/project-context.yaml`; `.webtolk/evolutions/cursor.json`; `.webtolk/artifacts/investigation/status-recovery-2026-06-21.md`; `.webtolk/artifacts/orchestration/stage-decision.md`; `.webtolk/artifacts/orchestration/next-skill-handoff.md`; `.webtolk/artifacts/implementation/changed-files.md`; `.webtolk/artifacts/assurance/test-cases.md`; `.webtolk/artifacts/assurance/review-findings.md`; `.packages/package-final-d7d52b00/pkg_wtllms_0.1.9.zip`.
+- tools: Serena project activation; Joomla platform knowledge reload; artifact reads; package SHA256; archive listing; shell fallback for non-code reads and package checks.
+- status: blocked
+- risks: Browser/runtime assurance cannot proceed while `joomla.local` returns HTTP 503 due PHP-8.3 FastCGI bind/listen failure.
+- evidence: `0.1.9` package exists with SHA256 `C67986B2F56230E7A37C265D0D5F21609507B8B3A6D75B2F66C84B73F261DD9B` and contains profile/intent/page admin MVC, API controllers, JSON/schema services, SQL update `0.1.9.sql`, and `plg_webservices_wtllms`; runtime checks remain pending.
+
+## Entry
+
+- timestamp: 2026-06-21T17:08:28+04:00
+- task: Verify current `.webtolk` handoff state.
+- files: `.webtolk/config/config.yaml`; `.webtolk/context/project-context.yaml`; `.webtolk/evolutions/cursor.json`; `.webtolk/artifacts/orchestration/stage-decision.md`; `.webtolk/artifacts/orchestration/next-skill-handoff.md`; `.webtolk/artifacts/investigation/status-recovery-2026-06-21.md`; `.packages/package-final-cdbbb7d8/pkg_wtllms_0.1.8.zip`.
+- tools: Serena project activation; artifact reads; Joomla platform knowledge reload; required artifact inventory; SHA256 confirmation.
+- status: passed-with-open-risk
+- risks: No new browser, package install, administrator DOM, or frontend HTTP checks were executed in this read-only pass.
+- evidence: Required stage artifacts exist; `cursor.json` records `pkg-wtllms-0.1.8-llmsjson-subform-fieldsets-2026-06-20` as latest patch/evolution and `pending_patches: []`; current package hash is `973871838100A8629A5DF42196817803A0A62D0A39BEA8C8D25264D7D4C97037`.
+
+## Entry
+
+- timestamp: 2026-06-20T13:51:40+04:00
+- task: Verify `pkg_wtllms 0.1.7` toolbar/menu/generation UI cleanup.
+- files: `.packages/package-final-fb3c392b/pkg_wtllms_0.1.7.zip`; source and package `DocumentEditView.php`; source and package form XML; installed Joomla stand.
+- tools: PHP lint; XML parse; `rg` guard; shared packager; archive extraction; SHA256 hash; Playwright browser installer; Playwright DOM checks; Joomla CLI extension list.
+- status: passed
+- risks: RegularLabs cache-cleaner toolbar button still exists in the DOM as a third-party injected node but has computed `display: none` and is not visible in the component toolbar.
+- evidence: SHA256 `BAEF4CF448492C1E5BD672F2FF1E72986CDCAB1F44229A1A7BAF0C81BD86037B`; CLI shows component/plugin/package `0.1.7`; all three views show main admin menu and WT LLMs menu; `Cancel` not visible; component toolbar cache cleaner not visible; `Last Generation Result` absent; `Last Generated At` present.
+
+## Entry
+
+- timestamp: 2026-06-20T13:33:55+04:00
+- task: Verify `parentclass="stack"` on `llms_txt` and analogous main WT LLMs form fields.
+- files: `administrator/components/com_wtllms/forms/document.xml`; `pkg_wtllms/com_wtllms/admin/forms/document.xml`; `pkg_wtllms/com_wtllms/admin/forms/forms/document.xml`.
+- tools: `rg` guard; PowerShell XML parse.
+- status: passed
+- risks: Browser rendering and package install were not rerun.
+- evidence: `rg` found `parentclass="stack"` for `llms_txt`, `llms_full_txt`, `json_header`, `json_sections`, and `json_footer` in all three form XML files; XML parse returned `xml-ok`.
+
+## Entry
+
+- timestamp: 2026-06-20T13:24:40+04:00
+- task: Verify current `.webtolk` handoff state.
+- files: `.webtolk/config/config.yaml`; `.webtolk/context/project-context.yaml`; `.webtolk/evolutions/cursor.json`; `.webtolk/artifacts/orchestration/stage-decision.md`; `.webtolk/artifacts/orchestration/next-skill-handoff.md`; `.webtolk/artifacts/investigation/status-recovery-2026-06-20.md`; `.webtolk/artifacts/implementation/changed-files.md`; `.webtolk/artifacts/assurance/test-cases.md`; `.webtolk/artifacts/release/release-notes.md`.
+- tools: Serena project activation; artifact reads; Joomla platform knowledge reload; PHP toolchain knowledge reload.
+- status: passed-with-open-risk
+- risks: No new browser, package install, or frontend HTTP checks were executed in this read-only pass.
+- evidence: Required stage artifacts exist; latest packaged/browser-verified package is `.packages/package-final-e8a0f7f3/pkg_wtllms_0.1.5.zip` SHA256 `5441209AEA1B80A985CF361DC9CB928EA409BC392AA33DDAD93CF9A24D1AD9CD`; `cursor.json` records pending patch `pkg-wtllms-main-fields-parentclass-stack-2026-06-17` for package rebuild/browser verification.
+
+## Entry
+
+- timestamp: 2026-06-17T12:31:31+04:00
+- task: Verify main edit-zone `parentclass="stack"` form XML update.
+- files: `administrator/components/com_wtllms/forms/document.xml`; `pkg_wtllms/com_wtllms/admin/forms/document.xml`; `pkg_wtllms/com_wtllms/admin/forms/forms/document.xml`.
+- tools: PowerShell XML parse; `rg` guard; PhpStorm `get_file_problems`.
+- status: passed
+- risks: Browser rendering and package install were not rerun.
+- evidence: XML parse passed for all three edited form XML files; `rg` found five `parentclass="stack"` entries in each file; PhpStorm returned no errors for all three files.
+
+## Entry
+
+- timestamp: 2026-06-17T11:20:52+04:00
+- task: Verify current `.webtolk` handoff state.
+- files: `.webtolk/config/config.yaml`; `.webtolk/context/project-context.yaml`; `.webtolk/evolutions/cursor.json`; `.webtolk/artifacts/orchestration/stage-decision.md`; `.webtolk/artifacts/orchestration/next-skill-handoff.md`; `.webtolk/artifacts/release/release-notes.md`; `.webtolk/artifacts/release/patch.md`; `.webtolk/artifacts/evolve/evolution-report.md`; `.webtolk/logs/*`.
+- tools: PhpStorm MCP file discovery; artifact reads; Joomla platform knowledge reload; PHP toolchain knowledge reload.
+- status: passed
+- risks: No new browser, package install, or frontend HTTP checks were executed in this read-only pass.
+- evidence: Required stage artifacts exist; `cursor.json` records latest patch/evolution `pkg-wtllms-0.1.5-preview-toolbar-2026-06-16` and `pending_patches: []`; release and handoff artifacts record `.packages/package-final-e8a0f7f3/pkg_wtllms_0.1.5.zip` SHA256 `5441209AEA1B80A985CF361DC9CB928EA409BC392AA33DDAD93CF9A24D1AD9CD`; prior verification logs record Joomla 6.1 browser install/update, DOM preview-link mapping, installed version checks, and frontend `200` checks.
+
+## Entry
+
+- timestamp: 2026-06-16T17:30:00+04:00
+- task: Verify `pkg_wtllms 0.1.5` preview toolbar links.
+- files: `.packages/package-final-e8a0f7f3/pkg_wtllms_0.1.5.zip`; changed view classes/language files; manifests/build configs/scripts; `.webtolk/artifacts/assurance/*`; `E:/OSPanel/home/joomla.local/public`.
+- tools: PHP lint; rg guards; shared packager; tar archive listing; Get-FileHash; browser installer; browser DOM checks; Joomla CLI extension list; curl.
+- status: passed
+- risks: Direct popup-click check could not be retained because Playwright MCP transport closed during popup handling. Browser installer, DOM link attributes, installed versions, and HTTP target checks passed.
+- evidence: SHA256 `5441209AEA1B80A985CF361DC9CB928EA409BC392AA33DDAD93CF9A24D1AD9CD`; Joomla installer message `Установка компонента успешно завершена.`; CLI shows `COM_WTLLMS`, `PLG_SYSTEM_WTMDSITEALTERNATEVERSION`, and `PKG_WTLLMS` as version `0.1.5`; `toolbar-preview` maps `llmstxt` to `/llms.txt`, `llmsfull` to `/llms-full.txt`, and `llmsjson` to `/llms.json`; all preview targets return HTTP `200`.
+
+## Entry
+
+- timestamp: 2026-06-16T16:36:00+04:00
+- task: Verify `pkg_wtllms 0.1.4` split admin views and `llms-full.txt`.
+- files: `.packages/package-final-bb97450c/pkg_wtllms_0.1.4.zip`; `administrator/components/com_wtllms/**`; `pkg_wtllms/com_wtllms/**`; build configs and manifests.
+- tools: PHP lint; XML parse; JSON parse; field/view/version rg guards; shared packager; tar archive listing/extraction; SHA256 hash; Playwright browser installer; Playwright admin view smoke; Playwright save/generate check; Joomla CLI extension list; runtime DB schema check; admin menu DB check; curl frontend checks.
+- status: passed
+- risks: `.packages/package-final-34c31381/pkg_wtllms_0.1.4.zip` failed browser install due package manifest layout and is superseded. Packager cleanup warning remains known Windows tooling noise after ZIP creation.
+- evidence: Final SHA256 `8EB14A85C606CBF5CA8C3AE188284BD1F3CC8F98071C8DCDF06945447576A4B6`; browser installer returned success; installed component/plugin/package versions are `0.1.4`; DB column `llms_full_txt` is present; admin menu links include `view=llmstxt`, `view=llmsfull`, `view=llmsjson`; default and explicit views open; `jform[title]` and `Save & Close` are absent; generate writes `/llms.txt`, `/llms-full.txt`, `/llms.json`; all three frontend endpoints return `200 OK`.
+
+## Entry
+
+- timestamp: 2026-06-16T16:05:00+04:00
+- task: Verify `pkg_wtllms 0.1.3` singleton form simplification.
+- files: `.packages/package-final-f8d2cbb6/pkg_wtllms_0.1.3.zip`; `administrator/components/com_wtllms/forms/document.xml`; `pkg_wtllms/com_wtllms/admin/forms/document.xml`; `administrator/components/com_wtllms/src/Model/DocumentModel.php`; `pkg_wtllms/com_wtllms/admin/src/Model/DocumentModel.php`; manifests/build configs.
+- tools: PHP lint; XML parse; field-removal rg guards; version-alignment rg guard; shared packager; tar archive listing/extraction; SHA256 hash; Playwright browser installer; Playwright admin form/save/generate checks; Joomla CLI extension list; curl frontend checks.
+- status: passed
+- risks: Packager cleanup warning is known Windows tooling noise after ZIP creation; browser installer and runtime checks passed.
+- evidence: SHA256 `29811ADD8F4B268A5DFCAF379BE052EB0E318F848C0EF1A24B0E9D5541370A19`; archive form XML has no `alias`, `state`, or `language`; browser form DOM has no `jform_alias`, `jform_state`, or `jform_language`; save returned `WT LLMs document saved`; generate wrote `llms.txt` and `llms.json`; CLI extension list shows component/plugin/package version `0.1.3`; `/llms.txt` and `/llms.json` return `200 OK`.
+
+## Entry
+
+- timestamp: 2026-06-16T15:30:03+04:00
+- task: Verify static readability of third-party `com_llmstxt`.
+- files: `.webtolk/tmp/com_llms.zip`; `.webtolk/tmp/com_llmstxt-review/**`; `.webtolk/artifacts/investigation/com-llmstxt-review-2026-06-16.md`
+- tools: archive listing; SHA256 hash; extraction; PHP lint; XML parse; pattern checks.
+- status: passed
+- risks: No browser/runtime install was performed; findings are based on static code review.
+- evidence: Archive SHA256 `147CAF8F6A11DCACCD049F0F11EDBB72605820A191BC88CBF53CF025FD989011`; PHP lint passed; XML parse passed; reviewed `LlmstxtModel`, component config, view template, language strings, provider, and manifest.
+
+## Entry
+
+- timestamp: 2026-06-16T14:52:15+04:00
+- task: Verify factual implementation of `pkg_wtllms 0.1.2`.
+- files: `.packages/package-final-75945df0/pkg_wtllms_0.1.2.zip`; `pkg_wtllms/pkg_wtllms.xml`; `administrator/components/com_wtllms/wtllms.xml`; `plugins/system/wtmdsitealternateversion/wtmdsitealternateversion.xml`; `.webtolk/build/*.json`; `scripts/build-package.ps1`; local Joomla 6.1 `PackageAdapter.php`; stand-installed manifests.
+- tools: PHP lint; XML parse; archive listing; SHA256 hash; local Joomla core source inspection; Playwright browser installer; Joomla CLI extension list; Playwright admin form smoke; curl frontend checks.
+- status: passed
+- risks: Direct installer API helper for the unpacked package folder failed with `Permission denied` writing administrator language cache and `Class "Joomla\Plugin\Extension\Finder\Extension\Finder" not found`; browser installer passed and is the authoritative install/update gate for this project.
+- evidence: `.packages/package-final-75945df0/pkg_wtllms_0.1.2.zip` SHA256 `D7112867336A6904547E5222D6C4ADB3216AFE019A974666D06DF7A8BAF91B2E`; archive contains flat child folders `com_wtllms/` and `plg_system_wtmdsitealternateversion/`; Joomla `PackageAdapter::copyBaseFiles()` installs directory child entries directly; browser installer returned success; CLI extension list shows `COM_WTLLMS`, `PLG_SYSTEM_WTMDSITEALTERNATEVERSION`, and `PKG_WTLLMS` as version `0.1.2`; component form opens and reports `llms.txt` DB/file match; `/llms.txt` and `/llms.json` return expected content.
+
+## Entry
+
+- timestamp: 2026-06-16T14:38:00+04:00
+- task: Verify current handoff state after newer `0.1.2` archive/build/source changes.
+- files: `.webtolk/evolutions/cursor.json`; `.webtolk/context/project-context.yaml`; `.webtolk/artifacts/release/release-notes.md`; `.webtolk/artifacts/assurance/browser-verification-report.md`; `.packages/pkg_wtllms_0.1.2.zip`; `.packages/package-final-75945df0/pkg_wtllms_0.1.2.zip`; package/component/plugin source manifests.
+- tools: artifact reads; manifest searches; archive listing; SHA256 hash; package manifest extraction.
+- status: passed-with-open-risk
+- risks: Superseded by the 2026-06-16T14:52:15 verification entry. At this earlier checkpoint `0.1.2` had not yet been browser-verified and the flat child-folder layout had not yet been checked against Joomla `PackageAdapter`.
+- evidence: Root package, component, and plugin manifests show `0.1.2`; `.webtolk/build/*.json` shows `0.1.2`; `.packages/package-final-75945df0/pkg_wtllms_0.1.2.zip` SHA256 is `D7112867336A6904547E5222D6C4ADB3216AFE019A974666D06DF7A8BAF91B2E`; `tar -tf` lists `com_wtllms/...` and `plg_system_wtmdsitealternateversion/...`, while lookup for `packages/com_wtllms.zip` and `packages/plg_system_wtmdsitealternateversion.zip` fails; cursor still records latest completed patch `pkg-wtllms-0.1.1-llms-txt-drift-status-2026-06-16`.
+
+## Entry
+
+- timestamp: 2026-05-30T08:21:42+04:00
+- task: Verify legacy hidden root to `.webtolk` rename inside `new-development-flow`.
+- files: `new-development-flow/`; `.webtolk/context/*.yaml`; `.webtolk/README.md`; `.webtolk/rules/toolchain/README.md`; `.webtolk/rules/toolchain/*.contract.yaml`; `development-flow-package-plan.md`
+- tools: hidden-content search for the legacy root, old build path, and old root anchor; relative path scan with `Get-ChildItem -Recurse`.
+- status: passed
+- risks: Absolute path output under the workspace root can create false positives if file paths are searched without stripping the workspace prefix.
+- evidence: No remaining legacy-root or old build-path content matches in `new-development-flow`; relative path scan found no legacy package directory.
+
+## Entry
+
+- timestamp: 2026-06-15T15:25:00+04:00
+- task: Verify `.agents` to `.webtolk` project migration.
+- files: `.webtolk/context/project-context.yaml`; `.webtolk/build/package.config.json`; `.webtolk/artifacts/**`; `.webtolk/logs/**`; `phing.xml`; `.serena/memories/*.md`
+- tools: PhpStorm MCP searches for the legacy root token, old root anchor, old build path, malformed new-root spelling, and nested log duplicate; relative file-set comparison against `.agents.backup-20260615-151751`.
+- status: passed
+- risks: Remaining `.agents` references are expected global `E:/.agents` tooling/documentation paths or archival content in the preserved old `.agents` and backup.
+- evidence: Active project references now point to `.webtolk`; global `E:/.agents` references were preserved; no nested log duplicate remains; `php E:\.agents\tools\phing-packager\phing-latest.phar -f phing.xml "1. Info"` resolved config to `.webtolk\build\package.config.json`.
+
+## Entry
+
+- timestamp: 2026-06-15T15:45:00+04:00
+- task: Verify migration completeness audit.
+- files: `.webtolk/artifacts/investigation/flow-migration-audit-2026-06-15.md`; `.webtolk/context/project-context.yaml`; `.webtolk/rules/base.md`; `.webtolk/config/config.yaml`
+- tools: PhpStorm MCP file/search checks; PowerShell `Get-FileHash`, relative path comparison, skeleton comparison.
+- status: passed
+- risks: Audit found no missing historical files, but found one policy decision: old `platform-readiness` stage gate is no longer active in the new skeleton base rules.
+- evidence: `.agents`, backup, and `.webtolk` each have 110 files with identical relative paths; live `.agents` is byte-identical to backup; `.webtolk` has no old project-local root/build/anchor references outside intended logs/global paths.
+
+## Entry
+
+- timestamp: 2026-06-15T15:55:00+04:00
+- task: Verify restored Joomla/platform flow discipline.
+- files: `.webtolk/rules/base.md`; `.webtolk/config/config.yaml`; `.webtolk/config/runtime.schema.json`; `.webtolk/context/project-context.yaml`
+- tools: PhpStorm MCP searches for `platform-readiness`, `file_templates`, old root anchors and old build paths.
+- status: passed
+- risks: None for migration completeness; this is an intentional project-specific policy restoration over the base skeleton.
+- evidence: `platform-readiness` is active in base rules and config conditional requirements; global template root remains `E:/.agents/templates/files`; context keeps Joomla platform knowledge and `.webtolk` artifact paths.
+
+## Entry
+
+- timestamp: 2026-06-15T16:05:00+04:00
+- task: Verify repeated audit after Joomla/platform policy restoration.
+- files: `.webtolk/artifacts/investigation/flow-migration-audit-2026-06-15.md`; `.webtolk/rules/base.md`; `.webtolk/config/config.yaml`; `.webtolk/config/runtime.schema.json`; `.webtolk/context/project-context.yaml`
+- tools: PhpStorm MCP searches for active policy and stale project-local references; PowerShell `Get-FileHash`, relative path comparison, JSON parsing, and packager probe.
+- status: passed
+- risks: None found for migration completeness.
+- evidence: `.agents` and backup remain byte-identical; `.webtolk` contains all 110 historical files plus one audit report; restored Joomla policy files are byte-identical to backup; no active stale project-local root/build/anchor references remain outside audit text.
+
+## Entry
+
+- timestamp: 2026-06-15T16:20:00+04:00
+- task: Verify legacy flow-root cleanup after owner deletion.
+- files: project root; `.webtolk/**`
+- tools: PhpStorm MCP `list_directory_tree`; PhpStorm MCP `search_file` for `.agents/**`, `.agents.backup-*/**`, and `.webtolk/**`.
+- status: passed
+- risks: None found.
+- evidence: Project root tree no longer contains `.agents` or `.agents.backup-20260615-151751`; searches for both old roots return no files; `.webtolk` remains present.
+
+## Entry
+
+- timestamp: 2026-06-15T16:25:00+04:00
+- task: Verify current handoff state from `.webtolk` artifacts.
+- files: `.webtolk/artifacts/intake/*`; `.webtolk/artifacts/investigation/*`; `.webtolk/artifacts/domain/*`; `.webtolk/artifacts/architecture/*`; `.webtolk/artifacts/implementation/*`; `.webtolk/artifacts/assurance/*`; `.webtolk/artifacts/release/*`; `.webtolk/artifacts/evolve/*`; `.packages/*`; `plugins/system/mdsitealternateversion/*`
+- tools: Context7 `/joomla/manual`; shell fallback reads/listing; git status probe.
+- status: passed
+- risks: Git status probe failed because the workspace root is not a git repository.
+- evidence: Required stage artifacts are present and populated; Joomla platform-readiness is present; source files exist under `plugins/system/mdsitealternateversion/`; `.packages/plg_system_mdsitealternateversion_0.1.0.zip` and `.packages/plg_system_mdsitealternateversion_0.1.1-dev.zip` exist; prior browser verification records Joomla 5.4.5 install/runtime checks.
+
+## Entry
+
+- timestamp: 2026-06-15T16:35:00+04:00
+- task: Verify external `llms.json` sample availability and structure.
+- files: `https://sinay-s.ru/llms.json`
+- tools: curl fallback with headers and body.
+- status: passed
+- risks: Sample was observed as a static JSON file; runtime generation mechanism on the source site is unknown.
+- evidence: HTTP redirects from `http://sinay-s.ru/llms.json` to HTTPS and returns `200 OK`, `Content-Type: application/json`, `Content-Length: 12757`, `Last-Modified: Fri, 12 Jun 2026 10:21:39 GMT`; JSON includes `schema_version`, `language`, `site`, `brand`, `region`, `canonical_pages`, `intents`, `entities`, `ai_usage_guidelines`, and `generated_at`.
+
+## Entry
+
+- timestamp: 2026-06-15T18:16:00+04:00
+- task: Verify `pkg_wtllms` package implementation on Joomla 6.1.0.
+- files: `pkg_wtllms/**`; `administrator/components/com_wtllms/**`; `plugins/system/wtmdsitealternateversion/**`; `.packages/package-final-0d90ba52/pkg_wtllms_0.1.0.zip`; `.webtolk/artifacts/assurance/*`
+- tools: PHP lint; PowerShell XML parse; shared packager; tar content listing; Playwright browser installer/admin form; curl frontend checks; PHP mysqli DB evidence.
+- status: passed
+- risks: CLI installer fails during cleanup on Windows; browser installer passed and is the runtime evidence. Shared packager emits cleanup warnings after creating valid ZIPs.
+- evidence: Browser installer returned `Установка пакета успешно завершена`; component form opened; generate wrote `/llms.txt` and `/llms.json`; frontend returned `changed-version-2026-06-15` and `"revision": "changed"`; `#__history` contains `current version browser test` and `changed version browser test` for `com_wtllms.document.1`.
+
+## Entry
+
+- timestamp: 2026-06-16T11:02:58+04:00
+- task: Verify current `.webtolk` handoff state.
+- files: `.webtolk/config/config.yaml`; `.webtolk/context/project-context.yaml`; `.webtolk/evolutions/cursor.json`; `.webtolk/artifacts/**`; `.packages/package-final-0d90ba52/pkg_wtllms_0.1.0.zip`
+- tools: Joomla platform knowledge reload; Context7 `/joomla/manual`; artifact reads; archive listing; git status probe.
+- status: passed
+- risks: Git status probe failed because the workspace root is not a git repository. Current state is verified from `.webtolk` and package/runtime artifacts.
+- evidence: Required stage artifacts are present; `cursor.json` has `pending_patches: []`; final package archive contains `pkg_wtllms.xml`, package language files, `packages/com_wtllms.zip`, and `packages/plg_system_wtmdsitealternateversion.zip`; release and browser reports record Joomla 6.1 install/update, generated frontend files, and content history checks.
+
+## Entry
+
+- timestamp: 2026-06-16T11:16:08+04:00
+- task: Verify rebuilt `pkg_wtllms` package metadata.
+- files: `.packages/package-final-c9c5c279/pkg_wtllms_0.1.0.zip`; `.packages/pkg_wtllms_0.1.0.zip`; `.webtolk/tmp/package-check-c9c5c279/**`
+- tools: `scripts/build-package.ps1`; `tar -tf`; `tar -xOf`; `Expand-Archive`; `rg`; `Get-FileHash`.
+- status: passed
+- risks: Packager cleanup warnings are known Windows tooling noise after ZIP creation. Browser reinstall was not repeated for metadata-only rebuild.
+- evidence: SHA256 `A23EA74996C6B7517B99FC97150E7F022D51C6C3ABFF63379420530719DB7221`; package archive contains `pkg_wtllms.xml`, language files, `packages/com_wtllms.zip`, and `packages/plg_system_wtmdsitealternateversion.zip`; extracted package, component, and plugin manifests contain author `WebTolk`, `creationDate` `16.06.2026`, and version `0.1.0`.
+
+## Entry
+
+- timestamp: 2026-06-16T11:40:00+04:00
+- task: Verify read-only investigation of Joomla override scanner applicability.
+- files: `.webtolk/artifacts/investigation/llms-txt-db-file-drift-info-field-2026-06-16.md`
+- tools: Serena pattern search; local Joomla core reads; project source reads.
+- status: passed
+- risks: No runtime/browser verification was required because this was an investigation-only request.
+- evidence: Core scanner uses `#__template_overrides`, template extension ids, `hash_id`, installer events, and `md5_file()` of template override core files; `com_wtllms` currently loads `llms_txt` from DB and only writes `JPATH_ROOT/llms.txt` during generation.
+
+## Entry
+
+- timestamp: 2026-06-16T11:42:29+04:00
+- task: Verify `pkg_wtllms 0.1.1` package and `llms.txt` drift status on Joomla stand.
+- files: `.packages/package-final-a4a64fa2/pkg_wtllms_0.1.1.zip`; `.packages/pkg_wtllms_0.1.1.zip`; `administrator/components/com_wtllms/**`; `.webtolk/artifacts/assurance/browser-verification-report.md`
+- tools: PHP lint; XML parse; stale-pattern guard; shared packager; tar archive listing; Get-FileHash; browser installer; browser admin form; Joomla CLI extension list; curl; stand DB/file test helper.
+- status: passed
+- risks: Known packager cleanup warnings after valid ZIP creation. Browser console only showed the known COOP warning on non-HTTPS `http://joomla.local`. Unreadable-file state was not forced on Windows.
+- evidence: SHA256 `69BC12BB73670012B63B4233B2FE37F2E10375A918BEA4C907BF42EED3FA47DF`; browser installer returned `Установка пакета успешно завершена`; installed component/plugin/package versions are `0.1.1`; admin form showed `different`, `missing`, and `matches` `llms.txt` statuses; `/llms.txt` returned `WTLLMS-DB-DRIFT-2026-06-16`; `/llms.json` returned valid JSON with `revision: changed`.
+
+## Entry
+
+- timestamp: 2026-06-16T13:47:10+04:00
+- task: Verify current handoff state from `.webtolk` artifacts and package directory.
+- files: `.webtolk/evolutions/cursor.json`; `.webtolk/artifacts/release/release-notes.md`; `.webtolk/artifacts/release/patch.md`; `.webtolk/artifacts/assurance/browser-verification-report.md`; `.packages/pkg_wtllms_0.1.2.zip`; `.packages/package-final-4a504fe2/pkg_wtllms_0.1.2.zip`; root package/component/plugin manifests.
+- tools: artifact reads; archive listing; manifest extraction; SHA256 hash; version search.
+- status: passed-with-open-risk
+- risks: Superseded by the 2026-06-16T14:52:15 verification entry. At this earlier checkpoint `0.1.2` had not yet been browser-verified and source/build versions had not yet been rechecked.
+- evidence: `cursor.json` has `pending_patches: []` and last patch `pkg-wtllms-0.1.1-llms-txt-drift-status-2026-06-16`; `.packages/pkg_wtllms_0.1.2.zip` SHA256 is `635AC0C1B0517CA2495679E38A0E268E76624D8FB0020F266DA15DFD01FE9A6C`; no `.webtolk` release/assurance/cursor artifact records a completed `0.1.2` cycle.
+
+## Entry
+
+- timestamp: 2026-06-20T14:31:20+04:00
+- task: Verify `pkg_wtllms 0.1.8` llms.json subform fieldset grouping on Joomla stand.
+- files: `.packages/package-final-cdbbb7d8/pkg_wtllms_0.1.8.zip`; `administrator/components/com_wtllms/forms/document.xml`; `administrator/components/com_wtllms/src/View/DocumentEditView.php`; `.webtolk/artifacts/assurance/browser-verification-report.md`.
+- tools: XML parse; `rg`; shared packager; tar archive extraction; Get-FileHash; browser installer; Joomla CLI extension list; installed-code search; Joomla CLI cache clean; Playwright DOM verification.
+- status: passed
+- risks: Known packager cleanup warning after valid ZIP creation. Playwright lost execution context during installer submit navigation; installed extension metadata, installed source checks, and post-install DOM checks passed.
+- evidence: SHA256 `973871838100A8629A5DF42196817803A0A62D0A39BEA8C8D25264D7D4C97037`; installed component/plugin/package versions are `0.1.8`; installed XML contains `groupByFieldset`, `section_meta`, and `link_target`; `llmsjson` DOM has two `section-byfieldsets` layouts, visible `Section`, `Links`, `Link Target`, and `Link Title` labels, expected field counts, hidden Cancel/cache toolbar buttons, visible admin menu, absent `Last Generation Result`, and present `Last Generated At`.
+
+## Entry
+
+- timestamp: 2026-06-22T08:10:27+04:00
+- task: Verify current `.webtolk` recovery state and active package hash.
+- files: `.webtolk/artifacts/investigation/status-recovery-2026-06-22.md`; `.webtolk/artifacts/orchestration/stage-decision.md`; `.webtolk/artifacts/orchestration/next-skill-handoff.md`; `.webtolk/artifacts/assurance/test-cases.md`; `.packages/package-final-66a6c171/pkg_wtllms_0.1.9.zip`; `.packages/pkg_wtllms_0.1.9.zip`
+- tools: Joomla platform knowledge reload; flow artifact reads; SHA256 hash checks.
+- status: passed-with-open-risk
+- risks: No fresh runtime/browser/API test was executed in this recovery pass.
+- evidence: Required flow artifacts are present; latest canonical and final `0.1.9` packages both hash to `FD0C8E92BF569D28C3FAE31079D6CE64678A38D4E8752AEAC08DB1F4A6FBAACD`; persisted assurance evidence shows latest profile/menu/UI corrections passed, while REST/API, schema descriptor, and component log evidence remain pending.
+
+## Entry
+
+- timestamp: 2026-06-22T08:29:10+04:00
+- task: Verify browser, frontend, REST Basic Auth, schema descriptor, CRUD cleanup, and component log evidence for `pkg_wtllms 0.1.9`.
+- files: `.webtolk/artifacts/assurance/test-cases.md`; `.webtolk/artifacts/assurance/browser-verification-report.md`; `.webtolk/artifacts/assurance/review-findings.md`; `.webtolk/artifacts/orchestration/stage-decision.md`; `.webtolk/artifacts/orchestration/next-skill-handoff.md`; `administrator/logs/com_wtllms.php` on the Joomla stand.
+- tools: Playwright MCP; PhpStorm MCP file/index discovery; curl.exe; PowerShell `Invoke-WebRequest`; read-only MariaDB CLI fallback.
+- status: passed-with-open-risk
+- risks: REST endpoints return valid JSON bodies but Basic Auth responses use `Content-Type: text/html; charset=UTF-8` instead of `application/json`. PhpStorm MCP database connections are not configured in this project, so DB cleanup was verified with read-only MariaDB CLI.
+- evidence: Browser admin login passed; `llmstxt`, `llmsfull`, `llmsjson`, `profile`, `intents`, and `pages` views rendered expected fields/controls; browser generation produced success message; `/llms.txt`, `/llms-full.txt`, `/llms.json` returned HTTP `200`; REST Basic Auth `schema`, `profile`, `json`, `intents`, and `pages` returned HTTP `200`; REST intent/page create-patch-read-delete cycles passed; profile patch/restore passed; DB cleanup found zero leftover `codex_api_20260622_*` rows; `com_wtllms.php` records generation and REST operations.
+
+## Entry
+
+- timestamp: 2026-06-22T08:51:38+04:00
+- task: Verify edit-form `.main-card` layout correction for `pkg_wtllms 0.1.9`.
+- files: `administrator/components/com_wtllms/tmpl/profile/edit.php`; `administrator/components/com_wtllms/tmpl/intent/edit.php`; `administrator/components/com_wtllms/tmpl/page/edit.php`; `administrator/components/com_wtllms/tmpl/_document_edit.php`; matching package payload templates; `.packages/package-final-3bc2d8e1/pkg_wtllms_0.1.9.zip`; `.webtolk/artifacts/assurance/browser-verification-report.md`.
+- tools: PhpStorm MCP `get_file_problems`; PHP lint; `rg`; shared package build; archive content guard; browser installer; installed-code guard; browser DOM verification; Joomla CLI extension metadata.
+- status: passed-with-open-risk
+- risks: REST MIME type risk remains unrelated to this UI correction. Browser installer also displayed an empty-file warning after a repeated submit state, so installed code and DOM evidence are retained as authority.
+- evidence: PHP lint passed; PhpStorm inspections found no errors; source/package guard shows `.main-card` only in list templates; package SHA256 `AD3010CA9F8F8FDCADDFBD464BCAC74BADF7CA24CD5B2C32F708A2C4E8D86EBC`; installed templates have `options-form` and no edit-form `.main-card`; `profile` and `llmsjson` DOM have `mainCards=0`; `intents` and `pages` DOM retain `.main-card table.table`; installed extensions remain `0.1.9`.
+
+## Entry
+
+- timestamp: 2026-06-22T09:25:00+04:00
+- task: Verify `pkg_wtllms 0.1.10` link source switchers, Joomla API usage, REST Basic Auth, browser generation, cleanup, and generated URL normalization.
+- files: `.packages/package-final-4a1c94f7/pkg_wtllms_0.1.10.zip`; source/package document/profile/page forms; `DocumentModel.php`; `JsonBuilderService.php`; page model/table/list files; SQL update `0.1.10.sql`; REST profile/pages controllers; `.webtolk/artifacts/assurance/browser-verification-report.md`.
+- tools: local Joomla 6.1 source/docs; PhpStorm MCP inspections; PHP lint; XML parse; source/package guards; package build/archive checks; browser installer; browser DOM checks; REST Basic Auth; frontend `/llms.json` checks.
+- status: passed
+- risks: REST endpoints return valid JSON bodies but Basic Auth response headers still report `Content-Type: text/html; charset=UTF-8`; this is outside Joomla core-edit scope for the extension task.
+- evidence: Package SHA256 `FF00D25042DCF7B05D100E783B535FE8B5CE84C73E2C0A7A253E9B173EDBD354`; installed metadata shows component/package/system plugin/webservices plugin version `0.1.10`; no `source_type`, deprecated filesystem namespace, raw file write, or old version remains in active source/package guards; browser profile/page/llmsjson DOM shows `Use Menu Item` switchers and menu/manual fields; REST Basic Auth created and deleted temporary manual/menu canonical pages; profile contacts were restored to menu item `113`; generated `/llms.json` normalized relative manual URLs to `http://joomla.local/...` and final cleanup left no `codex_*` pages.
+
+## Entry
+
+- timestamp: 2026-06-22T10:20:00+04:00
+- task: Verify `pkg_wtllms 0.1.11` language constants, Russian language files, and global Plugininfo fields.
+- files: `.packages/package-final-030380a8/pkg_wtllms_0.1.11.zip`; component language/form/model/service/API files; plugin `PlugininfoField.php` files; plugin manifests and language files; package language files.
+- tools: PhpStorm MCP inspections; PHP lint; XML parse; language-key parity check; archive listing/extraction; SHA256.
+- status: passed static/package assurance
+- risks: Superseded by the 2026-06-22T10:50:00+04:00 runtime install verification entry; browser install/update has now passed for `0.1.11`.
+- evidence: SHA256 `69D85B5BBE4E9EBCF54DF47E67F43BE4ED9D416E117C3BCA72124126912F5F67`; archive includes ru-RU language files and both plugin `PlugininfoField.php` files; plugin XML contains `addfieldprefix` and `type="Plugininfo"`; en/ru language key parity is 0 missing keys; WebTolk remains only inside copied `PlugininfoField` template.
+
+## Entry
+
+- timestamp: 2026-06-22T13:46:00+04:00
+- task: Verify `pkg_wtllms 0.1.15` REST llms.txt save endpoint on Joomla stand.
+- files: `.packages/package-final-425bd43e/pkg_wtllms_0.1.15.zip`; `api/components/com_wtllms/src/Controller/DocumentController.php`; `plugins/webservices/wtllms/src/Extension/Wtllms.php`; schema descriptor files; `.webtolk/artifacts/assurance/browser-verification-report.md`.
+- tools: PhpStorm MCP inspections; PHP lint; archive extraction/hash; browser Joomla installer; Joomla CLI extension metadata; `curl.exe` with Basic Auth.
+- status: passed
+- risks: Packager emitted the known Windows stage-cleanup warning after creating a valid ZIP. Joomla CLI installer hit a core Filesystem temp cleanup failure, so the preferred browser installer path was used and passed. Root `/llms.txt` generation remains a separate existing workflow.
+- evidence: SHA256 `18C31E75B9DD924BF8BBA8D09768FA9ADDF0052C1CE7831082AB18CC599DFFE5`; installed component/plugin/package versions are `0.1.15`; schema includes `rest_api.llms_txt`; endpoint test `PATCH /api/index.php/v1/wtllms/llms.txt` returned `success=true`, `id=3`, `bytes=160`; cleanup PATCH restored demo content with `bytes=507`; final `GET` returned `# Demo AI Services` and `modified=2026-06-22 13:51:20`.
+
+## Entry
+
+- timestamp: 2026-06-22T15:36:00+04:00
+- task: Verify REST/admin `llms.txt` singleton synchronization for `pkg_wtllms 0.1.18`.
+- files: `.packages/package-final-61590339/pkg_wtllms_0.1.18.zip`; REST `DocumentController.php`; admin `DisplayController.php`; admin `DocumentModel.php`; `.webtolk/artifacts/assurance/browser-verification-report.md`.
+- tools: PhpStorm MCP inspections; PHP lint; archive extraction/hash; browser Joomla installer; Joomla CLI extension metadata; MariaDB read-only SELECT; REST Basic Auth; browser DOM check.
+- status: passed
+- risks: Root `/llms.txt` remains generated-file state and differs from DB after REST save until the existing Generate Files action is run.
+- evidence: SHA256 `8BF6B9EA2EA45E5CF9E9D766A4112C27F0A05BCB50CB463C29ADE549A6D6900A`; installed versions are `0.1.18`; REST `PATCH /api/index.php/v1/wtllms/llms.txt` without `id` returned `id=1`, `bytes=145`; DB row `id=1` starts `# REST singleton sync 0.1.17`; admin form `view=llmstxt` has `jform[id]=1`, textarea contains the same marker, and status reports database size `145` bytes.
+
+## Entry
+
+- timestamp: 2026-06-22T16:41:00+04:00
+- task: Verify REST generation endpoints for `pkg_wtllms 0.1.20`.
+- files: `.packages/package-final-2eba9e1d/pkg_wtllms_0.1.20.zip`; REST `DocumentController.php`; webservices route files; schema descriptor files; `.webtolk/artifacts/assurance/browser-verification-report.md`.
+- tools: PhpStorm MCP inspections; PHP lint; archive extraction/hash; browser Joomla installer; Joomla CLI extension metadata; REST Basic Auth; frontend curl checks; PHP `json_decode`.
+- status: passed
+- risks: `llms-full.txt` REST generation remains intentionally out of scope.
+- evidence: SHA256 `A459C358D34FE6C3662F6DB49288AE56E59B584FED7DF796FC020A1EB4A892E4`; installed versions are `0.1.20`; `POST /api/index.php/v1/wtllms/llms.txt/generate` returned `success=true`, `id=1`, `bytes=221`; `POST /api/index.php/v1/wtllms/llms.json/generate` returned `success=true`, `id=1`, `bytes=4065`; `/llms.txt` starts `# REST owner check 2026-06-22`; `/llms.json` passed `json_decode` and has `profile.name=Demo AI Services`; schema includes `llms_txt_generate` and `llms_json_generate`.
+
+## Entry
+
+- timestamp: 2026-06-22T18:25:00+04:00
+- task: Verify REST llms.json AI-agent schema endpoint for `pkg_wtllms 0.1.21`.
+- files: `.packages/package-final-a5dace7e/pkg_wtllms_0.1.21.zip`; REST `JsonController.php`; webservices route files; schema descriptor service; `.webtolk/artifacts/assurance/browser-verification-report.md`.
+- tools: PhpStorm MCP inspections; PHP lint; archive extraction/hash; browser Joomla installer; Joomla CLI extension metadata; REST Basic Auth; PHP `json_decode`.
+- status: passed-with-known-risk
+- risks: REST response header still reports `Content-Type: text/html; charset=UTF-8` for a valid JSON body.
+- evidence: SHA256 `0BD921CC0B1BF8D65DA5FDCF669D66095BEC385BBE3BFB5ED10E980BD03CACEA`; installed versions are `0.1.21`; installed webservices plugin contains `llms.json/schema`; REST `GET /api/index.php/v1/wtllms/llms.json/schema` returned HTTP `200` and valid JSON with `profile_fields`, `intent_fields`, `canonical_page_fields`, `workflow`, and `quality_rules_for_agents`; generic `/schema` includes `llms_json_schema`.
+
+## Entry
+
+- timestamp: 2026-06-22T18:45:00+04:00
+- task: Verify public route access for `pkg_wtllms 0.1.22`.
+- files: `.packages/package-final-34303f65/pkg_wtllms_0.1.22.zip`; webservices route files; `.webtolk/artifacts/assurance/browser-verification-report.md`.
+- tools: PhpStorm MCP inspection; PHP lint; archive hash; browser Joomla installer; Joomla CLI extension metadata; unauthenticated REST checks; PHP `json_decode`.
+- status: passed
+- risks: none specific to this route scope.
+- evidence: SHA256 `218094A3BCA25C302F7F3B806C92FBBDB73E948192010BAE40BC393B712CD60D`; installed versions are `0.1.22`; installed webservices plugin has `$publicDefaults` and `llms.json/schema` uses it; unauthenticated `GET /api/index.php/v1/wtllms/llms.json/schema` returned valid JSON; unauthenticated generic `/api/index.php/v1/wtllms/schema` remains blocked.
+
+## Entry
+
+- timestamp: 2026-06-23T14:47:40+04:00
+- task: Verify the architectural direction for the next `/api` cleanup slice before further deletion.
+- files: `plg_webservices_wtllms/src/Extension/Wtllms.php`; `com_wtllms/api/src/Controller/*`; shared Joomla platform docs; `.webtolk/artifacts/investigation/*`; `.webtolk/artifacts/orchestration/*`.
+- tools: PhpStorm MCP search, local Joomla toolkit/platform docs, Context7 official Joomla manual.
+- status: passed
+- risks: route registration still targets the current API controller surface, so deleting classes before method-level route mapping would cause REST regressions.
+- evidence: active API controllers still appear in the current route/controller surface; current controllers already call `getAdministratorModel(...)`, confirming the correct reuse direction is thin API adapters over administrator model logic, not an admin-controller proxy.
+
+## Entry
+
+- timestamp: 2026-06-23T16:56:16+04:00
+- task: Verify audit points 9, 11, and 12 for `pkg_wtllms 0.1.27`.
+- files: `.packages/package-final-direct-0.1.27/pkg_wtllms_0.1.27.zip`; `com_wtllms/admin/src/Service/PublicUrlService.php`; administrator/API document models; txt/json builder services; `.webtolk/artifacts/assurance/browser-verification-report.md`.
+- tools: PhpStorm MCP search, PHP lint, archive hash, browser Joomla installer, Joomla CLI extension metadata, REST/public `curl.exe`, browser administrator generation flow.
+- status: passed
+- risks: direct packager CLI still emits the known Windows cleanup warning after creating a valid ZIP; existing development DBs may still retain the removed column physically, but the active contract no longer uses it.
+- evidence: SHA256 `2593DB397167AE68357748193CC847A4706D522D29C5FB30F7E012DDDBF580FE`; installed versions are `0.1.27`; administrator `Generate Files` alert shows public `http://joomla.local/llms.txt`, `http://joomla.local/llms-full.txt`, and `http://joomla.local/llms.json`; REST `GET /api/index.php/v1/wtllms/document` and `POST /api/index.php/v1/wtllms/document/generate` omit `last_generation_result`; temporary menu-item page smoke generated `http://joomla.local/ru/materialy` and cleanup restored baseline `/llms.json`.
+
+## Entry
+
+- timestamp: 2026-06-23T17:14:47+04:00
+- task: Statically verify the temporary `llms-full.txt` stub slice in the working tree.
+- files: `com_wtllms/admin/src/View/DocumentEditView.php`; `com_wtllms/admin/src/View/Llmsfull/HtmlView.php`; `com_wtllms/admin/tmpl/llmsfull/edit.php`; `com_wtllms/admin/src/Controller/DocumentController.php`; `com_wtllms/admin/src/Service/TxtBuilderService.php`; administrator/API `DocumentModel.php`.
+- tools: PhpStorm MCP search; PHP lint.
+- status: passed-with-runtime-pending
+- risks: no package build, browser install, or `joomla.local` runtime verification was run for this slice, so the verified environment still reflects `0.1.27`.
+- evidence: `php -l` passed for all changed PHP files; active API writable fields now exclude `llms_full_txt`; `llmsfull` view template is now a dedicated placeholder and controller guards direct save/generate calls from that view.
+
+## Entry
+
+- timestamp: 2026-06-23T17:37:41+04:00
+- task: Install and verify the rebuilt `0.1.27` package with the `llms-full.txt` stub view on `joomla.local`.
+- files: `.packages/package-final-direct-0.1.27-llmsfull-stub/pkg_wtllms_0.1.27.zip`; `.packages/pkg_wtllms_0.1.27.zip`; `com_wtllms/admin/src/View/Llmsfull/HtmlView.php`; `com_wtllms/admin/tmpl/llmsfull/edit.php`.
+- tools: direct packager CLI, archive hash/listing, Joomla browser installer, Joomla CLI extension metadata, Playwright administrator view check.
+- status: passed
+- risks: packager still emits the known Windows cleanup warning after ZIP creation; generated `/llms-full.txt` stub content itself was not rechecked in this install cycle.
+- evidence: SHA256 `78F6FEA85CC1EF3261DE1F22A17266FCCEE7BBE76C3274AFC7499D893A21B05D`; browser installer returned `Установка компонента успешно завершена.`; Joomla CLI shows `COM_WTLLMS`, `PKG_WTLLMS`, `PLG_SYSTEM_WTMDSITEALTERNATEVERSION`, and `PLG_WEBSERVICES_WTLLMS` at `0.1.27`; `view=llmsfull` shows the stub title/description, keeps `Просмотреть`, and has no `Сгенерировать файлы`.
+
+## Entry
+
+- timestamp: 2026-06-28T14:53:31+04:00
+- task: Verify that the `Import` submenu order is defined by `wtllms.xml` and not by extra installer-script ordering logic.
+- files: `com_wtllms/wtllms.xml`; `com_wtllms/script.php`.
+- tools: PhpStorm MCP attempt, Serena pattern search, targeted shell reads.
+- status: passed
+- risks: PhpStorm MCP search timed out again, so this confirmation used Serena and shell fallback instead of IDE search results.
+- evidence: `com_wtllms/wtllms.xml` lists `COM_WTLLMS_MENU_LLMS_JSON_INTENTS`, then `COM_WTLLMS_MENU_LLMS_JSON_PAGES`, then `COM_WTLLMS_MENU_LLMS_JSON_IMPORT`; `com_wtllms/script.php` contains no `ordering` mutation, and `nestLlmsJsonAdminMenuItems()` updates only `parent_id`, `level`, and `path` before menu rebuild.
+
+## Entry
+
+- timestamp: 2026-06-28T15:17:48+04:00
+- task: Verify removal of the stale `com_wtllms/admin/forms/forms` duplicate.
+- files: `com_wtllms/admin/forms/document.xml`; `.webtolk/build/package.config.json`; current source/package search scope.
+- tools: PhpStorm MCP attempt, shell fallback, apply_patch.
+- status: passed
+- risks: historical `.webtolk` logs/artifacts still contain references to the deleted path because they document earlier package layouts.
+- evidence: `com_wtllms/admin/forms/forms` no longer exists; `.webtolk/build/package.config.json` no longer excludes that path; `tar -tf .packages/pkg_wtllms_0.1.27.zip` still lists only `com_wtllms/admin/forms/document.xml`; active source/build search returns no live `forms/forms` references.
+
+## Entry
+
+- timestamp: 2026-06-28T15:48:26+04:00
+- task: Verify the new WT LLMs `view=main` dashboard slice and first-menu placement.
+- files: `.packages/pkg_wtllms_0.1.27.zip`; installed `administrator/components/com_wtllms/{wtllms.xml,src/Controller/MainController.php,src/View/Main/HtmlView.php,tmpl/main/default.php}`; `#__menu` entries for `com_wtllms`; live root files `llms.txt` and `llms.json`.
+- tools: PHP lint, XML parse, Phing package build, Playwright navigation snapshot, Joomla CLI install/metadata checks, DB query fallback, filesystem checks.
+- status: passed
+- risks: browser-authenticated DOM capture of the installed dashboard remained unavailable in this run because the Joomla administrator session had expired and the exposed Playwright action set lacked text input and file upload.
+- evidence: package SHA256 `4C0A77B0F74662F0316316A3E2FEE47D4E426544A71ADBF64C9FA54CAF6FA100`; Joomla CLI installed the package successfully and shows all WT LLMs extensions at `0.1.27`; installed files include the new dashboard controller/view/template; installed manifest and `#__menu` nested-set order place `COM_WTLLMS_MENU_MAIN` before `COM_WTLLMS_MENU_LLMS_JSON_PROFILE`; live root files are `llms.txt` `491` bytes and `llms.json` `478` bytes with last write time `2026-06-23 16:39:13`.
+
+## Entry
+
+- timestamp: 2026-06-28T16:01:19+04:00
+- task: Verify the refined WT LLMs main dashboard layout and `llms-full.txt` placeholder card.
+- files: `.packages/pkg_wtllms_0.1.27.zip`; installed `administrator/components/com_wtllms/src/View/Main/HtmlView.php`; installed `administrator/components/com_wtllms/tmpl/main/default.php`; installed language strings.
+- tools: PHP lint, Phing package build, Joomla CLI reinstall, installed-file guard search.
+- status: passed
+- risks: authenticated browser DOM capture of the refined installed layout remained unavailable in this run.
+- evidence: package SHA256 `37AC238FDE33C1E6EBE7AB3D29A6E1681C2B4724418AA4F1B9FF39DF245D938C`; Joomla CLI reinstall succeeded; installed template contains `col-12 col-md`; installed view style contains `border-radius: 0` and `flex-direction: row`; installed view logic contains `COM_WTLLMS_MAIN_LLMS_FULL_FUTURE`.
+
+## Entry
+
+- timestamp: 2026-06-28T16:24:56+04:00
+- task: Verify the WT LLMs main dashboard generate-button Joomla styling update.
+- files: `.packages/pkg_wtllms_0.1.27.zip`; installed `administrator/components/com_wtllms/tmpl/main/default.php`; installed `administrator/components/com_wtllms/src/View/Main/HtmlView.php`.
+- tools: PHP lint, Phing package build, Joomla CLI reinstall, installed-file guard search.
+- status: passed
+- risks: authenticated browser DOM capture of the installed button remained unavailable in this run.
+- evidence: package SHA256 `7F71821CBD005C9386E90DD9A657F2392A29AFD0FB9F48F96EAEB019A5F183CC`; Joomla CLI reinstall succeeded; installed template contains `btn-success`; installed view style disables custom hover transform and shadow for the generate action.
+
+## Entry
+
+- timestamp: 2026-06-28T16:56:47+04:00
+- task: Verify removal of the remaining custom CSS from the WT LLMs main dashboard.
+- files: `.packages/pkg_wtllms_0.1.27.zip`; installed `administrator/components/com_wtllms/src/View/Main/HtmlView.php`; installed `administrator/components/com_wtllms/tmpl/main/default.php`.
+- tools: PHP lint, Phing package build, Joomla CLI reinstall, installed-file guard search, Serena plus shell fallback after PhpStorm MCP timeout.
+- status: passed
+- risks: authenticated browser DOM capture of the installed dashboard remained unavailable in this run.
+- evidence: package SHA256 `45EE940D684242728F23E98D2CFF5396ACCA8381E943077A659B46E95813C196`; Joomla CLI reinstall succeeded; installed `Main/HtmlView.php` contains no `addInlineStyle` or `getDashboardStyles`; installed template contains no `wtllms-dashboard` classes and uses Joomla/Bootstrap utility classes only.
+
+## Entry
+
+- timestamp: 2026-06-28T17:14:07+04:00
+- task: Verify dark-theme-safe placeholder styling for the WT LLMs main dashboard.
+- files: `.packages/pkg_wtllms_0.1.27.zip`; source/package/installed `tmpl/main/default.php`.
+- tools: PHP lint, Phing package build, Joomla CLI reinstall, source/package/installed template guards.
+- status: passed
+- risks: authenticated browser DOM capture of the installed placeholder card remained unavailable in this run.
+- evidence: package SHA256 `A349254363710F8C6AAF93874B9EDCA04942E814A1B7E31D5DA8447982522F7B`; source, packaged, and installed templates contain conditional `opacity-50`; installed template no longer contains `bg-light` on the non-clickable placeholder card.
+
+## Entry
+
+- timestamp: 2026-06-28T17:26:05+04:00
+- task: Verify standard `btn-success` text styling for the WT LLMs main-dashboard generate button.
+- files: `.packages/pkg_wtllms_0.1.27.zip`; source/package/installed `tmpl/main/default.php`.
+- tools: PHP lint, Phing package build, Joomla CLI reinstall, source/package/installed template guards.
+- status: passed
+- risks: authenticated browser DOM capture of the installed button remained unavailable in this run.
+- evidence: package SHA256 `162322B0B2423C6962DC19E1ED2605A3386B0CBF0AADAA3C0A66E19F8DA77FB8`; source, packaged, and installed templates no longer contain the top-button inner `h4 mb-0`, `.small`, or `gap-1` text styling; installed template now uses plain `span` plus `<small>` inside the `btn-success` button.
+
+## Entry
+
+- timestamp: 2026-06-28T17:34:59+04:00
+- task: Verify that `Generate Files` remains only in `view=main`.
+- files: `.packages/pkg_wtllms_0.1.27.zip`; source/package/installed `DocumentEditView.php`; source/installed `tmpl/main/default.php`.
+- tools: PHP lint, Phing package build, Joomla CLI reinstall, source/package/installed guard search.
+- status: passed
+- risks: authenticated browser DOM capture of the installed toolbar state remained unavailable in this run.
+- evidence: package SHA256 `0FE9CF1F64CD4A1B23FA78BA83DF613BBE7A46A9848F767EF035FF119DC3717D`; source, packaged, and installed `DocumentEditView.php` contain no `document.generate` or `allowGenerate`; source and installed dashboard template still contain `task=main.generate`.
+
+## Entry
+
+- timestamp: 2026-06-29T20:57:04+04:00
+- task: Verify REST auth route-defaults fix, browser package install, debug restoration, and Russian README.
+- files: `plg_webservices_wtllms/src/Extension/Wtllms.php`; `.packages/pkg_wtllms_0.1.30.zip`; installed `plugins/webservices/wtllms/src/Extension/Wtllms.php`; `README.md`; `E:/OSPanel/home/joomla.local/public/configuration.php`.
+- tools: PhpStorm build, PHP lint, Phing package build, Playwright browser installer, installed-file guard, curl HTTP probes, `Get-FileHash`, shell fallback.
+- status: passed
+- risks: `/llms-full.txt` remains a known technical stub; two P1 cleanup tasks remain open outside this fix.
+- evidence: package SHA256 `8DECDC38214353E2BE9247D2F3EAA06DEFC6FC5456ECD371FE16697DB74AFBD7`; unauthenticated `/api/index.php/v1/wtllms/profile` returned HTTP 401; public `/api/index.php/v1/wtllms/llms.json/schema` returned HTTP 200; removed `/api/index.php/v1/wtllms/schema` returned HTTP 404; authenticated `/profile` returned HTTP 200; debug restored to `false` and `error_reporting` to `default`.

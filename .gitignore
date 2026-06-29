@@ -1,0 +1,13 @@
+.packages/
+.playwright-mcp/
+.serena/
+.idea/
+.codex/
+.git/
+.webtolk/tmp/
+admin-dashboard.yml
+installer-before-upload-*.md
+*.tmp
+*.log
+!.webtolk/logs/*.md
+!.webtolk/logs/*.ndjson

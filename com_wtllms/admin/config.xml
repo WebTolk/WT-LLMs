@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config>
+    <fieldset name="component" label="COM_WTLLMS_CONFIG_FIELDSET_COMPONENT">
+        <field
+            name="save_history"
+            type="radio"
+            layout="joomla.form.field.radio.switcher"
+            label="JGLOBAL_SAVE_HISTORY_OPTIONS_LABEL"
+            default="1"
+        >
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field
+            name="history_limit"
+            type="number"
+            label="JGLOBAL_HISTORY_LIMIT_OPTIONS_LABEL"
+            default="10"
+            filter="integer"
+            showon="save_history:1"
+        />
+        <field
+            name="generation_language"
+            type="list"
+            label="COM_WTLLMS_CONFIG_GENERATION_LANGUAGE_LABEL"
+            description="COM_WTLLMS_CONFIG_GENERATION_LANGUAGE_DESC"
+            default="site"
+            filter="cmd"
+        >
+            <option value="site">COM_WTLLMS_CONFIG_GENERATION_LANGUAGE_SITE</option>
+            <option value="en-GB">COM_WTLLMS_CONFIG_GENERATION_LANGUAGE_EN_GB</option>
+            <option value="ru-RU">COM_WTLLMS_CONFIG_GENERATION_LANGUAGE_RU_RU</option>
+        </field>
+    </fieldset>
+    <fieldset name="permissions" label="JCONFIG_PERMISSIONS_LABEL">
+        <field
+            name="rules"
+            type="rules"
+            label="JCONFIG_PERMISSIONS_LABEL"
+            component="com_wtllms"
+            filter="rules"
+            section="component"
+            validate="rules"
+        />
+    </fieldset>
+</config>

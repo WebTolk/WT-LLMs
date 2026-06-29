@@ -1,0 +1,35 @@
+{
+  "name": "pkg_wtllms",
+  "version": "0.1.30",
+  "root": "../..",
+  "author": "AI Content Tools",
+  "authorEmail": "",
+  "link": "",
+  "copyright": "Copyright (c) %s. All rights reserved.",
+  "projectDateStart": "2026",
+  "packageDir": ".packages",
+  "stageDir": ".packages/.stage",
+  "packageNamePattern": "{name}_{version}.zip",
+  "exclude": [
+    ".webtolk/",
+    ".playwright-mcp/",
+    "scripts/",
+    "administrator/",
+    "api/",
+    "plugins/",
+    "pkg_wtllms/"
+  ],
+  "replace": {
+    "versionDocblock": false,
+    "versionPackageJson": false,
+    "dateDocblock": false,
+    "dateXml": false,
+    "package": false,
+    "versionXml": true,
+    "creationDateXml": true,
+    "author": true,
+    "authorEmail": true,
+    "link": true,
+    "copyright": true
+  }
+}
