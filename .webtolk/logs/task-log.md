@@ -2,6 +2,13 @@
 
 Use `templates/logs/task-log.template.md` for each appended entry.
 
+## 2026-06-29T21:31:00+04:00 - Joomla standards/security audit hardening
+- Task: reload Joomla platform knowledge, audit active codebase for Joomla standards/code style and real security vulnerabilities, harden confirmed style/canonical issues, rebuild/install package, verify runtime, and commit/push.
+- Files: active WT LLMs PHP templates/views/services/system plugin; `.packages/pkg_wtllms_0.1.30.zip`; `.webtolk/context/project-context.yaml`; `.webtolk/evolutions/cursor.json`; `.webtolk/artifacts/*`; `.webtolk/logs/*`.
+- Tools: Serena instructions; PhpStorm MCP search/symbol/build where available; local Joomla platform/toolkit/core reads; Playwright browser login/install attempt; Joomla CLI installer fallback; PHP lint; Phing package build; curl REST/frontend checks; shell fallback for archive and installed-payload guards.
+- Status: passed_with_browser_install_fallback.
+- Notes: No confirmed exploitable security vulnerability found. New package hash is `46D60AAEF31ADF628C41BA9A137BFCFC6CD4E9E9865467F4EB0EA9E25EE9E4C6`.
+
 ## 2026-06-29T18:50:00+04:00 - Full browser, REST, and AI-agent assurance
 - Task: run full user testing through Joomla browser UI, REST API, generated files, AI-agent artifact checks, and content-history verification.
 - Files: `.webtolk/artifacts/assurance/full-user-browser-rest-ai-agent-report-2026-06-29.md`; `.webtolk/artifacts/assurance/*`; `.webtolk/logs/*`; runtime generated files on `joomla.local`.

@@ -95,9 +95,9 @@
 - `.webtolk` is the active project-local development-flow root.
 - `pkg_wtllms` package implementation is built and runtime-verified on `joomla.local`.
 - Current verified package path: `.packages/pkg_wtllms_0.1.30.zip`.
-- Current verified package SHA256: `A1424BC281330FD8633902D48D58B056BE23DDC29A2BA800AF836D4C160E6F54`.
-- Latest closed cursor/evolution id: `pkg-wtllms-0.1.30-llms-json-multiline-arrays-pre-trigger-2026-06-28`.
-- No active implementation handoff remains for the multiline `llms.json` fix; the next work should start from a fresh intake or a separately requested raw-import contract change.
+- Current verified package SHA256: `46D60AAEF31ADF628C41BA9A137BFCFC6CD4E9E9865467F4EB0EA9E25EE9E4C6`.
+- Latest closed cursor/evolution id: `pkg-wtllms-0.1.30-joomla-standards-security-hardening-2026-06-29`.
+- Current audit hardening found no confirmed exploitable security vulnerability; remaining active implementation handoffs are the existing P1 admin-generation-entrypoint cleanup and P1 builder-service duplication cleanup.
 
 ## 0.1.1 Learnings
 - `llms.txt` DB/file drift is component-owned runtime state, not a template override concern.
@@ -148,3 +148,8 @@
 - For placeholder tiles in Joomla dark theme, avoid `bg-light` when the intent is only visual de-emphasis; standard card surface plus opacity is the safer cross-theme choice.
 - For `btn-success` in Joomla admin, avoid nested heading/text utility classes when the goal is to keep the default button foreground color; plain inline text inherits the intended theme styling more reliably.
 - For this component’s singleton/document workflow, generation belongs on the dedicated dashboard rather than in every edit toolbar; centralizing it avoids repeated entry points and keeps edit views focused on persistence plus preview/history.
+
+## 2026-06-29 Joomla Standards/Security Audit Learnings
+- For permission-sensitive administrator views, hide toolbar actions with `ContentHelper::getActions()` even when Joomla controller/model layers already enforce ACL; this aligns UI affordances with the real permission model and avoids misleading controls.
+- If a view already registers `form.validate` through WebAssetManager, keeping template-level `HTMLHelper::_('behavior.formvalidator')` is redundant legacy surface and should be removed.
+- Treat Joomla core controller/model defaults as evidence in security audits before reporting vulnerabilities; default `FormController`/`AdminModel` ACL checks prevent several false positives.

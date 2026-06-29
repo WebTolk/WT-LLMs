@@ -1,5 +1,34 @@
 # Changed Files
 
+## 2026-06-29 - Joomla standards and security audit hardening
+
+- `com_wtllms/admin/src/Service/TxtBuilderService.php`
+- `com_wtllms/admin/src/View/Intent/HtmlView.php`
+- `com_wtllms/admin/src/View/Intents/HtmlView.php`
+- `com_wtllms/admin/src/View/Page/HtmlView.php`
+- `com_wtllms/admin/src/View/Pages/HtmlView.php`
+- `com_wtllms/admin/tmpl/_document_edit.php`
+- `com_wtllms/admin/tmpl/import/edit.php`
+- `com_wtllms/admin/tmpl/intent/edit.php`
+- `com_wtllms/admin/tmpl/page/edit.php`
+- `com_wtllms/admin/tmpl/profile/edit.php`
+- `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`
+- `.packages/pkg_wtllms_0.1.30.zip` (rebuilt, ignored by Git)
+- `.webtolk/context/project-context.yaml`
+- `.webtolk/evolutions/cursor.json`
+- `.webtolk/artifacts/implementation/changed-files.md`
+- `.webtolk/artifacts/implementation/change-summary.md`
+- `.webtolk/artifacts/assurance/review-findings.md`
+- `.webtolk/artifacts/assurance/test-cases.md`
+- `.webtolk/artifacts/assurance/browser-verification-report.md`
+- `.webtolk/artifacts/release/release-notes.md`
+- `.webtolk/artifacts/orchestration/stage-decision.md`
+- `.webtolk/artifacts/evolve/evolution-report.md`
+- `.webtolk/logs/task-log.md`
+- `.webtolk/logs/agent-log.md`
+- `.webtolk/logs/verification-log.md`
+- `.webtolk/logs/tool-telemetry.ndjson`
+
 ## 2026-06-29 - REST auth route-defaults cleanup and repository initialization
 
 - `plg_webservices_wtllms/src/Extension/Wtllms.php`

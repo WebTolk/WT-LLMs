@@ -1,5 +1,16 @@
 # Change Summary
 
+## 2026-06-29 - Joomla standards and security audit hardening
+
+- Reloaded Joomla platform knowledge and compared the codebase against local Joomla core/controller/model behavior.
+- Confirmed no real exploitable security vulnerability in the audited surface; REST/admin ACL behavior is backed by explicit WT LLMs checks or Joomla core controller/model defaults.
+- Removed duplicate/deprecated `HTMLHelper::_('behavior.formvalidator')` calls from edit templates because the corresponding views already register `form.validate` through WebAssetManager.
+- Made `Pages`, `Intents`, `Page`, and `Intent` toolbars permission-aware through `ContentHelper::getActions('com_wtllms')`.
+- Fixed code-style issues in `TxtBuilderService` constructor formatting and cast spacing in `WtMdSiteAlternateVersion`.
+- Rebuilt `.packages/pkg_wtllms_0.1.30.zip` with SHA256 `46D60AAEF31ADF628C41BA9A137BFCFC6CD4E9E9865467F4EB0EA9E25EE9E4C6`.
+- Installed the package on `joomla.local` through Joomla CLI fallback after browser login/button interaction stayed unstable in Playwright.
+- Runtime checks passed: public schema `200`, unauthenticated protected profile `401`, authenticated profile `200`, document generation `200`, and frontend `/llms.txt`, `/llms-full.txt`, `/llms.json` all `200` with valid `/llms.json`.
+
 ## 2026-06-29 - REST auth route-defaults cleanup
 
 - Diagnosed the unauthenticated protected REST HTTP 500 with Joomla debug enabled on the test stand.

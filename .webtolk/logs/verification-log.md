@@ -1,5 +1,15 @@
 # Verification Log
 
+## 2026-06-29T21:31:00+04:00 - Joomla standards/security audit hardening
+- Static audit passed: no active raw superglobal/JFactory/jexit/eval/exec/unserialize hits in the reviewed payload, and no real exploitable security vulnerability was confirmed.
+- Joomla core ACL evidence passed: local `FormController`/`AdminModel` checks confirm token and ACL enforcement for save/delete/publish/reorder paths; WT LLMs REST keeps explicit `assertAccess()` checks.
+- PHP lint passed for 66 active PHP payload files.
+- Code-style guards passed: no remaining `behavior.formvalidator` in active templates; no selected cast-spacing violations remain in `WtMdSiteAlternateVersion.php`; `git diff --check` passed.
+- Package build passed: `.packages/pkg_wtllms_0.1.30.zip` SHA256 `46D60AAEF31ADF628C41BA9A137BFCFC6CD4E9E9865467F4EB0EA9E25EE9E4C6`.
+- Browser installer/login attempt blocked by Playwright click instability; Joomla CLI installer fallback returned `[OK] Extension installed successfully.`
+- Installed payload guards passed for formvalidator cleanup, permission-aware toolbar code, and system-plugin cast-spacing guard.
+- Runtime REST/frontend passed: public schema HTTP 200, unauthenticated protected profile HTTP 401, authenticated profile HTTP 200, `POST /document/generate` HTTP 200 with public URLs, frontend `/llms.txt`, `/llms-full.txt`, `/llms.json` HTTP 200, and `/llms.json` parsed as valid JSON.
+
 ## 2026-06-29T18:50:00+04:00 - Full browser, REST, and AI-agent assurance
 - Browser UI passed: profile fill/save, intent create, canonical page create, dashboard generation, profile edit, and regeneration.
 - REST API passed for public schema, authenticated singleton GET/PATCH, import GET/PATCH, intents/pages CRUD, document generation, raw import override enable/disable, and legacy route removal.

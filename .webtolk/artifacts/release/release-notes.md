@@ -1,5 +1,16 @@
 # Release Notes
 
+## 2026-06-29 - pkg_wtllms 0.1.30 same-version Joomla standards/security hardening rebuild
+
+- Rebuilt `pkg_wtllms 0.1.30` as `.packages/pkg_wtllms_0.1.30.zip`.
+- SHA256: `46D60AAEF31ADF628C41BA9A137BFCFC6CD4E9E9865467F4EB0EA9E25EE9E4C6`.
+- Removed duplicate/deprecated edit-template `behavior.formvalidator` calls while keeping WebAssetManager `form.validate`.
+- Made intent/page list and edit toolbars permission-aware through Joomla `ContentHelper::getActions()`.
+- Normalized minor PHP/Joomla code-style issues in constructor/cast formatting.
+- Security audit found no confirmed exploitable vulnerability in the reviewed active payload.
+- No database schema, REST contract, or public schema route change.
+- Package was installed on `joomla.local` through Joomla CLI fallback after browser login interaction was unstable; runtime REST/frontend checks passed.
+
 ## 2026-06-29 - pkg_wtllms 0.1.30 same-version REST-auth route-defaults rebuild
 
 - Rebuilt `pkg_wtllms 0.1.30` as `.packages/pkg_wtllms_0.1.30.zip`.

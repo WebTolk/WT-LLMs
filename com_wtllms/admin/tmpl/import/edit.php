@@ -7,7 +7,6 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
 
-HTMLHelper::_('behavior.formvalidator');
 HTMLHelper::_('behavior.keepalive');
 
 $schemaUrl = Uri::root() . 'api/index.php/v1/wtllms/llms.json/schema';

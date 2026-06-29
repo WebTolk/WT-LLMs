@@ -1,5 +1,23 @@
 # Test Cases
 
+## 2026-06-29 - Joomla standards and security audit hardening
+
+| Case | Result | Evidence |
+|---|---|---|
+| Joomla platform/core knowledge reload | Passed | Loaded `E:/.agents/platforms/joomla/platform.json`, Joomla toolkit README/rules, and local Joomla 6.1 core controller/model sources. |
+| Security audit: dangerous primitives | Passed | PhpStorm/rg search found no active raw superglobals, `JFactory`, `jexit`, `eval`, shell execution, or `unserialize` in the active payload. |
+| Security audit: admin ACL defaults | Passed | Local Joomla core `FormController` and `AdminModel` confirm token and ACL enforcement for save/delete/publish/reorder flows; WT LLMs REST controllers keep explicit `assertAccess()` checks. |
+| PHP syntax | Passed | `php -l` passed for 66 active PHP payload files. |
+| Code-style guard | Passed | Search found no remaining `behavior.formvalidator` in active PHP templates and no selected cast-spacing violations in `WtMdSiteAlternateVersion.php`; `git diff --check` passed. |
+| Package rebuild | Passed | `.packages/pkg_wtllms_0.1.30.zip` rebuilt with SHA256 `46D60AAEF31ADF628C41BA9A137BFCFC6CD4E9E9865467F4EB0EA9E25EE9E4C6`. |
+| Package archive guard | Passed | Archive contains updated toolbar views/templates/system plugin and no `behavior.formvalidator` in `page/edit.php`; `Pages/HtmlView.php` contains `ContentHelper` permission gates. |
+| Browser installer attempt | Blocked with fallback | Playwright opened Joomla administrator, but login submit/button interaction stayed unstable; package installation used Joomla CLI fallback. |
+| Joomla CLI installer fallback | Passed | `php cli\joomla.php extension:install --path=...pkg_wtllms_0.1.30.zip` returned `[OK] Extension installed successfully.` |
+| Installed payload guard | Passed | Installed `page/edit.php` contains `behavior.keepalive` only; installed `Pages/HtmlView.php` contains permission-aware toolbar gates; installed system plugin has no selected cast-spacing violations. |
+| REST public schema | Passed | Unauthenticated `GET /api/index.php/v1/wtllms/llms.json/schema` returned HTTP `200`. |
+| REST protected boundary | Passed | Unauthenticated `GET /api/index.php/v1/wtllms/profile` returned HTTP `401`; authenticated `GET /profile` returned HTTP `200`. |
+| REST generation and frontend files | Passed | Authenticated `POST /document/generate` returned HTTP `200` JSON with public file URLs; frontend `/llms.txt`, `/llms-full.txt`, and `/llms.json` returned HTTP `200`; `/llms.json` parsed as valid JSON. |
+
 ## 2026-06-29 - REST auth route-defaults cleanup
 
 | Case | Result | Evidence |

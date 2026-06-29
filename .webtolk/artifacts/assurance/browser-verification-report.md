@@ -1,5 +1,14 @@
 # Browser Verification Report
 
+## 2026-06-29 - Joomla standards/security hardening
+
+- Stand: `http://joomla.local`.
+- Package: `.packages/pkg_wtllms_0.1.30.zip`, SHA256 `46D60AAEF31ADF628C41BA9A137BFCFC6CD4E9E9865467F4EB0EA9E25EE9E4C6`.
+- Browser attempt: opened Joomla administrator installer and login form through Playwright. Login submit/button interaction stayed unstable: normal click timed out waiting for stable state and coordinate clicks did not submit the form.
+- Installer fallback: installed the rebuilt package with Joomla CLI fallback from the same stand root; CLI returned `[OK] Extension installed successfully.`
+- Installed payload confirmation: installed templates/views contain the expected formvalidator cleanup and permission-aware toolbar code.
+- Runtime confirmation: public schema returned HTTP 200; unauthenticated protected profile returned HTTP 401; authenticated profile returned HTTP 200; document generation returned HTTP 200; `/llms.txt`, `/llms-full.txt`, and `/llms.json` returned HTTP 200; `/llms.json` parsed as valid JSON.
+
 ## 2026-06-29 - REST auth route-defaults cleanup
 
 - Stand: `http://joomla.local`, administrator path.

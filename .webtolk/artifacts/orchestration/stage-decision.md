@@ -1,5 +1,13 @@
 # Stage Decision
 
+## 2026-06-29T21:31:00+04:00 - Joomla standards/security audit hardening complete
+
+- Current stage: release/assurance/evolve complete after Joomla standards audit, security audit, code-style hardening, package rebuild, stand install, REST/frontend verification, and artifact update.
+- Decision: no confirmed real exploitable security vulnerability was found. The applied changes are Joomla-canonical/code-style hardening: remove duplicate deprecated formvalidator loading, gate CRUD toolbar actions by component permissions, and normalize formatting deviations.
+- Verification: PHP lint for 66 files passed; `git diff --check` passed; package `.packages/pkg_wtllms_0.1.30.zip` SHA256 `46D60AAEF31ADF628C41BA9A137BFCFC6CD4E9E9865467F4EB0EA9E25EE9E4C6` installed on `joomla.local`; REST public schema `200`; unauthenticated protected profile `401`; authenticated profile `200`; `POST /document/generate` `200`; frontend AI files `200` and `/llms.json` is valid JSON.
+- Tooling note: browser installer/login was attempted first but Playwright button interaction stayed unstable; Joomla CLI installer fallback was used and recorded.
+- Next stage: implementation can resume on the remaining open P1 tasks: admin-generation-entrypoint cleanup and builder-service duplication cleanup.
+
 ## 2026-06-29T20:57:04+04:00 - REST auth route-defaults P1 closed
 
 - Current stage: release/evolve complete after REST-auth fix, package rebuild, Joomla administrator browser install, runtime REST verification, and debug restoration.

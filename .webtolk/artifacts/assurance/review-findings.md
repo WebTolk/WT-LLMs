@@ -1,5 +1,26 @@
 # Review Findings
 
+## 2026-06-29 - Joomla standards and security audit hardening
+
+Findings:
+- No confirmed exploitable security vulnerability was found in the audited active payload. Checked request input, REST ACL boundaries, admin save/delete defaults against Joomla core, generated-file writes, raw JSON handling, output escaping, plugin HTML parsing, and dangerous PHP primitives.
+- Joomla core evidence confirms `FormController::save()` performs token checks and delegates create/edit ACL through `allowSave()`, while `AdminModel` enforces `core.delete` and `core.edit.state` for delete/publish/reorder flows.
+- Confirmed code-style/canonical issues:
+  - edit templates still loaded deprecated `HTMLHelper::_('behavior.formvalidator')` while their views already use WebAssetManager `form.validate`;
+  - `Pages`, `Intents`, `Page`, and `Intent` toolbar buttons were always rendered instead of being permission-aware like other WT LLMs views;
+  - `TxtBuilderService` had a constructor brace style mismatch;
+  - `WtMdSiteAlternateVersion` had cast spacing deviations from Joomla/PHP style.
+
+Resolution:
+- Removed duplicate/deprecated formvalidator template calls and kept `behavior.keepalive`.
+- Added `ContentHelper::getActions('com_wtllms')` gates to page/intent list and edit toolbar actions.
+- Normalized constructor brace placement and cast spacing.
+- Kept public `/api/index.php/v1/wtllms/llms.json/schema` unchanged.
+
+Residual risk:
+- Browser package upload could not be completed in this run because Playwright login clicks remained unstable; Joomla CLI installer fallback was used and recorded.
+- Existing P1 tasks remain open: `DocumentController::generate()` cleanup/documentation and builder-service duplication cleanup.
+
 ## 2026-06-29 - REST auth route-defaults cleanup
 
 Findings:

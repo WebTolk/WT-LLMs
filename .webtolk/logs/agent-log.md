@@ -1,5 +1,12 @@
 # Agent Log
 
+## 2026-06-29T21:31:00+04:00 - Joomla standards/security audit hardening
+- Reloaded Joomla platform knowledge and local Joomla core controller/model evidence before making security conclusions.
+- Audited active payload for request handling, ACL, output escaping, generated-file writes, raw JSON handling, dangerous PHP primitives, and Joomla code-style/canonical usage.
+- Found no confirmed exploitable vulnerability; avoided reporting ACL false positives because Joomla core `FormController`/`AdminModel` enforce the relevant defaults and WT LLMs REST has explicit ACL checks.
+- Hardened confirmed Joomla/code-style issues: removed redundant deprecated formvalidator template calls, gated intent/page toolbar actions by permissions, normalized constructor/cast formatting.
+- Built `.packages/pkg_wtllms_0.1.30.zip` SHA256 `46D60AAEF31ADF628C41BA9A137BFCFC6CD4E9E9865467F4EB0EA9E25EE9E4C6`, installed it on `joomla.local` through CLI fallback after browser login instability, and verified REST/frontend runtime.
+
 ## 2026-06-29T18:50:00+04:00 - Full browser, REST, and AI-agent assurance
 - Used Joomla platform knowledge and `.webtolk` assurance constraints before runtime testing.
 - Exercised browser UI as a user: profile, intent, canonical page, dashboard generation, edit, regeneration.

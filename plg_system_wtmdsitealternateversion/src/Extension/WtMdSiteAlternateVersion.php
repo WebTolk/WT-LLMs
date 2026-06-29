@@ -88,7 +88,7 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
             $document = $app->getDocument();
 
             if (method_exists($document, 'getBuffer')) {
-                $buffer = (string)$document->getBuffer('component');
+                $buffer = (string) $document->getBuffer('component');
 
                 if (trim($buffer) !== '') {
                     $this->componentBuffer = $buffer;
@@ -142,7 +142,7 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         }
 
         if ($markdown === null) {
-            $html     = (string)$app->getBody();
+            $html     = (string) $app->getBody();
             $source   = $this->getSourceHtml($html);
             $metadata = $this->getMetadata($html, $canonicalUrl);
             $content  = $this->htmlToMarkdown($source, $canonicalUrl);
@@ -236,14 +236,14 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
 
     private function getSourceHtml(string $fullHtml): string
     {
-        $method = (string)$this->params->get('extraction_method', 'component');
+        $method = (string) $this->params->get('extraction_method', 'component');
 
         if ($method === 'component' && trim($this->componentBuffer) !== '') {
             return $this->componentBuffer;
         }
 
         if ($method === 'selector') {
-            $selector = trim((string)$this->params->get('css_selector', ''));
+            $selector = trim((string) $this->params->get('css_selector', ''));
 
             if ($selector !== '') {
                 $selected = $this->selectFirstHtml($fullHtml, $selector);
@@ -264,8 +264,8 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
     {
         $app      = $this->getApplication();
         $document = $app->getDocument();
-        $title    = method_exists($document, 'getTitle') ? trim((string)$document->getTitle()) : '';
-        $desc     = method_exists($document, 'getDescription') ? trim((string)$document->getDescription()) : '';
+        $title    = method_exists($document, 'getTitle') ? trim((string) $document->getTitle()) : '';
+        $desc     = method_exists($document, 'getDescription') ? trim((string) $document->getDescription()) : '';
 
         if ($title === '' || $desc === '') {
             $dom   = $this->loadHtml($html);
@@ -377,7 +377,7 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
 
     private function removeConfiguredSelectors(DOMDocument $dom): void
     {
-        $selectors = trim((string)$this->params->get('strip_selectors', ''));
+        $selectors = trim((string) $this->params->get('strip_selectors', ''));
 
         if ($selectors === '') {
             return;
@@ -807,8 +807,8 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         return 'md:' . hash('sha256', implode('|', [
                 $canonicalUrl,
                 $language,
-                (string)$this->params->get('extraction_method', 'component'),
-                (string)$this->params->get('css_selector', ''),
+                (string) $this->params->get('extraction_method', 'component'),
+                (string) $this->params->get('css_selector', ''),
             ]));
     }
 
@@ -822,7 +822,7 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
             return false;
         }
 
-        return (bool)$app->getIdentity()->guest;
+        return (bool) $app->getIdentity()->guest;
     }
 
     private function readCache(string $cacheKey): mixed
@@ -858,7 +858,7 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         $app = $this->getApplication();
 
         $app->setHeader('Content-Type', 'text/markdown; charset=utf-8', true);
-        $app->setHeader('X-Markdown-Tokens', (string)$this->estimateTokens($markdown), true);
+        $app->setHeader('X-Markdown-Tokens', (string) $this->estimateTokens($markdown), true);
         $app->setHeader('Vary', 'Accept', false);
         $app->setHeader('X-Robots-Tag', 'noindex, nofollow', true);
         $app->setHeader('Link', '<' . $canonicalUrl . '>; rel="canonical"', true);
@@ -866,7 +866,7 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
 
     private function estimateTokens(string $markdown): int
     {
-        $divisor = max(1, (int)$this->params->get('token_divisor', 4));
+        $divisor = max(1, (int) $this->params->get('token_divisor', 4));
         $text    = preg_replace('/\s+/u', ' ', trim($markdown)) ?? trim($markdown);
 
         return max(1, (int)ceil(mb_strlen($text) / $divisor));
@@ -937,6 +937,6 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
 
     private function paramBool(string $name, bool $default): bool
     {
-        return (bool)(int)$this->params->get($name, $default ? 1 : 0);
+        return (bool) (int) $this->params->get($name, $default ? 1 : 0);
     }
 }

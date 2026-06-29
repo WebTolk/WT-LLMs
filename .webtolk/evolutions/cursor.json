@@ -1,8 +1,13 @@
 {
-  "last_patch_id": "pkg-wtllms-0.1.30-rest-auth-route-defaults-2026-06-29",
-  "last_evolution_id": "pkg-wtllms-0.1.30-rest-auth-route-defaults-2026-06-29",
-  "updated_at": "2026-06-29T20:57:04+04:00",
+  "last_patch_id": "pkg-wtllms-0.1.30-joomla-standards-security-hardening-2026-06-29",
+  "last_evolution_id": "pkg-wtllms-0.1.30-joomla-standards-security-hardening-2026-06-29",
+  "updated_at": "2026-06-29T21:31:00+04:00",
   "applied_updates": [
+    {
+      "id": "pkg-wtllms-0.1.30-joomla-standards-security-hardening-2026-06-29",
+      "stage": "release",
+      "summary": "Completed Joomla standards and security audit hardening with no confirmed exploitable vulnerability found. Removed redundant deprecated `behavior.formvalidator` template loads where WebAssetManager `form.validate` is already used, made Intents/Pages toolbar actions permission-aware with `ContentHelper::getActions('com_wtllms')`, normalized minor constructor/cast code-style issues, rebuilt `.packages/pkg_wtllms_0.1.30.zip` SHA256 `46D60AAEF31ADF628C41BA9A137BFCFC6CD4E9E9865467F4EB0EA9E25EE9E4C6`, installed it on `joomla.local` through Joomla CLI fallback after browser login interaction stayed unstable, and verified REST/frontend runtime."
+    },
     {
       "id": "pkg-wtllms-0.1.30-rest-auth-route-defaults-2026-06-29",
       "stage": "release",

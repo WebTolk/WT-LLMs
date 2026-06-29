@@ -25,8 +25,7 @@ final class TxtBuilderService
     public function __construct(
         private readonly DatabaseInterface $db,
         private ?PublicUrlService $publicUrlService = null
-    )
-    {
+    ) {
     }
 
     public function buildLlmsTxt(object $document): string
