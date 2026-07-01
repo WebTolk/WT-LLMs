@@ -1,5 +1,17 @@
 # Test Plan
 
+## 2026-07-01 - Version bump to 1.0.0-beta1
+
+- Verify active package/component/plugin manifests and `.webtolk/build/*.json` are aligned on `1.0.0-beta1`.
+- Build `.packages/pkg_wtllms_1.0.0-beta1.zip` with the project `phing.xml` bridge and shared Phing packager.
+- Inspect the package archive for required payload files.
+- Inspect the package archive for forbidden project-local files: `.webtolk/`, `.idea/`, `.serena/`, `.git/`, `.packages/`, and `phing.xml`.
+- Verify manifest versions inside the ZIP are `1.0.0-beta1`.
+- Run PHP syntax checks over active package PHP files.
+- Parse package/component/plugin XML manifests.
+- Run `git diff --check`.
+- Update release, implementation, assurance, context, evolution, and log artifacts with the package path and SHA256.
+
 ## 2026-07-01 - API controller consolidation
 
 - Use PhpStorm MCP/Serena to inspect API route map, API controllers, and component ACL.
@@ -8,8 +20,8 @@
 - Replace route-bound API controllers with one `WtllmsController`.
 - Run PHP lint for changed PHP files.
 - Run PhpStorm inspection for the new API controller and webservices plugin.
-- Build package with shared Phing packager from `D:/.agents/tools/phing-packager/`.
-- Inspect package archive: new controller present, deleted API controllers absent, project-local `phing.xml` absent.
+- Build package with shared Phing packager through the repository-relative `phing.xml` bridge.
+- Inspect package archive: new controller present, deleted API controllers absent, project-local `phing.xml`, `.idea/`, and `.serena/` absent.
 - Install the rebuilt ZIP through Joomla administrator browser installer.
 - Verify installed `PLG_WEBSERVICES_WTLLMS` is enabled and public schema returns HTTP 200.
 - Fill profile, document, import, intent, and canonical page through REST API.
@@ -18,6 +30,15 @@
 - Edit profile, document, intent, and page through REST API.
 - Run administrator dashboard `main.generate` again.
 - Verify `/llms.txt` and `/llms.json` contain edited values and no longer contain the initial intent title or initial page URL.
+
+## 2026-07-01 - Audit-fix cleanup
+
+- Verify PhpStorm inspections report no errors for `ProfileModel`, `DocumentModel`, and `script.php`.
+- Verify `DocumentModel::generateApiDocument()` no longer exists and no active source references it.
+- Verify installer postflight enables `plugin/webservices/wtllms` only for `install`, not for update.
+- Verify `phing.xml` imports the shared packager through `../../.agents/tools/phing-packager/build.xml`.
+- Build package with Phing.
+- Inspect package archive to confirm `.idea/`, `.serena/`, `.git/`, `.packages/`, `.webtolk/`, `phing.xml`, and old API `DocumentController.php` are absent.
 
 ## 2026-06-29 - REST auth route-defaults cleanup
 
@@ -57,7 +78,7 @@
 - Install the package through the Joomla administrator browser installer path on `joomla.local`.
 - Verify installed payload cleanup: obsolete `api/components/com_wtllms/src/Model` is gone and installed controllers contain the administrator-model bridge.
 - Runtime-smoke public schema endpoint unauthenticated.
-- Runtime-smoke protected REST endpoints with Basic Auth: `/profile`, `/document`, `/import`, `/intents`, `/pages`, and `POST /document/generate`.
+- Runtime-smoke protected REST endpoints with Basic Auth: `/profile`, `/document`, `/import`, `/intents`, and `/pages`. REST file generation is no longer part of the active contract.
 - Verify generated frontend `/llms.json` remains valid JSON and includes the expected generated fields.
 
 ## 2026-06-28 - llms.json multiline rule arrays before plugin trigger
@@ -66,7 +87,7 @@
 - Verify package/component/plugin manifests and `.webtolk/build/*.json` are aligned on `0.1.30`.
 - Rebuild `.packages/pkg_wtllms_0.1.30.zip`.
 - Install the rebuilt package on `joomla.local`.
-- Run `POST /api/index.php/v1/wtllms/document/generate`.
+- Run administrator dashboard generation instead of REST generation.
 - Verify installed `administrator/components/com_wtllms/src/Service/JsonBuilderService.php` contains `applyMultilineRuleFields()` and no `normalizeMultilineRuleFields()`.
 - Verify disk and HTTP `/llms.json` expose `fallback_behavior` as an array with one item per stored line.
 - Verify residual import behavior is unchanged: raw JSON override remains passthrough and does not repair custom imported JSON.

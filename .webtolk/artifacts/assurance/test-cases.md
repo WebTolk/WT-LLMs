@@ -1,5 +1,33 @@
 # Test Cases
 
+## 2026-07-01 - Version bump to 1.0.0-beta1
+
+| Case | Result | Evidence |
+|---|---|---|
+| Version alignment | Passed | `pkg_wtllms.xml`, `com_wtllms/wtllms.xml`, `plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`, `plg_webservices_wtllms/wtllms.xml`, and `.webtolk/build/*.json` declare `1.0.0-beta1`. |
+| Phing package build | Passed | `php D:/.agents/tools/phing-packager/phing-latest.phar -f phing.xml "3. Package release"` created `.packages/pkg_wtllms_1.0.0-beta1.zip`. |
+| Package hash | Passed | SHA256 `870ADEDE51A0699F8A1A5FA10058AC851D326F85E3FB3F6EB215EC1B092A1DA3`. |
+| Archive guard | Passed | Archive contains package/component/plugin manifests and `com_wtllms/api/src/Controller/WtllmsController.php`; archive excludes `.webtolk/`, `.idea/`, `.serena/`, `.git/`, `.packages/`, `phing.xml`, and old API `DocumentController.php`. |
+| Archive manifest versions | Passed | `pkg_wtllms.xml`, `com_wtllms/wtllms.xml`, `plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`, and `plg_webservices_wtllms/wtllms.xml` inside the ZIP all contain `1.0.0-beta1`. |
+| PHP syntax | Passed | `php -l` passed for all 61 active package PHP files. |
+| XML parse | Passed | Package, component, system plugin, and webservices plugin XML manifests parsed successfully. |
+| Diff whitespace check | Passed | `git diff --check` returned exit code 0; Git reported only standard LF-to-CRLF working-copy warnings. |
+
+## 2026-07-01 - Audit-fix cleanup
+
+| Case | Result | Evidence |
+|---|---|---|
+| PhpStorm changed-file errors | Passed | PhpStorm reports no errors for `ProfileModel.php`, `DocumentModel.php`, `script.php`, and `plg_webservices_wtllms/src/Extension/Wtllms.php`. |
+| PHP syntax | Passed | `D:/OSPanel/modules/PHP-8.3/php.exe -l` passed for all 61 PHP files. |
+| XML parse | Passed | PHP SimpleXML parse passed for all 12 XML files. |
+| Removed generation dead code | Passed | Source and package checks confirm `DocumentModel::generateApiDocument()` is absent. |
+| Removed REST generation route | Passed | Source search over active payload and README returns no `document/generate` or `v1/wtllms/document/generate` matches. |
+| Install-only webservices activation | Passed | `com_wtllms/script.php` calls `ensureWebservicesPluginEnabled()` only inside `strtolower($type) === 'install'`. Packaged `script.php` contains the same guard. |
+| Phing build | Passed | `D:/OSPanel/modules/PHP-8.3/php.exe D:/.agents/tools/phing-packager/phing-latest.phar -f phing.xml "3. Package release"` completed through `../../.agents/tools/phing-packager/build.xml`. |
+| Package archive guard | Passed | `.packages/pkg_wtllms_0.1.30.zip` SHA256 `F39482C348690340C9CD29BC92A63E660AD0EE582AE9547BA63FC62F82B29E3D`; required payload files are present; `phing.xml`, old API `DocumentController.php`, `.idea/`, `.serena/`, `.gitignore`, `.webtolk/`, and local metadata are absent; local metadata count is `0`. |
+| Webservices update preserves disabled state | Passed | On `joomla.local`, `PLG_WEBSERVICES_WTLLMS` was temporarily disabled, package update returned `[OK] Extension installed successfully.`, and the plugin remained disabled. The plugin was then restored to its original enabled state. |
+| Public schema after restore | Passed | `GET http://joomla.local/api/index.php/v1/wtllms/llms.json/schema` with `Accept: application/vnd.api+json` returned HTTP `200`, `application/json; charset=utf-8`, length `19437`. |
+
 ## 2026-07-01 - API controller consolidation
 
 | Case | Result | Evidence |
@@ -392,6 +420,8 @@
 | Installed template guard main dashboard placeholder opacity 2026-06-28 | Passed | installed template contains no `bg-light` on the non-clickable placeholder card and now uses the same `card rounded-0 shadow-sm h-100` surface with conditional `opacity-50` |
 | Installed template guard main dashboard btn-success text 2026-06-28 | Passed | source, packaged, and installed templates replace the top button inner `h4 mb-0` and `.small` spans with plain `span` plus `<small>`, so the text now inherits standard `btn-success` styling |
 | Installed guard toolbar generate main only 2026-06-28 | Passed | source, packaged, and installed `DocumentEditView.php` contain no `document.generate` or `allowGenerate`; source and installed dashboard template still contain `task=main.generate` |
+| Remote demo-j5 WT LLMs REST fill 2026-07-01 | Passed with product limitation | `demo-j5.web-tolk.ru` was authenticated with standard Joomla credentials; disabled `Web Services - WT LLMs` plugin id `809` was enabled through core REST; public crawl/API scan found 32 public HTML pages, 12 menu items, 8 content categories, 400 articles, and 2 contacts; WT LLMs REST now stores 9 intents and 23 canonical pages |
+| Remote demo-j5 AI file generation 2026-07-01 | Passed with known stub | administrator dashboard `view=main` generated `llms.txt`, `llms-full.txt`, and `llms.json`; public checks returned HTTP `200`; `llms.json` parsed as UTF-8 JSON with `profile.name=WebTolk Demo site`, 9 intents, 23 canonical pages, and public `ai_files`; `llms-full.txt` remains the active technical stub by design |
 
 ## Tooling Gaps
 - Shared packager creates valid ZIP files on Windows but exits non-zero during cleanup because just-zipped staging files remain locked. `scripts/build-package.ps1` treats that case as non-fatal only when the expected ZIP exists, then uses unique output directories.

@@ -1,5 +1,57 @@
 # Changed Files
 
+## 2026-07-01 - Version bump to 1.0.0-beta1
+
+- `pkg_wtllms.xml`
+- `com_wtllms/wtllms.xml`
+- `plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `plg_webservices_wtllms/wtllms.xml`
+- `.webtolk/build/package.config.json`
+- `.webtolk/build/component.config.json`
+- `.webtolk/build/plugin.config.json`
+- `.webtolk/context/project-context.yaml`
+- `.webtolk/evolutions/cursor.json`
+- `.webtolk/artifacts/artifact-index.md`
+- `.webtolk/artifacts/implementation/changed-files.md`
+- `.webtolk/artifacts/implementation/change-summary.md`
+- `.webtolk/artifacts/assurance/test-plan.md`
+- `.webtolk/artifacts/assurance/test-cases.md`
+- `.webtolk/artifacts/release/release-notes.md`
+- `.webtolk/artifacts/release/migration-notes.md`
+- `.webtolk/artifacts/release/patch.md`
+- `.webtolk/logs/task-log.md`
+- `.webtolk/logs/agent-log.md`
+- `.webtolk/logs/verification-log.md`
+- `.webtolk/logs/tool-telemetry.ndjson`
+- `.packages/pkg_wtllms_1.0.0-beta1.zip` (rebuilt, ignored by Git)
+
+## 2026-07-01 - Audit-fix cleanup
+
+- `com_wtllms/admin/src/Model/ProfileModel.php`
+- `com_wtllms/admin/src/Model/DocumentModel.php`
+- `com_wtllms/script.php`
+- `phing.xml`
+- `.webtolk/build/package.config.json`
+- `.webtolk/artifacts/architecture/architecture.md`
+- `.webtolk/artifacts/architecture/implementation-plan.md`
+- `.webtolk/artifacts/assurance/review-findings.md`
+- `.webtolk/artifacts/assurance/test-plan.md`
+- `.webtolk/artifacts/assurance/test-cases.md`
+- `.webtolk/artifacts/implementation/changed-files.md`
+- `.webtolk/artifacts/implementation/change-summary.md`
+- `.webtolk/artifacts/evolve/evolution-report.md`
+- `.webtolk/artifacts/release/release-notes.md`
+- `.webtolk/artifacts/release/migration-notes.md`
+- `.webtolk/artifacts/release/patch.md`
+- `.webtolk/artifacts/artifact-index.md`
+- `.webtolk/context/project-context.yaml`
+- `.webtolk/evolutions/cursor.json`
+- `.webtolk/logs/task-log.md`
+- `.webtolk/logs/agent-log.md`
+- `.webtolk/logs/verification-log.md`
+- `.webtolk/logs/tool-telemetry.ndjson`
+- `.packages/pkg_wtllms_0.1.30.zip` (rebuilt, ignored by Git)
+
 ## 2026-07-01 - API controller consolidation
 
 - `com_wtllms/api/src/Controller/WtllmsController.php`

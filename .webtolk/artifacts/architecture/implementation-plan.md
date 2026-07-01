@@ -114,7 +114,7 @@ Run PHP syntax checks, PhpStorm inspections where useful, XML parse, package bui
 - Keep Profile REST as the single API surface for profile data; remove only actual duplicate profile fields if present in other schemas.
 - Update English/Russian language constants in source and package copies.
 - Bump package/component/plugin versions to `0.1.23`.
-- Run static checks, build package, install through Joomla administrator, then verify browser/frontend/REST generation.
+- Run static checks, build package, install through Joomla administrator, then verify browser/frontend output after administrator dashboard generation.
 
 ## 2026-06-23 - WT LLMs API rewrite implementation slice
 - Remove the old custom REST route set from `plg_webservices_wtllms` and register the new surface:
@@ -130,7 +130,7 @@ Run PHP syntax checks, PhpStorm inspections where useful, XML parse, package bui
   - CRUD controllers for `intents` and `pages`.
 - Introduce `com_wtllms/api/src/Model` classes that inherit administrator behavior and own only REST request/response normalization.
 - Remove the old preview and split-generate API endpoints from controller code and from the schema descriptor output.
-- Repoint REST generation to one source of truth: `DocumentModel::generateFiles(1)`.
+- Superseded 2026-07-01: REST generation is removed; `DocumentModel::generateFiles(1)` is called only from administrator dashboard generation.
 - Update the public `llms.json` schema descriptor so its workflow and endpoint catalog match the rewritten API.
 - Delete unused `/api` classes/helpers left by the old endpoint design.
 - Bump package/component/plugin/build versions for the new API release.
@@ -138,5 +138,5 @@ Run PHP syntax checks, PhpStorm inspections where useful, XML parse, package bui
   - administrator views still work;
   - REST singleton/profile/import/document flows work;
   - REST CRUD for intents/pages works;
-  - `POST /api/index.php/v1/wtllms/document/generate` writes all files;
+  - administrator dashboard `main.generate` writes all files;
   - public `GET /api/index.php/v1/wtllms/llms.json/schema` still works without authentication.

@@ -1,5 +1,23 @@
 # Change Summary
 
+## 2026-07-01 - Version bump to 1.0.0-beta1
+
+- Bumped the package, component, system plugin, and webservices plugin manifest versions from `0.1.30` to `1.0.0-beta1`.
+- Bumped `.webtolk/build/package.config.json`, `.webtolk/build/component.config.json`, and `.webtolk/build/plugin.config.json` to `1.0.0-beta1`.
+- Rebuilt the installable package through the project `phing.xml` bridge and shared Phing packager.
+- Built `.packages/pkg_wtllms_1.0.0-beta1.zip` with SHA256 `870ADEDE51A0699F8A1A5FA10058AC851D326F85E3FB3F6EB215EC1B092A1DA3`.
+- Verified archive contents, forbidden local metadata exclusions, manifest versions inside the ZIP, PHP syntax, XML parse, and `git diff --check`.
+- No database schema, REST route, ACL, or generated-file behavior changed in this version-bump slice.
+
+## 2026-07-01 - Audit-fix cleanup
+
+- Fixed the Joomla `DatabaseQuery::bind()` by-reference error in `ProfileModel::ensureProfileSingletonId()` by binding a local variable instead of `self::PROFILE_SINGLETON_ID`.
+- Removed dead `DocumentModel::generateApiDocument()` code left after REST generation removal.
+- Changed installer `postflight()` so `plugin/webservices/wtllms` is auto-enabled only during initial install; updates preserve administrator plugin state.
+- Replaced the machine-specific Phing import with repository-relative `../../.agents/tools/phing-packager/build.xml`.
+- Expanded package exclusions so `.idea/`, `.serena/`, `.git/`, `.packages/`, `.codex/`, `.webtolk/`, helper scripts, and `phing.xml` stay out of the installable ZIP.
+- Reconciled active `.webtolk` artifacts so the current REST contract has no `/document/generate` endpoint.
+
 ## 2026-07-01 - API controller consolidation
 
 - Compared WT LLMs API controllers with Joomla core `com_content` API routing and controller structure.
@@ -8,9 +26,9 @@
 - Kept all business logic in administrator models and services; the new controller still delegates to the same `getApiData()`, `saveApi()`, `deleteApi()`, and schema service methods.
 - Replaced `createCRUDRoutes()` with explicit `Route` definitions so all REST routes resolve to `wtllms.*` tasks while preserving the same external URLs.
 - Public route remains only `GET v1/wtllms/llms.json/schema`; protected routes remain under Joomla webservices auth and component ACL.
-- Fixed the package install path for this cloned machine by pointing `phing.xml` to `D:/.agents/tools/phing-packager/build.xml`.
+- Fixed the package install path for this cloned machine by pointing `phing.xml` to the shared Phing packager.
 - Excluded `phing.xml` from the final package archive because it is project-local build infrastructure, not extension payload.
-- Added installer postflight activation for `plugin/webservices/wtllms` so WT LLMs REST routes are active after package install.
+- Added installer postflight activation for `plugin/webservices/wtllms` so WT LLMs REST routes are active after initial package install.
 - Rebuilt `.packages/pkg_wtllms_0.1.30.zip`, SHA256 `2B8AEBEBF61775F07708C40A65680C0D4D63F7CBBB2FED050935976EF36AE038`.
 - Browser-installed the package on `joomla.local`; installed metadata shows `PLG_WEBSERVICES_WTLLMS` enabled.
 - Runtime assurance passed: public schema `200`; authenticated profile `200`; REST fill profile/document/import/intent/page; dashboard generation; HTTP `/llms.txt` and `/llms.json` checks; REST edit; second dashboard generation; edited values reflected in public files.
@@ -139,7 +157,7 @@
 - Rebuilt WT LLMs REST around the administrator domain layer instead of keeping bespoke API-only behavior:
   - singleton surfaces: `profile`, `document`, `import`;
   - collection surfaces: `intents`, `pages`;
-  - generation surface: `POST /api/index.php/v1/wtllms/document/generate`;
+  - then-current generation surface: `POST /api/index.php/v1/wtllms/document/generate`, removed on 2026-07-01;
   - public schema surface only: `GET /api/index.php/v1/wtllms/llms.json/schema`.
 - Added `AbstractApiController` as the shared thin-controller base for ACL checks, strict JSON-object parsing, id guards, model lookup, and real `application/json` responses.
 - Added API transport models (`ProfileModel`, `DocumentModel`, `ImportModel`, `IntentModel`, `IntentsModel`, `PageModel`, `PagesModel`) that adapt the administrator models instead of introducing a second business-logic layer.

@@ -15,7 +15,7 @@ Resolution:
 Residual risk:
 - No blocking runtime finding after browser install and REST fill/edit regression on `joomla.local`.
 - `WtllmsController` intentionally keeps repeated small task methods to mirror route responsibilities without introducing a second abstraction layer.
-- Stand note: core `plg_api-authentication_basic` was disabled and had to be enabled for Basic Auth tests; package postflight now ensures WT LLMs webservices plugin itself is enabled after install.
+- Stand note: core `plg_api-authentication_basic` was disabled and had to be enabled for Basic Auth tests; package postflight now ensures WT LLMs webservices plugin itself is enabled only on initial install.
 
 ## 2026-07-01 - P1 admin document generation handler removal
 
@@ -33,6 +33,23 @@ Resolution:
 Residual risk:
 - Package rebuild and installed-stand verification are pending because this clone does not currently contain `.packages`.
 - Builder-service duplication P1 remains open.
+
+## 2026-07-01 - Audit-fix cleanup
+
+Findings:
+- PhpStorm confirmed the Joomla `DatabaseQuery::bind()` by-reference error in `ProfileModel::ensureProfileSingletonId()`.
+- The package archive included ignored local `.idea/` and `.serena/` files because package exclusions overrode the shared packager defaults.
+- `DocumentModel::generateApiDocument()` was dead code after REST generation removal.
+- Installer postflight re-enabled `plugin/webservices/wtllms` on updates, which could override an administrator's explicit disabled state.
+
+Resolution:
+- Bound the profile singleton id through a local variable.
+- Removed the dead `generateApiDocument()` method.
+- Made webservices plugin auto-enable install-only.
+- Made the Phing bridge repository-relative and expanded package exclusions for local metadata/cache/build folders.
+
+Residual risk:
+- Full browser install/runtime verification is still separate from this static/package cleanup unless explicitly requested for this slice.
 
 ## 2026-06-29 - Joomla standards and security audit hardening
 
@@ -195,7 +212,7 @@ Residual risk:
 
 Findings:
 - No blocking findings remain after rebuilding, browser-installing, and runtime-verifying the rewritten `0.1.26` package on `joomla.local`.
-- The active WT LLMs API contract now matches the Joomla-canonical admin-backed design: public `llms.json/schema`; authenticated singleton `profile`, `document`, `import`; CRUD `intents` and `pages`; unified `POST /document/generate`.
+- The then-current WT LLMs API contract matched the Joomla-canonical admin-backed design: public `llms.json/schema`; authenticated singleton `profile`, `document`, `import`; CRUD `intents` and `pages`; unified `POST /document/generate`. The generation REST endpoint was later removed on 2026-07-01.
 - Legacy API routes are no longer part of the contract. On the tested stand, old public probes for `/api/index.php/v1/wtllms/schema` and `/api/index.php/v1/wtllms/llms.txt` returned `406 Could not match accept header`, which is acceptable evidence that those JSON routes are gone.
 
 Residual risk:
@@ -268,7 +285,7 @@ Resolution:
   - `core.manage` for protected read/schema/preview endpoints;
   - `core.edit` for profile and document edits;
   - `core.create` / `core.edit` / `core.delete` for intents and canonical pages;
-  - `wtllms.generate` for REST generation endpoints.
+  - `wtllms.generate` for generated-file writes. Since 2026-07-01 this applies to administrator dashboard generation only.
 - Kept the public `llms.json/schema` route public and unauthenticated.
 - Added administrator generation checks for both `core.edit` and `wtllms.generate` before save/generate.
 

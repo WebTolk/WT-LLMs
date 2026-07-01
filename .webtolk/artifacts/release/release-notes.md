@@ -1,5 +1,28 @@
 # Release Notes
 
+## 2026-07-01 - pkg_wtllms 1.0.0-beta1 version bump
+
+- Bumped `pkg_wtllms`, `com_wtllms`, `plg_system_wtmdsitealternateversion`, and `plg_webservices_wtllms` to `1.0.0-beta1`.
+- Bumped `.webtolk/build/*.json` package metadata to `1.0.0-beta1`.
+- Rebuilt `pkg_wtllms 1.0.0-beta1` as `.packages/pkg_wtllms_1.0.0-beta1.zip`.
+- SHA256: `870ADEDE51A0699F8A1A5FA10058AC851D326F85E3FB3F6EB215EC1B092A1DA3`.
+- Package archive guard passed: required payload exists and project-local `.webtolk`, `.idea`, `.serena`, `.git`, `.packages`, and `phing.xml` are absent.
+- Manifest versions inside the ZIP are aligned on `1.0.0-beta1`.
+- No database schema migration, REST contract change, or generated-file behavior change is introduced by this bump.
+
+## 2026-07-01 - pkg_wtllms 0.1.30 audit-fix cleanup rebuild
+
+- Rebuilt `pkg_wtllms 0.1.30` as `.packages/pkg_wtllms_0.1.30.zip`.
+- SHA256: `F39482C348690340C9CD29BC92A63E660AD0EE582AE9547BA63FC62F82B29E3D`.
+- Fixed the Joomla `DatabaseQuery::bind()` by-reference error in profile singleton recovery.
+- Removed dead `DocumentModel::generateApiDocument()` after REST generation removal.
+- Changed package postflight so `plugin/webservices/wtllms` is auto-enabled only during initial install.
+- Changed `phing.xml` to import the shared packager through `../../.agents/tools/phing-packager/build.xml`.
+- Excluded `.idea/`, `.serena/`, `.git/`, `.packages/`, `.webtolk/`, `.codex/`, helper scripts, and `phing.xml` from the package archive.
+- Archive guard confirms no local IDE/Serena metadata and no old API `DocumentController.php` are present.
+- Joomla.local update check confirms a disabled `PLG_WEBSERVICES_WTLLMS` remains disabled after package update; the plugin was restored to enabled after the check.
+- No database schema migration is required.
+
 ## 2026-07-01 - pkg_wtllms 0.1.30 same-version API controller consolidation rebuild
 
 - Rebuilt `pkg_wtllms 0.1.30` as `.packages/pkg_wtllms_0.1.30.zip`.
@@ -8,8 +31,8 @@
 - Removed the six previous API endpoint controllers for profile, document, import, intents, pages, and schema.
 - Preserved external REST URLs for profile/document/import/intents/pages and public `llms.json/schema`.
 - Removed REST `document/generate` in the same working cycle; generation remains only through administrator dashboard `main.generate`.
-- Added package postflight activation for `plugin/webservices/wtllms` so the REST route map is active after browser installation.
-- Updated local build bridge to `D:/.agents/tools/phing-packager/build.xml` and excluded `phing.xml` from the package archive.
+- Package postflight activation for `plugin/webservices/wtllms` is now install-only so package updates preserve administrator plugin state.
+- Updated the local build bridge to use the shared packager through a repository-relative path and excluded project-local IDE/Serena/build files from the package archive.
 - Browser install on `joomla.local` passed; REST fill/edit and generated `/llms.txt` plus `/llms.json` checks passed.
 - No database schema migration is required.
 

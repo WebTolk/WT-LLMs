@@ -1,6 +1,6 @@
 {
   "name": "pkg_wtllms",
-  "version": "0.1.30",
+  "version": "1.0.0-beta1",
   "root": "../..",
   "author": "AI Content Tools",
   "authorEmail": "",
@@ -11,6 +11,12 @@
   "stageDir": ".packages/.stage",
   "packageNamePattern": "{name}_{version}.zip",
   "exclude": [
+    ".git/",
+    ".gitignore",
+    ".idea/",
+    ".serena/",
+    ".codex/",
+    ".packages/",
     ".webtolk/",
     ".playwright-mcp/",
     "scripts/",

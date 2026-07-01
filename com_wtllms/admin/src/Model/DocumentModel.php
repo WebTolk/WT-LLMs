@@ -123,29 +123,6 @@ class DocumentModel extends AdminModel
         return $savedId;
     }
 
-    public function generateApiDocument(): array|false
-    {
-        try {
-            $paths = $this->generateFiles(1);
-        } catch (\Throwable $exception) {
-            $this->setError($exception->getMessage());
-
-            return false;
-        }
-
-        $item = $this->getApiData(1);
-
-        if ($item === false) {
-            return false;
-        }
-
-        return [
-            'id' => 1,
-            'paths' => $paths,
-            'last_generated_at' => $item['last_generated_at'],
-        ];
-    }
-
     public function generateFiles(int $id): array
     {
         $table = $this->getTable();

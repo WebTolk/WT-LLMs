@@ -450,7 +450,8 @@ class ProfileModel extends AdminModel
             ->select($db->quoteName('id'))
             ->from($db->quoteName('#__wtllms_profiles'))
             ->where($db->quoteName('id') . ' = :id');
-        $query->bind(':id', self::PROFILE_SINGLETON_ID, ParameterType::INTEGER);
+        $profileId = self::PROFILE_SINGLETON_ID;
+        $query->bind(':id', $profileId, ParameterType::INTEGER);
 
         $db->setQuery($query, 0, 1);
         $existingId = (int) $db->loadResult();

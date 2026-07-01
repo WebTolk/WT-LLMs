@@ -963,3 +963,33 @@ Use `templates/logs/verification-log.template.md` for each appended entry.
 - status: passed
 - risks: `/llms-full.txt` remains a known technical stub; two P1 cleanup tasks remain open outside this fix.
 - evidence: package SHA256 `8DECDC38214353E2BE9247D2F3EAA06DEFC6FC5456ECD371FE16697DB74AFBD7`; unauthenticated `/api/index.php/v1/wtllms/profile` returned HTTP 401; public `/api/index.php/v1/wtllms/llms.json/schema` returned HTTP 200; removed `/api/index.php/v1/wtllms/schema` returned HTTP 404; authenticated `/profile` returned HTTP 200; debug restored to `false` and `error_reporting` to `default`.
+
+## Entry
+
+- timestamp: 2026-07-01T17:47:16+04:00
+- task: Verify audit-fix cleanup for WT LLMs package.
+- files: `ProfileModel.php`; `DocumentModel.php`; `script.php`; `phing.xml`; `.webtolk/build/package.config.json`; `.packages/pkg_wtllms_0.1.30.zip`.
+- tools: PhpStorm inspections, PHP lint, XML parse, Phing package build, ZIP archive guard, source/package grep.
+- status: passed
+- risks: full browser installer workflow was not rerun in this cleanup slice.
+- evidence: PhpStorm errors clean for changed PHP files; PHP lint OK for 61 files; XML parse OK for 12 files; active payload/README contains no `document/generate`; package SHA256 `F39482C348690340C9CD29BC92A63E660AD0EE582AE9547BA63FC62F82B29E3D`; archive has required payload, no `phing.xml`, no old API `DocumentController.php`, no `.idea/`, no `.serena/`, and local metadata count `0`; Joomla CLI update check left temporarily disabled `PLG_WEBSERVICES_WTLLMS` disabled after update, then restored it to enabled; public schema with `Accept: application/vnd.api+json` returned HTTP 200.
+
+## Entry
+
+- timestamp: 2026-07-01T18:21:02+04:00
+- task: Verify remote `demo-j5.web-tolk.ru` WT LLMs REST fill and generated AI files.
+- files: remote `/api/index.php/v1/wtllms/*`; remote `/administrator/index.php?option=com_wtllms&view=main`; remote `/llms.txt`; remote `/llms-full.txt`; remote `/llms.json`; `.webtolk/artifacts/assurance/demo-j5-rest-fill-report-2026-07-01.md`.
+- tools: Playwright MCP browser session, Joomla core REST, WT LLMs REST, public HTTP checks, explicit UTF-8 JSON parse.
+- status: passed_with_known_stub
+- risks: `llms-full.txt` is still intentionally generated as a technical stub; remote `Web Services - WT LLMs` plugin id `809` was disabled before the run and was enabled to make REST routes available.
+- evidence: administrator dashboard generation success alert listed all three public URLs; `/llms.txt` HTTP 200 text/plain UTF-8 4514 bytes; `/llms-full.txt` HTTP 200 text/plain UTF-8 749 bytes and contains the stub notice; `/llms.json` HTTP 200 application/json 18991 UTF-8 bytes, parsed successfully, `profile.name=WebTolk Demo site`, `intents=9`, `canonical_pages=23`; sample public section URLs for Home, Articles, Cities, JoomShopping, Contacts, Many markers, and Search returned HTTP 200.
+
+## Entry
+
+- timestamp: 2026-07-01T18:33:04+04:00
+- task: Verify `1.0.0-beta1` package version bump and archive.
+- files: `pkg_wtllms.xml`; `com_wtllms/wtllms.xml`; `plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`; `plg_webservices_wtllms/wtllms.xml`; `.webtolk/build/*.json`; `.packages/pkg_wtllms_1.0.0-beta1.zip`.
+- tools: Phing packager, `Get-FileHash`, .NET ZIP archive inspection, PHP lint, XML parse, `git diff --check`.
+- status: passed
+- risks: browser installation was not rerun for this version-only slice.
+- evidence: Phing created `.packages/pkg_wtllms_1.0.0-beta1.zip`; SHA256 `870ADEDE51A0699F8A1A5FA10058AC851D326F85E3FB3F6EB215EC1B092A1DA3`; archive has 92 entries, required payload files are present, forbidden local metadata and old API `DocumentController.php` are absent; all four XML manifests inside the ZIP declare `1.0.0-beta1`; `php -l` passed for 61 files; package/component/plugin XML parse passed; `git diff --check` returned exit code 0 with only standard Windows CRLF warnings.

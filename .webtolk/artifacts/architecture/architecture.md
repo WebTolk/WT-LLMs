@@ -200,18 +200,16 @@ Public `force_update` is not a cache-key dimension and no longer bypasses cache 
 - `com_wtllms/admin`
   - remains the source of truth for persistence, validation, generation, and schema-building services.
 
-### API model rule
-- API-specific field normalization and response shaping live in `com_wtllms/api/src/Model`.
-- Administrator models remain domain owners and are reused through inheritance/composition.
-- This keeps REST transport details out of the administrator model contract while still reusing administrator save/generate logic.
+### API transport rule
+- API-specific wrapper models are intentionally absent.
+- `com_wtllms/api/src/Controller/WtllmsController.php` is the thin transport surface and delegates directly to administrator models/services through the component MVC factory.
+- Administrator models remain the domain owners for persistence, validation, normalization, and generated-file behavior.
 
 ### New route map
 - `GET/PATCH /api/index.php/v1/wtllms/profile`
   - singleton profile surface aligned with the administrator Profile view.
 - `GET/PATCH /api/index.php/v1/wtllms/document`
   - singleton document surface aligned with the administrator `llms.txt` / `llms-full.txt` editor data.
-- `POST /api/index.php/v1/wtllms/document/generate`
-  - runs the same all-files generation path as the administrator Generate action.
 - `GET/PATCH /api/index.php/v1/wtllms/import`
   - singleton raw `llms.json` override surface aligned with the administrator Import view.
 - `GET/GET:id/POST/PATCH/DELETE /api/index.php/v1/wtllms/intents`
@@ -222,6 +220,7 @@ Public `force_update` is not a cache-key dimension and no longer bypasses cache 
   - public schema endpoint retained from the old API.
 
 ### Removed API surfaces
+- `/api/index.php/v1/wtllms/document/generate`
 - `/api/index.php/v1/wtllms/llms.txt`
 - `/api/index.php/v1/wtllms/llms.txt/generate`
 - `/api/index.php/v1/wtllms/llms.json/generate`
@@ -238,8 +237,9 @@ Public `force_update` is not a cache-key dimension and no longer bypasses cache 
   - response emission.
 
 ### Generation rule
-- REST generation must call `DocumentModel::generateFiles(1)` as the single source of generation behavior.
-- REST must not keep its own split `llms.txt` / `llms.json` generation branches.
+- REST generation is intentionally absent.
+- File generation must go through the administrator dashboard task `main.generate`, which calls `DocumentModel::generateFiles(1)`.
+- REST may edit stored data but must not expose a second generated-file write endpoint.
 
 ### Schema rule
 - `SchemaDescriptorService::getLlmsJsonAgentSchema()` remains the public machine-facing contract.

@@ -862,3 +862,27 @@ Use `templates/logs/agent-log.template.md` for each appended entry.
 - Tools: Serena initial instructions; PhpStorm MCP open/build; local Joomla platform docs; Playwright Joomla administrator installer; Phing packager; PHP lint; curl REST probes; shell fallback for exact stand/package/log checks.
 - Status: completed for code/docs/artifacts. Rebuilt `.packages/pkg_wtllms_0.1.30.zip` SHA256 `8DECDC38214353E2BE9247D2F3EAA06DEFC6FC5456ECD371FE16697DB74AFBD7` and browser-installed it on `joomla.local`.
 - Residual risks: remaining active TODOs are admin-generation-entrypoint cleanup and builder-service duplication cleanup.
+
+## 2026-07-01T17:47:16+04:00 - Audit-Fix Cleanup
+- Agent: Codex
+- Task: fix confirmed Joomla/platform audit findings after REST generation removal.
+- Files analyzed/changed: `com_wtllms/admin/src/Model/ProfileModel.php`; `com_wtllms/admin/src/Model/DocumentModel.php`; `com_wtllms/script.php`; `phing.xml`; `.webtolk/build/package.config.json`; `.webtolk` artifacts/logs/context/cursor.
+- Tools: Serena/PhpStorm MCP; Joomla platform rules; PHP lint; XML parse; Phing packager; ZIP archive guard; apply_patch.
+- Status: completed for code/package/artifacts. Rebuilt `.packages/pkg_wtllms_0.1.30.zip` SHA256 `F39482C348690340C9CD29BC92A63E660AD0EE582AE9547BA63FC62F82B29E3D`; archive local metadata count is `0`. Joomla.local update check confirmed disabled `PLG_WEBSERVICES_WTLLMS` remains disabled after package update, then restored it to enabled; public schema returned HTTP 200.
+- Residual risks: full browser installer workflow was not rerun for this cleanup slice; remaining P1 is builder-service duplication cleanup.
+
+## 2026-07-01T18:21:02+04:00 - Remote demo-j5 REST Fill
+- Agent: Codex
+- Task: authenticate on `demo-j5.web-tolk.ru`, scan public sections, fill WT LLMs site/profile/intents/pages data through REST API, generate AI files through the administrator dashboard, and verify public output.
+- Files analyzed/changed: `.webtolk/artifacts/assurance/demo-j5-rest-fill-report-2026-07-01.md`; `.webtolk/artifacts/assurance/browser-verification-report.md`; `.webtolk/artifacts/assurance/test-cases.md`; `.webtolk/artifacts/artifact-index.md`; `.webtolk/logs/*`. No package source code changed.
+- Tools: Serena config check, local Joomla platform contract/docs, Playwright MCP administrator session, Joomla core REST API, WT LLMs REST API, public HTTP/UTF-8 JSON checks, shell fallback for exact HTTP probes and artifact reads.
+- Status: completed. Remote REST contains 9 intents and 23 canonical pages; dashboard generation succeeded; public `llms.txt`, `llms-full.txt`, and `llms.json` all return HTTP 200.
+- Residual risks: `llms-full.txt` remains the active technical stub by design; remote webservices plugin id `809` had to be enabled because it was disabled before the run.
+
+## 2026-07-01T18:33:04+04:00 - Version Bump To 1.0.0-beta1
+- Agent: Codex
+- Task: bump WT LLMs package/component/plugin versions to `1.0.0-beta1`, build the installable package with Phing, update required flow artifacts, then commit and push.
+- Files analyzed/changed: package/component/plugin XML manifests; `.webtolk/build/*.json`; `.webtolk` release, implementation, assurance, context, evolution, and log artifacts.
+- Tools: Serena project activation/config, local Joomla platform contract, project-local release-delivery/artifact/assurance flow docs, Phing packager, PHP lint, XML parse, archive guard, git.
+- Status: package build and verification passed. Built `.packages/pkg_wtllms_1.0.0-beta1.zip` SHA256 `870ADEDE51A0699F8A1A5FA10058AC851D326F85E3FB3F6EB215EC1B092A1DA3`.
+- Residual risks: browser installation was not rerun for this version-only slice; package was archive-verified and is ready for Joomla update testing.

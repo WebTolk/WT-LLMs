@@ -1,12 +1,20 @@
 # Evolution Report
 
+## 2026-07-01 - 1.0.0-beta1 release metadata bump
+
+- Treat `1.0.0-beta1` as the current release baseline after the 2026-07-01 audit-fix and remote demo-j5 runtime fill.
+- For future version-only release slices, update package/component/plugin manifests and all `.webtolk/build/*.json` metadata together before running Phing.
+- Do not rewrite historical `.webtolk` package hashes when bumping version; append a new release entry with the new package path and SHA256.
+- Latest archive-verified package: `.packages/pkg_wtllms_1.0.0-beta1.zip`, SHA256 `870ADEDE51A0699F8A1A5FA10058AC851D326F85E3FB3F6EB215EC1B092A1DA3`.
+
 ## 2026-07-01 - API controller consolidation
 
 - Stable project rule: do not keep separate API controllers when they only wrap the same component-level ACL and delegate to the same administrator models.
 - Stable Joomla rule reinforced: `ApiRouter::createCRUDRoutes()` is convenient, but explicit `Route` definitions are acceptable when one controller intentionally owns several transport tasks.
-- Stable delivery rule: browser install can succeed while a webservices plugin remains disabled; package postflight must activate first-party REST plugins when REST is a supported product surface.
+- Stable delivery rule: browser install can succeed while a webservices plugin remains disabled; package postflight may activate first-party REST plugins on initial install, but updates must preserve an administrator's explicit disabled state.
 - Stand lesson: core API Basic Auth can drift independently of the package; record when it is enabled for REST testing and do not confuse it with extension payload behavior.
 - Current invariant: file generation is single-entrypoint through administrator dashboard `main.generate`; REST writes data only.
+- Stable packaging rule: project-local IDE and agent metadata (`.idea/`, `.serena/`) must be explicitly excluded when a project package config overrides shared packager defaults.
 
 ## 2026-06-29 - REST auth route-defaults cleanup
 
@@ -51,7 +59,7 @@
 - Stable project rule reinforced: in this package, the API layer is transport only. Joomla administrator models/services own the domain behavior, normalization, and persistence rules.
 - Stable project rule reinforced: when the package has no public release line yet, replace a bad private REST contract instead of preserving ad hoc endpoints for compatibility theater.
 - Reusable Joomla note: `createCRUDRoutes()` is the preferred route surface for standard entity collections; singleton and special-task endpoints should stay explicit around it.
-- Product rule for this slice: only `GET /api/index.php/v1/wtllms/llms.json/schema` is public; document generation is one authenticated `POST /document/generate` operation that writes all three root AI files together.
+- Product rule superseded on 2026-07-01: only `GET /api/index.php/v1/wtllms/llms.json/schema` is public, and generated-file writes are administrator dashboard-only through `main.generate`.
 
 ## 2026-06-23 - audit point 5 force_update removal
 

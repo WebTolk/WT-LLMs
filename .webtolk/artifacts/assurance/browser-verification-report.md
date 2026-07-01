@@ -888,3 +888,28 @@ Notes:
   - Joomla CLI reinstalled the package successfully;
   - source, packaged, and installed `DocumentEditView.php` no longer contain `document.generate` or `allowGenerate`;
   - source and installed `tmpl/main/default.php` still contain `task=main.generate`, proving the action remains only in `view=main`.
+
+## Remote demo-j5 REST Fill And AI File Verification - 2026-07-01
+
+- Stand: `https://demo-j5.web-tolk.ru/`.
+- Browser path:
+  - opened `/administrator/`;
+  - authenticated with standard Codex Joomla credentials;
+  - opened `administrator/index.php?option=com_wtllms&view=main`;
+  - clicked `Сгенерировать файлы llms.txt и llms.json`;
+  - Joomla success alert reported generated `llms.txt`, `llms-full.txt`, and `llms.json`.
+- REST setup:
+  - initial WT LLMs REST probes returned `404`;
+  - core Joomla plugins API showed `Web Services - WT LLMs` id `809` disabled;
+  - `PATCH /api/index.php/v1/plugins/809` enabled it;
+  - WT LLMs schema/profile/document/import/intents/pages routes then returned HTTP `200`.
+- Data fill:
+  - profile/document/import singletons patched through REST;
+  - 9 intents created;
+  - 23 canonical pages created;
+  - all writes used `Accept: application/vnd.api+json`.
+- Public verification:
+  - `/llms.txt` returned HTTP `200`, `text/plain; charset=UTF-8`, `4514` UTF-8 bytes, and includes `JoomShopping`, `WT Yandex`, and `Cities`;
+  - `/llms-full.txt` returned HTTP `200`, `text/plain; charset=UTF-8`, `749` UTF-8 bytes, and is still the current technical stub;
+  - `/llms.json` returned HTTP `200`, `application/json`, `18991` UTF-8 bytes, parsed as JSON, and contains 9 intents plus 23 canonical pages;
+  - sample canonical URLs for Home, Articles, Cities, JoomShopping, Contacts, Many markers, and Search returned HTTP `200`.

@@ -1,5 +1,30 @@
 # Patch
 
+## pkg-wtllms-1.0.0-beta1-version-bump-2026-07-01
+
+- Stage: release.
+- Package: `.packages/pkg_wtllms_1.0.0-beta1.zip`.
+- SHA256: `870ADEDE51A0699F8A1A5FA10058AC851D326F85E3FB3F6EB215EC1B092A1DA3`.
+- Scope: release metadata bump from `0.1.30` to `1.0.0-beta1`.
+- Manifest change: package, component, system plugin, and webservices plugin XML versions now declare `1.0.0-beta1`.
+- Build change: `.webtolk/build/package.config.json`, `.webtolk/build/component.config.json`, and `.webtolk/build/plugin.config.json` now declare `1.0.0-beta1`.
+- Verification: Phing package build passed; archive guard passed; archive manifest versions are aligned; PHP lint passed for 61 files; package/component/plugin XML parse passed; `git diff --check` passed with only standard Windows CRLF warnings.
+- Runtime note: this version-bump slice did not rerun browser installation; the ZIP is archive-verified and ready for Joomla package update.
+
+## pkg-wtllms-0.1.30-audit-fix-cleanup-2026-07-01
+
+- Stage: release.
+- Package: `.packages/pkg_wtllms_0.1.30.zip`.
+- SHA256: `F39482C348690340C9CD29BC92A63E660AD0EE582AE9547BA63FC62F82B29E3D`.
+- Scope: fix all confirmed audit findings after REST generation removal without preserving private backwards compatibility.
+- Code change: fixed `ProfileModel::ensureProfileSingletonId()` by binding a local `$profileId` variable instead of `self::PROFILE_SINGLETON_ID`.
+- Code change: removed dead `DocumentModel::generateApiDocument()`.
+- Installer change: `plugin/webservices/wtllms` is enabled from `postflight()` only when `$type` is `install`.
+- Build change: `phing.xml` imports the shared packager through `../../.agents/tools/phing-packager/build.xml`.
+- Packaging change: `.webtolk/build/package.config.json` excludes local VCS/IDE/agent/build folders and `phing.xml`.
+- Artifact change: active `.webtolk` architecture, assurance, release, context, and evolution notes now describe the current REST contract without `/document/generate`.
+- Verification: PhpStorm errors clean for changed PHP files; PHP lint passed for 61 files; XML parse passed for 12 files; Phing rebuilt the package; archive guard passed with local metadata count `0`; Joomla.local update check confirmed disabled `PLG_WEBSERVICES_WTLLMS` remains disabled after update and public schema returns HTTP 200 after restoring the plugin.
+
 ## pkg-wtllms-0.1.30-api-controller-consolidation-2026-07-01
 
 - Stage: release.

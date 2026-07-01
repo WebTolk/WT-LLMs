@@ -1,5 +1,21 @@
 # Migration Notes
 
+## 2026-07-01 - Version bump to 1.0.0-beta1
+
+- No database schema migration is required.
+- Package version is now `1.0.0-beta1`; package hash is `870ADEDE51A0699F8A1A5FA10058AC851D326F85E3FB3F6EB215EC1B092A1DA3`.
+- Install/update through the normal Joomla package update path using `.packages/pkg_wtllms_1.0.0-beta1.zip`.
+- REST contract remains unchanged from the active 2026-07-01 contract: public `GET /api/index.php/v1/wtllms/llms.json/schema`; authenticated profile/document/import singleton endpoints; authenticated CRUD for intents and pages; no REST generation endpoint.
+- File generation remains the administrator dashboard `main.generate` action.
+
+## 2026-07-01 - Audit-fix cleanup rebuild
+
+- No database schema migration is required.
+- Package version remains `0.1.30`; use latest package hash `F39482C348690340C9CD29BC92A63E660AD0EE582AE9547BA63FC62F82B29E3D`.
+- `plugin/webservices/wtllms` is auto-enabled only during initial install. Package updates no longer override an administrator-disabled plugin.
+- REST file generation remains removed. Use administrator dashboard `main.generate` for generated-file writes.
+- The installable ZIP no longer contains `.idea/`, `.serena/`, `.git/`, `.packages/`, `.webtolk/`, `.codex/`, helper scripts, or `phing.xml`.
+
 ## 2026-07-01 - API controller consolidation and single generation entrypoint
 
 - No database schema migration is required.
@@ -13,13 +29,13 @@
   - authenticated CRUD `/api/index.php/v1/wtllms/pages`.
 - Removed generation REST route: `POST /api/index.php/v1/wtllms/document/generate`.
 - File generation is now intentionally only the administrator dashboard action `main.generate`.
-- Package postflight enables the WT LLMs webservices plugin after install/update so the REST routes are active.
+- Package postflight enables the WT LLMs webservices plugin on initial install only; updates preserve the administrator's enabled/disabled choice.
 
 ## 2026-06-29 - REST-auth route-defaults cleanup
 
 - No database migration is required.
 - Package version remains `0.1.30`; use latest package hash `8DECDC38214353E2BE9247D2F3EAA06DEFC6FC5456ECD371FE16697DB74AFBD7`.
-- API consumers should continue using the active contract: public `/llms.json/schema`; authenticated `/profile`, `/document`, `/import`, `/intents`, `/pages`, and `/document/generate`.
+- API consumers should continue using the active contract: public `/llms.json/schema`; authenticated `/profile`, `/document`, `/import`, `/intents`, and `/pages`. REST file generation was removed on 2026-07-01.
 - Removed legacy routes remain unsupported: `/schema`, `/json`, `/llms.txt`, `/llms.txt/generate`, and `/llms.json/generate`.
 - The change affects only Joomla webservices route metadata and error behavior for unauthenticated protected requests.
 
@@ -35,7 +51,7 @@
 - No database migration is required.
 - Package version remains `0.1.30`; use the latest package hash `A0838EA774A69C846A5A5B64E6F112F7F1EC9D4577FAE1E7E480327EA870B9F4`.
 - On update, `script.php` removes the obsolete installed directory `api/components/com_wtllms/src/Model`.
-- Integrations should continue using the active REST contract: public `/llms.json/schema`; authenticated `/profile`, `/document`, `/import`, `/intents`, `/pages`, and `/document/generate`.
+- Integrations should continue using the active REST contract: public `/llms.json/schema`; authenticated `/profile`, `/document`, `/import`, `/intents`, and `/pages`. REST file generation was removed on 2026-07-01.
 - The schema retrieval request was explicitly preserved and verified unauthenticated.
 
 ## 0.1.30 llms.json multiline rule arrays before plugin trigger - 2026-06-28
@@ -82,7 +98,7 @@
   - authenticated `GET/PATCH /api/index.php/v1/wtllms/import`;
   - authenticated CRUD `/api/index.php/v1/wtllms/intents`;
   - authenticated CRUD `/api/index.php/v1/wtllms/pages`;
-  - authenticated `POST /api/index.php/v1/wtllms/document/generate`.
+  - administrator dashboard generation through `main.generate`.
 - Removed old unreleased routes:
   - `/api/index.php/v1/wtllms/schema`;
   - `/api/index.php/v1/wtllms/json`;

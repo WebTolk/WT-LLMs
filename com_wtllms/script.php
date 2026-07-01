@@ -20,15 +20,17 @@ class Com_WtllmsInstallerScript
 {
     public function postflight(string $type): void
     {
-        unset($type);
-
         $this->ensureComponentParams();
         $this->ensureDocumentSchema();
         $this->ensureProfileSchema();
         $this->ensurePagesLinkSchema();
         $this->ensureContentType();
         $this->ensureAdminMenuLinks();
-        $this->ensureWebservicesPluginEnabled();
+
+        if (strtolower($type) === 'install') {
+            $this->ensureWebservicesPluginEnabled();
+        }
+
         $this->removeObsoleteApiModels();
     }
 
