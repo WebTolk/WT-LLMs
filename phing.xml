@@ -2,5 +2,5 @@
 <project name="MD Site Alternate Version Packaging Bridge" default="1. Info">
     <property name="config" value=".webtolk/build/package.config.json"/>
     <property name="targetRoot" value="."/>
-    <import file="E:/.agents/tools/phing-packager/build.xml"/>
+    <import file="D:/.agents/tools/phing-packager/build.xml"/>
 </project>

@@ -14,6 +14,7 @@
     ".webtolk/",
     ".playwright-mcp/",
     "scripts/",
+    "phing.xml",
     "administrator/",
     "api/",
     "plugins/",

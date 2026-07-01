@@ -31,10 +31,9 @@ WT LLMs - пакет расширений Joomla для подготовки AI-
   - `GET/PATCH /api/index.php/v1/wtllms/document`;
   - `GET/PATCH /api/index.php/v1/wtllms/import`;
   - CRUD `/api/index.php/v1/wtllms/intents`;
-  - CRUD `/api/index.php/v1/wtllms/pages`;
-  - `POST /api/index.php/v1/wtllms/document/generate`.
+  - CRUD `/api/index.php/v1/wtllms/pages`.
 - Импорт полного пользовательского JSON через Import view с режимом raw override.
-- Генерация публичных URL через Joomla routing, включая поддержку menu item и ручных относительных URL.
+- Генерация файлов только с главного экрана компонента; публичные URL строятся через Joomla routing, включая поддержку menu item и ручных относительных URL.
 - Markdown-альтернатива страниц через системный плагин с параметром `?markdown=1`.
 - Joomla ACL для защищенных REST-операций и генерации файлов.
 

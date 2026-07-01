@@ -1,5 +1,32 @@
 # Change Summary
 
+## 2026-07-01 - API controller consolidation
+
+- Compared WT LLMs API controllers with Joomla core `com_content` API routing and controller structure.
+- Confirmed WT LLMs ACL is component-level: `com_wtllms/admin/access.xml` defines component actions only, and REST `assertAccess()` checks `authorise($action, 'com_wtllms')`.
+- Replaced six thin endpoint controllers with one `WtllmsController` that keeps transport tasks for profile, document, import, intents, pages, and the public schema.
+- Kept all business logic in administrator models and services; the new controller still delegates to the same `getApiData()`, `saveApi()`, `deleteApi()`, and schema service methods.
+- Replaced `createCRUDRoutes()` with explicit `Route` definitions so all REST routes resolve to `wtllms.*` tasks while preserving the same external URLs.
+- Public route remains only `GET v1/wtllms/llms.json/schema`; protected routes remain under Joomla webservices auth and component ACL.
+- Fixed the package install path for this cloned machine by pointing `phing.xml` to `D:/.agents/tools/phing-packager/build.xml`.
+- Excluded `phing.xml` from the final package archive because it is project-local build infrastructure, not extension payload.
+- Added installer postflight activation for `plugin/webservices/wtllms` so WT LLMs REST routes are active after package install.
+- Rebuilt `.packages/pkg_wtllms_0.1.30.zip`, SHA256 `2B8AEBEBF61775F07708C40A65680C0D4D63F7CBBB2FED050935976EF36AE038`.
+- Browser-installed the package on `joomla.local`; installed metadata shows `PLG_WEBSERVICES_WTLLMS` enabled.
+- Runtime assurance passed: public schema `200`; authenticated profile `200`; REST fill profile/document/import/intent/page; dashboard generation; HTTP `/llms.txt` and `/llms.json` checks; REST edit; second dashboard generation; edited values reflected in public files.
+- Note: the test stand core `plg_api-authentication_basic` plugin was disabled after the Joomla 6.1.1 update and was enabled by Joomla CLI for Basic Auth REST testing; this is stand configuration, not package payload.
+
+## 2026-07-01 - P1 admin document generation handler removal
+
+- Removed the obsolete administrator `DocumentController::generate()` method after Serena and source search found no active admin `document.generate` usage.
+- Removed REST generation as well after owner clarification that there must be one external generation point.
+- Kept dashboard generation through `MainController::generate()` as the only active generation entrypoint.
+- Removed `POST v1/wtllms/document/generate` from the webservices route map and removed API `DocumentController::generate()`.
+- Removed `/document/generate` from the public AI-agent schema and README.
+- Removed now-unused imports from the administrator document controller.
+- No data schema, manifest version, language string, or generation output format was changed.
+- Superseded by the same-day API controller consolidation package rebuild and Joomla.local runtime verification.
+
 ## 2026-06-29 - Joomla standards and security audit hardening
 
 - Reloaded Joomla platform knowledge and compared the codebase against local Joomla core/controller/model behavior.

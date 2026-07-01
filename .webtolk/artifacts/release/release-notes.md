@@ -1,5 +1,18 @@
 # Release Notes
 
+## 2026-07-01 - pkg_wtllms 0.1.30 same-version API controller consolidation rebuild
+
+- Rebuilt `pkg_wtllms 0.1.30` as `.packages/pkg_wtllms_0.1.30.zip`.
+- SHA256: `2B8AEBEBF61775F07708C40A65680C0D4D63F7CBBB2FED050935976EF36AE038`.
+- Consolidated REST API routing to one route-bound `WtllmsController` plus the shared `AbstractApiController` base.
+- Removed the six previous API endpoint controllers for profile, document, import, intents, pages, and schema.
+- Preserved external REST URLs for profile/document/import/intents/pages and public `llms.json/schema`.
+- Removed REST `document/generate` in the same working cycle; generation remains only through administrator dashboard `main.generate`.
+- Added package postflight activation for `plugin/webservices/wtllms` so the REST route map is active after browser installation.
+- Updated local build bridge to `D:/.agents/tools/phing-packager/build.xml` and excluded `phing.xml` from the package archive.
+- Browser install on `joomla.local` passed; REST fill/edit and generated `/llms.txt` plus `/llms.json` checks passed.
+- No database schema migration is required.
+
 ## 2026-06-29 - pkg_wtllms 0.1.30 same-version Joomla standards/security hardening rebuild
 
 - Rebuilt `pkg_wtllms 0.1.30` as `.packages/pkg_wtllms_0.1.30.zip`.

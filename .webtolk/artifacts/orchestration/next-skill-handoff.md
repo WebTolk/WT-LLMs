@@ -1,5 +1,15 @@
 # Next Skill Handoff
 
+## 2026-07-01T15:50:00+04:00 - After API controller consolidation and full Joomla.local verification
+
+- Completed: REST API controller surface consolidated to one `WtllmsController`; old API endpoint controllers removed; REST `document/generate` removed; generation remains only `main.generate`.
+- Verified package: `.packages/pkg_wtllms_0.1.30.zip`, SHA256 `2B8AEBEBF61775F07708C40A65680C0D4D63F7CBBB2FED050935976EF36AE038`.
+- Runtime state: package installed through Joomla administrator browser on `joomla.local`; installed `PLG_WEBSERVICES_WTLLMS` is enabled by package postflight.
+- REST evidence: public `/api/index.php/v1/wtllms/llms.json/schema` HTTP 200; authenticated profile/document/import/intents/pages fill/edit cycle passed using markers `APIQA-20260701-1547` and `APIQA-EDIT-20260701-1549`.
+- Generation evidence: dashboard `main.generate` was used after fill and after edit; `/llms.txt` and `/llms.json` reflected initial values first and edited values after the second generation.
+- Stand note: core `plg_api-authentication_basic` was disabled on the Joomla 6.1.1 stand and was enabled via Joomla CLI for Basic Auth testing with `codex`; token auth was already enabled.
+- Active TODO now: P1 builder-service duplication cleanup remains open.
+
 ## 2026-06-29T20:57:04+04:00 - After REST auth route-defaults fix
 
 - Completed: fixed protected unauthenticated WT LLMs REST requests returning HTTP 500 by aligning `plg_webservices_wtllms` route defaults with Joomla core webservices conventions.
@@ -580,3 +590,8 @@ Verified package baseline is now:
 - status: implemented, packaged, and reinstalled;
 - summary: the `Generate Files` toolbar button was removed from all component edit views and remains only in the main dashboard `view=main`;
 - residuals: no additional residuals beyond the general lack of authenticated browser DOM capture in this run.
+
+## 2026-07-01 P1 Admin Document Generation Handler Removal
+- status: implemented and statically verified;
+- summary: removed obsolete administrator `DocumentController::generate()`, API `DocumentController::generate()`, and REST `POST v1/wtllms/document/generate`; active generation now uses only dashboard `main.generate`;
+- residuals: package rebuild/install is pending because `.packages` is absent in this clone; builder-service duplication P1 remains open.

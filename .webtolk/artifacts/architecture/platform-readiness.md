@@ -1,5 +1,14 @@
 # Platform Readiness
 
+## 2026-07-01 - Current machine reload
+- Reloaded the Joomla platform contract from `D:/.agents/platforms/joomla/platform.json`.
+- Reloaded required local Joomla knowledge from `D:/.agents/docs/joomla-toolkit/README.md` and `D:/.agents/docs/joomla-toolkit/joomla-architecture-rules.md`.
+- Reloaded conditional extension/API knowledge from `D:/.agents/docs/joomla-toolkit/joomla-extension-structures.md` and `D:/.agents/docs/joomla-toolkit/joomla6-rest-api-core-full.md` because the project is a Joomla package with component, system plugin, webservices plugin, and REST/API surface.
+- Current checkout root is `D:/Dev/WT-LLMs`; previous `E:/...` paths in older evidence are historical records from the source machine.
+- Operational Joomla fallback stand `D:/OSPanel/home/joomla.local/public` exists on this device.
+- Local `.packages` was absent after clone, but `.packages/pkg_wtllms_0.1.30.zip` was rebuilt locally on 2026-07-01 and browser-installed on `joomla.local`.
+- No platform blocker was found for continuing with the open P1 cleanup tasks.
+
 ## 2026-06-23 - Audit point 6 platform notes
 - Local Joomla framework input class `Joomla\Input\Json` decodes raw request JSON eagerly and normalizes non-array results to `[]`; invalid JSON is therefore not rejected automatically at the input layer.
 - Local Joomla `ApiController::save()` also starts from decoded request data, but the canonical core path continues through model/form validation and framework exception handling instead of custom body-only responses.

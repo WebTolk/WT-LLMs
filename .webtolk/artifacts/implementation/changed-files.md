@@ -1,5 +1,56 @@
 # Changed Files
 
+## 2026-07-01 - API controller consolidation
+
+- `com_wtllms/api/src/Controller/WtllmsController.php`
+- `com_wtllms/script.php`
+- `phing.xml`
+- `.webtolk/build/package.config.json`
+- Deleted `com_wtllms/api/src/Controller/DocumentController.php`
+- Deleted `com_wtllms/api/src/Controller/ImportController.php`
+- Deleted `com_wtllms/api/src/Controller/IntentsController.php`
+- Deleted `com_wtllms/api/src/Controller/PagesController.php`
+- Deleted `com_wtllms/api/src/Controller/ProfileController.php`
+- Deleted `com_wtllms/api/src/Controller/SchemaController.php`
+- `plg_webservices_wtllms/src/Extension/Wtllms.php`
+- `.webtolk/artifacts/implementation/changed-files.md`
+- `.webtolk/artifacts/implementation/change-summary.md`
+- `.webtolk/artifacts/assurance/review-findings.md`
+- `.webtolk/artifacts/assurance/test-cases.md`
+- `.webtolk/artifacts/orchestration/todo.md`
+- `.webtolk/artifacts/orchestration/stage-decision.md`
+- `.webtolk/artifacts/orchestration/next-skill-handoff.md`
+- `.webtolk/artifacts/release/release-notes.md`
+- `.webtolk/artifacts/release/patch.md`
+- `.webtolk/artifacts/release/migration-notes.md`
+- `.webtolk/logs/task-log.md`
+- `.webtolk/logs/agent-log.md`
+- `.webtolk/logs/verification-log.md`
+- `.webtolk/logs/tool-telemetry.ndjson`
+
+## 2026-07-01 - P1 admin document generation handler removal
+
+- `com_wtllms/admin/src/Controller/DocumentController.php`
+- `com_wtllms/api/src/Controller/DocumentController.php`
+- `plg_webservices_wtllms/src/Extension/Wtllms.php`
+- `com_wtllms/admin/src/Service/SchemaDescriptorService.php`
+- `README.md`
+- `.webtolk/artifacts/orchestration/todo.md`
+- `.webtolk/artifacts/assurance/review-findings.md`
+- `.webtolk/artifacts/implementation/changed-files.md`
+- `.webtolk/artifacts/implementation/change-summary.md`
+- `.webtolk/artifacts/assurance/test-cases.md`
+- `.webtolk/artifacts/orchestration/next-skill-handoff.md`
+- `.webtolk/artifacts/orchestration/stage-decision.md`
+- `.webtolk/artifacts/evolve/evolution-report.md`
+- `.webtolk/artifacts/investigation/status-recovery-2026-07-01.md`
+- `.webtolk/artifacts/artifact-index.md`
+- `.webtolk/context/project-context.yaml`
+- `.webtolk/logs/task-log.md`
+- `.webtolk/logs/agent-log.md`
+- `.webtolk/logs/verification-log.md`
+- `.webtolk/logs/tool-telemetry.ndjson`
+
 ## 2026-06-29 - Joomla standards and security audit hardening
 
 - `com_wtllms/admin/src/Service/TxtBuilderService.php`

@@ -2,6 +2,14 @@
 
 Use `templates/logs/task-log.template.md` for each appended entry.
 
+## 2026-07-01T15:20:00+04:00 - API controller consolidation
+- Agent/role: Codex implementation.
+- Task/scope: reduce WT LLMs API controller surface after ACL and Joomla core comparison.
+- Files changed/analyzed: `com_wtllms/api/src/Controller/WtllmsController.php`, deleted old API endpoint controllers, `plg_webservices_wtllms/src/Extension/Wtllms.php`, `com_wtllms/admin/access.xml`, local Joomla core `ApiRouter.php` and `com_content` API controller.
+- Current status: release/assurance complete; package built and browser-installed on `joomla.local`.
+- Verification: package SHA256 `2B8AEBEBF61775F07708C40A65680C0D4D63F7CBBB2FED050935976EF36AE038`; public schema `200`; REST fill/edit; dashboard generation after fill and edit; `/llms.txt` and `/llms.json` checks passed.
+- Follow-up/residual risks: builder-service duplication P1 remains open; core Basic API auth was enabled on the stand for Basic Auth REST testing.
+
 ## 2026-06-29T21:31:00+04:00 - Joomla standards/security audit hardening
 - Task: reload Joomla platform knowledge, audit active codebase for Joomla standards/code style and real security vulnerabilities, harden confirmed style/canonical issues, rebuild/install package, verify runtime, and commit/push.
 - Files: active WT LLMs PHP templates/views/services/system plugin; `.packages/pkg_wtllms_0.1.30.zip`; `.webtolk/context/project-context.yaml`; `.webtolk/evolutions/cursor.json`; `.webtolk/artifacts/*`; `.webtolk/logs/*`.
@@ -920,3 +928,17 @@ Use `templates/logs/task-log.template.md` for each appended entry.
 - Tools: Serena; PHP lint; Phing package bridge; Joomla CLI reinstall; source/package/installed guards; apply_patch.
 - Status: passed. Package `.packages/pkg_wtllms_0.1.27.zip` SHA256 `0FE9CF1F64CD4A1B23FA78BA83DF613BBE7A46A9848F767EF035FF119DC3717D` is reinstalled on `joomla.local`.
 - Follow-up: none for code; authenticated browser DOM capture remains outside the current toolset.
+
+## 2026-07-01T14:36:59+04:00 - Project Flow Recovery On D: Checkout
+- Task: reload project-local `.webtolk` development flow, connect Joomla platform knowledge from the current machine, normalize operational path context, and report the stop point.
+- Files: `.webtolk/context/project-context.yaml`; `.webtolk/artifacts/investigation/status-recovery-2026-07-01.md`; `.webtolk/artifacts/architecture/platform-readiness.md`; `.webtolk/artifacts/artifact-index.md`; `.webtolk/logs/task-log.md`; `.webtolk/logs/agent-log.md`; `.webtolk/logs/verification-log.md`.
+- Tools: Serena project activation/search; local Joomla platform docs; git status/log; shell fallback for artifact/doc reads and filesystem checks; apply_patch.
+- Status: completed for recovery/artifact refresh. Code was not changed.
+- Follow-up: local `.packages` is absent in this clone; rebuild package before claiming fresh local package evidence. Active P1 backlog remains `DocumentController::generate()` cleanup/documentation and builder-service duplication cleanup.
+
+## 2026-07-01T14:50:00+04:00 - Enforce single generation entrypoint
+- Task: close P1 by deleting unused generation entrypoints so only dashboard `main.generate` remains.
+- Files: `com_wtllms/admin/src/Controller/DocumentController.php`; `com_wtllms/api/src/Controller/DocumentController.php`; `plg_webservices_wtllms/src/Extension/Wtllms.php`; `com_wtllms/admin/src/Service/SchemaDescriptorService.php`; `README.md`; `.webtolk/artifacts/*`; `.webtolk/context/project-context.yaml`; `.webtolk/logs/*`.
+- Tools: Serena reference/pattern search; shell fallback for literal source searches and PHP lint; apply_patch.
+- Status: implemented and statically verified. Admin `DocumentController::generate()`, API `DocumentController::generate()`, and REST route `POST v1/wtllms/document/generate` are removed; dashboard `main.generate` remains.
+- Follow-up: rebuild/install package in a release pass when local `.packages` is available or recreated; remaining P1 is builder-service duplication cleanup.

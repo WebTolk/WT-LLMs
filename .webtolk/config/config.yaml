@@ -68,7 +68,7 @@ artifacts:
 
 file_templates:
   schema: config/file-template-catalog.schema.json
-  global_root: E:/.agents/templates/files
+  global_root: D:/.agents/templates/files
   selection_policy:
     use_global_templates_only: true
     allow_project_local_templates: false

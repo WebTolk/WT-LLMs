@@ -1,5 +1,39 @@
 # Review Findings
 
+## 2026-07-01 - API controller consolidation
+
+Findings:
+- WT LLMs REST ACL has no per-entity scopes: `access.xml` contains component actions only, and `AbstractApiController::assertAccess()` authorises against `com_wtllms`.
+- Administrator models carry the actual validation and persistence behavior; the removed API controllers were thin routing wrappers.
+- Joomla core `com_content` API evidence supports a smaller controller surface: `com_content` owns one articles controller, while categories, fields, and history live in their own components.
+
+Resolution:
+- Added `WtllmsController` as the single route-bound API controller for profile, document, import, intents, pages, and schema tasks.
+- Deleted the six entity/singleton/schema API controllers that no longer own unique ACL or business logic.
+- Replaced canonical `createCRUDRoutes()` calls with explicit route definitions pointing to `wtllms.*` tasks while preserving external URLs.
+
+Residual risk:
+- No blocking runtime finding after browser install and REST fill/edit regression on `joomla.local`.
+- `WtllmsController` intentionally keeps repeated small task methods to mirror route responsibilities without introducing a second abstraction layer.
+- Stand note: core `plg_api-authentication_basic` was disabled and had to be enabled for Basic Auth tests; package postflight now ensures WT LLMs webservices plugin itself is enabled after install.
+
+## 2026-07-01 - P1 admin document generation handler removal
+
+Findings:
+- No active source reference to administrator `document.generate` was found before removal.
+- The owner clarified that there must be one external generation point, not one admin point plus one REST point.
+- Active generation now remains only as `main.generate` in `com_wtllms/admin/tmpl/main/default.php`, handled by `com_wtllms/admin/src/Controller/MainController.php`.
+
+Resolution:
+- Removed only `com_wtllms/admin/src/Controller/DocumentController.php::generate()`.
+- Removed the now-unused `DocumentModel` and `NotAllowed` imports from the administrator document controller.
+- Kept `guardLlmsFullStubView()` because `apply()` and `save()` still use it for the `llmsfull` placeholder view.
+- Removed REST route `POST v1/wtllms/document/generate`, API `DocumentController::generate()`, and the endpoint references from the public AI-agent schema and README.
+
+Residual risk:
+- Package rebuild and installed-stand verification are pending because this clone does not currently contain `.packages`.
+- Builder-service duplication P1 remains open.
+
 ## 2026-06-29 - Joomla standards and security audit hardening
 
 Findings:

@@ -1,8 +1,13 @@
 {
-  "last_patch_id": "pkg-wtllms-0.1.30-joomla-standards-security-hardening-2026-06-29",
-  "last_evolution_id": "pkg-wtllms-0.1.30-joomla-standards-security-hardening-2026-06-29",
-  "updated_at": "2026-06-29T21:31:00+04:00",
+  "last_patch_id": "pkg-wtllms-0.1.30-api-controller-consolidation-2026-07-01",
+  "last_evolution_id": "pkg-wtllms-0.1.30-api-controller-consolidation-2026-07-01",
+  "updated_at": "2026-07-01T15:50:00+04:00",
   "applied_updates": [
+    {
+      "id": "pkg-wtllms-0.1.30-api-controller-consolidation-2026-07-01",
+      "stage": "release",
+      "summary": "Consolidated WT LLMs REST API to one route-bound `WtllmsController`, removed old endpoint controllers and REST `document/generate`, kept generation only through dashboard `main.generate`, enabled `plugin/webservices/wtllms` from installer postflight, rebuilt `.packages/pkg_wtllms_0.1.30.zip` SHA256 `2B8AEBEBF61775F07708C40A65680C0D4D63F7CBBB2FED050935976EF36AE038`, browser-installed it on `joomla.local`, and verified REST fill/edit plus generated `/llms.txt` and `/llms.json`."
+    },
     {
       "id": "pkg-wtllms-0.1.30-joomla-standards-security-hardening-2026-06-29",
       "stage": "release",

@@ -1,5 +1,15 @@
 # Patch
 
+## pkg-wtllms-0.1.30-api-controller-consolidation-2026-07-01
+
+- Stage: release.
+- Package: `.packages/pkg_wtllms_0.1.30.zip`.
+- SHA256: `2B8AEBEBF61775F07708C40A65680C0D4D63F7CBBB2FED050935976EF36AE038`.
+- Scope: minimize REST API controller surface, remove REST document generation, and keep one administrator dashboard generation entrypoint.
+- Code change: added `com_wtllms/api/src/Controller/WtllmsController.php`, deleted six old route-bound API controllers, rewired `plg_webservices_wtllms/src/Extension/Wtllms.php` to `wtllms.*` tasks, and enabled `plugin/webservices/wtllms` from `com_wtllms/script.php` postflight.
+- Build change: `phing.xml` now imports the shared packager from `D:/.agents/tools/phing-packager/build.xml`; `.webtolk/build/package.config.json` excludes `phing.xml` from the final ZIP.
+- Verification: PhpStorm inspection, PHP lint, package archive guard, Joomla administrator browser install, installed webservices plugin enabled, public schema HTTP 200, REST fill/edit, dashboard generation, `/llms.txt` and `/llms.json` HTTP checks.
+
 ## pkg-wtllms-0.1.30-rest-auth-route-defaults-2026-06-29
 
 - Stage: release.

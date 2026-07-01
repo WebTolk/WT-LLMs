@@ -1,5 +1,20 @@
 # Architecture
 
+## 2026-07-01 - Current API Controller Surface
+
+- WT LLMs REST now uses one route-bound API controller: `com_wtllms/api/src/Controller/WtllmsController.php`.
+- `AbstractApiController` remains an internal base for shared ACL, JSON input, model lookup, id guards, and JSON response helpers.
+- External REST URLs remain:
+  - public `GET /api/index.php/v1/wtllms/llms.json/schema`;
+  - authenticated `GET/PATCH /api/index.php/v1/wtllms/profile`;
+  - authenticated `GET/PATCH /api/index.php/v1/wtllms/document`;
+  - authenticated `GET/PATCH /api/index.php/v1/wtllms/import`;
+  - authenticated CRUD `/api/index.php/v1/wtllms/intents`;
+  - authenticated CRUD `/api/index.php/v1/wtllms/pages`.
+- REST generation is intentionally absent. File generation is only the administrator dashboard task `main.generate`.
+- ACL remains component-level: REST tasks authorise `core.manage`, `core.create`, `core.edit`, and `core.delete` against `com_wtllms`.
+- Business logic remains in administrator models and services; the API controller is transport only.
+
 ## 2026-06-23 - Audit Point 6 Target Design
 - WT LLMs REST write endpoints keep the existing custom controller layer for this slice, but their request contract becomes strict and explicit.
 - Shared request contract:

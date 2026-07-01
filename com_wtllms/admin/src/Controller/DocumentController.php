@@ -12,11 +12,9 @@ namespace Webtolk\Component\Wtllms\Administrator\Controller;
 
 defined('_JEXEC') or die;
 
-use Joomla\CMS\Access\Exception\NotAllowed;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Controller\FormController;
 use Joomla\CMS\Router\Route;
-use Webtolk\Component\Wtllms\Administrator\Model\DocumentModel;
 
 final class DocumentController extends FormController
 {
@@ -42,45 +40,6 @@ final class DocumentController extends FormController
         }
 
         parent::save($key, $urlVar);
-    }
-
-    public function generate(): void
-    {
-        if ($this->guardLlmsFullStubView()) {
-            return;
-        }
-
-        $this->checkToken();
-
-        if (!$this->app->getIdentity()->authorise('core.edit', 'com_wtllms')) {
-            throw new NotAllowed('JLIB_APPLICATION_ERROR_EDIT_NOT_PERMITTED', 403);
-        }
-
-        if (!$this->app->getIdentity()->authorise('wtllms.generate', 'com_wtllms')) {
-            throw new NotAllowed('JERROR_ALERTNOAUTHOR', 403);
-        }
-
-        /** @var DocumentModel $model */
-        $model = $this->getModel();
-        $data = $this->app->getInput()->post->get('jform', [], 'array');
-
-        if (!$model->save($data)) {
-            $this->setMessage((string) $model->getError(), 'error');
-            $this->setRedirect($this->getEditUrl((int) ($data['id'] ?? 1)));
-
-            return;
-        }
-
-        $id = (int) $model->getState($model->getName() . '.id', $data['id'] ?? 1);
-
-        try {
-            $result = $model->generateFiles($id);
-            $this->setMessage(Text::sprintf('COM_WTLLMS_GENERATE_SUCCESS', $result['llms_txt'], $result['llms_full_txt'], $result['llms_json']));
-        } catch (\Throwable $exception) {
-            $this->setMessage($exception->getMessage(), 'error');
-        }
-
-        $this->setRedirect($this->getEditUrl($id));
     }
 
     protected function getRedirectUrlToItem($recordId = null, $urlVar = 'id'): string

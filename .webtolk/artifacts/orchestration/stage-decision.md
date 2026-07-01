@@ -1,5 +1,24 @@
 # Stage Decision
 
+## 2026-07-01T15:20:00+04:00 - API controller consolidation
+
+- Current stage: release/assurance/evolve complete for API controller consolidation.
+- Decision: collapse the route-bound REST API surface to one `WtllmsController` plus the internal `AbstractApiController` base. Separate endpoint controllers do not encode separate ACL or business rules in this component.
+- ACL basis: `access.xml` exposes component-level actions only, and REST authorisation checks `core.manage`, `core.create`, `core.edit`, and `core.delete` against `com_wtllms`.
+- Joomla basis: local Joomla 6.1 `ApiRouter::createCRUDRoutes()` expands to plain `Route` objects; core `com_content` keeps its own API controller surface small and does not multiply controllers for unrelated components' resources.
+- Package state: `.packages/pkg_wtllms_0.1.30.zip`, SHA256 `2B8AEBEBF61775F07708C40A65680C0D4D63F7CBBB2FED050935976EF36AE038`.
+- Verification: PHP lint passed for `WtllmsController.php`, `script.php`, and webservices route plugin; PhpStorm reports no errors; source/archive search confirms deleted API controllers are gone; browser installer passed on `joomla.local`; public schema `200`; REST fill/edit cycle passed; dashboard generation remains the only generation entrypoint and public files reflect edited REST data.
+- Stand note: core Basic API authentication plugin was enabled for Basic Auth testing because it was disabled on the Joomla 6.1.1 stand; WT LLMs webservices plugin is now enabled by package postflight.
+- Next stage: remaining open backlog is P1 builder-service duplication cleanup, unless owner reprioritizes.
+
+## 2026-07-01T14:50:00+04:00 - P1 admin generation entrypoint cleanup
+
+- Current stage: implementation/static-assurance complete for the owner-directed P1 cleanup.
+- Decision: enforce one external generation entrypoint. Remove administrator `DocumentController::generate()`, API `DocumentController::generate()`, and REST route `POST v1/wtllms/document/generate`; keep only dashboard `main.generate`.
+- Verification: Serena/source search after removal shows only `MainController::generate()` in active source; no `/document/generate`, `document.generate`, schema endpoint, or README endpoint remains; PHP lint passed for changed PHP files; `git diff --check` passed with line-ending warnings only.
+- Package state: no package rebuild in this step because `.packages` is absent in this clone.
+- Next stage: implementation can resume on the remaining P1 builder-service duplication cleanup, or release packaging can rebuild/install this cleanup when requested.
+
 ## 2026-06-29T21:31:00+04:00 - Joomla standards/security audit hardening complete
 
 - Current stage: release/assurance/evolve complete after Joomla standards audit, security audit, code-style hardening, package rebuild, stand install, REST/frontend verification, and artifact update.

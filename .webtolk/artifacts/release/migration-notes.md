@@ -1,5 +1,20 @@
 # Migration Notes
 
+## 2026-07-01 - API controller consolidation and single generation entrypoint
+
+- No database schema migration is required.
+- Package version remains `0.1.30`; use latest package hash `2B8AEBEBF61775F07708C40A65680C0D4D63F7CBBB2FED050935976EF36AE038`.
+- REST consumers should continue using:
+  - public `GET /api/index.php/v1/wtllms/llms.json/schema`;
+  - authenticated `GET/PATCH /api/index.php/v1/wtllms/profile`;
+  - authenticated `GET/PATCH /api/index.php/v1/wtllms/document`;
+  - authenticated `GET/PATCH /api/index.php/v1/wtllms/import`;
+  - authenticated CRUD `/api/index.php/v1/wtllms/intents`;
+  - authenticated CRUD `/api/index.php/v1/wtllms/pages`.
+- Removed generation REST route: `POST /api/index.php/v1/wtllms/document/generate`.
+- File generation is now intentionally only the administrator dashboard action `main.generate`.
+- Package postflight enables the WT LLMs webservices plugin after install/update so the REST routes are active.
+
 ## 2026-06-29 - REST-auth route-defaults cleanup
 
 - No database migration is required.

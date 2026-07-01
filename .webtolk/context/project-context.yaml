@@ -1,7 +1,7 @@
 project:
-  name: md-site-alternate-version-joomla-plugin
+  name: WT-LLMs
   summary: Joomla package `pkg_wtllms` with a WT LLMs administrator component and WT-prefixed Markdown alternate system plugin.
-  repository_root: E:/dev/md-site-alternate-version-joomla-plugin
+  repository_root: D:/Dev/WT-LLMs
   primary_artifact_root: .webtolk
 
 platform:
@@ -12,26 +12,25 @@ platform:
   component_element: com_wtllms
   plugin_group: system
   plugin_element: wtmdsitealternateversion
-  platform_contract: E:/.agents/platforms/joomla/platform.json
+  platform_contract: D:/.agents/platforms/joomla/platform.json
   knowledge:
     status: loaded
     required_sources:
-      - E:/.agents/docs/joomla-toolkit/README.md
-      - E:/.agents/docs/joomla-toolkit/joomla-architecture-rules.md
+      - D:/.agents/docs/joomla-toolkit/README.md
+      - D:/.agents/docs/joomla-toolkit/joomla-architecture-rules.md
     conditional_sources:
       extension-structure:
-        - E:/.agents/docs/joomla-toolkit/joomla-extension-structures.md
+        - D:/.agents/docs/joomla-toolkit/joomla-extension-structures.md
     loaded_sources:
-      - E:/.agents/platforms/joomla/platform.json
-      - E:/.agents/docs/joomla-toolkit/README.md
-      - E:/.agents/docs/joomla-toolkit/joomla-architecture-rules.md
-      - E:/.agents/docs/joomla-toolkit/joomla-extension-structures.md
-      - E:/.agents/docs/Joomla-core/5.x/5.4.5/
-      - E:/.agents/docs/Joomla-core/6.x/6.1.0/
-      - E:/.agents/docs/Joomla-core/6.x/6.1.0/libraries/src/Installer/Adapter/PackageAdapter.php
-      - Context7 /joomla/manual component, package, form, and content-history references
-    loaded_at: 2026-06-16T16:36:00+04:00
-    loaded_for_stage: implementation/assurance/release
+      - D:/.agents/platforms/joomla/platform.json
+      - D:/.agents/docs/joomla-toolkit/README.md
+      - D:/.agents/docs/joomla-toolkit/joomla-architecture-rules.md
+      - D:/.agents/docs/joomla-toolkit/joomla-extension-structures.md
+      - D:/.agents/docs/joomla-toolkit/joomla6-rest-api-core-full.md
+      - D:/.agents/docs/Joomla-core/5.x/5.4.5/
+      - D:/.agents/docs/Joomla-core/6.x/6.1.0/
+    loaded_at: 2026-07-01T14:36:59+04:00
+    loaded_for_stage: orchestration/status-recovery
     evidence_artifact: .webtolk/artifacts/architecture/platform-readiness.md
   checks:
     required:
@@ -65,24 +64,26 @@ platform:
       - typed-or-modern-event-patterns
 
 repository:
-  repo_root: E:/dev/md-site-alternate-version-joomla-plugin
+  repo_root: D:/Dev/WT-LLMs
 
 deployment:
-  test_joomla_instance: E:/OSPanel/home/md-site-alternate-version-joomla-plugin/public
-  fallback_test_joomla_instance: E:/OSPanel/home/joomla.local/public
-  verified_test_joomla_instance: E:/OSPanel/home/joomla.local/public
+  test_joomla_instance: D:/OSPanel/home/WT-LLMs/public
+  fallback_test_joomla_instance: D:/OSPanel/home/joomla.local/public
+  verified_test_joomla_instance: D:/OSPanel/home/joomla.local/public
   admin_url: http://joomla.local/administrator
   site_url: http://joomla.local/
   package_output: .packages
   package_type: zip
   verified_package: .packages/pkg_wtllms_0.1.30.zip
-  verified_package_sha256: 46D60AAEF31ADF628C41BA9A137BFCFC6CD4E9E9865467F4EB0EA9E25EE9E4C6
-  verified_at: 2026-06-29T21:31:00+04:00
+  verified_package_sha256: 2B8AEBEBF61775F07708C40A65680C0D4D63F7CBBB2FED050935976EF36AE038
+  verified_at: 2026-07-01T15:50:00+04:00
   latest_rebuilt_package: .packages/pkg_wtllms_0.1.30.zip
-  latest_rebuilt_package_sha256: 46D60AAEF31ADF628C41BA9A137BFCFC6CD4E9E9865467F4EB0EA9E25EE9E4C6
-  latest_rebuilt_at: 2026-06-29T21:31:00+04:00
+  latest_rebuilt_package_sha256: 2B8AEBEBF61775F07708C40A65680C0D4D63F7CBBB2FED050935976EF36AE038
+  latest_rebuilt_at: 2026-07-01T15:50:00+04:00
   latest_canonical_package: .packages/pkg_wtllms_0.1.30.zip
-  latest_canonical_package_sha256: 46D60AAEF31ADF628C41BA9A137BFCFC6CD4E9E9865467F4EB0EA9E25EE9E4C6
+  latest_canonical_package_sha256: 2B8AEBEBF61775F07708C40A65680C0D4D63F7CBBB2FED050935976EF36AE038
+  local_package_available: true
+  local_package_note: Package rebuilt locally on D:/Dev/WT-LLMs and browser-installed on D:/OSPanel/home/joomla.local/public.
   admin_credentials:
     username: codex
     password: codexcodexcodex
@@ -140,8 +141,8 @@ constraints:
     - Since the audit point 3 cleanup on `2026-06-23`, `json_header`, `json_sections`, `json_footer`, and `buildLegacyLlmsJson()` are removed from the active package; `llms.json` is generated from Profile, Intents, Canonical Pages, `extensions_json`, and plugin events, with full raw replacement available only through the Import view.
     - Since the audit point 4 cleanup on `2026-06-23`, REST endpoints check Joomla ACL by operation: read endpoints require `core.manage`, writes require `core.edit`/`core.create`, deletes require `core.delete`, and file generation requires custom `wtllms.generate`; the public `llms.json/schema` endpoint remains public.
     - Since the audit point 5 cleanup on `2026-06-23`, public `force_update=1` no longer bypasses markdown cache reads or forces markdown regeneration in `plg_system_wtmdsitealternateversion`; cache strategy remains otherwise unchanged.
-    - Since `0.1.26`, the active WT LLMs REST contract is: public `GET /api/index.php/v1/wtllms/llms.json/schema`; authenticated `GET/PATCH /profile`, `GET/PATCH /document`, `GET/PATCH /import`; authenticated CRUD `/intents` and `/pages`; authenticated `POST /document/generate`. Older unreleased routes `/schema`, `/json`, `/llms.txt`, `/llms.txt/generate`, and `/llms.json/generate` are removed from the active contract.
-    - Since `0.1.27`, administrator and REST document generation return public root-file URLs, not server filesystem paths.
+    - Since the 2026-07-01 single-generation-entrypoint cleanup, the active WT LLMs REST contract is: public `GET /api/index.php/v1/wtllms/llms.json/schema`; authenticated `GET/PATCH /profile`, `GET/PATCH /document`, `GET/PATCH /import`; authenticated CRUD `/intents` and `/pages`. REST file generation is not part of the active contract; file generation is an administrator main-dashboard action only.
+    - Since `0.1.27`, administrator document generation returns public root-file URLs, not server filesystem paths.
     - Since `0.1.27`, `last_generation_result` is removed from the active document contract and from the new-install schema.
     - Since `0.1.27`, generated menu item URLs use Joomla site routing from administrator context, and manual/internal relative URLs are normalized to public site URLs through the same routing-aware service.
     - Since the 2026-06-28 rebuild, the `llms.json` submenu order in the component manifest is `Intents`, `Canonical Pages`, then `Import`; no installer-script ordering rewrite is used.
@@ -149,7 +150,7 @@ constraints:
     - Since the 2026-06-29 P3 cleanup, orphaned `COM_WTLLMS_TOOLBAR_GENERATE` language constants are removed from active source, package, and installed administrator language files; generation UI text is owned by the main dashboard constants, while preview still uses `COM_WTLLMS_TOOLBAR_PREVIEW`.
     - Since the 2026-06-29 REST-auth route-defaults cleanup, WT LLMs webservices routes follow Joomla core route-default shape: protected routes set `public => false`, the public schema route sets `public => true` via override merge, and no custom `format` default is registered. Unauthenticated protected REST now returns Joomla API `401` instead of `500`, while public `/llms.json/schema` stays HTTP 200.
     - Since the 2026-06-29 Joomla standards/security hardening rebuild, edit templates no longer duplicate deprecated `behavior.formvalidator` when views already load WebAssetManager `form.validate`; Intents/Pages list and edit toolbars are permission-aware through `ContentHelper::getActions('com_wtllms')`; no confirmed exploitable security vulnerability was found in the audited active payload.
-    - As of the 2026-06-29 artifact reconciliation, the old P1 admin-generation-entrypoint task remains open because `DocumentController::generate()` still exists even though the `document.generate` UI/task reference is gone; `view=main` is the only visible generation entrypoint, but the controller method must still be removed or deliberately documented.
+    - As of the 2026-07-01 single-generation-entrypoint cleanup, administrator `DocumentController::generate()`, API `DocumentController::generate()`, and webservices route `POST /api/index.php/v1/wtllms/document/generate` are removed. `view=main` / `MainController::generate()` is the only active generation entrypoint.
     - Local Joomla knowledge and local Joomla source are the first source of truth for Joomla API/deprecation decisions; external docs are secondary when local knowledge is missing or ambiguous.
     - Keep shared packager outside the repository.
     - Preserve manifest version and package config version alignment.
@@ -161,7 +162,7 @@ constraints:
 
 environments:
   local:
-    php: "8.3.30 via E:/OSPanel/modules/PHP-8.3/php.exe"
+    php: "8.3.30 via D:/OSPanel/modules/PHP-8.3/php.exe"
     joomla_target: "5.x/6.x"
   verified:
     joomla: "6.1.0"
@@ -180,7 +181,7 @@ artifact_locations:
 file_templates:
   catalogs:
     - id: joomla-platform-file-templates
-      source: E:/.agents/platforms/joomla/file-templates/catalog.yaml
+      source: D:/.agents/platforms/joomla/file-templates/catalog.yaml
       applies_to:
         - package
         - component
@@ -218,8 +219,8 @@ notes:
   - Since the audit point 3 cleanup on `2026-06-23`, the old manual `llms.json` fields `json_header`, `json_sections`, and `json_footer` are not part of active form XML or install SQL.
   - Since `0.1.7`, `hidemainmenu` is not set in the edit view, so the Joomla admin menu remains available while editing the singleton document.
   - The `llms.json` administrator view now acts as the generation/preview/history surface for structured data edited in Profile, Intents, and Pages; full custom JSON is intentionally isolated in the Import view with a warning.
-  - Administrator file generation requires both `core.edit` and `wtllms.generate`; REST file generation requires `wtllms.generate`.
-  - Since `0.1.26`, REST document generation writes `llms.txt`, `llms-full.txt`, and `llms.json` together through the administrator generation path.
+  - Administrator file generation requires both `core.edit` and `wtllms.generate`; REST file generation is not exposed in the active contract.
+  - Since the 2026-07-01 single-generation-entrypoint cleanup, document generation writes `llms.txt`, `llms-full.txt`, and `llms.json` together only through the administrator main-dashboard path.
   - Since latest `0.1.9`, `.main-card` is used for `intents` and `pages` list tables only, not around edit-form fieldsets.
   - Since `0.1.10`, `source_type` is removed. Link targets are controlled by `Use Menu Item`, `menu_item_id`, and manual text URL fields. Relative manual URLs are normalized with `Uri::root()` during generated JSON building.
   - Since `0.1.11`, WebTolk metadata and monument examples are removed from the extension surface, except the copied global `PlugininfoField` template keeps its original WebTolk logo/link by owner instruction.

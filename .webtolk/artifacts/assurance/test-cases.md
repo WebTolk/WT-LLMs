@@ -1,5 +1,33 @@
 # Test Cases
 
+## 2026-07-01 - API controller consolidation
+
+| Case | Result | Evidence |
+|---|---|---|
+| ACL scope audit | Passed | `com_wtllms/admin/access.xml` has component actions only; REST `assertAccess()` uses `authorise($action, 'com_wtllms')`; no item-level ACL branch found in API/admin model checks. |
+| Joomla core controller comparison | Passed | Local Joomla 6.1 `com_content` API uses one own articles controller; standard CRUD route expansion is simple `Route` definitions around controller tasks. |
+| API route consolidation | Passed static | `plg_webservices_wtllms/src/Extension/Wtllms.php` now maps profile/document/import/intents/pages/schema routes to `wtllms.*` tasks. |
+| Removed API endpoint controllers | Passed static | Source search for deleted API controller class names returns only administrator controller names, not `com_wtllms/api/src/Controller/*Controller.php`. |
+| PHP syntax | Passed | `D:/OSPanel/modules/PHP-8.3/php.exe -l` passed for `com_wtllms/api/src/Controller/WtllmsController.php` and `plg_webservices_wtllms/src/Extension/Wtllms.php`. |
+| PhpStorm inspection | Passed with weak warnings | `WtllmsController.php` has no IDE errors; warnings are style-only compatibility/default-value notes. `Wtllms.php` has no problems. |
+| Package rebuild | Passed | `.packages/pkg_wtllms_0.1.30.zip` rebuilt with SHA256 `2B8AEBEBF61775F07708C40A65680C0D4D63F7CBBB2FED050935976EF36AE038`; archive contains `WtllmsController.php` and no deleted API endpoint controllers or `phing.xml`. |
+| Browser installer update | Passed | Joomla administrator installer at `http://joomla.local/administrator/index.php?option=com_installer&view=install` returned `success` / `Установка компонента успешно завершена.` |
+| Installed REST route activation | Passed | Installed metadata shows `PLG_WEBSERVICES_WTLLMS` version `0.1.30` enabled; public `GET /api/index.php/v1/wtllms/llms.json/schema` returned HTTP 200. |
+| REST fill through API | Passed | Basic Auth REST filled profile/document/import, created intent `id=1` and page `id=1`; GET checks returned marker `APIQA-20260701-1547`. |
+| Generated result check after fill | Passed | Dashboard `main.generate` returned success; `/llms.txt` contains `APIQA-20260701-1547` and `APIQA Office`; `/llms.json` is valid JSON with the filled profile, intent, and page. |
+| REST edit through API | Passed | Basic Auth REST edited profile/document/intent/page with marker `APIQA-EDIT-20260701-1549`; GET checks returned edited values. |
+| Generated result check after edit | Passed | Second dashboard `main.generate` returned success; `/llms.txt` has edited heading; `/llms.json` has edited profile, edited intent title, and `http://joomla.local/apiqa-edited`; old initial intent title and `/apiqa-initial` are absent. |
+| Stand authentication prerequisite | Passed with setup note | Core `plg_api-authentication_basic` was disabled after Joomla 6.1.1 update and was enabled via Joomla CLI to allow Basic Auth tests with `codex`; token auth was already enabled. |
+
+## 2026-07-01 - P1 single generation entrypoint cleanup
+
+| Case | Result | Evidence |
+|---|---|---|
+| Confirm no active admin `document.generate` source reference remains | Passed | Serena/source search after removal shows no `document.generate` in administrator source; active `main.generate` remains in dashboard template. |
+| Confirm there is one active generation entrypoint | Passed | Source search after removal shows only `com_wtllms/admin/src/Controller/MainController.php::generate()`. No active `/document/generate` route, API generate method, or schema/README endpoint remains. |
+| PHP syntax for changed admin controller | Passed | `D:/OSPanel/modules/PHP-8.3/php.exe -l com_wtllms/admin/src/Controller/DocumentController.php` returned no syntax errors. |
+| Package rebuild / Joomla install | Not run | Local `.packages` directory is absent in this clone; rebuild/install remains a release verification step. |
+
 ## 2026-06-29 - Joomla standards and security audit hardening
 
 | Case | Result | Evidence |

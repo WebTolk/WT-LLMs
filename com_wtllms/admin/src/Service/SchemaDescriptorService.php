@@ -57,12 +57,6 @@ final class SchemaDescriptorService
                     'method' => 'GET, POST, PATCH, DELETE',
                     'why' => 'Marks the most important site URLs and connects them to intent IDs.',
                 ],
-                [
-                    'step' => 'generate',
-                    'endpoint' => '/api/index.php/v1/wtllms/document/generate',
-                    'method' => 'POST',
-                    'why' => 'Runs the same all-files generation flow as the administrator Generate button and writes /llms.txt, /llms-full.txt, and /llms.json.',
-                ],
             ],
             'generation_rules' => [
                 'Optional sections are omitted when all fields inside them are empty.',
@@ -72,7 +66,7 @@ final class SchemaDescriptorService
                 'Page intent_ids are stored as database numeric IDs but generated as stable intent_key values.',
                 'The Import surface replaces the generated document completely when raw_json_override is enabled and valid JSON is supplied.',
                 'Office contact values may contain Joomla content-plugin placeholders; generated JSON strips HTML tags.',
-                'The document generate endpoint writes all three AI files together through the administrator generation path and returns public file URLs.',
+                'File generation is performed from the administrator main dashboard so there is one operational generation entrypoint.',
             ],
             'source_endpoints' => [
                 'profile' => '/api/index.php/v1/wtllms/profile',
@@ -80,7 +74,6 @@ final class SchemaDescriptorService
                 'import' => '/api/index.php/v1/wtllms/import',
                 'intents' => '/api/index.php/v1/wtllms/intents',
                 'pages' => '/api/index.php/v1/wtllms/pages',
-                'document_generate' => '/api/index.php/v1/wtllms/document/generate',
             ],
             'profile_fields' => [
                 'profile_name' => [

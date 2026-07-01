@@ -1,5 +1,13 @@
 # Agent Log
 
+## 2026-07-01T15:20:00+04:00 - Codex
+- Role: implementation and assurance.
+- Scope: consolidate REST API controllers to one route-bound controller after owner request to minimize controller count.
+- Actions: used PhpStorm MCP/Serena for route/controller/ACL inspection, local Joomla core docs for API router behavior, then applied a scoped controller/route refactor.
+- Files changed/analyzed: `com_wtllms/api/src/Controller/WtllmsController.php`, deleted API `Document/Import/Intents/Pages/Profile/SchemaController.php`, `plg_webservices_wtllms/src/Extension/Wtllms.php`, `com_wtllms/script.php`, `phing.xml`, `.webtolk/build/package.config.json`, `.webtolk` artifacts.
+- Status: complete after package build, browser installer, REST fill/edit verification, and generated-file checks.
+- Tooling gaps/notes: in-app browser backend was unavailable, so Playwright MCP was used for browser install/dashboard generation; shell was used for exact PHP lint, package build, REST calls, and HTTP file checks.
+
 ## 2026-06-29T21:31:00+04:00 - Joomla standards/security audit hardening
 - Reloaded Joomla platform knowledge and local Joomla core controller/model evidence before making security conclusions.
 - Audited active payload for request handling, ACL, output escaping, generated-file writes, raw JSON handling, dangerous PHP primitives, and Joomla code-style/canonical usage.
@@ -758,6 +766,22 @@ Use `templates/logs/agent-log.template.md` for each appended entry.
 - Tools: local Joomla platform contract, PhpStorm MCP search, targeted shell file reads, PHP lint.
 - Status: completed as release-ready slice. Rebuilt package `.packages/package-final-direct-0.1.27-llmsfull-stub/pkg_wtllms_0.1.27.zip` SHA256 `78F6FEA85CC1EF3261DE1F22A17266FCCEE7BBE76C3274AFC7499D893A21B05D` is installed on `joomla.local`.
 - Residual risks: generated `/llms-full.txt` stub content was not re-smoked yet after install; the verified UI/runtime proof in this slice is the administrator placeholder behavior and installed metadata.
+## 2026-07-01T14:36:59+04:00 - Flow Recovery And Platform Reload
+- Agent: Codex
+- Task: immerse in the cloned `D:/Dev/WT-LLMs` repository through `.webtolk`, connect Joomla platform knowledge, and prepare a current status answer.
+- Files analyzed/changed: `.webtolk/AGENTS.md`; `.webtolk/config/config.yaml`; `.webtolk/rules/*`; `.webtolk/context/project-context.yaml`; `.webtolk/artifacts/artifact-index.md`; `.webtolk/artifacts/orchestration/*`; `.webtolk/artifacts/assurance/*`; `.webtolk/artifacts/evolve/evolution-report.md`; `.webtolk/artifacts/investigation/status-recovery-2026-07-01.md`; `.webtolk/artifacts/architecture/platform-readiness.md`; `.webtolk/logs/*`.
+- Tools: Serena first for project-aware search; shell fallback for `.webtolk` and local docs reads, git/package/path checks; local Joomla platform contract and toolkit docs; apply_patch for artifact/log updates.
+- Status: completed. Current stop point is `pkg_wtllms 0.1.30` with latest cursor `pkg-wtllms-0.1.30-joomla-standards-security-hardening-2026-06-29`; repository `main` is aligned with `origin/main`.
+- Residual risks: `.packages` is not present after clone, so package ZIP evidence has not been locally revalidated on this machine; older E-path entries are historical unless explicitly refreshed.
+
+## 2026-07-01T14:50:00+04:00 - Single Generation Entrypoint Cleanup
+- Agent: Codex
+- Task: remove duplicate generation entrypoints so only dashboard `main.generate` remains.
+- Files analyzed/changed: `com_wtllms/admin/src/Controller/DocumentController.php`; `com_wtllms/api/src/Controller/DocumentController.php`; `plg_webservices_wtllms/src/Extension/Wtllms.php`; `com_wtllms/admin/src/Service/SchemaDescriptorService.php`; `README.md`; `com_wtllms/admin/src/Controller/MainController.php`; `com_wtllms/admin/tmpl/main/default.php`; `.webtolk` artifacts and logs.
+- Tools: Serena `search_for_pattern` and `find_referencing_symbols`; shell fallback for dynamic Joomla task literal searches and PHP lint; apply_patch.
+- Status: completed. Removed the unused admin method, removed REST generation route/method, and removed endpoint references from schema/README. Static verification confirms active generation surface is dashboard `MainController::generate()` only.
+- Residual risks: no package rebuild/install was run in this implementation pass because `.packages` is absent in the cloned checkout.
+
 
 ## 2026-06-28T14:53:31+04:00 - Import Submenu Verification After Installer Cleanup
 - Agent: Codex

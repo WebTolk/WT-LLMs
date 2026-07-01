@@ -1,5 +1,20 @@
 # Verification Log
 
+## 2026-07-01T15:20:00+04:00 - API controller consolidation static assurance
+- Scope: new single API controller and webservices route map.
+- Passed: `D:/OSPanel/modules/PHP-8.3/php.exe -l com_wtllms/api/src/Controller/WtllmsController.php`.
+- Passed: `D:/OSPanel/modules/PHP-8.3/php.exe -l plg_webservices_wtllms/src/Extension/Wtllms.php`.
+- Passed with weak warnings only: PhpStorm inspection for `com_wtllms/api/src/Controller/WtllmsController.php`.
+- Passed: PhpStorm inspection for `plg_webservices_wtllms/src/Extension/Wtllms.php`.
+- Passed: source search for removed API controller class names found no active API controller remnants; administrator controllers remain.
+- Passed with line-ending warnings only: `git diff --check`.
+- Passed: package `.packages/pkg_wtllms_0.1.30.zip` SHA256 `2B8AEBEBF61775F07708C40A65680C0D4D63F7CBBB2FED050935976EF36AE038`.
+- Passed: archive contains `com_wtllms/api/src/Controller/WtllmsController.php`, excludes deleted API endpoint controllers, and excludes `phing.xml`.
+- Passed: browser administrator installer returned `success` on `joomla.local`.
+- Passed: installed `PLG_WEBSERVICES_WTLLMS` is enabled and public schema returned HTTP 200.
+- Passed: REST fill with marker `APIQA-20260701-1547` and REST edit with marker `APIQA-EDIT-20260701-1549`.
+- Passed: dashboard `main.generate` after fill and after edit; `/llms.txt` and `/llms.json` returned HTTP 200 and reflected edited values.
+
 ## 2026-06-29T21:31:00+04:00 - Joomla standards/security audit hardening
 - Static audit passed: no active raw superglobal/JFactory/jexit/eval/exec/unserialize hits in the reviewed payload, and no real exploitable security vulnerability was confirmed.
 - Joomla core ACL evidence passed: local `FormController`/`AdminModel` checks confirm token and ACL enforcement for save/delete/publish/reorder paths; WT LLMs REST keeps explicit `assertAccess()` checks.
@@ -808,6 +823,26 @@ Use `templates/logs/verification-log.template.md` for each appended entry.
 - status: passed
 - risks: direct packager CLI still emits the known Windows cleanup warning after creating a valid ZIP; existing development DBs may still retain the removed column physically, but the active contract no longer uses it.
 - evidence: SHA256 `2593DB397167AE68357748193CC847A4706D522D29C5FB30F7E012DDDBF580FE`; installed versions are `0.1.27`; administrator `Generate Files` alert shows public `http://joomla.local/llms.txt`, `http://joomla.local/llms-full.txt`, and `http://joomla.local/llms.json`; REST `GET /api/index.php/v1/wtllms/document` and `POST /api/index.php/v1/wtllms/document/generate` omit `last_generation_result`; temporary menu-item page smoke generated `http://joomla.local/ru/materialy` and cleanup restored baseline `/llms.json`.
+
+## Entry
+
+- timestamp: 2026-07-01T14:36:59+04:00
+- task: Verify recovery state after cloning the project to `D:/Dev/WT-LLMs`.
+- files: `.webtolk/context/project-context.yaml`; `.webtolk/evolutions/cursor.json`; version-bearing manifests; local `.packages` path; git state; `D:/OSPanel/home/joomla.local/public`.
+- tools: Serena project activation/search; git status/log; shell fallback for exact artifact/path checks.
+- status: passed-with-local-package-pending
+- risks: local `.packages` is absent, so historical package hashes from `.webtolk` were not recalculated on this machine.
+- evidence: `git status --short --branch` reported `main...origin/main` with no dirty files before recovery edits; latest commit is `d7e58da Harden Joomla admin code style`; `pkg_wtllms.xml`, `com_wtllms/wtllms.xml`, `plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`, and `plg_webservices_wtllms/wtllms.xml` all declare version `0.1.30`; `D:/OSPanel/home/joomla.local/public`, `D:/.agents/docs/Joomla-core`, and `D:/.agents/tools/phing-packager` exist; `.packages` does not exist.
+
+## Entry
+
+- timestamp: 2026-07-01T14:50:00+04:00
+- task: Verify single generation entrypoint P1 removal.
+- files: `com_wtllms/admin/src/Controller/DocumentController.php`; `com_wtllms/admin/src/Controller/MainController.php`; `com_wtllms/api/src/Controller/DocumentController.php`; `plg_webservices_wtllms/src/Extension/Wtllms.php`; `com_wtllms/admin/src/Service/SchemaDescriptorService.php`; `README.md`.
+- tools: Serena source search/reference checks; shell fallback literal search; PHP lint; git diff check.
+- status: passed-with-package-pending
+- risks: package archive and installed stand were not rebuilt/rechecked in this pass because `.packages` is absent locally.
+- evidence: only dashboard `MainController::generate()` remains in active source; no `/document/generate`, `document.generate`, public schema endpoint, or README endpoint remains; PHP lint passed for changed PHP files; `git diff --check` reported no whitespace errors.
 
 ## Entry
 

@@ -1,5 +1,24 @@
 # Test Plan
 
+## 2026-07-01 - API controller consolidation
+
+- Use PhpStorm MCP/Serena to inspect API route map, API controllers, and component ACL.
+- Compare WT LLMs controller shape with local Joomla core API router and `com_content` API controller usage.
+- Verify no per-entity ACL scopes exist before removing entity-specific API controllers.
+- Replace route-bound API controllers with one `WtllmsController`.
+- Run PHP lint for changed PHP files.
+- Run PhpStorm inspection for the new API controller and webservices plugin.
+- Build package with shared Phing packager from `D:/.agents/tools/phing-packager/`.
+- Inspect package archive: new controller present, deleted API controllers absent, project-local `phing.xml` absent.
+- Install the rebuilt ZIP through Joomla administrator browser installer.
+- Verify installed `PLG_WEBSERVICES_WTLLMS` is enabled and public schema returns HTTP 200.
+- Fill profile, document, import, intent, and canonical page through REST API.
+- Run administrator dashboard `main.generate` as the only generation action.
+- Verify `/llms.txt` and `/llms.json` contain the initial REST data.
+- Edit profile, document, intent, and page through REST API.
+- Run administrator dashboard `main.generate` again.
+- Verify `/llms.txt` and `/llms.json` contain edited values and no longer contain the initial intent title or initial page URL.
+
 ## 2026-06-29 - REST auth route-defaults cleanup
 
 - Enable Joomla debug temporarily on `joomla.local` to capture the protected unauthenticated REST failure.

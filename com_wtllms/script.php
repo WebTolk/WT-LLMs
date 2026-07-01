@@ -28,7 +28,26 @@ class Com_WtllmsInstallerScript
         $this->ensurePagesLinkSchema();
         $this->ensureContentType();
         $this->ensureAdminMenuLinks();
+        $this->ensureWebservicesPluginEnabled();
         $this->removeObsoleteApiModels();
+    }
+
+    private function ensureWebservicesPluginEnabled(): void
+    {
+        $db = Factory::getContainer()->get(DatabaseInterface::class);
+        $element = 'wtllms';
+        $folder = 'webservices';
+
+        $query = $db->getQuery(true)
+            ->update($db->quoteName('#__extensions'))
+            ->set($db->quoteName('enabled') . ' = 1')
+            ->where($db->quoteName('type') . ' = ' . $db->quote('plugin'))
+            ->where($db->quoteName('element') . ' = :element')
+            ->where($db->quoteName('folder') . ' = :folder')
+            ->bind(':element', $element)
+            ->bind(':folder', $folder);
+
+        $db->setQuery($query)->execute();
     }
 
     private function removeObsoleteApiModels(): void

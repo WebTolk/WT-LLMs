@@ -1,5 +1,13 @@
 # Evolution Report
 
+## 2026-07-01 - API controller consolidation
+
+- Stable project rule: do not keep separate API controllers when they only wrap the same component-level ACL and delegate to the same administrator models.
+- Stable Joomla rule reinforced: `ApiRouter::createCRUDRoutes()` is convenient, but explicit `Route` definitions are acceptable when one controller intentionally owns several transport tasks.
+- Stable delivery rule: browser install can succeed while a webservices plugin remains disabled; package postflight must activate first-party REST plugins when REST is a supported product surface.
+- Stand lesson: core API Basic Auth can drift independently of the package; record when it is enabled for REST testing and do not confuse it with extension payload behavior.
+- Current invariant: file generation is single-entrypoint through administrator dashboard `main.generate`; REST writes data only.
+
 ## 2026-06-29 - REST auth route-defaults cleanup
 
 - Durable learning: for Joomla webservices plugins, keep route defaults aligned with core route definitions. Do not add custom route defaults such as `format` unless local Joomla core behavior has been checked.
@@ -97,7 +105,12 @@
 - Current verified package path: `.packages/pkg_wtllms_0.1.30.zip`.
 - Current verified package SHA256: `46D60AAEF31ADF628C41BA9A137BFCFC6CD4E9E9865467F4EB0EA9E25EE9E4C6`.
 - Latest closed cursor/evolution id: `pkg-wtllms-0.1.30-joomla-standards-security-hardening-2026-06-29`.
-- Current audit hardening found no confirmed exploitable security vulnerability; remaining active implementation handoffs are the existing P1 admin-generation-entrypoint cleanup and P1 builder-service duplication cleanup.
+- Current audit hardening found no confirmed exploitable security vulnerability; the P1 generation-entrypoint cleanup was implemented on 2026-07-01 by removing administrator `DocumentController::generate()`, API `DocumentController::generate()`, and REST `POST v1/wtllms/document/generate`. The remaining active P1 implementation handoff is builder-service duplication cleanup.
+
+## 2026-07-01 Admin Generation Entrypoint Cleanup
+- Removed obsolete administrator `DocumentController::generate()` after confirming no active admin `document.generate` source reference remained.
+- Removed REST generation as a second external entrypoint after owner clarification; dashboard `MainController::generate()` is the only active generation surface.
+- Static lesson: when Joomla dynamic task dispatch is involved, pair symbol reference checks with literal task/template/route searches before deleting an old controller action.
 
 ## 0.1.1 Learnings
 - `llms.txt` DB/file drift is component-owned runtime state, not a template override concern.
