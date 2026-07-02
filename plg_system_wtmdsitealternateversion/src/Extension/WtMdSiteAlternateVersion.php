@@ -24,8 +24,10 @@ use Joomla\CMS\Event\Application\BeforeRenderEvent;
 use Joomla\CMS\Event\Model\AfterChangeStateEvent;
 use Joomla\CMS\Event\Model\AfterDeleteEvent;
 use Joomla\CMS\Event\Model\AfterSaveEvent;
+use Joomla\CMS\Language\Multilanguage;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Plugin\CMSPlugin;
+use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Event\SubscriberInterface;
 use Throwable;
@@ -120,6 +122,7 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
 
         $document->addHeadLink($this->getMarkdownUrl(), 'alternate', 'rel', ['type' => 'text/markdown']);
         $document->addHeadLink('/llms.txt', 'llms-txt', 'rel', ['type' => 'text/plain']);
+        $document->addHeadLink('/llms.json', 'alternate', 'rel', ['type' => 'application/json', 'title' => 'llms.json']);
     }
 
     public function handleAfterRender(AfterRenderEvent $event): void
@@ -153,9 +156,10 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
             $html     = (string) $app->getBody();
             $source   = $this->getSourceHtml($html);
             $metadata = $this->getMetadata($html, $canonicalUrl);
+            $breadcrumbs = $this->renderBreadcrumbs();
             $content  = $this->htmlToMarkdown($source, $canonicalUrl);
             $jsonLd   = $this->paramBool('include_jsonld', true) ? $this->extractJsonLd($html) : [];
-            $markdown = $this->buildMarkdownDocument($metadata, $content, $jsonLd);
+            $markdown = $this->buildMarkdownDocument($metadata, $breadcrumbs, $content, $jsonLd);
 
             if ($useCache) {
                 $this->writeCache($cacheKey, $markdown);
@@ -342,6 +346,132 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         $root = $body ?: $dom->documentElement;
 
         return $this->normalizeMarkdown($this->childrenToMarkdown($root));
+    }
+
+    private function renderBreadcrumbs(): string
+    {
+        $app = $this->getApplication();
+
+        if (
+            !method_exists($app, 'getPathway')
+            || !method_exists($app, 'getMenu')
+            || !method_exists($app, 'getLanguage')
+        ) {
+            return '';
+        }
+
+        try {
+            $items = $app->getPathway()->getPathway();
+        } catch (Throwable) {
+            return '';
+        }
+
+        $crumbs = $this->pathwayItemsToBreadcrumbs($items);
+        $home = $this->getHomeBreadcrumb();
+
+        if ($home !== null) {
+            array_unshift($crumbs, $home);
+        }
+
+        if (
+            isset($crumbs[0], $crumbs[1])
+            && $crumbs[0]['link'] !== ''
+            && $crumbs[0]['link'] === $crumbs[1]['link']
+        ) {
+            unset($crumbs[1]);
+            $crumbs = array_values($crumbs);
+        }
+
+        if ($crumbs === []) {
+            return '';
+        }
+
+        $lastKey = array_key_last($crumbs);
+        $items = [];
+
+        foreach ($crumbs as $key => $crumb) {
+            if ($crumb['name'] === '') {
+                continue;
+            }
+
+            if ($key !== $lastKey && $crumb['link'] !== '') {
+                $items[] = '[' . $this->escapeMarkdownText($crumb['name']) . '](' . $this->routeBreadcrumbLink($crumb['link']) . ')';
+
+                continue;
+            }
+
+            $items[] = $this->escapeMarkdownText($crumb['name']);
+        }
+
+        return $items !== [] ? "## Breadcrumbs\n\n" . implode(' > ', $items) : '';
+    }
+
+    /**
+     * @param array<int, object> $items
+     *
+     * @return list<array{name: string, link: string}>
+     */
+    private function pathwayItemsToBreadcrumbs(array $items): array
+    {
+        $crumbs = [];
+
+        foreach ($items as $item) {
+            $crumbs[] = [
+                'name' => $this->decodeBreadcrumbName((string) ($item->name ?? '')),
+                'link' => (string) ($item->link ?? ''),
+            ];
+        }
+
+        return $crumbs;
+    }
+
+    /**
+     * @return array{name: string, link: string}|null
+     */
+    private function getHomeBreadcrumb(): ?array
+    {
+        $app = $this->getApplication();
+
+        try {
+            $menu = $app->getMenu();
+            $home = Multilanguage::isEnabled()
+                ? $menu->getDefault($app->getLanguage()->getTag())
+                : $menu->getDefault();
+        } catch (Throwable) {
+            return null;
+        }
+
+        if (!is_object($home) || empty($home->link) || empty($home->id)) {
+            return null;
+        }
+
+        $language = $app->getLanguage();
+        $language->load('mod_breadcrumbs', JPATH_SITE . '/modules/mod_breadcrumbs');
+
+        $name = Text::_('MOD_BREADCRUMBS_HOME');
+
+        if ($name === 'MOD_BREADCRUMBS_HOME') {
+            $name = Text::_('JHOME');
+        }
+
+        return [
+            'name' => $this->decodeBreadcrumbName($name),
+            'link' => $home->link . '&Itemid=' . $home->id,
+        ];
+    }
+
+    private function routeBreadcrumbLink(string $link): string
+    {
+        try {
+            return Route::_($link, false, Route::TLS_IGNORE, true);
+        } catch (Throwable) {
+            return $this->absoluteUrl($link, $this->getCanonicalUrl());
+        }
+    }
+
+    private function decodeBreadcrumbName(string $name): string
+    {
+        return $this->normalizeInline(html_entity_decode(stripslashes($name), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
     }
 
     private function loadHtml(string $html): ?DOMDocument
@@ -585,7 +715,7 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         return trim($markdown);
     }
 
-    private function buildMarkdownDocument(array $metadata, string $content, array $jsonLd): string
+    private function buildMarkdownDocument(array $metadata, string $breadcrumbs, string $content, array $jsonLd): string
     {
         $frontmatter = [
             '---',
@@ -598,7 +728,7 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
             '',
         ];
 
-        $parts = [implode("\n", $frontmatter), trim($content)];
+        $parts = [implode("\n", $frontmatter), trim($breadcrumbs), trim($content)];
 
         if ($jsonLd !== []) {
             $schema = ["## JSON-LD Schema"];

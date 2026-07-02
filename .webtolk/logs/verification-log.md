@@ -1036,3 +1036,33 @@ Use `templates/logs/verification-log.template.md` for each appended entry.
 - status: passed_for_status_recovery
 - risks: no new package rebuild, Joomla install/update, browser runtime smoke, generated-file HTTP check, database check, or remote stand check was performed in this pass.
 - evidence: branch `main` at `e6b5412 Release 1.0.0-beta1` is dirty with uncommitted beta2 code/artifact changes already present; package SHA256 is `D414E173CFB9449441D590C4BC9ACD11689D5BFB95AC843F1F4819C7848AABAF`; project context/cursor/artifact index identify the latest verified flow point as `pkg-wtllms-1.0.0-beta2-llms-page-links-block-2026-07-02`; open TODO is builder-service duplication cleanup.
+
+## Entry
+
+- timestamp: 2026-07-02T18:47:17+04:00
+- task: Verify system plugin parameter descriptions.
+- files: `plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`; `plg_system_wtmdsitealternateversion/language/en-GB/plg_system_wtmdsitealternateversion.ini`; `plg_system_wtmdsitealternateversion/language/ru-RU/plg_system_wtmdsitealternateversion.ini`; `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`.
+- tools: XML parse guard; EN/RU language-key guard; PHP lint; `git diff --check`.
+- status: passed_static
+- risks: browser admin form rendering and package/install verification were not run in this pass.
+- evidence: plugin manifest parsed as XML; `10` configurable non-Plugininfo fields have descriptions; every manifest description key exists in EN and RU language files; `php -l` found no syntax errors in `WtMdSiteAlternateVersion.php`; `git diff --check` reported no whitespace errors.
+
+## Entry
+
+- timestamp: 2026-07-02T18:55:03+04:00
+- task: Verify llms.json head discovery link.
+- files: `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`.
+- tools: Serena method inspection; PHP lint; source guard; `git diff --check`.
+- status: passed_static
+- risks: package rebuild/install and browser frontend head verification were not run in this pass.
+- evidence: `handleBeforeCompileHead()` now contains `$document->addHeadLink('/llms.json', 'alternate', 'rel', ['type' => 'application/json', 'title' => 'llms.json']);`; existing Markdown alternate and `/llms.txt` `rel="llms-txt"` links remain; `php -l` passed; `git diff --check` reported no whitespace errors.
+
+## Entry
+
+- timestamp: 2026-07-02T19:05:07+04:00
+- task: Verify Markdown breadcrumbs from Joomla Pathway.
+- files: `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`; local Joomla core `modules/mod_breadcrumbs` files.
+- tools: local Joomla core reads; Serena method inspection; PHP lint; source guard; `git diff --check`.
+- status: passed_static
+- risks: package rebuild/install and HTTP Markdown runtime verification were not run in this pass.
+- evidence: local Joomla 5.4.5/6.1.0 `mod_breadcrumbs` uses `getPathway()`, `getDefault()` Home, multilanguage Home resolution, duplicate Home cleanup, and `Route::_()` in template; plugin source now contains equivalent pathway-based Markdown rendering and `## Breadcrumbs`; `php -l` passed; `git diff --check` reported no whitespace errors.

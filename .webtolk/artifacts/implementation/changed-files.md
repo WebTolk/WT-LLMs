@@ -1,5 +1,38 @@
 # Changed Files
 
+## 2026-07-02T19:05:07+04:00 - Markdown breadcrumbs from Joomla pathway
+
+- `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`
+  - Added `renderBreadcrumbs()` and supporting helpers that mirror core `mod_breadcrumbs` data flow.
+  - Markdown responses now include a `## Breadcrumbs` block before converted page content when Joomla Pathway data is available.
+  - Breadcrumb Home is resolved from the current language default menu item, matching the core module approach.
+  - Breadcrumb links are routed through `Route::_(..., absolute: true)` and the last breadcrumb is rendered as plain text.
+  - The implementation no longer depends on rendered HTML breadcrumb markup, so existing `strip_selectors` can still remove breadcrumb module chrome from the main Markdown content.
+- `.webtolk/artifacts/*`, `.webtolk/logs/*`
+  - Refreshed implementation/static-assurance evidence for this follow-up.
+
+## 2026-07-02T18:55:03+04:00 - llms.json head discovery link
+
+- `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`
+  - Added `/llms.json` to `handleBeforeCompileHead()` through `addHeadLink()`.
+  - Existing head links remain: Markdown alternate URL and `/llms.txt` with `rel="llms-txt"`.
+  - The new link uses `rel="alternate"`, `type="application/json"`, and `title="llms.json"`.
+- `.webtolk/artifacts/*`, `.webtolk/logs/*`
+  - Refreshed project-local implementation/static-assurance evidence for this follow-up.
+
+## 2026-07-02T18:47:17+04:00 - System plugin parameter descriptions
+
+- `plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`
+  - Added missing `description` language-key references for `enabled_markdown`, `include_jsonld`, and `enable_cache`.
+  - Confirmed all non-Plugininfo plugin parameters now have descriptions.
+- `plg_system_wtmdsitealternateversion/language/en-GB/plg_system_wtmdsitealternateversion.ini`
+  - Added detailed descriptions for previously undescribed parameters.
+  - Expanded existing descriptions for extraction method, CSS selector, alternate head links, visible LLM page links, position, strip selectors, and token estimate behavior.
+  - Renamed the token setting label to `Characters Per Estimated Token`.
+- `plg_system_wtmdsitealternateversion/language/ru-RU/plg_system_wtmdsitealternateversion.ini`
+  - Added matching detailed Russian descriptions.
+  - Renamed the token setting label to `Символов на один токен (оценка)`.
+
 ## 2026-07-02 - Optional LLM page links service block
 
 - `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`

@@ -1,5 +1,26 @@
 # Platform Readiness
 
+## 2026-07-02T19:05:07+04:00 - Markdown breadcrumbs from Joomla pathway
+- Reloaded the Joomla platform contract from `D:/.agents/platforms/joomla/platform.json` before this implementation pass.
+- Reloaded local Joomla architecture knowledge from `D:/.agents/docs/joomla-toolkit/joomla-architecture-rules.md`.
+- Checked local Joomla core `mod_breadcrumbs` implementation in `D:/.agents/docs/Joomla-core/5.x/5.4.5/modules/mod_breadcrumbs/` and `D:/.agents/docs/Joomla-core/6.x/6.1.0/modules/mod_breadcrumbs/`.
+- Applied the core module data model instead of parsing rendered breadcrumbs HTML: breadcrumb items come from `SiteApplication::getPathway()`, Home comes from the default menu item, multilanguage home resolution uses `Multilanguage::isEnabled()`, and links are routed through `Route::_()`.
+- No package rebuild, Joomla install/update, browser check, database update, or stand mutation was performed in this pass.
+
+## 2026-07-02T18:55:03+04:00 - llms.json head discovery link
+- Reloaded the Joomla platform contract from `D:/.agents/platforms/joomla/platform.json` before this implementation pass.
+- Reloaded required local Joomla architecture knowledge from `D:/.agents/docs/joomla-toolkit/joomla-architecture-rules.md`.
+- Applied existing Joomla document head-link pattern through `Document::addHeadLink()` in the same `onBeforeCompileHead` path as the Markdown alternate link.
+- No platform blocker was found; the change is limited to HTML head discovery metadata for normal site pages.
+- No package rebuild, Joomla install/update, browser check, database update, or stand mutation was performed in this pass.
+
+## 2026-07-02T18:47:17+04:00 - System plugin parameter descriptions
+- Reloaded the Joomla platform contract from `D:/.agents/platforms/joomla/platform.json` before this implementation pass.
+- Reloaded required local Joomla architecture knowledge from `D:/.agents/docs/joomla-toolkit/joomla-architecture-rules.md`.
+- Applied the Joomla plugin manifest/language pattern: parameter descriptions live in the plugin XML as language keys, with EN/RU values in plugin language files.
+- No Joomla platform blocker was found; the change is limited to plugin form metadata and language strings.
+- No package rebuild, Joomla install/update, browser check, database update, or stand mutation was performed in this pass.
+
 ## 2026-07-02 - Optional LLM page links block
 - Reloaded the Joomla platform contract from `D:/.agents/platforms/joomla/platform.json` before implementation/assurance.
 - Reloaded required local Joomla knowledge from `D:/.agents/docs/joomla-toolkit/README.md` and `D:/.agents/docs/joomla-toolkit/joomla-architecture-rules.md`.

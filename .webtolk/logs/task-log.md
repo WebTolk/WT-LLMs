@@ -991,3 +991,24 @@ Use `templates/logs/task-log.template.md` for each appended entry.
 - Tools: Serena activation/onboarding check and `.webtolk` discovery; local Joomla platform docs; git status/log; package hash; shell fallback for non-code artifact/doc reads and exact filesystem evidence.
 - Status: completed for recovery/status artifact refresh. No source implementation, package rebuild, Joomla install/update, browser runtime check, database change, or remote stand change was performed.
 - Follow-up: open P1 remains builder-service duplication cleanup with required output parity verification.
+
+## 2026-07-02T18:47:17+04:00 - System Plugin Parameter Descriptions
+- Task: add detailed administrator descriptions to every system-plugin parameter and clarify the token estimate divider.
+- Files: `plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`; `plg_system_wtmdsitealternateversion/language/en-GB/plg_system_wtmdsitealternateversion.ini`; `plg_system_wtmdsitealternateversion/language/ru-RU/plg_system_wtmdsitealternateversion.ini`; `.webtolk` implementation/assurance/platform/log artifacts.
+- Tools: Serena symbol overview and pattern search; local Joomla platform docs; shell fallback for exact file reads and validation; apply_patch.
+- Status: implemented and statically verified. No package rebuild or Joomla stand update was performed.
+- Follow-up: package/install/browser admin form verification is needed only when this text change is included in the next release build.
+
+## 2026-07-02T18:55:03+04:00 - llms.json Head Discovery Link
+- Task: add an HTML head `link` tag for `/llms.json` alongside the existing Markdown alternate and `/llms.txt` links.
+- Files: `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`; `.webtolk` implementation/assurance/platform/log artifacts.
+- Tools: Serena symbol overview and method inspection; local Joomla platform docs; PHP lint; source guard; `git diff --check`; apply_patch.
+- Status: implemented and statically verified. No package rebuild or Joomla stand update was performed.
+- Follow-up: rebuild/install/browser head verification is needed when this implementation-only follow-up is released.
+
+## 2026-07-02T19:05:07+04:00 - Markdown Breadcrumbs From Joomla Pathway
+- Task: add breadcrumbs rendering to Markdown responses, using the same source data model as core `mod_breadcrumbs`.
+- Files: `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`; local Joomla core `mod_breadcrumbs` files read-only; `.webtolk` implementation/assurance/platform/log artifacts.
+- Tools: Serena symbol overview/search/method inspection; local Joomla platform docs; local Joomla 5.4.5/6.1.0 core module reads; PHP lint; source guard; `git diff --check`; apply_patch.
+- Status: implemented and statically verified. No package rebuild or Joomla stand update was performed.
+- Follow-up: rebuild/install and HTTP Markdown output verification are needed when this follow-up is released.

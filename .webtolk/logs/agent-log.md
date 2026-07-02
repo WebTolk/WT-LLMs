@@ -917,3 +917,27 @@ Use `templates/logs/agent-log.template.md` for each appended entry.
 - Tools: Serena first for project activation/onboarding check and `.webtolk` discovery; local Joomla platform contract/toolkit docs; shell fallback for non-code reads, git status/log, package hash, and artifact updates.
 - Status: completed. Current checkout is dirty on `main` at `e6b5412` with beta2 code/artifact changes already present; local `.packages/pkg_wtllms_1.0.0-beta2.zip` matches SHA256 `D414E173CFB9449441D590C4BC9ACD11689D5BFB95AC843F1F4819C7848AABAF`.
 - Residual risks: no fresh package rebuild, Joomla install/update, browser runtime smoke, database check, or remote stand check was run in this status-only pass.
+
+## 2026-07-02T18:47:17+04:00 - System Plugin Parameter Descriptions
+- Agent: Codex
+- Task: add detailed descriptions to every `plg_system_wtmdsitealternateversion` parameter and clarify the token estimate divider.
+- Files analyzed/changed: `plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`; `plg_system_wtmdsitealternateversion/language/en-GB/plg_system_wtmdsitealternateversion.ini`; `plg_system_wtmdsitealternateversion/language/ru-RU/plg_system_wtmdsitealternateversion.ini`; `.webtolk/artifacts/implementation/changed-files.md`; `.webtolk/artifacts/implementation/change-summary.md`; `.webtolk/artifacts/assurance/test-cases.md`; `.webtolk/artifacts/architecture/platform-readiness.md`; `.webtolk/artifacts/artifact-index.md`; `.webtolk/logs/*`.
+- Tools: Serena `get_symbols_overview` and `search_for_pattern`; Joomla platform contract and local architecture rules; shell fallback for manifest/language reads and validation; apply_patch.
+- Status: implemented and statically verified.
+- Residual risks: no package rebuild, Joomla install/update, or browser administrator parameter-screen check was run in this text-only pass.
+
+## 2026-07-02T18:55:03+04:00 - llms.json Head Discovery Link
+- Agent: Codex
+- Task: add `/llms.json` to normal HTML page head discovery links.
+- Files analyzed/changed: `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`; `.webtolk/artifacts/implementation/changed-files.md`; `.webtolk/artifacts/implementation/change-summary.md`; `.webtolk/artifacts/assurance/test-cases.md`; `.webtolk/artifacts/architecture/platform-readiness.md`; `.webtolk/artifacts/artifact-index.md`; `.webtolk/logs/*`.
+- Tools: Serena `get_symbols_overview`, `search_for_pattern`, and `find_symbol`; Joomla platform contract and local architecture rules; PHP lint; source guard; `git diff --check`; apply_patch.
+- Status: implemented and statically verified.
+- Residual risks: no package rebuild, Joomla install/update, or browser frontend head verification was run in this implementation-only pass.
+
+## 2026-07-02T19:05:07+04:00 - Markdown Breadcrumbs From Joomla Pathway
+- Agent: Codex
+- Task: add breadcrumbs rendering to Markdown responses after checking core `mod_breadcrumbs` logic.
+- Files analyzed/changed: `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`; `D:/.agents/docs/Joomla-core/5.x/5.4.5/modules/mod_breadcrumbs/*` read-only; `D:/.agents/docs/Joomla-core/6.x/6.1.0/modules/mod_breadcrumbs/*` read-only; `.webtolk/artifacts/implementation/changed-files.md`; `.webtolk/artifacts/implementation/change-summary.md`; `.webtolk/artifacts/assurance/test-cases.md`; `.webtolk/artifacts/architecture/platform-readiness.md`; `.webtolk/artifacts/artifact-index.md`; `.webtolk/logs/*`.
+- Tools: Serena `get_symbols_overview`, `search_for_pattern`, and `find_symbol`; local Joomla core file reads; Joomla platform contract and architecture rules; PHP lint; source guard; `git diff --check`; apply_patch.
+- Status: implemented and statically verified.
+- Residual risks: no package rebuild, Joomla install/update, or runtime Markdown output verification was run in this implementation-only pass.

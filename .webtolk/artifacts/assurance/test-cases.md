@@ -1,5 +1,47 @@
 # Test Cases
 
+## 2026-07-02T19:05:07+04:00 - Markdown breadcrumbs from Joomla pathway
+
+| Check | Result | Evidence |
+|---|---|---|
+| Local Joomla module logic reviewed | Passed | Checked `mod_breadcrumbs` helper/dispatcher/template in local Joomla 5.4.5 and 6.1.0 core trees. |
+| PHP syntax | Passed | `php -l plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php` returned no syntax errors. |
+| Source guard | Passed | Source contains `renderBreadcrumbs()`, `getPathway()`, `getHomeBreadcrumb()`, `Multilanguage::isEnabled()`, `Route::_()`, and `## Breadcrumbs`. |
+| Whitespace check | Passed | `git diff --check` returned no whitespace errors; only standard Windows LF-to-CRLF warnings were printed. |
+
+Not executed:
+- package rebuild;
+- Joomla install/update;
+- browser or HTTP Markdown runtime verification.
+
+## 2026-07-02T18:55:03+04:00 - llms.json head discovery link
+
+| Check | Result | Evidence |
+|---|---|---|
+| PHP syntax | Passed | `php -l plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php` returned no syntax errors. |
+| Source guard | Passed | `handleBeforeCompileHead()` contains Markdown alternate, `/llms.txt` with `rel="llms-txt"`, and `/llms.json` with `type="application/json"`. |
+| Whitespace check | Passed | `git diff --check` returned no whitespace errors; only standard Windows LF-to-CRLF warnings were printed. |
+
+Not executed:
+- package rebuild;
+- Joomla install/update;
+- browser frontend head verification.
+
+## 2026-07-02T18:47:17+04:00 - System plugin parameter descriptions
+
+| Check | Result | Evidence |
+|---|---|---|
+| Plugin manifest XML parses | Passed | `[xml] Get-Content plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml -Raw` completed without exception. |
+| Every non-Plugininfo parameter has a description | Passed | Guard found `10` configurable fields and no missing `description` attributes. |
+| EN/RU language files define every manifest description key | Passed | Guard reported: `OK: 10 fields have descriptions and EN/RU keys.` |
+| Main plugin PHP syntax remains valid | Passed | `php -l plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`. |
+| Whitespace check | Passed | `git diff --check` returned no whitespace errors; only standard Windows LF-to-CRLF warnings were printed. |
+
+Not executed:
+- package rebuild;
+- Joomla install/update;
+- browser administrator form verification.
+
 ## 2026-07-02 - Optional LLM page links service block
 
 | Case | Result | Evidence |
