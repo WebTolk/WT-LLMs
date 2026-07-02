@@ -1,5 +1,37 @@
 # Stage Decision
 
+## 2026-07-02T17:38:39+04:00 - Optional LLM page links service block
+
+- Current stage: release / assurance / evolve complete.
+- Decision: keep the release line at `1.0.0-beta2` because this is a continuation of the same owner-requested public HTML discovery behavior before delivery; rebuild the same package version with a new hash and full evidence.
+- Implementation: `plg_system_wtmdsitealternateversion` now has `add_llms_page_links` and `llms_page_links_position`; the position field is hidden with `showon` until the block is enabled.
+- Platform basis: visible page-body mutation belongs in `onAfterRender`, while the existing Markdown alternate response path remains isolated from normal HTML decoration.
+- Package state: `.packages/pkg_wtllms_1.0.0-beta2.zip`, SHA256 `D414E173CFB9449441D590C4BC9ACD11689D5BFB95AC843F1F4819C7848AABAF`.
+- Verification: PHP syntax passed; plugin manifest XML parse passed; manifest language keys present in EN/RU; archive guard found the new helper, `llms-full.txt`, and `showon`; package installed on `joomla.local`; default-disabled, bottom, and top runtime checks passed; plugin params and disabled state were restored.
+- Next stage: no follow-up for this feature; open backlog remains P1 builder-service duplication cleanup.
+
+## 2026-07-02T17:26:48+04:00 - llms-txt head discovery link
+
+- Current stage: release / assurance / evolve complete.
+- Decision: adding `<link rel="llms-txt" type="text/plain" href="/llms.txt">` changes the public site HTML contract, so the release line is bumped from `1.0.0-beta1` to `1.0.0-beta2`.
+- Implementation: `plg_system_wtmdsitealternateversion` now adds the `llms-txt` head link in the existing `handleBeforeCompileHead()` path, immediately after the existing markdown alternate link.
+- Platform basis: Joomla system plugin event `onBeforeCompileHead` is the correct head-mutation layer; no raw output mutation or template override is needed.
+- Package state: `.packages/pkg_wtllms_1.0.0-beta2.zip`, SHA256 `EA8CA108105835BEED513CF4B61D084A5741D449E09B5182F06B7D3C2DE36BD7`.
+- Verification: PHP syntax passed; manifest versions align on `1.0.0-beta2`; manifest XML parse passed; archive guard passed; package installed on `joomla.local`; frontend head contains `href="/llms.txt" rel="llms-txt" type="text/plain"` while the plugin is enabled; system plugin was restored to disabled after smoke.
+- Next stage: no follow-up for this feature; open backlog remains P1 builder-service duplication cleanup.
+
+## 2026-07-02T16:55:47+04:00 - Project flow reload and status recovery
+
+- Current stage: orchestration / status-recovery.
+- Decision: code, package, and stand runtime remain unchanged in this pass; the correct action is to keep the project at the verified `1.0.0-beta1` baseline and route the next actual work through fresh intake or the single open P1 implementation item.
+- Flow basis: project-local `.webtolk` config, rules, context, flow-orchestrator contract, artifact policy, artifact index, handoff, todo, logs, and evolution cursor were reloaded.
+- Platform basis: Joomla platform contract and local Joomla toolkit knowledge were reloaded from `D:/.agents/...`; historical `E:` paths in older evidence are treated as previous-machine records.
+- Repository state before artifact refresh: branch `main`, `HEAD e6b5412 Release 1.0.0-beta1`, clean against `origin/main`; after this recovery pass the only expected dirty files are `.webtolk` recovery artifacts/logs.
+- Package state: `.packages/pkg_wtllms_1.0.0-beta1.zip`, SHA256 `870ADEDE51A0699F8A1A5FA10058AC851D326F85E3FB3F6EB215EC1B092A1DA3`, size `117454`.
+- Verification: manifest/build metadata is aligned on `1.0.0-beta1`; Serena found the current MainController, WtllmsController, JsonBuilderService, TxtBuilderService, and Markdown alternate system plugin anchors.
+- Open backlog: only P1 builder-service duplication cleanup remains.
+- Next stage: `intake-scope` for a new request, or `implementation` for the open P1 after restating parity checks.
+
 ## 2026-07-01T15:20:00+04:00 - API controller consolidation
 
 - Current stage: release/assurance/evolve complete for API controller consolidation.
@@ -662,3 +694,12 @@ Current verified package:
 - Stage: implementation, assurance, and release completed.
 - Decision: removed the `Generate Files` toolbar action from all component edit toolbars and kept generation only on the dashboard `view=main`.
 - Evidence gate: package `.packages/pkg_wtllms_0.1.27.zip` SHA256 `0FE9CF1F64CD4A1B23FA78BA83DF613BBE7A46A9848F767EF035FF119DC3717D` was installed on `joomla.local`, and source/package/installed guards confirm `document.generate` is gone while `main.generate` remains.
+
+## 2026-07-02T18:38:03+04:00 Flow Immersion Refresh
+- Stage: orchestration / status-recovery.
+- Task: reload project-local `.webtolk`, connect Joomla platform knowledge, verify current repository/package state, fill required status artifacts, and report what has already been done.
+- Decision: current handoff stays at status/intake readiness. The checkout already contains uncommitted beta2 work and flow artifacts; this refresh does not advance implementation, assurance, or release.
+- Tool policy: Serena was used first for project activation/onboarding and `.webtolk` discovery; shell was used as fallback for non-code artifact reads, local Joomla documentation reads, git status/log, package hash, and artifact updates; fallback is logged in telemetry.
+- Platform gate: passed for status reporting; Joomla contract and required/conditional local toolkit sources were loaded from `D:/.agents/...`.
+- Current evidence: branch `main`, head `e6b5412 Release 1.0.0-beta1`, dirty working tree with beta2 changes, package `.packages/pkg_wtllms_1.0.0-beta2.zip` SHA256 `D414E173CFB9449441D590C4BC9ACD11689D5BFB95AC843F1F4819C7848AABAF`.
+- Next skill: `intake-scope` for a new owner request, or `implementation` for the open P1 builder-service duplication cleanup after the parity surface is restated.

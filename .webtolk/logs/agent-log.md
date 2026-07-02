@@ -1,5 +1,13 @@
 # Agent Log
 
+## 2026-07-02T17:38:39+04:00 - Codex
+- Role: implementation, release, and assurance.
+- Scope: add owner-requested visible LLM discovery links block to the Markdown alternate system plugin while preserving the existing beta2 head-link behavior.
+- Actions: used Serena for plugin structure inspection, loaded Joomla platform/toolkit knowledge, patched plugin code, manifest parameters with `showon`, and EN/RU language constants.
+- Files changed/analyzed: `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`, `plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`, plugin language files, `.webtolk` artifacts/logs.
+- Status: complete after package rebuild, Joomla CLI install fallback, default-disabled/top/bottom frontend runtime checks, and restoration of plugin params/enabled state.
+- Tooling gaps/notes: Joomla administrator browser installer was not used for this slice; CLI install fallback was used for repeatable package update and logged as such.
+
 ## 2026-07-01T15:20:00+04:00 - Codex
 - Role: implementation and assurance.
 - Scope: consolidate REST API controllers to one route-bound controller after owner request to minimize controller count.
@@ -886,3 +894,26 @@ Use `templates/logs/agent-log.template.md` for each appended entry.
 - Tools: Serena project activation/config, local Joomla platform contract, project-local release-delivery/artifact/assurance flow docs, Phing packager, PHP lint, XML parse, archive guard, git.
 - Status: package build and verification passed. Built `.packages/pkg_wtllms_1.0.0-beta1.zip` SHA256 `870ADEDE51A0699F8A1A5FA10058AC851D326F85E3FB3F6EB215EC1B092A1DA3`.
 - Residual risks: browser installation was not rerun for this version-only slice; package was archive-verified and is ready for Joomla update testing.
+## 2026-07-02T17:26:48+04:00 - llms-txt Head Discovery Link
+- Agent: Codex
+- Task: add an `llms-txt` discovery link from the existing Markdown alternate system plugin and deliver it as a new beta package.
+- Files analyzed/changed: `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`; `pkg_wtllms.xml`; `com_wtllms/wtllms.xml`; plugin manifests; `.webtolk/build/*.json`; `.webtolk` artifacts/logs/context/cursor.
+- Tools: Serena, PhpStorm, Joomla platform docs, PHP lint, Phing, ZIP guard, Joomla CLI, HTTP frontend fetch.
+- Status: completed. Runtime head output on `joomla.local` contains `href="/llms.txt" rel="llms-txt" type="text/plain"` when the system plugin is enabled.
+- Residual risks: browser administrator installer path was not used; Joomla CLI install fallback was used and logged. The system plugin is disabled again, matching its pre-test state.
+
+## 2026-07-02T16:55:47+04:00 - Flow Recovery Agent
+- Agent: Codex
+- Task: enter the project through project-local `.webtolk`, load Joomla platform knowledge, fill required recovery artifacts, and summarize current state.
+- Files analyzed/changed: `.webtolk` config/rules/context/orchestration artifacts; `.webtolk/artifacts/investigation/status-recovery-2026-07-02.md`; `.webtolk/artifacts/architecture/platform-readiness.md`; `.webtolk/logs/*`.
+- Tools: Serena project activation/check/onboarding/search; local Joomla platform contract and toolkit docs; shell fallback for artifact/doc reads, git status/log, package hash, and version alignment checks.
+- Status: completed. Checkout was clean on `main` at `e6b5412` before recovery artifacts were written; package `.packages/pkg_wtllms_1.0.0-beta1.zip` matches SHA256 `870ADEDE51A0699F8A1A5FA10058AC851D326F85E3FB3F6EB215EC1B092A1DA3`.
+- Residual risks: no fresh browser install/runtime smoke was run in this status-only pass; the prior version-only slice also did not rerun browser installation.
+
+## 2026-07-02T18:38:03+04:00 - Flow Immersion Refresh
+- Agent: Codex
+- Task: reload project-local `.webtolk`, connect Joomla platform knowledge, fill required status/orchestration artifacts, and report what has already been done.
+- Files analyzed/changed: `.webtolk/AGENTS.md`; `.webtolk/config/config.yaml`; `.webtolk/rules/axioms.md`; `.webtolk/rules/base.md`; `.webtolk/context/project-context.yaml`; `.webtolk/skills/flow-orchestrator/contract.yaml`; `.webtolk/skills/artifact-policy/contract.yaml`; `.webtolk/artifacts/investigation/status-recovery-2026-07-02.md`; `.webtolk/artifacts/architecture/platform-readiness.md`; `.webtolk/artifacts/artifact-index.md`; `.webtolk/artifacts/orchestration/stage-decision.md`; `.webtolk/artifacts/orchestration/next-skill-handoff.md`; `.webtolk/logs/*`.
+- Tools: Serena first for project activation/onboarding check and `.webtolk` discovery; local Joomla platform contract/toolkit docs; shell fallback for non-code reads, git status/log, package hash, and artifact updates.
+- Status: completed. Current checkout is dirty on `main` at `e6b5412` with beta2 code/artifact changes already present; local `.packages/pkg_wtllms_1.0.0-beta2.zip` matches SHA256 `D414E173CFB9449441D590C4BC9ACD11689D5BFB95AC843F1F4819C7848AABAF`.
+- Residual risks: no fresh package rebuild, Joomla install/update, browser runtime smoke, database check, or remote stand check was run in this status-only pass.

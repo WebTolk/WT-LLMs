@@ -1,5 +1,19 @@
 # Verification Log
 
+## 2026-07-02T17:38:39+04:00 - Optional LLM page links service block
+- Scope: configurable visible service block in `plg_system_wtmdsitealternateversion`.
+- Passed: `php -l plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`.
+- Passed: plugin manifest XML parsed with PowerShell `[xml]`.
+- Passed: manifest language-key guard confirmed all plugin manifest constants exist in both EN/RU plugin language files.
+- Passed: version alignment remains `1.0.0-beta2` across package, component, system plugin, and webservices plugin manifests.
+- Passed: Phing rebuilt `.packages/pkg_wtllms_1.0.0-beta2.zip`, SHA256 `D414E173CFB9449441D590C4BC9ACD11689D5BFB95AC843F1F4819C7848AABAF`.
+- Passed: archive guard found `addLlmsPageLinksBlock`, `llms-full.txt`, and `showon="add_llms_page_links:1"` inside the ZIP.
+- Passed: Joomla CLI install fallback on `D:/OSPanel/home/joomla.local/public` returned `[OK] Extension installed successfully.`
+- Passed: with plugin temporarily enabled and default params restored, frontend HTML has the head `rel="llms-txt"` link and no `.wt-llms-page-links` block.
+- Passed: temporary bottom params render `.wt-llms-page-links` with canonical label, `/llms.txt`, `/llms-full.txt`, `/llms.json`, before `</body>`.
+- Passed: temporary top params render `.wt-llms-page-links` after the opening `<body>` tag.
+- Passed: original plugin params were restored and `PLG_SYSTEM_WTMDSITEALTERNATEVERSION` was disabled again (`enabled=0`).
+
 ## 2026-07-01T15:20:00+04:00 - API controller consolidation static assurance
 - Scope: new single API controller and webservices route map.
 - Passed: `D:/OSPanel/modules/PHP-8.3/php.exe -l com_wtllms/api/src/Controller/WtllmsController.php`.
@@ -826,6 +840,16 @@ Use `templates/logs/verification-log.template.md` for each appended entry.
 
 ## Entry
 
+- timestamp: 2026-07-02T17:26:48+04:00
+- task: Verify `llms-txt` frontend head discovery link.
+- files: `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`; `.packages/pkg_wtllms_1.0.0-beta2.zip`; installed `plugins/system/wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`; frontend `http://joomla.local/`.
+- tools: PHP lint, Phing package build, ZIP guard, Joomla CLI install/enable/disable, HTTP frontend fetch.
+- status: passed
+- risks: Joomla administrator browser installer was not used; package install used CLI fallback. The system plugin was temporarily enabled only for runtime proof and restored to disabled afterward.
+- evidence: package SHA256 `EA8CA108105835BEED513CF4B61D084A5741D449E09B5182F06B7D3C2DE36BD7`; installed metadata shows `1.0.0-beta2`; frontend HTML contains `<link href="/llms.txt" rel="llms-txt" type="text/plain"` and still contains a markdown alternate link.
+
+## Entry
+
 - timestamp: 2026-07-01T14:36:59+04:00
 - task: Verify recovery state after cloning the project to `D:/Dev/WT-LLMs`.
 - files: `.webtolk/context/project-context.yaml`; `.webtolk/evolutions/cursor.json`; version-bearing manifests; local `.packages` path; git state; `D:/OSPanel/home/joomla.local/public`.
@@ -993,3 +1017,22 @@ Use `templates/logs/verification-log.template.md` for each appended entry.
 - status: passed
 - risks: browser installation was not rerun for this version-only slice.
 - evidence: Phing created `.packages/pkg_wtllms_1.0.0-beta1.zip`; SHA256 `870ADEDE51A0699F8A1A5FA10058AC851D326F85E3FB3F6EB215EC1B092A1DA3`; archive has 92 entries, required payload files are present, forbidden local metadata and old API `DocumentController.php` are absent; all four XML manifests inside the ZIP declare `1.0.0-beta1`; `php -l` passed for 61 files; package/component/plugin XML parse passed; `git diff --check` returned exit code 0 with only standard Windows CRLF warnings.
+## Entry
+
+- timestamp: 2026-07-02T16:55:47+04:00
+- task: Verify current `.webtolk` recovery state after project reload.
+- files: `.webtolk/context/project-context.yaml`; `.webtolk/evolutions/cursor.json`; `.webtolk/artifacts/orchestration/todo.md`; `.packages/pkg_wtllms_1.0.0-beta1.zip`; package/component/plugin manifests; `.webtolk/build/*.json`.
+- tools: Serena search, git status/log, `Get-FileHash`, manifest/build version search, local Joomla platform document reads.
+- status: passed_for_status_recovery
+- risks: no new package rebuild, Joomla install, browser runtime smoke, or generated-file HTTP check was performed in this pass.
+- evidence: branch `main` at `e6b5412 Release 1.0.0-beta1` was clean against `origin/main` before recovery artifact writes; package SHA256 is `870ADEDE51A0699F8A1A5FA10058AC851D326F85E3FB3F6EB215EC1B092A1DA3`; manifest and `.webtolk/build` versions are aligned on `1.0.0-beta1`; open TODO is only builder-service duplication cleanup.
+
+## Entry
+
+- timestamp: 2026-07-02T18:38:03+04:00
+- task: Verify current `.webtolk` recovery state after beta2 flow immersion refresh.
+- files: `.webtolk/context/project-context.yaml`; `.webtolk/evolutions/cursor.json`; `.webtolk/artifacts/artifact-index.md`; `.webtolk/artifacts/orchestration/todo.md`; `.webtolk/artifacts/architecture/platform-readiness.md`; `.packages/pkg_wtllms_1.0.0-beta2.zip`.
+- tools: Serena project activation/onboarding check and `.webtolk` discovery; git status/log; `Get-FileHash`; local Joomla platform document reads.
+- status: passed_for_status_recovery
+- risks: no new package rebuild, Joomla install/update, browser runtime smoke, generated-file HTTP check, database check, or remote stand check was performed in this pass.
+- evidence: branch `main` at `e6b5412 Release 1.0.0-beta1` is dirty with uncommitted beta2 code/artifact changes already present; package SHA256 is `D414E173CFB9449441D590C4BC9ACD11689D5BFB95AC843F1F4819C7848AABAF`; project context/cursor/artifact index identify the latest verified flow point as `pkg-wtllms-1.0.0-beta2-llms-page-links-block-2026-07-02`; open TODO is builder-service duplication cleanup.

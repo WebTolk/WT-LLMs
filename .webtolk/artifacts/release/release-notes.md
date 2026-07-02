@@ -1,5 +1,30 @@
 # Release Notes
 
+## 2026-07-02 - pkg_wtllms 1.0.0-beta2 optional LLM page links block
+
+- Added an optional service block in the Markdown alternate system plugin for normal HTML page content.
+- New parameter `add_llms_page_links` controls visible output and is disabled by default.
+- New parameter `llms_page_links_position` supports `top` and `bottom` and is shown only through `showon="add_llms_page_links:1"`.
+- The block renders separate links for canonical HTML page, `llms.txt`, `llms-full.txt`, and `llms.json`.
+- Added detailed English and Russian field descriptions plus English and Russian output labels.
+- Rebuilt `pkg_wtllms 1.0.0-beta2` as `.packages/pkg_wtllms_1.0.0-beta2.zip`.
+- SHA256: `D414E173CFB9449441D590C4BC9ACD11689D5BFB95AC843F1F4819C7848AABAF`.
+- Installed on `joomla.local` through Joomla CLI fallback; default-disabled, bottom, and top output checks passed.
+- System plugin params and disabled state were restored after verification.
+- No database schema migration or REST contract change.
+
+## 2026-07-02 - pkg_wtllms 1.0.0-beta2 llms-txt head link
+
+- Added `rel="llms-txt"` discovery in the Markdown alternate system plugin.
+- Normal site HTML pages now receive `<link rel="llms-txt" type="text/plain" href="/llms.txt">` alongside the existing markdown alternate link when `PLG_SYSTEM_WTMDSITEALTERNATEVERSION` is enabled and alternate links are enabled.
+- Bumped `pkg_wtllms`, `com_wtllms`, `plg_system_wtmdsitealternateversion`, and `plg_webservices_wtllms` to `1.0.0-beta2`.
+- Bumped `.webtolk/build/*.json` package metadata to `1.0.0-beta2`.
+- Rebuilt `pkg_wtllms 1.0.0-beta2` as `.packages/pkg_wtllms_1.0.0-beta2.zip`.
+- SHA256: `EA8CA108105835BEED513CF4B61D084A5741D449E09B5182F06B7D3C2DE36BD7`.
+- Installed on `joomla.local` through Joomla CLI fallback; installed metadata confirms component/package/plugins at `1.0.0-beta2`.
+- Runtime head check passed after temporarily enabling the system plugin; the plugin was restored to disabled after verification.
+- No database schema migration or REST contract change.
+
 ## 2026-07-01 - pkg_wtllms 1.0.0-beta1 version bump
 
 - Bumped `pkg_wtllms`, `com_wtllms`, `plg_system_wtmdsitealternateversion`, and `plg_webservices_wtllms` to `1.0.0-beta1`.

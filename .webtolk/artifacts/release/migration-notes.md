@@ -1,5 +1,23 @@
 # Migration Notes
 
+## 2026-07-02 - Optional LLM page links service block
+
+- No database schema migration is required.
+- Package version remains `1.0.0-beta2`; latest package hash is `D414E173CFB9449441D590C4BC9ACD11689D5BFB95AC843F1F4819C7848AABAF`.
+- Install/update through the normal Joomla package update path using `.packages/pkg_wtllms_1.0.0-beta2.zip`.
+- The visible service block is disabled by default. Existing sites do not start showing page-body links unless an administrator enables `add_llms_page_links`.
+- When enabled, `llms_page_links_position` controls whether the block is inserted after the opening `<body>` tag or before the closing `</body>` tag.
+- REST contract, generated-file workflow, and database schema remain unchanged.
+
+## 2026-07-02 - llms-txt head discovery link
+
+- No database schema migration is required.
+- Package version is now `1.0.0-beta2`; package hash is `EA8CA108105835BEED513CF4B61D084A5741D449E09B5182F06B7D3C2DE36BD7`.
+- Install/update through the normal Joomla package update path using `.packages/pkg_wtllms_1.0.0-beta2.zip`.
+- The system plugin `PLG_SYSTEM_WTMDSITEALTERNATEVERSION` remains administrator-controlled. Package update preserves its enabled/disabled state.
+- When the system plugin is enabled and alternate links are enabled, site pages expose `/llms.txt` through `<link rel="llms-txt" type="text/plain" href="/llms.txt">`.
+- REST contract and generated-file workflow remain unchanged.
+
 ## 2026-07-01 - Version bump to 1.0.0-beta1
 
 - No database schema migration is required.

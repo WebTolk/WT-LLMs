@@ -1,5 +1,22 @@
 # Change Summary
 
+## 2026-07-02 - Optional LLM page links service block
+
+- Added `add_llms_page_links` system-plugin parameter for a visible service block in normal HTML page content. The parameter is off by default.
+- Added `llms_page_links_position` list parameter with `top` and `bottom` options; the field uses `showon="add_llms_page_links:1"` so it appears only when the block is enabled.
+- Added detailed EN/RU field descriptions and EN/RU output labels for canonical page, `llms.txt`, `llms-full.txt`, and `llms.json`.
+- Added `.wt-llms-page-links` HTML output in `onAfterRender` for non-Markdown site pages only. Markdown responses are unchanged.
+- Rebuilt `.packages/pkg_wtllms_1.0.0-beta2.zip` with SHA256 `D414E173CFB9449441D590C4BC9ACD11689D5BFB95AC843F1F4819C7848AABAF`, installed it on `joomla.local`, verified default-disabled behavior plus bottom/top insertion, and restored plugin params and disabled state.
+
+## 2026-07-02 - llms-txt head discovery link
+
+- Added a second head link in `plg_system_wtmdsitealternateversion` `handleBeforeCompileHead()`:
+  `<link rel="llms-txt" type="text/plain" href="/llms.txt">`.
+- Kept the existing markdown alternate link unchanged.
+- The new link is emitted only in the same normal site HTML path as the existing alternate link: site application, plugin enabled, alternate links enabled, and not during markdown response rendering.
+- Bumped package/component/system-plugin/webservices-plugin manifests and `.webtolk/build/*.json` from `1.0.0-beta1` to `1.0.0-beta2` because this is a public HTML behavior change.
+- Rebuilt `.packages/pkg_wtllms_1.0.0-beta2.zip`, installed it on `joomla.local`, verified installed payload and frontend HTML head output, and restored the system plugin to its original disabled state after the runtime smoke.
+
 ## 2026-07-01 - Version bump to 1.0.0-beta1
 
 - Bumped the package, component, system plugin, and webservices plugin manifest versions from `0.1.30` to `1.0.0-beta1`.

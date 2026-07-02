@@ -1,5 +1,40 @@
 # Test Cases
 
+## 2026-07-02 - Optional LLM page links service block
+
+| Case | Result | Evidence |
+|---|---|---|
+| PHP syntax | Passed | `php -l plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php` returned no syntax errors after adding the content-block helpers. |
+| Plugin manifest XML parse | Passed | `[xml](Get-Content plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml -Raw)` parsed successfully. |
+| Manifest language keys | Passed | All `PLG_SYSTEM_WTMDSITEALTERNATEVERSION_*` constants referenced by the plugin manifest are present in both `en-GB` and `ru-RU` plugin language files. |
+| Version alignment | Passed | Package, component, system-plugin, webservices-plugin manifests remain aligned on `1.0.0-beta2`. |
+| Phing package build | Passed | `php D:/.agents/tools/phing-packager/phing-latest.phar -f phing.xml "3. Package release"` rebuilt `.packages/pkg_wtllms_1.0.0-beta2.zip`. |
+| Package hash | Passed | SHA256 `D414E173CFB9449441D590C4BC9ACD11689D5BFB95AC843F1F4819C7848AABAF`. |
+| Archive guard | Passed | ZIP payload contains `addLlmsPageLinksBlock`, `llms-full.txt`, and `showon="add_llms_page_links:1"`. |
+| Joomla install/update | Passed with CLI fallback | `php cli/joomla.php extension:install --path=D:/Dev/WT-LLMs/.packages/pkg_wtllms_1.0.0-beta2.zip` returned `[OK] Extension installed successfully.` from `D:/OSPanel/home/joomla.local/public`. |
+| Default page-block behavior | Passed | With the system plugin temporarily enabled and default params restored, `http://joomla.local/` still contains the head `rel="llms-txt"` link but does not contain `.wt-llms-page-links`. |
+| Bottom page-block runtime | Passed | After temporarily setting `add_llms_page_links=1` and `llms_page_links_position=bottom`, frontend HTML contains `.wt-llms-page-links`, canonical label, `/llms.txt`, `/llms-full.txt`, `/llms.json`, and the block appears before `</body>`. |
+| Top page-block runtime | Passed | After temporarily setting `llms_page_links_position=top`, frontend HTML contains `.wt-llms-page-links` after the opening `<body>` tag. |
+| Stand state restoration | Passed | Plugin params were restored to the original JSON without `add_llms_page_links`; `PLG_SYSTEM_WTMDSITEALTERNATEVERSION` was restored to disabled (`enabled=0`). |
+
+## 2026-07-02 - llms-txt head discovery link
+
+| Case | Result | Evidence |
+|---|---|---|
+| Serena/IDE source inspection | Passed | Serena symbol overview found `WtMdSiteAlternateVersion::handleBeforeCompileHead()` and PhpStorm opened the plugin file before editing. |
+| PHP syntax | Passed | `php -l plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php` returned no syntax errors. |
+| Version alignment | Passed | `pkg_wtllms.xml`, `com_wtllms/wtllms.xml`, both plugin manifests, and `.webtolk/build/*.json` declare `1.0.0-beta2`. |
+| Manifest XML parse | Passed | Package, component, system plugin, and webservices plugin XML manifests parsed successfully. |
+| Phing package build | Passed | `php D:/.agents/tools/phing-packager/phing-latest.phar -f phing.xml "3. Package release"` created `.packages/pkg_wtllms_1.0.0-beta2.zip`. |
+| Package hash | Passed | SHA256 `EA8CA108105835BEED513CF4B61D084A5741D449E09B5182F06B7D3C2DE36BD7`. |
+| Archive guard | Passed | ZIP payload contains the updated system plugin with `addHeadLink('/llms.txt', 'llms-txt', 'rel', ['type' => 'text/plain'])` and package manifest version `1.0.0-beta2`. |
+| Joomla install/update | Passed with CLI fallback | `php cli/joomla.php extension:install --path=D:/Dev/WT-LLMs/.packages/pkg_wtllms_1.0.0-beta2.zip` returned `[OK] Extension installed successfully.` |
+| Installed metadata | Passed | `COM_WTLLMS`, `PLG_SYSTEM_WTMDSITEALTERNATEVERSION`, `PLG_WEBSERVICES_WTLLMS`, and `PKG_WTLLMS` show version `1.0.0-beta2` on `joomla.local`. |
+| Installed payload guard | Passed | Installed `plugins/system/wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php` contains the `llms-txt` head link. |
+| Frontend head runtime | Passed | With `PLG_SYSTEM_WTMDSITEALTERNATEVERSION` temporarily enabled, `http://joomla.local/` contains `<link href="/llms.txt" rel="llms-txt" type="text/plain"...>` and still contains the existing markdown alternate link. |
+| Stand state restoration | Passed | `PLG_SYSTEM_WTMDSITEALTERNATEVERSION` was restored to disabled after the runtime check. |
+| Diff whitespace check | Passed | `git diff --check` returned no errors; Git reported only standard Windows LF-to-CRLF warnings. |
+
 ## 2026-07-01 - Version bump to 1.0.0-beta1
 
 | Case | Result | Evidence |

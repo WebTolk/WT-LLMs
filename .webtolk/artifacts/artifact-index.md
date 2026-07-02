@@ -23,17 +23,22 @@ This index records the active development-flow artifacts after reloading the clo
 - Assurance: `.webtolk/artifacts/assurance/review-findings.md`; `.webtolk/artifacts/assurance/test-plan.md`; `.webtolk/artifacts/assurance/test-cases.md`; `.webtolk/artifacts/assurance/browser-verification-report.md`; `.webtolk/artifacts/assurance/full-user-browser-rest-ai-agent-report-2026-06-29.md`
 - Release: `.webtolk/artifacts/release/release-notes.md`; `.webtolk/artifacts/release/migration-notes.md`; `.webtolk/artifacts/release/patch.md`
 - Evolve: `.webtolk/artifacts/evolve/evolution-report.md`
+- Latest status recovery: `.webtolk/artifacts/investigation/status-recovery-2026-07-02.md`
 
 ## Current Status
 
-- Current baseline: `pkg_wtllms 1.0.0-beta1`.
-- Latest verified flow point: `pkg-wtllms-1.0.0-beta1-version-bump-2026-07-01`.
+- Current baseline: `pkg_wtllms 1.0.0-beta2`.
+- Latest verified flow point: `pkg-wtllms-1.0.0-beta2-llms-page-links-block-2026-07-02`.
 - Current checkout root: `D:/Dev/WT-LLMs`.
 - Local package directory: present.
-- Latest local package: `.packages/pkg_wtllms_1.0.0-beta1.zip`, SHA256 `870ADEDE51A0699F8A1A5FA10058AC851D326F85E3FB3F6EB215EC1B092A1DA3`.
+- Latest local package: `.packages/pkg_wtllms_1.0.0-beta2.zip`, SHA256 `D414E173CFB9449441D590C4BC9ACD11689D5BFB95AC843F1F4819C7848AABAF`.
 - Open P1 backlog: builder-service duplication cleanup.
 - Update 2026-07-01: single-generation-entrypoint cleanup is implemented in source and marked closed in TODO; administrator `DocumentController::generate()`, API `DocumentController::generate()`, and REST `POST v1/wtllms/document/generate` are removed.
 - Update 2026-07-01 late: package rebuild/install is complete on `D:/OSPanel/home/joomla.local/public`; API controller surface is consolidated to one `WtllmsController`; browser install and REST fill/edit/generate verification passed.
 - Update 2026-07-01 audit-fix: `ProfileModel` bind error fixed; dead `generateApiDocument()` removed; webservices plugin auto-enable is install-only; Phing bridge is repository-relative; package archive excludes `.idea/` and `.serena/` with local metadata count `0`.
 - Update 2026-07-01 demo-j5 runtime fill: remote stand `https://demo-j5.web-tolk.ru/` was authenticated, scanned, filled through WT LLMs REST API, generated through administrator `view=main`, and publicly verified. Report: `.webtolk/artifacts/assurance/demo-j5-rest-fill-report-2026-07-01.md`.
 - Update 2026-07-01 version bump: package/component/plugin manifests and `.webtolk/build/*.json` are aligned on `1.0.0-beta1`; Phing built `.packages/pkg_wtllms_1.0.0-beta1.zip`; archive/version/PHP/XML/diff checks passed.
+- Update 2026-07-02 status recovery: project-local `.webtolk` flow and Joomla platform knowledge were reloaded on `D:/Dev/WT-LLMs`; git was clean on `main` at `e6b5412` before writing this recovery refresh; local package SHA256 still matches `870ADEDE51A0699F8A1A5FA10058AC851D326F85E3FB3F6EB215EC1B092A1DA3`; no code/package/runtime changes were made.
+- Update 2026-07-02 llms-txt head link: package/component/plugin manifests and `.webtolk/build/*.json` are aligned on `1.0.0-beta2`; Phing built `.packages/pkg_wtllms_1.0.0-beta2.zip`, SHA256 `EA8CA108105835BEED513CF4B61D084A5741D449E09B5182F06B7D3C2DE36BD7`; package was installed on `joomla.local`; frontend HTML head was verified to include `rel="llms-txt"` with `href="/llms.txt"` while the system plugin was temporarily enabled, then the plugin was restored to disabled.
+- Update 2026-07-02 LLM page links block: same `1.0.0-beta2` package was rebuilt with SHA256 `D414E173CFB9449441D590C4BC9ACD11689D5BFB95AC843F1F4819C7848AABAF`; system plugin now has an optional default-off content block setting, `showon`-controlled position field, EN/RU language constants, and runtime-verified top/bottom insertion of canonical, `llms.txt`, `llms-full.txt`, and `llms.json` links on `joomla.local`; plugin params and disabled state were restored after smoke.
+- Update 2026-07-02T18:38:03+04:00 flow immersion refresh: project-local `.webtolk` flow and Joomla platform knowledge were reloaded again on the dirty beta2 checkout; git is on `main` at `e6b5412 Release 1.0.0-beta1` with uncommitted beta2 code/artifact changes already present; `.packages/pkg_wtllms_1.0.0-beta2.zip` SHA256 was recalculated as `D414E173CFB9449441D590C4BC9ACD11689D5BFB95AC843F1F4819C7848AABAF`; no code/package/runtime changes were made by this refresh beyond status artifacts/logs.

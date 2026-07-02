@@ -1,5 +1,39 @@
 # Changed Files
 
+## 2026-07-02 - Optional LLM page links service block
+
+- `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`
+  - Added non-Markdown `onAfterRender` branch that optionally injects `.wt-llms-page-links` into normal HTML page body.
+  - Added top/bottom insertion helpers and escaped output rows for canonical page, `llms.txt`, `llms-full.txt`, and `llms.json`.
+- `plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`
+  - Added `add_llms_page_links` switcher.
+  - Added `llms_page_links_position` list with `showon="add_llms_page_links:1"`.
+  - Added detailed description constant for the existing alternate-link setting.
+- `plg_system_wtmdsitealternateversion/language/en-GB/plg_system_wtmdsitealternateversion.ini`
+  - Added English labels/descriptions/options/output labels for the new service block.
+- `plg_system_wtmdsitealternateversion/language/ru-RU/plg_system_wtmdsitealternateversion.ini`
+  - Added Russian labels/descriptions/options/output labels for the new service block.
+- `.packages/pkg_wtllms_1.0.0-beta2.zip`
+  - Rebuilt package; SHA256 `D414E173CFB9449441D590C4BC9ACD11689D5BFB95AC843F1F4819C7848AABAF`.
+- `.webtolk/context/project-context.yaml`, `.webtolk/evolutions/cursor.json`, `.webtolk/artifacts/*`, `.webtolk/logs/*`
+  - Refreshed project-local development-flow evidence for the expanded `1.0.0-beta2` package.
+
+## 2026-07-02 - llms-txt head discovery link
+
+- `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`
+- `pkg_wtllms.xml`
+- `com_wtllms/wtllms.xml`
+- `plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `plg_webservices_wtllms/wtllms.xml`
+- `.webtolk/build/package.config.json`
+- `.webtolk/build/component.config.json`
+- `.webtolk/build/plugin.config.json`
+- `.webtolk/context/project-context.yaml`
+- `.webtolk/evolutions/cursor.json`
+- `.webtolk/artifacts/*`
+- `.webtolk/logs/*`
+- `.packages/pkg_wtllms_1.0.0-beta2.zip` (rebuilt, ignored by Git)
+
 ## 2026-07-01 - Version bump to 1.0.0-beta1
 
 - `pkg_wtllms.xml`

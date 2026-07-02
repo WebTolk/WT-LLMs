@@ -74,16 +74,16 @@ deployment:
   site_url: http://joomla.local/
   package_output: .packages
   package_type: zip
-  verified_package: .packages/pkg_wtllms_1.0.0-beta1.zip
-  verified_package_sha256: 870ADEDE51A0699F8A1A5FA10058AC851D326F85E3FB3F6EB215EC1B092A1DA3
-  verified_at: 2026-07-01T18:33:04+04:00
-  latest_rebuilt_package: .packages/pkg_wtllms_1.0.0-beta1.zip
-  latest_rebuilt_package_sha256: 870ADEDE51A0699F8A1A5FA10058AC851D326F85E3FB3F6EB215EC1B092A1DA3
-  latest_rebuilt_at: 2026-07-01T18:33:04+04:00
-  latest_canonical_package: .packages/pkg_wtllms_1.0.0-beta1.zip
-  latest_canonical_package_sha256: 870ADEDE51A0699F8A1A5FA10058AC851D326F85E3FB3F6EB215EC1B092A1DA3
+  verified_package: .packages/pkg_wtllms_1.0.0-beta2.zip
+  verified_package_sha256: D414E173CFB9449441D590C4BC9ACD11689D5BFB95AC843F1F4819C7848AABAF
+  verified_at: 2026-07-02T17:38:39+04:00
+  latest_rebuilt_package: .packages/pkg_wtllms_1.0.0-beta2.zip
+  latest_rebuilt_package_sha256: D414E173CFB9449441D590C4BC9ACD11689D5BFB95AC843F1F4819C7848AABAF
+  latest_rebuilt_at: 2026-07-02T17:38:39+04:00
+  latest_canonical_package: .packages/pkg_wtllms_1.0.0-beta2.zip
+  latest_canonical_package_sha256: D414E173CFB9449441D590C4BC9ACD11689D5BFB95AC843F1F4819C7848AABAF
   local_package_available: true
-  local_package_note: Package rebuilt locally on D:/Dev/WT-LLMs and archive-verified for version 1.0.0-beta1; this version-bump slice did not rerun browser installation.
+  local_package_note: Package rebuilt locally on D:/Dev/WT-LLMs and installed on joomla.local for version 1.0.0-beta2; system plugin runtime checks confirmed rel=llms-txt head output, disabled-by-default page block behavior, bottom/top page block insertion with canonical/llms.txt/llms-full.txt/llms.json links, then plugin params and enabled state were restored.
   admin_credentials:
     username: codex
     password: codexcodexcodex
@@ -154,6 +154,8 @@ constraints:
     - As of the 2026-07-01 single-generation-entrypoint cleanup, administrator `DocumentController::generate()`, API `DocumentController::generate()`, and webservices route `POST /api/index.php/v1/wtllms/document/generate` are removed. `view=main` / `MainController::generate()` is the only active generation entrypoint.
     - As of the 2026-07-01 audit-fix cleanup, `DocumentModel::generateApiDocument()` is also removed; no dead REST-generation helper remains in active source.
     - Webservices plugin auto-enable is install-only. Package updates must not re-enable `plugin/webservices/wtllms` if an administrator deliberately disabled it.
+    - Since `1.0.0-beta2`, `plg_system_wtmdsitealternateversion` adds `<link rel="llms-txt" type="text/plain" href="/llms.txt">` to normal site HTML head output alongside the existing markdown alternate link when the plugin is enabled and alternate links are enabled.
+    - Since `1.0.0-beta2`, `plg_system_wtmdsitealternateversion` can optionally add a visible `.wt-llms-page-links` service block to normal HTML page content with canonical page, `llms.txt`, `llms-full.txt`, and `llms.json` links. The block is off by default; `llms_page_links_position` is shown only when `add_llms_page_links` is enabled and supports `top`/`bottom`.
     - Local Joomla knowledge and local Joomla source are the first source of truth for Joomla API/deprecation decisions; external docs are secondary when local knowledge is missing or ambiguous.
     - Keep shared packager outside the repository.
     - Preserve manifest version and package config version alignment.

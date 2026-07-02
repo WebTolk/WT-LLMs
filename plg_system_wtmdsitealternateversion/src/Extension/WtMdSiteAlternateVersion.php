@@ -24,6 +24,7 @@ use Joomla\CMS\Event\Application\BeforeRenderEvent;
 use Joomla\CMS\Event\Model\AfterChangeStateEvent;
 use Joomla\CMS\Event\Model\AfterDeleteEvent;
 use Joomla\CMS\Event\Model\AfterSaveEvent;
+use Joomla\CMS\Language\Text;
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Event\SubscriberInterface;
@@ -118,13 +119,20 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         }
 
         $document->addHeadLink($this->getMarkdownUrl(), 'alternate', 'rel', ['type' => 'text/markdown']);
+        $document->addHeadLink('/llms.txt', 'llms-txt', 'rel', ['type' => 'text/plain']);
     }
 
     public function handleAfterRender(AfterRenderEvent $event): void
     {
         $app = $event->getApplication();
 
-        if (!$this->shouldRunForApplication($app) || !$this->isMarkdownRequest()) {
+        if (!$this->shouldRunForApplication($app)) {
+            return;
+        }
+
+        if (!$this->isMarkdownRequest()) {
+            $this->addLlmsPageLinksBlock($app);
+
             return;
         }
 
@@ -798,6 +806,85 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         return $uri->toString(['scheme', 'host', 'port', 'path', 'query']);
     }
 
+    private function addLlmsPageLinksBlock(object $app): void
+    {
+        if (!$this->paramBool('add_llms_page_links', false)) {
+            return;
+        }
+
+        $document = $app->getDocument();
+
+        if (method_exists($document, 'getType') && $document->getType() !== 'html') {
+            return;
+        }
+
+        $html = (string) $app->getBody();
+
+        if (trim($html) === '') {
+            return;
+        }
+
+        $position = (string) $this->params->get('llms_page_links_position', 'bottom');
+        $block    = $this->buildLlmsPageLinksBlock();
+
+        $app->setBody($this->injectLlmsPageLinksBlock($html, $block, $position));
+    }
+
+    private function buildLlmsPageLinksBlock(): string
+    {
+        $root = rtrim(Uri::root(), '/');
+        $rows = [
+            [Text::_('PLG_SYSTEM_WTMDSITEALTERNATEVERSION_PAGE_LINKS_CANONICAL'), $this->getCanonicalUrl()],
+            [Text::_('PLG_SYSTEM_WTMDSITEALTERNATEVERSION_PAGE_LINKS_LLMS_TXT'), $root . '/llms.txt'],
+            [Text::_('PLG_SYSTEM_WTMDSITEALTERNATEVERSION_PAGE_LINKS_FULL_TXT'), $root . '/llms-full.txt'],
+            [Text::_('PLG_SYSTEM_WTMDSITEALTERNATEVERSION_PAGE_LINKS_JSON'), $root . '/llms.json'],
+        ];
+
+        $html = [
+            '<section class="wt-llms-page-links" aria-label="' . $this->escapeHtmlAttribute(Text::_('PLG_SYSTEM_WTMDSITEALTERNATEVERSION_PAGE_LINKS_ARIA')) . '">',
+            '    <dl>',
+        ];
+
+        foreach ($rows as [$label, $url]) {
+            $escapedUrl = $this->escapeHtmlAttribute($url);
+
+            $html[] = '        <div>';
+            $html[] = '            <dt>' . htmlspecialchars($label, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</dt>';
+            $html[] = '            <dd><a href="' . $escapedUrl . '">' . htmlspecialchars($url, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</a></dd>';
+            $html[] = '        </div>';
+        }
+
+        $html[] = '    </dl>';
+        $html[] = '</section>';
+
+        return implode("\n", $html);
+    }
+
+    private function injectLlmsPageLinksBlock(string $html, string $block, string $position): string
+    {
+        if ($position === 'top') {
+            $updated = preg_replace_callback(
+                '/<body\b[^>]*>/i',
+                static fn(array $matches): string => $matches[0] . "\n" . $block,
+                $html,
+                1,
+                $count
+            );
+
+            return $count > 0 && is_string($updated) ? $updated : $block . "\n" . $html;
+        }
+
+        $updated = preg_replace_callback(
+            '/<\/body>/i',
+            static fn(): string => $block . "\n</body>",
+            $html,
+            1,
+            $count
+        );
+
+        return $count > 0 && is_string($updated) ? $updated : $html . "\n" . $block;
+    }
+
     private function getCacheKey(string $canonicalUrl): string
     {
         $language = method_exists($this->getApplication(), 'getLanguage')
@@ -903,6 +990,11 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         $basePath = rtrim(str_replace('\\', '/', dirname($basePath)), '/');
 
         return $root . ($basePath !== '' ? $basePath : '') . '/' . $url;
+    }
+
+    private function escapeHtmlAttribute(string $value): string
+    {
+        return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     }
 
     private function yamlValue(string $value): string

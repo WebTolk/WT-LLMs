@@ -1,5 +1,26 @@
 # Patch
 
+## pkg-wtllms-1.0.0-beta2-llms-page-links-block-2026-07-02
+
+- Stage: release.
+- Package: `.packages/pkg_wtllms_1.0.0-beta2.zip`.
+- SHA256: `D414E173CFB9449441D590C4BC9ACD11689D5BFB95AC843F1F4819C7848AABAF`.
+- Scope: add an optional visible service block with LLM discovery links to normal HTML page content from the Markdown alternate system plugin.
+- Code change: `WtMdSiteAlternateVersion::handleAfterRender()` now injects `.wt-llms-page-links` only for non-Markdown site HTML pages when `add_llms_page_links` is enabled.
+- Parameter change: added `add_llms_page_links` switcher and `llms_page_links_position` top/bottom selector with `showon="add_llms_page_links:1"`.
+- Language change: added EN/RU labels, detailed descriptions, options, and output row labels for canonical page, `llms.txt`, `llms-full.txt`, and `llms.json`.
+- Verification: PHP lint; plugin manifest XML parse; manifest language key guard; Phing build; ZIP archive guard; Joomla CLI install fallback; runtime default-disabled, bottom, and top output checks; plugin params and disabled state restored.
+
+## pkg-wtllms-1.0.0-beta2-llms-txt-head-link-2026-07-02
+
+- Stage: release.
+- Package: `.packages/pkg_wtllms_1.0.0-beta2.zip`.
+- SHA256: `EA8CA108105835BEED513CF4B61D084A5741D449E09B5182F06B7D3C2DE36BD7`.
+- Scope: expose the generated `/llms.txt` file through a standard HTML head discovery link from the Markdown alternate system plugin.
+- Code change: `WtMdSiteAlternateVersion::handleBeforeCompileHead()` now adds `addHeadLink('/llms.txt', 'llms-txt', 'rel', ['type' => 'text/plain'])` after the existing markdown alternate link.
+- Manifest/build change: package, component, system plugin, webservices plugin, and `.webtolk/build/*.json` now declare `1.0.0-beta2`.
+- Verification: Serena and PhpStorm source inspection; PHP lint; manifest XML parse; Phing build; ZIP archive guard; Joomla CLI install fallback; installed metadata/payload guard; frontend head runtime check; system plugin restored to disabled after smoke; `git diff --check` passed with only CRLF warnings.
+
 ## pkg-wtllms-1.0.0-beta1-version-bump-2026-07-01
 
 - Stage: release.

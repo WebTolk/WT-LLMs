@@ -1,5 +1,19 @@
 # Evolution Report
 
+## 2026-07-02 - Optional LLM page links service block
+
+- Stable UI rule: visible service links in page content must be opt-in even when related discovery links in `<head>` are enabled by default.
+- Stable plugin-form rule: dependent placement options should use Joomla `showon` and stay hidden until the controlling output switch is enabled.
+- Stable rendering rule: page-body service blocks should be inserted after final render in `onAfterRender`, while Markdown alternate responses must stay on their existing response-replacement path.
+- Stand-operation lesson reinforced: runtime checks that temporarily alter plugin params must restore both params and enabled state, not only plugin enabled state.
+
+## 2026-07-02 - llms-txt head discovery link
+
+- Stable release rule reinforced: a public HTML head contract change is content behavior, so the package moved from `1.0.0-beta1` to `1.0.0-beta2` instead of reusing the previous package version/hash.
+- Stable plugin rule: the `llms-txt` discovery link belongs beside the existing markdown alternate link in `onBeforeCompileHead`; it should not be emitted during markdown response rendering.
+- Stand-operation lesson: the system plugin can be installed disabled by administrator choice; runtime checks may temporarily enable it, but must restore the original state after proof.
+- Reusable verification: for head-link changes, source/package/installed payload checks are not enough; fetch a normal frontend HTML page and verify the rendered `<head>` output.
+
 ## 2026-07-01 - 1.0.0-beta1 release metadata bump
 
 - Treat `1.0.0-beta1` as the current release baseline after the 2026-07-01 audit-fix and remote demo-j5 runtime fill.

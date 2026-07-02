@@ -1,5 +1,29 @@
 # Platform Readiness
 
+## 2026-07-02 - Optional LLM page links block
+- Reloaded the Joomla platform contract from `D:/.agents/platforms/joomla/platform.json` before implementation/assurance.
+- Reloaded required local Joomla knowledge from `D:/.agents/docs/joomla-toolkit/README.md` and `D:/.agents/docs/joomla-toolkit/joomla-architecture-rules.md`.
+- Reloaded plugin/extension structure knowledge from `D:/.agents/docs/joomla-toolkit/joomla-extension-structures.md`.
+- Applied plugin event guidance: `onBeforeCompileHead` remains the head-link layer, while the new visible content block is a normal HTML body mutation after render and does not run for Markdown responses.
+- No platform blocker was found; CLI installer fallback was used for local stand package update and recorded in logs.
+
+## 2026-07-02 - Status recovery reload
+- Reloaded the Joomla platform contract from `D:/.agents/platforms/joomla/platform.json`.
+- Reloaded required local Joomla knowledge from `D:/.agents/docs/joomla-toolkit/README.md` and `D:/.agents/docs/joomla-toolkit/joomla-architecture-rules.md`.
+- Reloaded conditional extension/API knowledge from `D:/.agents/docs/joomla-toolkit/joomla-extension-structures.md` and `D:/.agents/docs/joomla-toolkit/joomla6-rest-api-core-full.md` because this package contains a component, system plugin, webservices plugin, and REST surface.
+- Historical `E:/.agents/...` paths remain in old evidence, but current routing uses `D:/.agents/...`.
+- No platform blocker was found for status reporting or for continuing with the open builder-service duplication cleanup.
+- No implementation, assurance, release, package install, or stand mutation was performed in this reload.
+
+## 2026-07-02T18:38:03+04:00 - Flow immersion refresh
+- Reloaded the project-local `.webtolk` flow before reporting current status.
+- Reloaded the Joomla platform contract from `D:/.agents/platforms/joomla/platform.json`.
+- Reloaded required local Joomla knowledge from `D:/.agents/docs/joomla-toolkit/README.md` and `D:/.agents/docs/joomla-toolkit/joomla-architecture-rules.md`.
+- Reloaded conditional extension/API knowledge from `D:/.agents/docs/joomla-toolkit/joomla-extension-structures.md` and `D:/.agents/docs/joomla-toolkit/joomla6-rest-api-core-full.md` because the active package contains a component, a system plugin, a webservices plugin, and REST routes.
+- Current operational paths use `D:/.agents/...`; `E:/.agents/...` in older evidence is historical.
+- No platform blocker was found for status reporting or for the next P1 builder-service duplication cleanup.
+- No implementation, assurance, release, package install, browser check, database update, or stand mutation was performed in this refresh.
+
 ## 2026-07-01 - Current machine reload
 - Reloaded the Joomla platform contract from `D:/.agents/platforms/joomla/platform.json`.
 - Reloaded required local Joomla knowledge from `D:/.agents/docs/joomla-toolkit/README.md` and `D:/.agents/docs/joomla-toolkit/joomla-architecture-rules.md`.

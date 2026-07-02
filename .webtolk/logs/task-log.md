@@ -2,6 +2,14 @@
 
 Use `templates/logs/task-log.template.md` for each appended entry.
 
+## 2026-07-02T17:38:39+04:00 - Optional LLM page links service block
+- Agent/role: Codex implementation and assurance.
+- Task/scope: add configurable visible links to canonical page, `llms.txt`, `llms-full.txt`, and `llms.json` in normal HTML page content from the Markdown alternate system plugin.
+- Files changed/analyzed: `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`, plugin manifest XML, EN/RU plugin language files, `.packages/pkg_wtllms_1.0.0-beta2.zip`, `.webtolk` artifacts/logs.
+- Current status: release/assurance complete; package rebuilt and installed on `joomla.local`.
+- Verification: package SHA256 `D414E173CFB9449441D590C4BC9ACD11689D5BFB95AC843F1F4819C7848AABAF`; PHP lint, XML parse, language-key guard, archive guard, default-disabled runtime, bottom runtime, top runtime, and stand restoration passed.
+- Follow-up/residual risks: no follow-up for this feature; P1 builder-service duplication cleanup remains open.
+
 ## 2026-07-01T15:20:00+04:00 - API controller consolidation
 - Agent/role: Codex implementation.
 - Task/scope: reduce WT LLMs API controller surface after ACL and Joomla core comparison.
@@ -963,3 +971,23 @@ Use `templates/logs/task-log.template.md` for each appended entry.
 - Tools: Serena config, Joomla platform contract, Phing packager, PHP lint, XML parse, ZIP archive inspection, git.
 - Status: verification passed before commit. Built `.packages/pkg_wtllms_1.0.0-beta1.zip` SHA256 `870ADEDE51A0699F8A1A5FA10058AC851D326F85E3FB3F6EB215EC1B092A1DA3`; archive versions are aligned on `1.0.0-beta1`.
 - Follow-up: browser installation was not rerun for this version-only slice.
+## 2026-07-02T17:26:48+04:00 - Add llms-txt Head Discovery Link
+- Task: make the Markdown alternate system plugin add `<link rel="llms-txt" type="text/plain" href="/llms.txt">` to normal site HTML output.
+- Files: `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`; package/component/plugin manifests; `.webtolk/build/*.json`; `.webtolk` artifacts/logs/context/cursor; `.packages/pkg_wtllms_1.0.0-beta2.zip`.
+- Tools: Serena symbol overview/search; PhpStorm file open; local Joomla platform docs; PHP lint; Phing package bridge; ZIP archive guard; Joomla CLI install fallback; HTTP frontend head check.
+- Status: passed. Package `.packages/pkg_wtllms_1.0.0-beta2.zip` SHA256 `EA8CA108105835BEED513CF4B61D084A5741D449E09B5182F06B7D3C2DE36BD7` is installed on `joomla.local`.
+- Follow-up: none for this feature. System plugin was restored to disabled after runtime smoke; open backlog remains builder-service duplication cleanup.
+
+## 2026-07-02T16:55:47+04:00 - Project Flow Reload And Status Recovery
+- Task: reload project-local `.webtolk` development flow, connect Joomla platform knowledge, verify current repository/package state, and report what has already been done.
+- Files: `.webtolk/context/project-context.yaml`; `.webtolk/artifacts/investigation/status-recovery-2026-07-02.md`; `.webtolk/artifacts/orchestration/stage-decision.md`; `.webtolk/artifacts/orchestration/next-skill-handoff.md`; `.webtolk/artifacts/artifact-index.md`; `.webtolk/artifacts/architecture/platform-readiness.md`; `.webtolk/logs/*`.
+- Tools: Serena activation/onboarding/search; local Joomla platform docs; git status/log; package hash; manifest/build version checks; shell fallback for non-code artifact/doc reads.
+- Status: completed for recovery/artifact refresh. Code, package, database, browser runtime, and remote stands were not changed.
+- Follow-up: only active backlog item remains P1 builder-service duplication cleanup between `JsonBuilderService` and `TxtBuilderService`.
+
+## 2026-07-02T18:38:03+04:00 - Flow Immersion Refresh On Dirty Beta2 Checkout
+- Task: reload project-local `.webtolk` development flow, connect Joomla platform knowledge, fill required status/orchestration artifacts, and summarize the current state.
+- Files: `.webtolk/artifacts/investigation/status-recovery-2026-07-02.md`; `.webtolk/artifacts/architecture/platform-readiness.md`; `.webtolk/artifacts/artifact-index.md`; `.webtolk/artifacts/orchestration/stage-decision.md`; `.webtolk/artifacts/orchestration/next-skill-handoff.md`; `.webtolk/logs/task-log.md`; `.webtolk/logs/agent-log.md`; `.webtolk/logs/verification-log.md`; `.webtolk/logs/tool-telemetry.ndjson`.
+- Tools: Serena activation/onboarding check and `.webtolk` discovery; local Joomla platform docs; git status/log; package hash; shell fallback for non-code artifact/doc reads and exact filesystem evidence.
+- Status: completed for recovery/status artifact refresh. No source implementation, package rebuild, Joomla install/update, browser runtime check, database change, or remote stand change was performed.
+- Follow-up: open P1 remains builder-service duplication cleanup with required output parity verification.

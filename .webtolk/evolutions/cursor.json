@@ -1,8 +1,18 @@
 {
-  "last_patch_id": "pkg-wtllms-1.0.0-beta1-version-bump-2026-07-01",
-  "last_evolution_id": "pkg-wtllms-1.0.0-beta1-version-bump-2026-07-01",
-  "updated_at": "2026-07-01T18:33:04+04:00",
+  "last_patch_id": "pkg-wtllms-1.0.0-beta2-llms-page-links-block-2026-07-02",
+  "last_evolution_id": "pkg-wtllms-1.0.0-beta2-llms-page-links-block-2026-07-02",
+  "updated_at": "2026-07-02T17:38:39+04:00",
   "applied_updates": [
+    {
+      "id": "pkg-wtllms-1.0.0-beta2-llms-page-links-block-2026-07-02",
+      "stage": "release",
+      "summary": "Added optional `add_llms_page_links` system-plugin setting with `llms_page_links_position` shown through `showon`, added EN/RU language constants and detailed field descriptions, inserted a visible `.wt-llms-page-links` block with canonical page, `llms.txt`, `llms-full.txt`, and `llms.json` links at top or bottom of normal HTML pages, rebuilt `.packages/pkg_wtllms_1.0.0-beta2.zip` SHA256 `D414E173CFB9449441D590C4BC9ACD11689D5BFB95AC843F1F4819C7848AABAF`, installed it on `joomla.local`, verified default-disabled behavior plus top/bottom runtime output, and restored plugin params and disabled state."
+    },
+    {
+      "id": "pkg-wtllms-1.0.0-beta2-llms-txt-head-link-2026-07-02",
+      "stage": "release",
+      "summary": "Added `rel=\"llms-txt\" type=\"text/plain\" href=\"/llms.txt\"` head discovery from the Markdown alternate system plugin, bumped package/component/system-plugin/webservices-plugin and `.webtolk/build/*.json` metadata to `1.0.0-beta2`, rebuilt `.packages/pkg_wtllms_1.0.0-beta2.zip` SHA256 `EA8CA108105835BEED513CF4B61D084A5741D449E09B5182F06B7D3C2DE36BD7`, installed it on `joomla.local` through Joomla CLI fallback, verified installed metadata/payload, temporarily enabled `PLG_SYSTEM_WTMDSITEALTERNATEVERSION` to confirm the frontend head link, and restored the plugin to disabled."
+    },
     {
       "id": "pkg-wtllms-1.0.0-beta1-version-bump-2026-07-01",
       "stage": "release",
