@@ -1,5 +1,28 @@
 # Patch
 
+## pkg-wtllms-1.0.0-beta3-head-only-llm-discovery-2026-07-04
+
+- Stage: release.
+- Package: `.packages/pkg_wtllms_1.0.0-beta3.zip`.
+- SHA256: `39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97`.
+- Size: `105331` bytes.
+- Scope: fix demo-j5 runtime issue where `#wt-llms-page-links` / `.wt-llms-page-links` LLM discovery links appeared as visible page text instead of head-only discovery metadata.
+- Code change: non-Markdown `onAfterRender` now returns without injecting body links; visible body-link helper methods were removed; `/llms-full.txt` was added to the existing head-link set.
+- Parameter change: removed `add_llms_page_links` and `llms_page_links_position` from the system plugin manifest and removed their EN/RU language constants.
+- Version change: package, component, system plugin, webservices plugin, and `.webtolk/build/*.json` now declare `1.0.0-beta3`.
+- Verification: PhpStorm MCP checks; active source guard; PHP lint for 61 files; XML parse for four manifests; Phing release build; archive guards; Joomla demo-j5 install through standard `com_installer`; Playwright DOM verification; REST/schema/profile checks; root AI-file HTTP checks; Markdown alternate checks.
+
+## pkg-wtllms-1.0.0-beta2-clean-local-rebuild-2026-07-04
+
+- Stage: release.
+- Package: `.packages/pkg_wtllms_1.0.0-beta2.zip`.
+- SHA256: `05A421B5765B60E945F9EFE3284D780FF732EEBF74F8B02CE68A13B5623377C9`.
+- Size: `106931` bytes.
+- Scope: rebuild the current `1.0.0-beta2` package on the `E:` machine and keep local scratch/helper files out of the installable archive.
+- Packaging change: `.webtolk/build/package.config.json` now excludes root `*.tmp` and `admin-dashboard.yml`.
+- Verification: PhpStorm MCP inspections; Phing package build; ZIP archive guard with `90` entries; required payload present; forbidden local metadata and root scratch files absent; package/component/system-plugin/webservices-plugin manifest versions all `1.0.0-beta2`; PHP lint; `git diff --check`.
+- Runtime note: Joomla install/update and browser/runtime verification were not rerun in this rebuild pass.
+
 ## pkg-wtllms-1.0.0-beta2-llms-page-links-block-2026-07-02
 
 - Stage: release.

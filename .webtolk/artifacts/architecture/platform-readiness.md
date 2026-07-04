@@ -1,5 +1,29 @@
 # Platform Readiness
 
+## 2026-07-04T14:55:00+04:00 - beta3 demo-j5 head-only LLM discovery
+- Reloaded the Joomla platform contract from `E:/.agents/platforms/joomla/platform.json`.
+- Reloaded required local Joomla knowledge from `E:/.agents/docs/joomla-toolkit/README.md` and `E:/.agents/docs/joomla-toolkit/joomla-architecture-rules.md`.
+- Reloaded conditional extension/API knowledge from `E:/.agents/docs/joomla-toolkit/joomla-extension-structures.md` and `E:/.agents/docs/joomla-toolkit/joomla6-rest-api-core-full.md`.
+- Applied Joomla document mutation boundaries: LLM discovery metadata belongs in `onBeforeCompileHead` through `Document::addHeadLink()`, not as visible body markup in `onAfterRender`.
+- Used normal Joomla administrator installer endpoint for demo-j5 package update; browser UI instability was bypassed with the same authenticated `com_installer` multipart form submission.
+- No database schema migration or REST contract migration is required.
+- No Joomla platform blocker remains for this defect.
+
+## 2026-07-04T11:44:32+04:00 - Local beta2 package rebuild
+- Used PhpStorm MCP for project-file inspection before finalizing package evidence.
+- Rebuilt the Joomla package through the shared Phing packager from `E:/.agents/tools/phing-packager/`.
+- Kept shared packager outside the repository and kept package metadata aligned on `1.0.0-beta2`.
+- Updated `.webtolk/build/package.config.json` to exclude local scratch/helper files (`*.tmp`, `admin-dashboard.yml`) from the installable package.
+- Archive guard confirms no project-local `.webtolk`, `.packages`, IDE, Serena, Git, Codex, Playwright, root `.tmp`, or `admin-dashboard.yml` entries are present.
+- No Joomla platform blocker was found for packaging. Joomla install/update and browser/runtime checks were not run in this pass.
+
+## 2026-07-04T11:35:31+04:00 - E-checkout flow recovery
+- Reloaded the Joomla platform contract from `E:/.agents/platforms/joomla/platform.json`.
+- Reloaded required local Joomla knowledge from `E:/.agents/docs/joomla-toolkit/README.md` and `E:/.agents/docs/joomla-toolkit/joomla-architecture-rules.md`.
+- Reloaded conditional extension/API knowledge from `E:/.agents/docs/joomla-toolkit/joomla-extension-structures.md` and `E:/.agents/docs/joomla-toolkit/joomla6-rest-api-core-full.md` because the active package contains a component, a system plugin, a webservices plugin, and REST routes.
+- No platform blocker was found for status reporting or for the next P1 builder-service duplication cleanup.
+- No implementation, assurance, release, package install, browser check, database update, or stand mutation was performed in this recovery pass.
+
 ## 2026-07-02T19:05:07+04:00 - Markdown breadcrumbs from Joomla pathway
 - Reloaded the Joomla platform contract from `D:/.agents/platforms/joomla/platform.json` before this implementation pass.
 - Reloaded local Joomla architecture knowledge from `D:/.agents/docs/joomla-toolkit/joomla-architecture-rules.md`.

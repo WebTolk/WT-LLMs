@@ -1,5 +1,15 @@
 # Migration Notes
 
+## 2026-07-04 - pkg_wtllms 1.0.0-beta3 head-only LLM discovery
+
+- No database schema migration is required.
+- Package version is now `1.0.0-beta3`; package hash is `39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97`.
+- Install/update through the normal Joomla package update path using `.packages/pkg_wtllms_1.0.0-beta3.zip`.
+- The system plugin no longer renders the visible `.wt-llms-page-links` block in normal page body output.
+- Existing saved plugin parameters `add_llms_page_links` and `llms_page_links_position`, if present in an installed site's extension params, are ignored because the fields and runtime body-output code were removed.
+- LLM discovery remains available through HTML head links: Markdown alternate, `/llms.txt`, `/llms-full.txt`, and `/llms.json`.
+- REST contract, generated-file workflow, and database schema remain unchanged.
+
 ## 2026-07-02 - Optional LLM page links service block
 
 - No database schema migration is required.

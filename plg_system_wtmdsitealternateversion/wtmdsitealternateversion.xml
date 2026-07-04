@@ -5,7 +5,7 @@
     <creationDate>21.06.2026</creationDate>
     <copyright>Copyright (c) 2026. All rights reserved.</copyright>
     <license>GNU General Public License version 2 or later</license>
-    <version>1.0.0-beta2</version>
+    <version>1.0.0-beta3</version>
     <description>PLG_SYSTEM_WTMDSITEALTERNATEVERSION_XML_DESCRIPTION</description>
     <namespace path="src">Webtolk\Plugin\System\WtMdSiteAlternateVersion</namespace>
     <files>
@@ -75,30 +75,6 @@
                 >
                     <option value="0">JNO</option>
                     <option value="1">JYES</option>
-                </field>
-                <field
-                    name="add_llms_page_links"
-                    type="radio"
-                    label="PLG_SYSTEM_WTMDSITEALTERNATEVERSION_FIELD_LLMS_PAGE_LINKS_LABEL"
-                    description="PLG_SYSTEM_WTMDSITEALTERNATEVERSION_FIELD_LLMS_PAGE_LINKS_DESC"
-                    layout="joomla.form.field.radio.switcher"
-                    default="0"
-                    filter="integer"
-                >
-                    <option value="0">JNO</option>
-                    <option value="1">JYES</option>
-                </field>
-                <field
-                    name="llms_page_links_position"
-                    type="list"
-                    label="PLG_SYSTEM_WTMDSITEALTERNATEVERSION_FIELD_LLMS_PAGE_LINKS_POSITION_LABEL"
-                    description="PLG_SYSTEM_WTMDSITEALTERNATEVERSION_FIELD_LLMS_PAGE_LINKS_POSITION_DESC"
-                    default="bottom"
-                    validate="options"
-                    showon="add_llms_page_links:1"
-                >
-                    <option value="top">PLG_SYSTEM_WTMDSITEALTERNATEVERSION_OPTION_POSITION_TOP</option>
-                    <option value="bottom">PLG_SYSTEM_WTMDSITEALTERNATEVERSION_OPTION_POSITION_BOTTOM</option>
                 </field>
                 <field
                     name="enable_cache"

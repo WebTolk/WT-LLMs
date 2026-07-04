@@ -1,5 +1,25 @@
 # Verification Log
 
+## 2026-07-04T16:27:40+04:00 - Final beta3 package rebuild before commit
+- Scope: rebuild the installable package after all required `.webtolk` artifacts were fixed.
+- Passed: `php E:\.agents\tools\phing-packager\phing-latest.phar -f phing.xml "3. Package release"` completed successfully.
+- Passed: final `.packages/pkg_wtllms_1.0.0-beta3.zip` SHA256 is `39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97`, size `105331` bytes.
+- Passed: archive listing has 90 entries and no removed visible-link tokens (`wt-llms-page-links`, `add_llms_page_links`, `llms_page_links_position`, `PLG_SYSTEM_WTMDSITEALTERNATEVERSION_PAGE_LINKS`).
+- Note: demo-j5 runtime verification was already completed for the same beta3 source payload before this final local ZIP rebuild; this rebuild updates the local deliverable hash recorded for release.
+
+## 2026-07-04T14:55:00+04:00 - 1.0.0-beta3 head-only LLM discovery on demo-j5
+- Scope: remove visible body `.wt-llms-page-links` output and deploy head-only LLM discovery.
+- Passed: pre-fix `curl`/browser evidence confirmed `.wt-llms-page-links` was rendered in visible page body on `https://demo-j5.web-tolk.ru/`.
+- Passed: PhpStorm searches found no active `add_llms_page_links`, `llms_page_links_position`, `.wt-llms-page-links`, or removed `PLG_SYSTEM_WTMDSITEALTERNATEVERSION_PAGE_LINKS*` tokens after cleanup.
+- Passed: PhpStorm inspections reported no blocking errors for the changed system plugin and manifests.
+- Passed: `php -l` over 61 active package PHP files and XML parse for package/component/plugin manifests.
+- Passed: Phing build through `phing.xml` produced `.packages/pkg_wtllms_1.0.0-beta3.zip`, SHA256 `39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97`, size `105331`, 90 entries.
+- Passed: archive guards found no forbidden local metadata and no removed visible-link tokens; manifest versions are `1.0.0-beta3`.
+- Passed: authenticated Joomla installer endpoint on `demo-j5` returned success and dashboard Latest Actions recorded package, component, system plugin, and webservices plugin install by `codex`.
+- Passed: Playwright DOM on `https://demo-j5.web-tolk.ru/` found `bodyBlockCount: 0`, `bodyTextHasLlmsPageLinks: false`, and head links for Markdown alternate, `/llms.txt`, `/llms-full.txt`, and `/llms.json`.
+- Passed: REST/HTTP checks returned `200` for public schema, authenticated profile, `/llms.txt`, `/llms-full.txt`, `/llms.json`, `/?markdown=1`, and `Accept: text/markdown`; `/llms.json` parsed as valid JSON.
+- Note: core REST `/extensions` confirmed component/package `1.0.0-beta3`; plugin deployment evidence is administrator Latest Actions plus runtime behavior.
+
 ## 2026-07-02T17:38:39+04:00 - Optional LLM page links service block
 - Scope: configurable visible service block in `plg_system_wtmdsitealternateversion`.
 - Passed: `php -l plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`.
@@ -906,6 +926,26 @@ Use `templates/logs/verification-log.template.md` for each appended entry.
 - tools: PhpStorm MCP attempt, shell fallback, apply_patch.
 - status: passed
 - risks: historical `.webtolk` logs/artifacts still contain references to the deleted path because they document earlier package layouts.
+## Entry
+
+- timestamp: 2026-07-04T11:44:32+04:00
+- task: Verify local `pkg_wtllms 1.0.0-beta2` Phing rebuild.
+- files: `.webtolk/build/package.config.json`; `.packages/pkg_wtllms_1.0.0-beta2.zip`; `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`.
+- tools: PhpStorm MCP inspections, Phing package build, `Get-FileHash`, `.NET ZipFile` archive guard, PHP lint, `git diff --check`.
+- status: passed_static_package
+- risks: Joomla install/update and browser/runtime smoke were not rerun in this pass.
+- evidence: final SHA256 `05A421B5765B60E945F9EFE3284D780FF732EEBF74F8B02CE68A13B5623377C9`; package size `106931`; archive entry count `90`; required entries present; forbidden entries absent; all four manifest versions inside ZIP are `1.0.0-beta2`; PhpStorm reports no errors for the package config and main plugin file; PHP lint passed.
+
+## Entry
+
+- timestamp: 2026-07-04T11:35:31+04:00
+- task: Verify current `.webtolk` recovery state on the E checkout.
+- files: `.webtolk/context/project-context.yaml`; `.webtolk/evolutions/cursor.json`; `.webtolk/artifacts/artifact-index.md`; `.webtolk/artifacts/orchestration/todo.md`; `.webtolk/artifacts/architecture/platform-readiness.md`; package/component/plugin manifests; `.webtolk/build/*.json`; `.packages/`.
+- tools: Serena initial instructions; git status/log; `rg` version checks; package directory inventory; local Joomla platform document reads.
+- status: passed_for_status_recovery_with_package_gap
+- risks: no package rebuild, Joomla install/update, browser runtime smoke, generated-file HTTP check, database check, or remote stand check was performed in this pass.
+- evidence: branch `main` at `77e6ff7 plg_system_wtmdsitealternateversion 1.0.0-beta2 - Improve LLM discovery metadata` was clean before recovery artifacts were written; package/component/plugin/build metadata is aligned on `1.0.0-beta2`; `.packages/pkg_wtllms_1.0.0-beta2.zip` is absent locally and must be rebuilt before delivery verification.
+
 - evidence: `com_wtllms/admin/forms/forms` no longer exists; `.webtolk/build/package.config.json` no longer excludes that path; `tar -tf .packages/pkg_wtllms_0.1.27.zip` still lists only `com_wtllms/admin/forms/document.xml`; active source/build search returns no live `forms/forms` references.
 
 ## Entry

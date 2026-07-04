@@ -1,5 +1,21 @@
 # Review Findings
 
+## 2026-07-04 - 1.0.0-beta3 head-only LLM discovery
+
+Findings:
+- `https://demo-j5.web-tolk.ru/` rendered `.wt-llms-page-links` as visible body content, which violates the requested discovery contract because LLM discovery links must be emitted as `<link>` elements in `<head>`.
+- The beta2 plugin setting `add_llms_page_links` made the visible page-body block configurable but still kept a body-output path in the product surface.
+- The pre-fix head output included Markdown alternate, `/llms.txt`, and `/llms.json`; `/llms-full.txt` was missing from the normal HTML head.
+
+Resolution:
+- Removed the page-body block path and its plugin parameters/language strings.
+- Kept normal HTML discovery in `onBeforeCompileHead()` only: Markdown alternate, `/llms.txt` with `rel="llms-txt"`, `/llms-full.txt` alternate text/plain, and `/llms.json` alternate application/json.
+- Bumped release metadata to `1.0.0-beta3`, rebuilt `.packages/pkg_wtllms_1.0.0-beta3.zip`, and installed it on `demo-j5`.
+
+Residual risk:
+- Joomla core REST `/extensions` search confirmed component/package `1.0.0-beta3`; plugin entries were not returned in the queried page range, so plugin deployment is proven by administrator Latest Actions plus runtime system-plugin behavior instead of that REST listing.
+- No blocking runtime finding after Playwright DOM, HTTP head/body, public REST schema, authenticated REST profile, root AI files, and Markdown alternate checks.
+
 ## 2026-07-01 - API controller consolidation
 
 Findings:

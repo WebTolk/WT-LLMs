@@ -1,5 +1,20 @@
 # Agent Log
 
+## 2026-07-04T16:27:40+04:00 - Codex
+- Role: release closure.
+- Scope: lock required flow artifacts, rebuild the package, and prepare git commit/push.
+- Actions: reran the Phing package release target, verified the final ZIP hash/size/archive contents, updated `.webtolk` release/context/cursor/log artifacts from the post-artifact build, and prepared VCS checks.
+- Status: complete for artifact/package closure; commit and push follow.
+- Tooling notes: shell fallback was required for Phing, ZIP/hash guards, JSON validation, and git operations; PhpStorm MCP was used for project artifact edits.
+
+## 2026-07-04T14:55:00+04:00 - Codex
+- Role: implementation, release, and assurance.
+- Scope: fix the owner-reported `demo-j5` regression where LLM discovery links appeared as visible page text instead of head links.
+- Actions: used Serena instructions/project activation, PhpStorm MCP for project search/read/edit/inspection, Joomla platform knowledge, Playwright for administrator/frontend proof, and shell fallback for package build, archive/hash guards, PHP/XML checks, curl REST/HTTP checks, and authenticated installer POST.
+- Files changed/analyzed: `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`, system plugin manifest/language files, package/component/plugin manifests, `.webtolk/build/*.json`, `.webtolk` flow artifacts/logs.
+- Status: complete after beta3 package build, remote Joomla install, and `demo-j5` runtime verification.
+- Tooling gaps/notes: Playwright file upload redirected before installer POST; the package was installed through Joomla `com_installer` multipart endpoint with the active administrator token/cookie, then verified through dashboard Latest Actions and runtime output.
+
 ## 2026-07-02T17:38:39+04:00 - Codex
 - Role: implementation, release, and assurance.
 - Scope: add owner-requested visible LLM discovery links block to the Markdown alternate system plugin while preserving the existing beta2 head-link behavior.
@@ -821,6 +836,22 @@ Use `templates/logs/agent-log.template.md` for each appended entry.
 - Files analyzed/changed: `com_wtllms/admin/src/View/Main/HtmlView.php`; `com_wtllms/admin/src/Model/DocumentModel.php`; `com_wtllms/admin/tmpl/main/default.php`; `com_wtllms/admin/language/{en-GB,ru-RU}/com_wtllms.ini`; `.webtolk` artifacts/logs/context/cursor.
 - Tools: Serena; PHP lint; Phing bridge; Joomla CLI reinstall; installed file search guards.
 - Status: completed. Rebuilt `.packages/pkg_wtllms_0.1.27.zip` SHA256 `37AC238FDE33C1E6EBE7AB3D29A6E1681C2B4724418AA4F1B9FF39DF245D938C` is installed on `joomla.local`.
+## 2026-07-04T11:44:32+04:00 - Package Rebuild Agent
+- Agent: Codex
+- Task: rebuild the `pkg_wtllms 1.0.0-beta2` installable ZIP with Phing and verify archive payload.
+- Files analyzed/changed: `.webtolk/build/package.config.json`; `.packages/pkg_wtllms_1.0.0-beta2.zip`; `.webtolk/context/project-context.yaml`; `.webtolk/evolutions/cursor.json`; `.webtolk/artifacts/implementation/changed-files.md`; `.webtolk/artifacts/implementation/change-summary.md`; `.webtolk/artifacts/assurance/test-cases.md`; `.webtolk/artifacts/release/release-notes.md`; `.webtolk/artifacts/release/patch.md`; `.webtolk/logs/*`.
+- Tools: PhpStorm MCP `open_file_in_editor`, `get_file_text_by_path`, and `get_file_problems`; Phing packager; PowerShell/.NET ZIP guard; PHP lint; git diff check.
+- Status: completed. Final ZIP SHA256 `05A421B5765B60E945F9EFE3284D780FF732EEBF74F8B02CE68A13B5623377C9`.
+- Residual risks: Joomla install/update and browser/runtime verification were not rerun.
+
+## 2026-07-04T11:35:31+04:00 - Flow Recovery Agent
+- Agent: Codex
+- Task: enter through project-local `.webtolk`, load Joomla platform knowledge, fill required recovery/orchestration artifacts, and summarize the current project state.
+- Files analyzed/changed: `.webtolk/AGENTS.md`; `.webtolk/config/config.yaml`; `.webtolk/rules/axioms.md`; `.webtolk/rules/base.md`; `.webtolk/context/project-context.yaml`; `.webtolk/skills/flow-orchestrator/README.md`; `.webtolk/skills/flow-orchestrator/contract.yaml`; `.webtolk/artifacts/investigation/status-recovery-2026-07-04.md`; `.webtolk/artifacts/artifact-index.md`; `.webtolk/artifacts/orchestration/stage-decision.md`; `.webtolk/artifacts/orchestration/next-skill-handoff.md`; `.webtolk/artifacts/architecture/platform-readiness.md`; `.webtolk/logs/*`.
+- Tools: Serena initial instructions and active project context; local Joomla platform contract/toolkit docs; shell fallback for non-code reads, exact git/version/package checks, and artifact updates.
+- Status: completed. Current source baseline is clean `main` at `77e6ff7` with metadata aligned on `1.0.0-beta2`.
+- Residual risks: local `.packages/pkg_wtllms_1.0.0-beta2.zip` is absent; rebuild is required before delivery/install/runtime verification.
+
 - Residual risks: the refined installed dashboard layout was verified through installed file guards rather than authenticated browser DOM capture.
 
 ## 2026-06-28T16:24:56+04:00 - Main Dashboard Joomla Button Styling

@@ -1,7 +1,7 @@
 project:
   name: WT-LLMs
   summary: Joomla package `pkg_wtllms` with a WT LLMs administrator component and WT-prefixed Markdown alternate system plugin.
-  repository_root: D:/Dev/WT-LLMs
+  repository_root: E:/dev/md-site-alternate-version-joomla-plugin
   primary_artifact_root: .webtolk
 
 platform:
@@ -12,23 +12,23 @@ platform:
   component_element: com_wtllms
   plugin_group: system
   plugin_element: wtmdsitealternateversion
-  platform_contract: D:/.agents/platforms/joomla/platform.json
+  platform_contract: E:/.agents/platforms/joomla/platform.json
   knowledge:
     status: loaded
     required_sources:
-      - D:/.agents/docs/joomla-toolkit/README.md
-      - D:/.agents/docs/joomla-toolkit/joomla-architecture-rules.md
+      - E:/.agents/docs/joomla-toolkit/README.md
+      - E:/.agents/docs/joomla-toolkit/joomla-architecture-rules.md
     conditional_sources:
       extension-structure:
-        - D:/.agents/docs/joomla-toolkit/joomla-extension-structures.md
+        - E:/.agents/docs/joomla-toolkit/joomla-extension-structures.md
     loaded_sources:
-      - D:/.agents/platforms/joomla/platform.json
-      - D:/.agents/docs/joomla-toolkit/README.md
-      - D:/.agents/docs/joomla-toolkit/joomla-architecture-rules.md
-      - D:/.agents/docs/joomla-toolkit/joomla-extension-structures.md
-      - D:/.agents/docs/joomla-toolkit/joomla6-rest-api-core-full.md
-      - D:/.agents/docs/Joomla-core/5.x/5.4.5/
-      - D:/.agents/docs/Joomla-core/6.x/6.1.0/
+      - E:/.agents/platforms/joomla/platform.json
+      - E:/.agents/docs/joomla-toolkit/README.md
+      - E:/.agents/docs/joomla-toolkit/joomla-architecture-rules.md
+      - E:/.agents/docs/joomla-toolkit/joomla-extension-structures.md
+      - E:/.agents/docs/joomla-toolkit/joomla6-rest-api-core-full.md
+      - E:/.agents/docs/Joomla-core/5.x/5.4.5/
+      - E:/.agents/docs/Joomla-core/6.x/6.1.0/
     loaded_at: 2026-07-01T14:36:59+04:00
     loaded_for_stage: orchestration/status-recovery
     evidence_artifact: .webtolk/artifacts/architecture/platform-readiness.md
@@ -64,7 +64,7 @@ platform:
       - typed-or-modern-event-patterns
 
 repository:
-  repo_root: D:/Dev/WT-LLMs
+  repo_root: E:/dev/md-site-alternate-version-joomla-plugin
 
 deployment:
   test_joomla_instance: D:/OSPanel/home/WT-LLMs/public
@@ -74,16 +74,16 @@ deployment:
   site_url: http://joomla.local/
   package_output: .packages
   package_type: zip
-  verified_package: .packages/pkg_wtllms_1.0.0-beta2.zip
-  verified_package_sha256: D414E173CFB9449441D590C4BC9ACD11689D5BFB95AC843F1F4819C7848AABAF
-  verified_at: 2026-07-02T17:38:39+04:00
-  latest_rebuilt_package: .packages/pkg_wtllms_1.0.0-beta2.zip
-  latest_rebuilt_package_sha256: D414E173CFB9449441D590C4BC9ACD11689D5BFB95AC843F1F4819C7848AABAF
-  latest_rebuilt_at: 2026-07-02T17:38:39+04:00
-  latest_canonical_package: .packages/pkg_wtllms_1.0.0-beta2.zip
-  latest_canonical_package_sha256: D414E173CFB9449441D590C4BC9ACD11689D5BFB95AC843F1F4819C7848AABAF
+  verified_package: .packages/pkg_wtllms_1.0.0-beta3.zip
+  verified_package_sha256: 39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97
+  verified_at: 2026-07-04T14:55:00+04:00
+  latest_rebuilt_package: .packages/pkg_wtllms_1.0.0-beta3.zip
+  latest_rebuilt_package_sha256: 39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97
+  latest_rebuilt_at: 2026-07-04T16:27:40+04:00
+  latest_canonical_package: .packages/pkg_wtllms_1.0.0-beta3.zip
+  latest_canonical_package_sha256: 39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97
   local_package_available: true
-  local_package_note: Package rebuilt locally on D:/Dev/WT-LLMs and installed on joomla.local for version 1.0.0-beta2; system plugin runtime checks confirmed rel=llms-txt head output, disabled-by-default page block behavior, bottom/top page block insertion with canonical/llms.txt/llms-full.txt/llms.json links, then plugin params and enabled state were restored.
+  local_package_note: Package rebuilt locally on E:/dev/md-site-alternate-version-joomla-plugin for version 1.0.0-beta3 after removing visible LLM body-link output from the system plugin and keeping LLM discovery links in the HTML head only; archive guards confirm required payload, no forbidden local metadata, removed visible-link tokens, and aligned manifest versions. Installed and runtime-verified on https://demo-j5.web-tolk.ru/.
   admin_credentials:
     username: codex
     password: codexcodexcodex
@@ -154,8 +154,9 @@ constraints:
     - As of the 2026-07-01 single-generation-entrypoint cleanup, administrator `DocumentController::generate()`, API `DocumentController::generate()`, and webservices route `POST /api/index.php/v1/wtllms/document/generate` are removed. `view=main` / `MainController::generate()` is the only active generation entrypoint.
     - As of the 2026-07-01 audit-fix cleanup, `DocumentModel::generateApiDocument()` is also removed; no dead REST-generation helper remains in active source.
     - Webservices plugin auto-enable is install-only. Package updates must not re-enable `plugin/webservices/wtllms` if an administrator deliberately disabled it.
-    - Since `1.0.0-beta2`, `plg_system_wtmdsitealternateversion` adds `<link rel="llms-txt" type="text/plain" href="/llms.txt">` to normal site HTML head output alongside the existing markdown alternate link when the plugin is enabled and alternate links are enabled.
-    - Since `1.0.0-beta2`, `plg_system_wtmdsitealternateversion` can optionally add a visible `.wt-llms-page-links` service block to normal HTML page content with canonical page, `llms.txt`, `llms-full.txt`, and `llms.json` links. The block is off by default; `llms_page_links_position` is shown only when `add_llms_page_links` is enabled and supports `top`/`bottom`.
+    - Since `1.0.0-beta3`, `plg_system_wtmdsitealternateversion` adds LLM discovery only through HTML `<head>` links on normal site HTML output: Markdown alternate, `/llms.txt` with `rel="llms-txt"`, `/llms-full.txt` as `alternate` `text/plain`, and `/llms.json` as `alternate` `application/json`, when the plugin is enabled and alternate links are enabled.
+    - Since `1.0.0-beta3`, visible `.wt-llms-page-links` body output and its plugin parameters (`add_llms_page_links`, `llms_page_links_position`) are removed because LLM discovery must not be rendered as visible page text.
+    - The 2026-07-04 local `1.0.0-beta3` rebuild produces `.packages/pkg_wtllms_1.0.0-beta3.zip` SHA256 `39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97`; size `105331` bytes; archive contains 90 entries and excludes root `*.tmp` files, `admin-dashboard.yml`, and local metadata.
     - Local Joomla knowledge and local Joomla source are the first source of truth for Joomla API/deprecation decisions; external docs are secondary when local knowledge is missing or ambiguous.
     - Keep shared packager outside the repository.
     - Preserve manifest version and package config version alignment.
@@ -186,7 +187,7 @@ artifact_locations:
 file_templates:
   catalogs:
     - id: joomla-platform-file-templates
-      source: D:/.agents/platforms/joomla/file-templates/catalog.yaml
+      source: E:/.agents/platforms/joomla/file-templates/catalog.yaml
       applies_to:
         - package
         - component

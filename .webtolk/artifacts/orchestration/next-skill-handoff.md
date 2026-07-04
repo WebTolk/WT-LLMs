@@ -1,5 +1,31 @@
 # Next Skill Handoff
 
+## 2026-07-04T14:55:00+04:00 - After beta3 demo-j5 fix
+
+- Completed: fixed demo-j5 issue where LLM discovery links were rendered as visible page text.
+- Current baseline: `pkg_wtllms 1.0.0-beta3`.
+- Local package: `.packages/pkg_wtllms_1.0.0-beta3.zip`.
+- SHA256: `39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97`.
+- Runtime state: installed on `https://demo-j5.web-tolk.ru/` through Joomla `com_installer` using the standard authenticated admin session.
+- Runtime proof: homepage body has no `.wt-llms-page-links`; homepage head contains Markdown alternate, `/llms.txt`, `/llms-full.txt`, and `/llms.json`; WT LLMs REST public schema and authenticated profile return HTTP 200; `/llms.txt`, `/llms-full.txt`, and `/llms.json` return HTTP 200; `/?markdown=1` and `Accept: text/markdown` return HTTP 200.
+- Platform state: Joomla knowledge loaded from `E:/.agents/platforms/joomla/platform.json` and `E:/.agents/docs/joomla-toolkit/*`.
+- Active TODO: P1 builder-service duplication cleanup remains open.
+- Next skill: `intake-scope` for a new owner request, or `implementation` for the open P1 only after confirming that cleanup is now the desired next task.
+
+## 2026-07-04T11:35:31+04:00 - After E-checkout flow reload
+
+- Completed: project-local `.webtolk` flow and Joomla platform knowledge were reloaded from the current `E:` checkout.
+- Current baseline: `pkg_wtllms 1.0.0-beta2`.
+- Repository state before this status refresh: `main` at `77e6ff7 plg_system_wtmdsitealternateversion 1.0.0-beta2 - Improve LLM discovery metadata`, clean working tree.
+- Version metadata: package, component, system plugin, webservices plugin, and `.webtolk/build/*.json` are aligned on `1.0.0-beta2`.
+- Local package: `.packages/pkg_wtllms_1.0.0-beta2.zip`.
+- SHA256: `05A421B5765B60E945F9EFE3284D780FF732EEBF74F8B02CE68A13B5623377C9`.
+- Package rebuild note: first local rebuild leaked root `*.tmp` files and `admin-dashboard.yml`; `.webtolk/build/package.config.json` now excludes them and the final archive guard is clean.
+- Historical package evidence: previous flow artifacts record beta2 package SHA256 `D414E173CFB9449441D590C4BC9ACD11689D5BFB95AC843F1F4819C7848AABAF`.
+- Platform state: loaded `E:/.agents/platforms/joomla/platform.json`, Joomla toolkit README, architecture rules, extension structures, and Joomla REST API notes.
+- Active TODO: P1 builder-service duplication cleanup remains open.
+- Next skill: `intake-scope` for a new owner request; `implementation` for the open P1; `release-delivery` if the owner wants Joomla install/runtime verification for the rebuilt package next.
+
 ## 2026-07-02T17:38:39+04:00 - After optional LLM page links service block
 
 - Completed: system plugin can optionally emit a visible `.wt-llms-page-links` service block into normal HTML page content.

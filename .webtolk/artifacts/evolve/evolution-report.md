@@ -1,5 +1,13 @@
 # Evolution Report
 
+## 2026-07-04 - Head-only LLM discovery replaces visible service block
+
+- Stable product rule: LLM discovery links for this plugin belong in the HTML `<head>`, not in visible page body text.
+- Superseded beta2 lesson: the optional `.wt-llms-page-links` service block is removed from the active product contract; future work must not reintroduce page-body LLM service links unless explicitly requested as a separate visible-content feature.
+- Stable verification rule: head-link work must be checked in rendered browser DOM, not only by package/source search, because Joomla document rendering can diverge from source intent.
+- Stand-operation lesson: when Playwright file upload redirects unexpectedly, an authenticated Joomla `com_installer` multipart POST with a fresh administrator token/cookie is an acceptable installer fallback and must be recorded with dashboard/runtime evidence.
+- Reusable release rule reinforced: changing public discovery behavior requires a new package version and fresh hash; beta3 supersedes beta2 packages for this contract.
+
 ## 2026-07-02 - Optional LLM page links service block
 
 - Stable UI rule: visible service links in page content must be opt-in even when related discovery links in `<head>` are enabled by default.

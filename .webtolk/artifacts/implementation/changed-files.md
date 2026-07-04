@@ -1,5 +1,44 @@
 # Changed Files
 
+## 2026-07-04T14:55:00+04:00 - beta3 head-only LLM discovery
+
+- `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`
+  - Removed the non-Markdown `onAfterRender` body-injection branch for visible LLM links.
+  - Removed the unused visible-link helper surface after the body block was deleted.
+  - Kept LLM discovery in `handleBeforeCompileHead()` and added `/llms-full.txt` as a `text/plain` alternate head link.
+- `plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`
+  - Removed `add_llms_page_links`.
+  - Removed `llms_page_links_position`.
+- `plg_system_wtmdsitealternateversion/language/en-GB/plg_system_wtmdsitealternateversion.ini`
+- `plg_system_wtmdsitealternateversion/language/ru-RU/plg_system_wtmdsitealternateversion.ini`
+  - Removed language constants that existed only for the visible body block.
+- `pkg_wtllms.xml`
+- `com_wtllms/wtllms.xml`
+- `plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `plg_webservices_wtllms/wtllms.xml`
+- `.webtolk/build/package.config.json`
+- `.webtolk/build/component.config.json`
+- `.webtolk/build/plugin.config.json`
+  - Bumped release metadata from `1.0.0-beta2` to `1.0.0-beta3`.
+- `.packages/pkg_wtllms_1.0.0-beta3.zip`
+  - Built release ZIP through the Phing packaging bridge.
+  - SHA256: `39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97`.
+  - Size: `105331` bytes.
+- `.webtolk/context/project-context.yaml`, `.webtolk/evolutions/cursor.json`, `.webtolk/artifacts/*`, `.webtolk/logs/*`
+  - Refreshed development-flow evidence for the demo-j5 verified beta3 release.
+
+## 2026-07-04T11:44:32+04:00 - Local beta2 package rebuild
+
+- `.webtolk/build/package.config.json`
+  - Added root `*.tmp` and `admin-dashboard.yml` to package exclusions.
+  - This prevents local scratch/helper files from entering the Joomla installable package.
+- `.packages/pkg_wtllms_1.0.0-beta2.zip`
+  - Rebuilt through Phing on the current `E:` checkout.
+  - Final SHA256: `05A421B5765B60E945F9EFE3284D780FF732EEBF74F8B02CE68A13B5623377C9`.
+  - Final size: `106931` bytes.
+- `.webtolk/context/project-context.yaml`, `.webtolk/evolutions/cursor.json`, `.webtolk/artifacts/*`, `.webtolk/logs/*`
+  - Refreshed package evidence and handoff state for the local rebuild.
+
 ## 2026-07-02T19:05:07+04:00 - Markdown breadcrumbs from Joomla pathway
 
 - `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`

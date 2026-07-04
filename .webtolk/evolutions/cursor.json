@@ -1,8 +1,18 @@
 {
-  "last_patch_id": "pkg-wtllms-1.0.0-beta2-llms-page-links-block-2026-07-02",
-  "last_evolution_id": "pkg-wtllms-1.0.0-beta2-llms-page-links-block-2026-07-02",
-  "updated_at": "2026-07-02T17:38:39+04:00",
+  "last_patch_id": "pkg-wtllms-1.0.0-beta3-head-only-llm-discovery-2026-07-04",
+  "last_evolution_id": "pkg-wtllms-1.0.0-beta3-head-only-llm-discovery-2026-07-04",
+  "updated_at": "2026-07-04T16:27:40+04:00",
   "applied_updates": [
+    {
+      "id": "pkg-wtllms-1.0.0-beta3-head-only-llm-discovery-2026-07-04",
+      "stage": "release",
+      "summary": "Removed visible `.wt-llms-page-links` body output from `plg_system_wtmdsitealternateversion`, removed `add_llms_page_links` and `llms_page_links_position`, kept LLM discovery in HTML head through Markdown alternate, `/llms.txt`, `/llms-full.txt`, and `/llms.json`, bumped package/component/plugin/build metadata to `1.0.0-beta3`, rebuilt `.packages/pkg_wtllms_1.0.0-beta3.zip` SHA256 `39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97`, installed it on `https://demo-j5.web-tolk.ru/`, and verified Playwright DOM, REST, root AI files, and Markdown alternate behavior."
+    },
+    {
+      "id": "pkg-wtllms-1.0.0-beta2-clean-local-rebuild-2026-07-04",
+      "stage": "release",
+      "summary": "Rebuilt `.packages/pkg_wtllms_1.0.0-beta2.zip` on the current `E:/dev/md-site-alternate-version-joomla-plugin` checkout through the Phing bridge, detected root `.tmp` files and `admin-dashboard.yml` in the first archive, added them to `.webtolk/build/package.config.json` exclusions, rebuilt the package as SHA256 `05A421B5765B60E945F9EFE3284D780FF732EEBF74F8B02CE68A13B5623377C9`, and verified required archive entries, forbidden local metadata absence, manifest versions, PhpStorm inspections, PHP syntax, and diff whitespace."
+    },
     {
       "id": "pkg-wtllms-1.0.0-beta2-llms-page-links-block-2026-07-02",
       "stage": "release",

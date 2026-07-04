@@ -1,5 +1,18 @@
 # Browser Verification Report
 
+## 2026-07-04 - demo-j5 beta3 head-only LLM discovery
+
+- Stand: `https://demo-j5.web-tolk.ru/`, Joomla `6.1.1`.
+- Credentials used: standard administrator `codex`.
+- Package: `.packages/pkg_wtllms_1.0.0-beta3.zip`.
+- SHA256: `39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97`.
+- Initial browser/runtime finding: the homepage rendered visible `<section class="wt-llms-page-links">` in the page body, and the head did not include `/llms-full.txt`.
+- Browser installer note: the Joomla installer page and package upload form were opened in an authenticated session; Playwright file-selection interaction redirected back to dashboard before POST. The same standard Joomla installer endpoint was then used with the authenticated session cookie and multipart form fields.
+- Install result: Joomla returned `Установка компонента успешно завершена.`; dashboard Latest Actions shows `codex` installed the package, webservices plugin, system plugin, and component.
+- Post-install DOM verification: homepage has `0` `.wt-llms-page-links` elements and no visible LLM service-link text in body.
+- Post-install head verification: homepage head contains Markdown alternate, `/llms.txt` with `rel="llms-txt"`, `/llms-full.txt` as `alternate` `text/plain`, and `/llms.json` as `alternate` `application/json`.
+- Runtime API/file checks: public schema `200`, authenticated profile `200`, `/llms.txt` `200`, `/llms-full.txt` `200`, `/llms.json` `200` and valid JSON, Markdown alternate `200`.
+
 ## 2026-06-29 - Joomla standards/security hardening
 
 - Stand: `http://joomla.local`.

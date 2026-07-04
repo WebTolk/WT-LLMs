@@ -1,5 +1,20 @@
 # Test Plan
 
+## 2026-07-04 - 1.0.0-beta3 head-only LLM discovery
+
+- Verify the regression on `https://demo-j5.web-tolk.ru/`: `.wt-llms-page-links` appears in visible page body before the fix.
+- Remove visible body output from `plg_system_wtmdsitealternateversion` and remove plugin params `add_llms_page_links` / `llms_page_links_position`.
+- Keep discovery links in HTML `<head>` only: Markdown alternate, `/llms.txt` as `rel="llms-txt"`, `/llms-full.txt` as alternate text/plain, and `/llms.json` as alternate application/json.
+- Align package, component, plugin, and `.webtolk/build/*.json` versions on `1.0.0-beta3`.
+- Run PhpStorm searches/inspections for removed tokens, plugin PHP, and manifests.
+- Run PHP lint for active payload PHP files and parse XML manifests.
+- Build `.packages/pkg_wtllms_1.0.0-beta3.zip` through shared Phing packager with `phing.xml`.
+- Inspect the ZIP for version alignment, forbidden local metadata absence, removed visible-link tokens absence, and expected head-link code presence.
+- Install the ZIP on `https://demo-j5.web-tolk.ru/` through authenticated Joomla administrator installer endpoint using standard `codex` credentials.
+- Verify frontend DOM has no `.wt-llms-page-links` body block and head contains the four discovery links.
+- Verify REST and public AI files on `demo-j5`: public schema, authenticated profile, `/llms.txt`, `/llms-full.txt`, `/llms.json`, `/?markdown=1`, and `Accept: text/markdown`.
+- Update implementation, assurance, release, orchestration, context, cursor, evolution, and log artifacts.
+
 ## 2026-07-01 - Version bump to 1.0.0-beta1
 
 - Verify active package/component/plugin manifests and `.webtolk/build/*.json` are aligned on `1.0.0-beta1`.

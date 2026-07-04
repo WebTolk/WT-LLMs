@@ -2,6 +2,22 @@
 
 Use `templates/logs/task-log.template.md` for each appended entry.
 
+## 2026-07-04T16:27:40+04:00 - Final beta3 package rebuild and artifact lock
+- Agent/role: Codex release closure.
+- Task/scope: fix all required `.webtolk` artifacts, rebuild package, then prepare git commit/push.
+- Files changed/analyzed: `.webtolk` artifacts/context/cursor/logs, version-bearing manifests, system plugin payload, final `.packages/pkg_wtllms_1.0.0-beta3.zip`.
+- Current status: final package rebuilt; release hash updated in flow artifacts.
+- Verification: Phing build passed; final SHA256 `39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97`; archive removed-token guard passed; cursor JSON remains valid.
+- Follow-up/residual risks: remote runtime was verified earlier on `demo-j5` for the same beta3 source payload; no additional remote reinstall was run after this local ZIP timestamp/hash refresh.
+
+## 2026-07-04T14:55:00+04:00 - demo-j5 head-only LLM discovery fix
+- Agent/role: Codex implementation, release, and assurance.
+- Task/scope: remove visible `.wt-llms-page-links` body output and keep LLM discovery links only in the HTML head for `https://demo-j5.web-tolk.ru/`.
+- Files changed/analyzed: system plugin PHP/manifest/language files, package/component/plugin manifests, `.webtolk/build/*.json`, `.webtolk` context, implementation, assurance, release, orchestration, evolve, cursor, and logs.
+- Current status: complete; `.packages/pkg_wtllms_1.0.0-beta3.zip` built and installed on `demo-j5`.
+- Verification: package SHA256 `39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97`; PhpStorm search/inspection, PHP lint for 61 files, XML parse, archive guards, authenticated Joomla installer POST, Playwright DOM, REST, root AI files, and Markdown alternate checks passed.
+- Follow-up/residual risks: Joomla core REST extensions listing confirmed component/package beta3; plugin install is confirmed by administrator Latest Actions and runtime head-link behavior because plugin entries were not returned in the queried REST page range.
+
 ## 2026-07-02T17:38:39+04:00 - Optional LLM page links service block
 - Agent/role: Codex implementation and assurance.
 - Task/scope: add configurable visible links to canonical page, `llms.txt`, `llms-full.txt`, and `llms.json` in normal HTML page content from the Markdown alternate system plugin.
@@ -892,6 +908,20 @@ Use `templates/logs/task-log.template.md` for each appended entry.
 - Task: change the dashboard layout to a narrow full-width top generate row, a second row of three `col-12 col-md` file cards, remove card rounding, and turn `llms-full.txt` into a future-versions placeholder card without preview.
 - Files: `com_wtllms/admin/src/View/Main/HtmlView.php`; `com_wtllms/admin/src/Model/DocumentModel.php`; `com_wtllms/admin/tmpl/main/default.php`; admin language files; `.packages/pkg_wtllms_0.1.27.zip`; `.webtolk/artifacts/*`; `.webtolk/context/project-context.yaml`; `.webtolk/evolutions/cursor.json`; `.webtolk/logs/*`.
 - Tools: Serena; PHP lint; Phing package bridge; Joomla CLI reinstall; installed-file guard search; apply_patch.
+## 2026-07-04T11:44:32+04:00 - Rebuild 1.0.0-beta2 package through Phing
+- Task: rebuild the installable `pkg_wtllms 1.0.0-beta2` ZIP on the current machine using Phing, verify payload cleanliness, and update flow artifacts.
+- Files: `.webtolk/build/package.config.json`; `.packages/pkg_wtllms_1.0.0-beta2.zip`; `.webtolk/context/project-context.yaml`; `.webtolk/evolutions/cursor.json`; `.webtolk/artifacts/*`; `.webtolk/logs/*`.
+- Tools: PhpStorm MCP for project-file inspection; Phing packager; ZIP archive guard; PHP lint; git diff check; shell fallback for external build/hash/archive commands.
+- Status: passed. Final package SHA256 `05A421B5765B60E945F9EFE3284D780FF732EEBF74F8B02CE68A13B5623377C9`.
+- Follow-up: Joomla install/update and browser/runtime smoke were not rerun in this rebuild pass.
+
+## 2026-07-04T11:35:31+04:00 - Flow recovery on E checkout
+- Task: reload project-local `.webtolk` development flow, load Joomla platform knowledge from `E:/.agents`, verify current git/version/package state, and report what has already been done.
+- Files: `.webtolk/artifacts/investigation/status-recovery-2026-07-04.md`; `.webtolk/artifacts/artifact-index.md`; `.webtolk/artifacts/orchestration/stage-decision.md`; `.webtolk/artifacts/orchestration/next-skill-handoff.md`; `.webtolk/artifacts/architecture/platform-readiness.md`; `.webtolk/logs/*`.
+- Tools: Serena initial instructions/project activation; local Joomla platform docs; shell fallback for non-code `.webtolk` reads, git status/log, version checks, and package inventory.
+- Status: completed for recovery/artifact refresh. Code, package, database, Joomla stand, browser runtime, and remote stands were not changed.
+- Follow-up: `.packages/pkg_wtllms_1.0.0-beta2.zip` is absent in this checkout; rebuild before package delivery or stand smoke. Open P1 remains builder-service duplication cleanup.
+
 - Status: passed. Package `.packages/pkg_wtllms_0.1.27.zip` SHA256 `37AC238FDE33C1E6EBE7AB3D29A6E1681C2B4724418AA4F1B9FF39DF245D938C` is reinstalled on `joomla.local`.
 - Follow-up: browser-authenticated DOM proof of the refined layout remains the only tooling gap in this run.
 

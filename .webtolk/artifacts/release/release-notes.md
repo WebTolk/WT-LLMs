@@ -1,5 +1,31 @@
 # Release Notes
 
+## 2026-07-04 - pkg_wtllms 1.0.0-beta3 head-only LLM discovery
+
+- Removed visible `.wt-llms-page-links` body output from the Markdown alternate system plugin.
+- Removed the obsolete visible-output plugin settings `add_llms_page_links` and `llms_page_links_position`.
+- Kept LLM discovery in the HTML head only.
+- Added `/llms-full.txt` to the head as `rel="alternate"` with `type="text/plain"` and `title="llms-full.txt"`.
+- Kept the Markdown alternate, `/llms.txt` `rel="llms-txt"`, and `/llms.json` alternate links.
+- Bumped package/component/system-plugin/webservices-plugin manifests and `.webtolk/build/*.json` to `1.0.0-beta3`.
+- Final package: `.packages/pkg_wtllms_1.0.0-beta3.zip`.
+- SHA256: `39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97`.
+- Size: `105331` bytes.
+- Installed and verified on `https://demo-j5.web-tolk.ru/`: body block absent, head links present, REST/schema/profile and root AI files return HTTP 200.
+- No database schema migration or REST contract change.
+
+## 2026-07-04 - pkg_wtllms 1.0.0-beta2 local clean rebuild
+
+- Rebuilt `pkg_wtllms 1.0.0-beta2` on the current `E:` checkout through the Phing packaging bridge.
+- Added package exclusions for root `*.tmp` files and `admin-dashboard.yml`.
+- Final package: `.packages/pkg_wtllms_1.0.0-beta2.zip`.
+- SHA256: `05A421B5765B60E945F9EFE3284D780FF732EEBF74F8B02CE68A13B5623377C9`.
+- Size: `106931` bytes.
+- Archive guard passed: required Joomla payload files are present; `.webtolk`, `.packages`, IDE/Serena/Git/Codex metadata, root scratch files, and `admin-dashboard.yml` are absent.
+- Manifest versions inside the ZIP are aligned on `1.0.0-beta2`.
+- No database schema migration, REST contract change, or source runtime behavior change.
+- Joomla install/runtime verification was not rerun in this rebuild pass.
+
 ## 2026-07-02 - pkg_wtllms 1.0.0-beta2 optional LLM page links block
 
 - Added an optional service block in the Markdown alternate system plugin for normal HTML page content.

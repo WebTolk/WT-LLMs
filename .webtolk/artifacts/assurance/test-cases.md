@@ -1,5 +1,47 @@
 # Test Cases
 
+## 2026-07-04T14:55:00+04:00 - beta3 head-only LLM discovery
+
+| Check | Result | Evidence |
+|---|---|---|
+| PhpStorm plugin inspection | Passed with pre-existing weak warnings | PhpStorm MCP `get_file_problems` reported no syntax/XML errors; weak warnings are existing style/duplication notes. The new unused `escapeHtmlAttribute()` warning was resolved by deleting the now-dead helper. |
+| Active source guard | Passed | PhpStorm MCP search found no active payload matches for `add_llms_page_links`, `llms_page_links_position`, `.wt-llms-page-links`, or `PLG_SYSTEM_WTMDSITEALTERNATEVERSION_PAGE_LINKS`. |
+| PHP syntax | Passed | `php -l` passed for all 61 active package PHP files. |
+| XML parse | Passed | Package, component, system plugin, and webservices plugin XML manifests parsed successfully. |
+| Phing package build | Passed | `php E:\.agents\tools\phing-packager\phing-latest.phar -f phing.xml "3. Package release"` created `.packages/pkg_wtllms_1.0.0-beta3.zip`. |
+| Package hash | Passed | SHA256 `39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97`; size `105331` bytes. |
+| Archive guard | Passed | ZIP has 90 entries; forbidden local metadata and root scratch files are absent. |
+| Archive removed-token guard | Passed | Extracted ZIP has no matches for `wt-llms-page-links`, `add_llms_page_links`, `llms_page_links_position`, or `PLG_SYSTEM_WTMDSITEALTERNATEVERSION_PAGE_LINKS`. |
+| Archive head-link guard | Passed | Extracted system plugin contains `/llms.txt`, `/llms-full.txt`, and `/llms.json` head-link registrations. |
+| demo-j5 pre-fix confirmation | Passed | `https://demo-j5.web-tolk.ru/` initially rendered `<section class="wt-llms-page-links">` in body and did not include `/llms-full.txt` in head. |
+| demo-j5 package install | Passed | Standard Joomla `com_installer` multipart upload with authenticated admin session returned `Установка компонента успешно завершена.`; dashboard Latest Actions shows package, component, system plugin, and webservices plugin installed by `codex`. |
+| demo-j5 installed metadata | Passed partial | Joomla core REST `/api/index.php/v1/extensions` confirms `WT LLMs` component and package version `1.0.0-beta3`. Plugin install is confirmed by dashboard Latest Actions and runtime system-plugin behavior. |
+| demo-j5 frontend DOM | Passed | Playwright DOM check: `bodyBlockCount=0`, body text has no LLM service-link block, head contains Markdown alternate, `/llms.txt`, `/llms-full.txt`, and `/llms.json` links. |
+| demo-j5 REST public schema | Passed | `GET /api/index.php/v1/wtllms/llms.json/schema` returned `200 application/json; charset=utf-8`. |
+| demo-j5 REST authenticated profile | Passed | Basic Auth `GET /api/index.php/v1/wtllms/profile` returned `200 application/json; charset=utf-8`. |
+| demo-j5 root AI files | Passed | `/llms.txt` returned `200 text/plain`, `/llms-full.txt` returned `200 text/plain`, `/llms.json` returned `200 application/json` and parsed as valid JSON. |
+| demo-j5 Markdown alternate | Passed | `/?markdown=1` and `Accept: text/markdown` both returned `200 text/markdown; charset=utf-8`. |
+
+## 2026-07-04T11:44:32+04:00 - Local beta2 package rebuild
+
+| Check | Result | Evidence |
+|---|---|---|
+| PhpStorm package config inspection | Passed | PhpStorm MCP `get_file_problems` found no errors in `.webtolk/build/package.config.json`. |
+| PhpStorm plugin inspection | Passed | PhpStorm MCP `get_file_problems` found no errors in `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`. |
+| Phing package build | Passed | `php E:\.agents\tools\phing-packager\phing-latest.phar -f phing.xml "3. Package release"` created `.packages/pkg_wtllms_1.0.0-beta2.zip`. |
+| First archive payload guard | Failed then fixed | Initial local rebuild contained root `.tmp` files and `admin-dashboard.yml`; package config exclusions were updated. |
+| Final package hash | Passed | SHA256 `05A421B5765B60E945F9EFE3284D780FF732EEBF74F8B02CE68A13B5623377C9`. |
+| Final package size | Passed | `106931` bytes, timestamp `2026-07-04 11:44:32 +04:00`. |
+| Archive required entries | Passed | Required package, component, system plugin, webservices plugin, `MainController`, `WtllmsController`, and system plugin files are present. |
+| Archive forbidden entries | Passed | Guard found no `.webtolk/`, `.packages/`, `.idea/`, `.serena/`, `.git/`, `.codex/`, `.playwright-mcp/`, `admin-dashboard.yml`, or root `.tmp` entries. |
+| Archive manifest versions | Passed | `pkg_wtllms.xml`, `com_wtllms/wtllms.xml`, `plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`, and `plg_webservices_wtllms/wtllms.xml` inside the ZIP declare `1.0.0-beta2`. |
+| PHP syntax | Passed | `php -l plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php` returned no syntax errors. |
+| Diff whitespace check | Passed | `git diff --check` returned no whitespace errors; Git printed only standard LF-to-CRLF working-copy warnings. |
+
+Not executed:
+- Joomla install/update;
+- browser or HTTP runtime verification.
+
 ## 2026-07-02T19:05:07+04:00 - Markdown breadcrumbs from Joomla pathway
 
 | Check | Result | Evidence |

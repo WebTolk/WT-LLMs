@@ -1,5 +1,29 @@
 # Stage Decision
 
+## 2026-07-04T14:55:00+04:00 - beta3 demo-j5 head-only LLM discovery fix
+
+- Current stage: release / assurance / evolve complete.
+- Decision: bump from `1.0.0-beta2` to `1.0.0-beta3` because the public HTML behavior changed: LLM discovery links must not render as visible page text.
+- Implementation: removed `.wt-llms-page-links` body injection and obsolete plugin settings; kept discovery through Joomla `Document::addHeadLink()` in `onBeforeCompileHead`; added `/llms-full.txt` to the head link set.
+- Platform basis: Joomla `onBeforeCompileHead` is the correct layer for document head metadata; normal page body mutation in `onAfterRender` is no longer used for LLM discovery.
+- Package state: `.packages/pkg_wtllms_1.0.0-beta3.zip`, SHA256 `39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97`, size `105331` bytes.
+- Verification: PhpStorm MCP, PHP lint, XML parse, archive guards, Joomla demo-j5 install, Playwright DOM head/body check, REST public schema/authenticated profile, root AI-file HTTP checks, and Markdown alternate checks passed.
+- Next stage: no follow-up for this defect; open backlog remains P1 builder-service duplication cleanup unless owner reprioritizes.
+
+## 2026-07-04T11:35:31+04:00 - Project flow reload on E checkout
+
+- Current stage: orchestration / status-recovery.
+- Decision: the current code baseline is `pkg_wtllms 1.0.0-beta2` on `main`, with source and flow history already committed. This pass does not advance implementation, assurance, or release.
+- Flow basis: project-local `.webtolk` config, rules, context, flow-orchestrator contract, artifact index, handoff, todo, logs, and evolution cursor were reloaded.
+- Platform basis: Joomla platform contract and local Joomla toolkit knowledge were loaded from `E:/.agents/...` according to the current project instruction.
+- Repository state before this artifact refresh: branch `main`, `HEAD 77e6ff7 plg_system_wtmdsitealternateversion 1.0.0-beta2 - Improve LLM discovery metadata`, clean working tree.
+- Version state: package, component, system plugin, webservices plugin, and `.webtolk/build/*.json` metadata are aligned on `1.0.0-beta2`.
+- Package state: `.packages/pkg_wtllms_1.0.0-beta2.zip` was rebuilt locally through Phing. Final SHA256 is `05A421B5765B60E945F9EFE3284D780FF732EEBF74F8B02CE68A13B5623377C9`.
+- Packaging decision: exclude root `*.tmp` and `admin-dashboard.yml` from the package payload because they are local scratch/helper files and not Joomla installable extension files.
+- Verification: PhpStorm inspections found no errors in the main system plugin file or package config; PHP syntax passed; archive guard found required entries, no forbidden local metadata, and all manifest versions aligned on `1.0.0-beta2`.
+- Open backlog: only P1 builder-service duplication cleanup remains.
+- Next stage: `intake-scope` for a new request, `implementation` for the open P1, or `release-delivery` if the next step is Joomla install/runtime verification for the rebuilt beta2 package.
+
 ## 2026-07-02T17:38:39+04:00 - Optional LLM page links service block
 
 - Current stage: release / assurance / evolve complete.
