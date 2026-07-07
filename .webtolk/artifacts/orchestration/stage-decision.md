@@ -1,5 +1,17 @@
 # Stage Decision
 
+## 2026-07-07T21:16:04+04:00 - end-of-day checkpoint after demo-j5 investigation push
+
+- Current stage: `intake-ready`.
+- Decision: close today's slice with no active implementation work left in the repository.
+- Repository state: branch `main`, clean working tree, latest pushed commit `1020e71 Document demo-j5 Markdown parity investigation`.
+- Verified investigation state:
+  - product-page Markdown fix remains good on the tested routes;
+  - `/joomshopping.md` misses surrounding module output, not the JoomShopping category component body;
+  - `joomshopping/zhenskaya-odezhda.md` already contains nested subcategory and category products;
+  - `/` and `/joomshopping` still need a product-scope decision if module output should be included in Markdown.
+- Next stage: start fresh from `intake-scope` unless the owner explicitly resumes the extraction-scope decision for root/home routes.
+
 ## 2026-07-07T18:18:00+04:00 - JoomShopping category-root loss is module output, not lost component body
 
 - Current stage: `investigation-ready`.

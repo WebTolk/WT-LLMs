@@ -26,18 +26,18 @@ This index records the active development-flow artifacts after the owner-install
 
 ## Current Status
 
-- Current baseline: owner-installed `pkg_wtllms 1.0.0-beta4` externally checked on `demo-j5`.
-- Latest committed source point before the beta4 release commit: `4f9f17b Release pkg_wtllms 1.0.0-beta3 head-only LLM discovery`.
-- Latest closed local cursor/evolution id: `pkg-wtllms-1.0.0-beta4-selector-refinement-builder-cleanup-2026-07-07`.
-- Current repository state: dirty `main...origin/main` checkout containing the July 6 selector refinement, the July 7 builder cleanup, and synchronized beta4 flow artifacts.
+- Current baseline: flow synchronized after demo-j5 Markdown parity investigation; repo is clean at `1020e71 Document demo-j5 Markdown parity investigation`.
+- Latest committed source point: `1020e71 Document demo-j5 Markdown parity investigation`.
+- Latest closed local cursor/evolution id: `pkg-wtllms-demo-j5-markdown-parity-investigation-2026-07-07`.
+- Current repository state: clean `main...origin/main` checkout after the pushed end-of-day investigation slice.
 - Current checkout root: `E:/dev/md-site-alternate-version-joomla-plugin`.
 - Latest stand under active external check: owner-installed beta4 on `https://demo-j5.web-tolk.ru/`, verified through browser snapshots on `2026-07-07`.
 - Latest local beta4 package: `.packages/pkg_wtllms_1.0.0-beta4.zip`, SHA256 `B4BF089BF9B2FBA40034FE8F931CA0FA61984BB390F7C43684D512AE2E01A48D`, size `106620` bytes, last write `2026-07-07T15:38:16+04:00`.
 - Current release scope: selector-refinement payload, shared builder cleanup, and package exclude tightening that removes leaked scratch files from the installable ZIP.
 - Runtime note: the external `10`-page comparison shows strong parity on article pages, tested product pages, contacts, and WT Yandex map item pages, but not on the homepage or the JoomShopping category-root page.
-- Current open backlog: Markdown parity remains incomplete for `/` and `/joomshopping`.
+- Current open backlog: no active implementation backlog; one product-scope decision remains for `/` and `/joomshopping` Markdown extraction.
 
 ## Practical Resume Point
 
-- Triage the homepage Markdown route and the JoomShopping category-root Markdown route.
-- Keep the current product-page selector-refinement behavior unchanged unless new evidence shows regression there.
+- Resume from `intake-scope` for the next owner request.
+- If the owner resumes demo-j5 Markdown parity, decide first whether root/home Markdown should stay component-scoped or intentionally include selected module output.

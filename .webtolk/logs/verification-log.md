@@ -1,5 +1,12 @@
 # Verification Log
 
+## 2026-07-07T21:16:04+04:00 - End-of-day closure checkpoint
+- Scope: verify the final resumable state after the pushed demo-j5 Markdown parity investigation.
+- Passed: `git log -1 --oneline` returns `1020e71 Document demo-j5 Markdown parity investigation`.
+- Passed: branch `main` is clean against `origin/main` after the previous push.
+- Passed: handoff, TODO, project context, artifact index, stage decision, evolution cursor, and logs now point to the same current stop point.
+- Conclusion: the repository and flow are closed for today; the next session can start from `intake-scope` or resume the product-scope decision for root/home Markdown routes.
+
 ## 2026-07-07T20:41:00+04:00 - zhenskaya-odezhda category-page Markdown check
 - Scope: verify whether `https://demo-j5.web-tolk.ru/joomshopping/zhenskaya-odezhda.md` contains the nested subcategory and the category product listing.
 - Passed: Markdown contains nested subcategory `Аксессуары`.

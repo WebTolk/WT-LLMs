@@ -1,8 +1,13 @@
 {
-  "last_patch_id": "pkg-wtllms-1.0.0-beta4-selector-refinement-builder-cleanup-2026-07-07",
-  "last_evolution_id": "pkg-wtllms-1.0.0-beta4-selector-refinement-builder-cleanup-2026-07-07",
-  "updated_at": "2026-07-07T15:38:16+04:00",
+  "last_patch_id": "pkg-wtllms-demo-j5-markdown-parity-investigation-2026-07-07",
+  "last_evolution_id": "pkg-wtllms-demo-j5-markdown-parity-investigation-2026-07-07",
+  "updated_at": "2026-07-07T21:16:04+04:00",
   "applied_updates": [
+    {
+      "id": "pkg-wtllms-demo-j5-markdown-parity-investigation-2026-07-07",
+      "stage": "assurance",
+      "summary": "Compared 10 public HTML pages and Markdown alternates on demo-j5, confirmed remaining mismatches on `/` and `/joomshopping`, proved current plugin settings (`extraction_method=component`, module-oriented strip selectors) influence those gaps, isolated `/joomshopping` root loss as missing surrounding module output rather than lost JoomShopping category component content, verified `joomshopping/zhenskaya-odezhda.md` already contains nested subcategory and category product listing, and committed/pushed the synchronized flow artifacts as `1020e71`."
+    },
     {
       "id": "pkg-wtllms-1.0.0-beta4-selector-refinement-builder-cleanup-2026-07-07",
       "stage": "release",

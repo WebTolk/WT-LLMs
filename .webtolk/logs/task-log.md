@@ -1,5 +1,13 @@
 # Task Log
 
+## 2026-07-07T21:16:04+04:00 - End-of-day flow closure
+- Agent/role: Codex orchestration/closure.
+- Task/scope: persist the final stop point after the demo-j5 Markdown parity investigation and pushed commit so the next session can resume without reconstruction.
+- Files changed/analyzed: `.webtolk/artifacts/orchestration/next-skill-handoff.md`; `.webtolk/artifacts/orchestration/todo.md`; `.webtolk/context/project-context.yaml`; `.webtolk/artifacts/artifact-index.md`; `.webtolk/evolutions/cursor.json`; `.webtolk/artifacts/orchestration/stage-decision.md`; `.webtolk/logs/*`.
+- Current status: closure checkpoint complete.
+- Verification: repository is clean at pushed commit `1020e71`; current open item is only the product-scope decision for `/` and `/joomshopping` Markdown extraction.
+- Follow-up/residual risks: no technical blocker is open; any continuation should begin with an owner decision on target Markdown scope for root/home routes.
+
 ## 2026-07-07T20:41:00+04:00 - zhenskaya-odezhda category-page verification
 - Agent/role: Codex assurance.
 - Task/scope: check `https://demo-j5.web-tolk.ru/joomshopping/zhenskaya-odezhda` and its Markdown alternate to answer whether nested categories and category products reach Markdown on an actual JoomShopping category page.

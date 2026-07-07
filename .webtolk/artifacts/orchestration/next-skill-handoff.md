@@ -1,5 +1,22 @@
 # Next Skill Handoff
 
+## 2026-07-07T21:16:04+04:00 - End-of-day checkpoint after demo-j5 Markdown parity investigation
+
+- Completed in this slice:
+  - externally compared `10` public HTML pages and their Markdown alternates on `https://demo-j5.web-tolk.ru/`;
+  - proved that the remaining mismatches are on `/` and `/joomshopping`;
+  - proved that current plugin settings matter: `extraction_method=component` narrows the Markdown source and `strip_selectors` still targets module wrappers;
+  - isolated the `/joomshopping` root cause as missing module output (`WT Joomshopping Swiper.js carousel`, `WT JShopping Last Seen Products`), not lost JoomShopping category component content;
+  - verified that `https://demo-j5.web-tolk.ru/joomshopping/zhenskaya-odezhda.md` already contains nested subcategory `Аксессуары`, the category product listing, prices, and `Купить` links;
+  - moved temporary evidence under `.webtolk/tmp/`, synchronized assurance/investigation/orchestration/log artifacts, committed, and pushed `1020e71 Document demo-j5 Markdown parity investigation`.
+- Current stop point:
+  - branch `main` is clean at `1020e71` and matches `origin/main`;
+  - no active code change is pending;
+  - the only open question is product scope: should Markdown for root/home routes intentionally include surrounding module output or remain component-scoped.
+- Recommended next action:
+  - start from `intake-scope` for the next owner request;
+  - if the owner resumes this topic, first decide the target contract for `/` and `/joomshopping` Markdown before changing extraction behavior.
+
 ## 2026-07-07T15:38:16+04:00 - After beta4 local release build
 
 - Completed in this slice:

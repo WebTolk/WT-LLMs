@@ -84,6 +84,13 @@ deployment:
   latest_canonical_package_sha256: B4BF089BF9B2FBA40034FE8F931CA0FA61984BB390F7C43684D512AE2E01A48D
   local_package_available: true
   local_package_note: Release-verified beta3 package remains SHA256 39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97 from 2026-07-04. The latest local package is `.packages/pkg_wtllms_1.0.0-beta4.zip`, rebuilt on 2026-07-07 as SHA256 B4BF089BF9B2FBA40034FE8F931CA0FA61984BB390F7C43684D512AE2E01A48D after carrying forward the selector-refinement payload, the shared builder cleanup, and tightened package excludes for scratch files. Beta4 has local static/package verification only; Joomla install/update and browser/runtime proof were not rerun for this exact package.
+  demo_j5_markdown_investigation:
+    verified_at: 2026-07-07T21:16:04+04:00
+    latest_commit: 1020e71
+    root_route_status: markdown misses visible homepage module content on `/?markdown=1`
+    joomshopping_root_status: markdown keeps JoomShopping category shell but misses surrounding module output such as `WT Joomshopping Swiper.js carousel`
+    joomshopping_category_status: `joomshopping/zhenskaya-odezhda.md` contains nested subcategory `Аксессуары`, category products, prices, and `Купить` links
+    open_decision: decide whether root/home markdown should stay component-scoped or intentionally include selected module output
   admin_credentials:
     username: codex
     password: codexcodexcodex

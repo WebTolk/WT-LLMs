@@ -1,5 +1,12 @@
 # Agent Log
 
+## 2026-07-07T21:16:04+04:00 - Codex
+- Role: orchestration/closure.
+- Scope: finish today's work by synchronizing resumable flow artifacts with the already pushed demo-j5 investigation result.
+- Actions: updated handoff, TODO, project context, artifact index, stage decision, evolution cursor, and logs to reflect the clean pushed baseline and the exact remaining product-scope decision.
+- Status: complete.
+- Tooling notes: PhpStorm MCP was used to surface the orchestration/context files before the final shell-based artifact write pass.
+
 ## 2026-07-07T20:41:00+04:00 - Codex
 - Role: assurance.
 - Scope: verify the specific JoomShopping category page `zhenskaya-odezhda` after the owner asked whether nested categories and category products reach Markdown.

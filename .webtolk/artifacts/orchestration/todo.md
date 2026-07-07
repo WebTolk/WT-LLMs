@@ -15,4 +15,5 @@
 ## Reconciliation Notes
 
 - There is no active implementation backlog at the moment.
-- The next action is either fresh `intake-scope` or optional `release-delivery` if the owner wants a new package/install proof for the latest local refactor state.
+- There is one unresolved product-scope question from the demo-j5 investigation: whether Markdown for `/` and `/joomshopping` should intentionally include surrounding module output or remain component-scoped.
+- The next action is fresh `intake-scope` unless the owner explicitly resumes that product-scope decision.
