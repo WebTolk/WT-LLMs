@@ -5,7 +5,7 @@
     <creationDate>21.06.2026</creationDate>
     <copyright>Copyright (c) 2026. All rights reserved.</copyright>
     <license>GNU General Public License version 2 or later</license>
-    <version>1.0.0-beta3</version>
+    <version>1.0.0-beta4</version>
     <description>COM_WTLLMS_XML_DESCRIPTION</description>
     <namespace path="src">Webtolk\Component\Wtllms</namespace>
     <scriptfile>script.php</scriptfile>

@@ -1,5 +1,20 @@
 # Patch
 
+## pkg-wtllms-1.0.0-beta4-selector-refinement-builder-cleanup-2026-07-07
+
+- Stage: release.
+- Package: `.packages/pkg_wtllms_1.0.0-beta4.zip`.
+- SHA256: `B4BF089BF9B2FBA40034FE8F931CA0FA61984BB390F7C43684D512AE2E01A48D`.
+- Size: `106620` bytes.
+- Scope: formalize the July 6 selector-refinement work and the July 7 builder-service duplication cleanup as the next beta release.
+- Code change: `plg_system_wtmdsitealternateversion` now supports `preserve_selectors`, stops blanket form stripping, and keeps protected business-content subtrees ahead of cleanup selectors.
+- Code change: `JsonBuilderService` and `TxtBuilderService` now share `BuilderSupportService` for profile loading, URL normalization, text normalization, list splitting, and repeatable-row normalization while preserving TXT-only JSON-list decoding behavior.
+- Build change: `.webtolk/build/package.config.json` now excludes root scratch files `tmp-*.md`, `__tmp_*.py`, and `demo-j5-*.png` from the installable ZIP.
+- Version change: package, component, system plugin, webservices plugin, and `.webtolk/build/*.json` now declare `1.0.0-beta4`.
+- Verification: PHP lint for touched service/plugin files; XML parse for four manifests; Phing release build; archive scratch-file guard; `git diff --check` with only standard CRLF warnings.
+- Runtime note: Joomla install/update and browser/runtime verification were not rerun in this beta4 delivery slice.
+
+
 ## pkg-wtllms-1.0.0-beta3-head-only-llm-discovery-2026-07-04
 
 - Stage: release.
@@ -235,7 +250,22 @@
 
 ## pkg-wtllms-0.1.25-import-view-audience-help-2026-06-22
 
-### Patch ID
+### Patch
+
+## pkg-wtllms-1.0.0-beta4-selector-refinement-builder-cleanup-2026-07-07
+
+- Stage: release.
+- Package: `.packages/pkg_wtllms_1.0.0-beta4.zip`.
+- SHA256: `B4BF089BF9B2FBA40034FE8F931CA0FA61984BB390F7C43684D512AE2E01A48D`.
+- Size: `106620` bytes.
+- Scope: formalize the July 6 selector-refinement work and the July 7 builder-service duplication cleanup as the next beta release.
+- Code change: `plg_system_wtmdsitealternateversion` now supports `preserve_selectors`, stops blanket form stripping, and keeps protected business-content subtrees ahead of cleanup selectors.
+- Code change: `JsonBuilderService` and `TxtBuilderService` now share `BuilderSupportService` for profile loading, URL normalization, text normalization, list splitting, and repeatable-row normalization while preserving TXT-only JSON-list decoding behavior.
+- Build change: `.webtolk/build/package.config.json` now excludes root scratch files `tmp-*.md`, `__tmp_*.py`, and `demo-j5-*.png` from the installable ZIP.
+- Version change: package, component, system plugin, webservices plugin, and `.webtolk/build/*.json` now declare `1.0.0-beta4`.
+- Verification: PHP lint for touched service/plugin files; XML parse for four manifests; Phing release build; archive scratch-file guard; `git diff --check` with only standard CRLF warnings.
+- Runtime note: Joomla install/update and browser/runtime verification were not rerun in this beta4 delivery slice.
+ ID
 `pkg-wtllms-0.1.25-import-view-audience-help-2026-06-22`
 
 ### Summary
@@ -255,7 +285,22 @@ SHA256: `DE1A834811E1A0896F07F3B1C66401FEB63C2E32F93290030DC12165536DE861`
 
 ## Historical 0.1.0 Patch
 
-### Patch ID
+### Patch
+
+## pkg-wtllms-1.0.0-beta4-selector-refinement-builder-cleanup-2026-07-07
+
+- Stage: release.
+- Package: `.packages/pkg_wtllms_1.0.0-beta4.zip`.
+- SHA256: `B4BF089BF9B2FBA40034FE8F931CA0FA61984BB390F7C43684D512AE2E01A48D`.
+- Size: `106620` bytes.
+- Scope: formalize the July 6 selector-refinement work and the July 7 builder-service duplication cleanup as the next beta release.
+- Code change: `plg_system_wtmdsitealternateversion` now supports `preserve_selectors`, stops blanket form stripping, and keeps protected business-content subtrees ahead of cleanup selectors.
+- Code change: `JsonBuilderService` and `TxtBuilderService` now share `BuilderSupportService` for profile loading, URL normalization, text normalization, list splitting, and repeatable-row normalization while preserving TXT-only JSON-list decoding behavior.
+- Build change: `.webtolk/build/package.config.json` now excludes root scratch files `tmp-*.md`, `__tmp_*.py`, and `demo-j5-*.png` from the installable ZIP.
+- Version change: package, component, system plugin, webservices plugin, and `.webtolk/build/*.json` now declare `1.0.0-beta4`.
+- Verification: PHP lint for touched service/plugin files; XML parse for four manifests; Phing release build; archive scratch-file guard; `git diff --check` with only standard CRLF warnings.
+- Runtime note: Joomla install/update and browser/runtime verification were not rerun in this beta4 delivery slice.
+ ID
 `pkg-wtllms-0.1.0-2026-06-15`
 
 ### Summary
@@ -284,7 +329,22 @@ Rebuilt on 2026-06-16 with package, component, and plugin manifest `creationDate
 
 ## Current 0.1.8 Patch
 
-### Patch ID
+### Patch
+
+## pkg-wtllms-1.0.0-beta4-selector-refinement-builder-cleanup-2026-07-07
+
+- Stage: release.
+- Package: `.packages/pkg_wtllms_1.0.0-beta4.zip`.
+- SHA256: `B4BF089BF9B2FBA40034FE8F931CA0FA61984BB390F7C43684D512AE2E01A48D`.
+- Size: `106620` bytes.
+- Scope: formalize the July 6 selector-refinement work and the July 7 builder-service duplication cleanup as the next beta release.
+- Code change: `plg_system_wtmdsitealternateversion` now supports `preserve_selectors`, stops blanket form stripping, and keeps protected business-content subtrees ahead of cleanup selectors.
+- Code change: `JsonBuilderService` and `TxtBuilderService` now share `BuilderSupportService` for profile loading, URL normalization, text normalization, list splitting, and repeatable-row normalization while preserving TXT-only JSON-list decoding behavior.
+- Build change: `.webtolk/build/package.config.json` now excludes root scratch files `tmp-*.md`, `__tmp_*.py`, and `demo-j5-*.png` from the installable ZIP.
+- Version change: package, component, system plugin, webservices plugin, and `.webtolk/build/*.json` now declare `1.0.0-beta4`.
+- Verification: PHP lint for touched service/plugin files; XML parse for four manifests; Phing release build; archive scratch-file guard; `git diff --check` with only standard CRLF warnings.
+- Runtime note: Joomla install/update and browser/runtime verification were not rerun in this beta4 delivery slice.
+ ID
 `pkg-wtllms-0.1.8-llmsjson-subform-fieldsets-2026-06-20`
 
 ### Summary
@@ -316,7 +376,22 @@ SHA256: `973871838100A8629A5DF42196817803A0A62D0A39BEA8C8D25264D7D4C97037`
 
 ## Historical 0.1.7 Patch
 
-### Patch ID
+### Patch
+
+## pkg-wtllms-1.0.0-beta4-selector-refinement-builder-cleanup-2026-07-07
+
+- Stage: release.
+- Package: `.packages/pkg_wtllms_1.0.0-beta4.zip`.
+- SHA256: `B4BF089BF9B2FBA40034FE8F931CA0FA61984BB390F7C43684D512AE2E01A48D`.
+- Size: `106620` bytes.
+- Scope: formalize the July 6 selector-refinement work and the July 7 builder-service duplication cleanup as the next beta release.
+- Code change: `plg_system_wtmdsitealternateversion` now supports `preserve_selectors`, stops blanket form stripping, and keeps protected business-content subtrees ahead of cleanup selectors.
+- Code change: `JsonBuilderService` and `TxtBuilderService` now share `BuilderSupportService` for profile loading, URL normalization, text normalization, list splitting, and repeatable-row normalization while preserving TXT-only JSON-list decoding behavior.
+- Build change: `.webtolk/build/package.config.json` now excludes root scratch files `tmp-*.md`, `__tmp_*.py`, and `demo-j5-*.png` from the installable ZIP.
+- Version change: package, component, system plugin, webservices plugin, and `.webtolk/build/*.json` now declare `1.0.0-beta4`.
+- Verification: PHP lint for touched service/plugin files; XML parse for four manifests; Phing release build; archive scratch-file guard; `git diff --check` with only standard CRLF warnings.
+- Runtime note: Joomla install/update and browser/runtime verification were not rerun in this beta4 delivery slice.
+ ID
 `pkg-wtllms-0.1.7-toolbar-menu-generation-ui-2026-06-20`
 
 ### Summary
@@ -349,7 +424,22 @@ SHA256: `BAEF4CF448492C1E5BD672F2FF1E72986CDCAB1F44229A1A7BAF0C81BD86037B`
 
 ## Historical 0.1.6 Patch
 
-### Patch ID
+### Patch
+
+## pkg-wtllms-1.0.0-beta4-selector-refinement-builder-cleanup-2026-07-07
+
+- Stage: release.
+- Package: `.packages/pkg_wtllms_1.0.0-beta4.zip`.
+- SHA256: `B4BF089BF9B2FBA40034FE8F931CA0FA61984BB390F7C43684D512AE2E01A48D`.
+- Size: `106620` bytes.
+- Scope: formalize the July 6 selector-refinement work and the July 7 builder-service duplication cleanup as the next beta release.
+- Code change: `plg_system_wtmdsitealternateversion` now supports `preserve_selectors`, stops blanket form stripping, and keeps protected business-content subtrees ahead of cleanup selectors.
+- Code change: `JsonBuilderService` and `TxtBuilderService` now share `BuilderSupportService` for profile loading, URL normalization, text normalization, list splitting, and repeatable-row normalization while preserving TXT-only JSON-list decoding behavior.
+- Build change: `.webtolk/build/package.config.json` now excludes root scratch files `tmp-*.md`, `__tmp_*.py`, and `demo-j5-*.png` from the installable ZIP.
+- Version change: package, component, system plugin, webservices plugin, and `.webtolk/build/*.json` now declare `1.0.0-beta4`.
+- Verification: PHP lint for touched service/plugin files; XML parse for four manifests; Phing release build; archive scratch-file guard; `git diff --check` with only standard CRLF warnings.
+- Runtime note: Joomla install/update and browser/runtime verification were not rerun in this beta4 delivery slice.
+ ID
 `pkg-wtllms-0.1.6-parentclass-stack-2026-06-20`
 
 ### Summary
@@ -381,7 +471,22 @@ SHA256: `BFC11A1DF023DCFD009D1E3A067BB9F8F617C2EBEE1519ED26533C50CE6FAABF`
 
 ## Historical 0.1.5 Patch
 
-### Patch ID
+### Patch
+
+## pkg-wtllms-1.0.0-beta4-selector-refinement-builder-cleanup-2026-07-07
+
+- Stage: release.
+- Package: `.packages/pkg_wtllms_1.0.0-beta4.zip`.
+- SHA256: `B4BF089BF9B2FBA40034FE8F931CA0FA61984BB390F7C43684D512AE2E01A48D`.
+- Size: `106620` bytes.
+- Scope: formalize the July 6 selector-refinement work and the July 7 builder-service duplication cleanup as the next beta release.
+- Code change: `plg_system_wtmdsitealternateversion` now supports `preserve_selectors`, stops blanket form stripping, and keeps protected business-content subtrees ahead of cleanup selectors.
+- Code change: `JsonBuilderService` and `TxtBuilderService` now share `BuilderSupportService` for profile loading, URL normalization, text normalization, list splitting, and repeatable-row normalization while preserving TXT-only JSON-list decoding behavior.
+- Build change: `.webtolk/build/package.config.json` now excludes root scratch files `tmp-*.md`, `__tmp_*.py`, and `demo-j5-*.png` from the installable ZIP.
+- Version change: package, component, system plugin, webservices plugin, and `.webtolk/build/*.json` now declare `1.0.0-beta4`.
+- Verification: PHP lint for touched service/plugin files; XML parse for four manifests; Phing release build; archive scratch-file guard; `git diff --check` with only standard CRLF warnings.
+- Runtime note: Joomla install/update and browser/runtime verification were not rerun in this beta4 delivery slice.
+ ID
 `pkg-wtllms-0.1.5-preview-toolbar-2026-06-16`
 
 ### Summary
@@ -412,7 +517,22 @@ SHA256: `5441209AEA1B80A985CF361DC9CB928EA409BC392AA33DDAD93CF9A24D1AD9CD`
 
 ## Historical 0.1.4 Patch
 
-### Patch ID
+### Patch
+
+## pkg-wtllms-1.0.0-beta4-selector-refinement-builder-cleanup-2026-07-07
+
+- Stage: release.
+- Package: `.packages/pkg_wtllms_1.0.0-beta4.zip`.
+- SHA256: `B4BF089BF9B2FBA40034FE8F931CA0FA61984BB390F7C43684D512AE2E01A48D`.
+- Size: `106620` bytes.
+- Scope: formalize the July 6 selector-refinement work and the July 7 builder-service duplication cleanup as the next beta release.
+- Code change: `plg_system_wtmdsitealternateversion` now supports `preserve_selectors`, stops blanket form stripping, and keeps protected business-content subtrees ahead of cleanup selectors.
+- Code change: `JsonBuilderService` and `TxtBuilderService` now share `BuilderSupportService` for profile loading, URL normalization, text normalization, list splitting, and repeatable-row normalization while preserving TXT-only JSON-list decoding behavior.
+- Build change: `.webtolk/build/package.config.json` now excludes root scratch files `tmp-*.md`, `__tmp_*.py`, and `demo-j5-*.png` from the installable ZIP.
+- Version change: package, component, system plugin, webservices plugin, and `.webtolk/build/*.json` now declare `1.0.0-beta4`.
+- Verification: PHP lint for touched service/plugin files; XML parse for four manifests; Phing release build; archive scratch-file guard; `git diff --check` with only standard CRLF warnings.
+- Runtime note: Joomla install/update and browser/runtime verification were not rerun in this beta4 delivery slice.
+ ID
 `pkg-wtllms-0.1.4-split-admin-views-2026-06-16`
 
 ### Summary
@@ -448,7 +568,22 @@ SHA256: `8EB14A85C606CBF5CA8C3AE188284BD1F3CC8F98071C8DCDF06945447576A4B6`
 
 ## Historical 0.1.3 Patch
 
-### Patch ID
+### Patch
+
+## pkg-wtllms-1.0.0-beta4-selector-refinement-builder-cleanup-2026-07-07
+
+- Stage: release.
+- Package: `.packages/pkg_wtllms_1.0.0-beta4.zip`.
+- SHA256: `B4BF089BF9B2FBA40034FE8F931CA0FA61984BB390F7C43684D512AE2E01A48D`.
+- Size: `106620` bytes.
+- Scope: formalize the July 6 selector-refinement work and the July 7 builder-service duplication cleanup as the next beta release.
+- Code change: `plg_system_wtmdsitealternateversion` now supports `preserve_selectors`, stops blanket form stripping, and keeps protected business-content subtrees ahead of cleanup selectors.
+- Code change: `JsonBuilderService` and `TxtBuilderService` now share `BuilderSupportService` for profile loading, URL normalization, text normalization, list splitting, and repeatable-row normalization while preserving TXT-only JSON-list decoding behavior.
+- Build change: `.webtolk/build/package.config.json` now excludes root scratch files `tmp-*.md`, `__tmp_*.py`, and `demo-j5-*.png` from the installable ZIP.
+- Version change: package, component, system plugin, webservices plugin, and `.webtolk/build/*.json` now declare `1.0.0-beta4`.
+- Verification: PHP lint for touched service/plugin files; XML parse for four manifests; Phing release build; archive scratch-file guard; `git diff --check` with only standard CRLF warnings.
+- Runtime note: Joomla install/update and browser/runtime verification were not rerun in this beta4 delivery slice.
+ ID
 `pkg-wtllms-0.1.3-simplify-singleton-form-2026-06-16`
 
 ### Summary
@@ -478,7 +613,22 @@ SHA256: `29811ADD8F4B268A5DFCAF379BE052EB0E318F848C0EF1A24B0E9D5541370A19`
 
 ## Historical 0.1.2 Patch
 
-### Patch ID
+### Patch
+
+## pkg-wtllms-1.0.0-beta4-selector-refinement-builder-cleanup-2026-07-07
+
+- Stage: release.
+- Package: `.packages/pkg_wtllms_1.0.0-beta4.zip`.
+- SHA256: `B4BF089BF9B2FBA40034FE8F931CA0FA61984BB390F7C43684D512AE2E01A48D`.
+- Size: `106620` bytes.
+- Scope: formalize the July 6 selector-refinement work and the July 7 builder-service duplication cleanup as the next beta release.
+- Code change: `plg_system_wtmdsitealternateversion` now supports `preserve_selectors`, stops blanket form stripping, and keeps protected business-content subtrees ahead of cleanup selectors.
+- Code change: `JsonBuilderService` and `TxtBuilderService` now share `BuilderSupportService` for profile loading, URL normalization, text normalization, list splitting, and repeatable-row normalization while preserving TXT-only JSON-list decoding behavior.
+- Build change: `.webtolk/build/package.config.json` now excludes root scratch files `tmp-*.md`, `__tmp_*.py`, and `demo-j5-*.png` from the installable ZIP.
+- Version change: package, component, system plugin, webservices plugin, and `.webtolk/build/*.json` now declare `1.0.0-beta4`.
+- Verification: PHP lint for touched service/plugin files; XML parse for four manifests; Phing release build; archive scratch-file guard; `git diff --check` with only standard CRLF warnings.
+- Runtime note: Joomla install/update and browser/runtime verification were not rerun in this beta4 delivery slice.
+ ID
 `pkg-wtllms-0.1.2-flat-package-layout-2026-06-16`
 
 ### Summary
@@ -506,7 +656,22 @@ SHA256: `D7112867336A6904547E5222D6C4ADB3216AFE019A974666D06DF7A8BAF91B2E`
 
 ## Historical 0.1.1 Patch
 
-### Patch ID
+### Patch
+
+## pkg-wtllms-1.0.0-beta4-selector-refinement-builder-cleanup-2026-07-07
+
+- Stage: release.
+- Package: `.packages/pkg_wtllms_1.0.0-beta4.zip`.
+- SHA256: `B4BF089BF9B2FBA40034FE8F931CA0FA61984BB390F7C43684D512AE2E01A48D`.
+- Size: `106620` bytes.
+- Scope: formalize the July 6 selector-refinement work and the July 7 builder-service duplication cleanup as the next beta release.
+- Code change: `plg_system_wtmdsitealternateversion` now supports `preserve_selectors`, stops blanket form stripping, and keeps protected business-content subtrees ahead of cleanup selectors.
+- Code change: `JsonBuilderService` and `TxtBuilderService` now share `BuilderSupportService` for profile loading, URL normalization, text normalization, list splitting, and repeatable-row normalization while preserving TXT-only JSON-list decoding behavior.
+- Build change: `.webtolk/build/package.config.json` now excludes root scratch files `tmp-*.md`, `__tmp_*.py`, and `demo-j5-*.png` from the installable ZIP.
+- Version change: package, component, system plugin, webservices plugin, and `.webtolk/build/*.json` now declare `1.0.0-beta4`.
+- Verification: PHP lint for touched service/plugin files; XML parse for four manifests; Phing release build; archive scratch-file guard; `git diff --check` with only standard CRLF warnings.
+- Runtime note: Joomla install/update and browser/runtime verification were not rerun in this beta4 delivery slice.
+ ID
 `pkg-wtllms-0.1.1-llms-txt-drift-status-2026-06-16`
 
 ### Summary
@@ -543,7 +708,22 @@ SHA256: `69BC12BB73670012B63B4233B2FE37F2E10375A918BEA4C907BF42EED3FA47DF`
 
 ## Historical 0.1.27 Patch
 
-### Patch ID
+### Patch
+
+## pkg-wtllms-1.0.0-beta4-selector-refinement-builder-cleanup-2026-07-07
+
+- Stage: release.
+- Package: `.packages/pkg_wtllms_1.0.0-beta4.zip`.
+- SHA256: `B4BF089BF9B2FBA40034FE8F931CA0FA61984BB390F7C43684D512AE2E01A48D`.
+- Size: `106620` bytes.
+- Scope: formalize the July 6 selector-refinement work and the July 7 builder-service duplication cleanup as the next beta release.
+- Code change: `plg_system_wtmdsitealternateversion` now supports `preserve_selectors`, stops blanket form stripping, and keeps protected business-content subtrees ahead of cleanup selectors.
+- Code change: `JsonBuilderService` and `TxtBuilderService` now share `BuilderSupportService` for profile loading, URL normalization, text normalization, list splitting, and repeatable-row normalization while preserving TXT-only JSON-list decoding behavior.
+- Build change: `.webtolk/build/package.config.json` now excludes root scratch files `tmp-*.md`, `__tmp_*.py`, and `demo-j5-*.png` from the installable ZIP.
+- Version change: package, component, system plugin, webservices plugin, and `.webtolk/build/*.json` now declare `1.0.0-beta4`.
+- Verification: PHP lint for touched service/plugin files; XML parse for four manifests; Phing release build; archive scratch-file guard; `git diff --check` with only standard CRLF warnings.
+- Runtime note: Joomla install/update and browser/runtime verification were not rerun in this beta4 delivery slice.
+ ID
 `pkg-wtllms-0.1.27-public-urls-remove-last-generation-result-2026-06-23`
 
 ### Summary

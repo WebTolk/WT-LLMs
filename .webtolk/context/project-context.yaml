@@ -29,7 +29,7 @@ platform:
       - E:/.agents/docs/joomla-toolkit/joomla6-rest-api-core-full.md
       - E:/.agents/docs/Joomla-core/5.x/5.4.5/
       - E:/.agents/docs/Joomla-core/6.x/6.1.0/
-    loaded_at: 2026-07-01T14:36:59+04:00
+    loaded_at: 2026-07-07T14:23:58+04:00
     loaded_for_stage: orchestration/status-recovery
     evidence_artifact: .webtolk/artifacts/architecture/platform-readiness.md
   checks:
@@ -77,13 +77,13 @@ deployment:
   verified_package: .packages/pkg_wtllms_1.0.0-beta3.zip
   verified_package_sha256: 39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97
   verified_at: 2026-07-04T14:55:00+04:00
-  latest_rebuilt_package: .packages/pkg_wtllms_1.0.0-beta3.zip
-  latest_rebuilt_package_sha256: 39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97
-  latest_rebuilt_at: 2026-07-04T16:27:40+04:00
-  latest_canonical_package: .packages/pkg_wtllms_1.0.0-beta3.zip
-  latest_canonical_package_sha256: 39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97
+  latest_rebuilt_package: .packages/pkg_wtllms_1.0.0-beta4.zip
+  latest_rebuilt_package_sha256: B4BF089BF9B2FBA40034FE8F931CA0FA61984BB390F7C43684D512AE2E01A48D
+  latest_rebuilt_at: 2026-07-07T15:38:16+04:00
+  latest_canonical_package: .packages/pkg_wtllms_1.0.0-beta4.zip
+  latest_canonical_package_sha256: B4BF089BF9B2FBA40034FE8F931CA0FA61984BB390F7C43684D512AE2E01A48D
   local_package_available: true
-  local_package_note: Package rebuilt locally on E:/dev/md-site-alternate-version-joomla-plugin for version 1.0.0-beta3 after removing visible LLM body-link output from the system plugin and keeping LLM discovery links in the HTML head only; archive guards confirm required payload, no forbidden local metadata, removed visible-link tokens, and aligned manifest versions. Installed and runtime-verified on https://demo-j5.web-tolk.ru/.
+  local_package_note: Release-verified beta3 package remains SHA256 39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97 from 2026-07-04. The latest local package is `.packages/pkg_wtllms_1.0.0-beta4.zip`, rebuilt on 2026-07-07 as SHA256 B4BF089BF9B2FBA40034FE8F931CA0FA61984BB390F7C43684D512AE2E01A48D after carrying forward the selector-refinement payload, the shared builder cleanup, and tightened package excludes for scratch files. Beta4 has local static/package verification only; Joomla install/update and browser/runtime proof were not rerun for this exact package.
   admin_credentials:
     username: codex
     password: codexcodexcodex
@@ -157,6 +157,7 @@ constraints:
     - Since `1.0.0-beta3`, `plg_system_wtmdsitealternateversion` adds LLM discovery only through HTML `<head>` links on normal site HTML output: Markdown alternate, `/llms.txt` with `rel="llms-txt"`, `/llms-full.txt` as `alternate` `text/plain`, and `/llms.json` as `alternate` `application/json`, when the plugin is enabled and alternate links are enabled.
     - Since `1.0.0-beta3`, visible `.wt-llms-page-links` body output and its plugin parameters (`add_llms_page_links`, `llms_page_links_position`) are removed because LLM discovery must not be rendered as visible page text.
     - The 2026-07-04 local `1.0.0-beta3` rebuild produces `.packages/pkg_wtllms_1.0.0-beta3.zip` SHA256 `39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97`; size `105331` bytes; archive contains 90 entries and excludes root `*.tmp` files, `admin-dashboard.yml`, and local metadata.
+    - The 2026-07-06 selector-refinement continuation keeps the public package version at `1.0.0-beta3` but changes the local rebuilt archive hash to `FC8FB2E2D23958045D7B6730BC3F51B24D0A141E8CA85021CD3E1AD463529092`; live proof requires `preserve_selectors` support and confirms `form.jshop` can be preserved without reintroducing blanket form stripping.
     - Local Joomla knowledge and local Joomla source are the first source of truth for Joomla API/deprecation decisions; external docs are secondary when local knowledge is missing or ambiguous.
     - Keep shared packager outside the repository.
     - Preserve manifest version and package config version alignment.

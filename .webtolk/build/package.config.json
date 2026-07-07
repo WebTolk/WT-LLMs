@@ -1,6 +1,6 @@
 {
   "name": "pkg_wtllms",
-  "version": "1.0.0-beta3",
+  "version": "1.0.0-beta4",
   "root": "../..",
   "author": "AI Content Tools",
   "authorEmail": "",
@@ -21,6 +21,9 @@
     ".playwright-mcp/",
     "scripts/",
     "*.tmp",
+    "tmp-*.md",
+    "__tmp_*.py",
+    "demo-j5-*.png",
     "admin-dashboard.yml",
     "phing.xml",
     "administrator/",

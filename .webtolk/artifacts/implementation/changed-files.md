@@ -1,5 +1,73 @@
 # Changed Files
 
+## 2026-07-07T15:38:16+04:00 - beta4 release packaging
+
+- `pkg_wtllms.xml`
+- `com_wtllms/wtllms.xml`
+- `plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `plg_webservices_wtllms/wtllms.xml`
+- `.webtolk/build/package.config.json`
+- `.webtolk/build/component.config.json`
+- `.webtolk/build/plugin.config.json`
+  - Bumped release/build metadata from `1.0.0-beta3` to `1.0.0-beta4`.
+  - Added package exclusions for root scratch files `tmp-*.md`, `__tmp_*.py`, and `demo-j5-*.png`.
+- `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`
+- `plg_system_wtmdsitealternateversion/language/en-GB/plg_system_wtmdsitealternateversion.ini`
+- `plg_system_wtmdsitealternateversion/language/ru-RU/plg_system_wtmdsitealternateversion.ini`
+  - Kept the selector-refinement payload in the release line: `preserve_selectors`, protected cleanup precedence, and refined selector guidance.
+- `com_wtllms/admin/src/Service/BuilderSupportService.php`
+- `com_wtllms/admin/src/Service/JsonBuilderService.php`
+- `com_wtllms/admin/src/Service/TxtBuilderService.php`
+  - Kept the shared-builder refactor in the release line.
+- `.packages/pkg_wtllms_1.0.0-beta4.zip`
+  - Rebuilt the installable package.
+  - SHA256: `B4BF089BF9B2FBA40034FE8F931CA0FA61984BB390F7C43684D512AE2E01A48D`.
+  - Size: `106620` bytes.
+- `.webtolk/artifacts/*`, `.webtolk/context/project-context.yaml`, `.webtolk/evolutions/cursor.json`, `.webtolk/logs/*`
+  - Refreshed implementation, assurance, release, orchestration, evolve, context, and evidence state for beta4.
+
+
+## 2026-07-07T15:05:00+04:00 - Builder-service duplication cleanup
+
+- `com_wtllms/admin/src/Service/BuilderSupportService.php`
+  - Added the shared builder helper for profile loading, contact URL resolution, text normalization, list parsing, and repeatable-row normalization.
+  - Kept JSON-list decoding opt-in so TXT and JSON builders can preserve their existing input rules.
+- `com_wtllms/admin/src/Service/JsonBuilderService.php`
+  - Replaced duplicated profile/contact/page parsing helpers with `BuilderSupportService`.
+  - Preserved existing JSON output semantics by calling helper list splitters without TXT-only JSON-list decoding.
+  - Kept existing public constructor call sites compatible through an optional helper dependency.
+- `com_wtllms/admin/src/Service/TxtBuilderService.php`
+  - Replaced duplicated parsing/normalization helpers with `BuilderSupportService`.
+  - Preserved TXT-specific JSON-list fallback behavior by opting into helper JSON-list decoding where the old TXT builder already supported it.
+  - Kept existing public constructor call sites compatible through an optional helper dependency.
+- `.webtolk/artifacts/*`, `.webtolk/logs/*`
+  - Refreshed implementation, assurance, orchestration, evolve, and evidence state for the P1 cleanup.
+
+## 2026-07-06T13:52:05+04:00 - Markdown cleanup selector refinement
+
+- `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`
+  - Added protected-node handling for Markdown cleanup through `preserve_selectors`.
+  - Marked the single extracted root node as protected when the source fragment resolves to one top-level element.
+  - Made configured strip selectors respect protected nodes and protected descendants.
+  - Removed blanket cleanup stripping of `form`, `button`, `input`, `select`, and `textarea`.
+  - Reduced hardcoded cleanup to structural/non-content nodes such as `script`, `style`, `noscript`, `template`, `iframe`, `svg`, `canvas`, and hidden elements.
+  - Extended the cache key to include both `strip_selectors` and `preserve_selectors` so Markdown cache variants follow cleanup settings.
+- `plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`
+  - Removed raw `form` plus structural tags from the default `strip_selectors` value, leaving it focused on chrome wrappers.
+  - Added `preserve_selectors` plugin parameter.
+- `plg_system_wtmdsitealternateversion/language/en-GB/plg_system_wtmdsitealternateversion.ini`
+  - Updated CSS-selector help text to document exact selectors such as `form#callback` and `form.form-select#callback`.
+  - Rewrote strip-selector guidance to discourage broad `form` removal.
+  - Added `preserve_selectors` label and description.
+- `plg_system_wtmdsitealternateversion/language/ru-RU/plg_system_wtmdsitealternateversion.ini`
+  - Added the matching Russian selector guidance and `preserve_selectors` texts.
+- `.packages/pkg_wtllms_1.0.0-beta3.zip`
+  - Rebuilt the package with the selector-cleanup changes.
+  - SHA256: `FC8FB2E2D23958045D7B6730BC3F51B24D0A141E8CA85021CD3E1AD463529092`.
+  - Size: `107858` bytes.
+- `.webtolk/artifacts/*`, `.webtolk/logs/*`
+  - Refreshed implementation, orchestration, assurance, and evidence state for this slice.
+
 ## 2026-07-04T14:55:00+04:00 - beta3 head-only LLM discovery
 
 - `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`

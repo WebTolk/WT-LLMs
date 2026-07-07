@@ -198,6 +198,74 @@ Public `force_update` is not a cache-key dimension and no longer bypasses cache 
   - owns request decoding, ACL checks, transport shaping, and REST-only normalization;
   - must stay thin and must not own SQL or generation rules.
 - `com_wtllms/admin`
+
+## 2026-07-06 - Markdown cleanup selector strategy for mixed-content layouts
+
+### Problem statement
+
+- On `demo-j5`, the JoomShopping product page renders the real product body inside `form.mb-4.row.g-0.jshop`.
+- Markdown extraction itself succeeds, but the cleanup layer removes the product body before conversion.
+- The current cleanup is too aggressive because it treats `<form>` as unconditional noise and the current selector subset is too weak for precise noisy-form targeting.
+
+### Target cleanup pipeline
+
+1. Extract source HTML using the current extraction strategy.
+2. Resolve the extraction root and mark it as protected.
+3. Remove only structural non-content tags by default:
+   - `script`
+   - `style`
+   - `noscript`
+   - `iframe`
+   - `template`
+4. Match and mark `preserve_selectors`.
+5. Apply explicit `strip_selectors`.
+6. Apply optional heuristic noise cleanup for obvious utility blocks.
+7. Convert the remaining DOM to Markdown.
+
+### Protection model
+
+- The extraction root is always protected.
+- Nodes matched by `preserve_selectors` are also protected.
+- Protected nodes win over explicit strip selectors and heuristics.
+- If a removable candidate contains a protected descendant, the candidate is skipped instead of removing the whole subtree.
+
+### Selector model v2
+
+Keep a bounded selector grammar instead of importing a full CSS engine, but expand it enough for precise cleanup:
+
+- comma groups;
+- descendant chains;
+- exact simple selectors with:
+  - optional tag;
+  - optional `#id`;
+  - zero or more `.class` tokens.
+
+Examples:
+
+- `form#callback`
+- `form.form-select#callback`
+- `.sidebar form#callback`
+- `aside .poll-form`
+
+### Form handling rule
+
+- `<form>` is not globally removable by default.
+- Form removal is allowed only by explicit selector rules or narrow heuristics.
+- The manifest default strip list must not include raw `form`.
+
+### Administrator contract
+
+Three independent controls should exist:
+
+- `strip_selectors`: remove these exact nodes when safe.
+- `preserve_selectors`: never remove these nodes during cleanup.
+- `cleanup_mode`: `minimal`, `selectors_only`, or `heuristic`.
+
+Recommended default: `minimal`.
+
+### Compatibility note
+
+This keeps the existing no-dependency architecture. The change is in cleanup policy and selector parsing, not in the extraction trigger model, cache contract, or head discovery behavior.
   - remains the source of truth for persistence, validation, generation, and schema-building services.
 
 ### API transport rule

@@ -1,5 +1,42 @@
 # Test Cases
 
+## 2026-07-07T15:38:16+04:00 - beta4 release packaging
+
+| Check | Result | Evidence |
+|---|---|---|
+| Version alignment | Passed | `pkg_wtllms.xml`, `com_wtllms/wtllms.xml`, both plugin manifests, and `.webtolk/build/*.json` declare `1.0.0-beta4`. |
+| Phing package build | Passed | `php E:\.agents\tools\phing-packager\phing-latest.phar -f phing.xml "3. Package release"` created `.packages/pkg_wtllms_1.0.0-beta4.zip`. |
+| Package hash | Passed | SHA256 `B4BF089BF9B2FBA40034FE8F931CA0FA61984BB390F7C43684D512AE2E01A48D`. |
+| Package size | Passed | `106620` bytes; last write `2026-07-07 15:38:16 +04:00`. |
+| Archive scratch-file guard | Passed | ZIP listing has no `demo-j5-*.png`, `tmp-*.md`, or `__tmp_*.py` entries after the exclude fix. |
+| Archive entry count | Passed | Final ZIP contains `91` entries. |
+| PHP syntax: shared helper | Passed | `php -l com_wtllms/admin/src/Service/BuilderSupportService.php` returned no syntax errors. |
+| PHP syntax: JSON builder | Passed | `php -l com_wtllms/admin/src/Service/JsonBuilderService.php` returned no syntax errors. |
+| PHP syntax: TXT builder | Passed | `php -l com_wtllms/admin/src/Service/TxtBuilderService.php` returned no syntax errors. |
+| PHP syntax: Markdown system plugin | Passed | `php -l plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php` returned no syntax errors. |
+| Manifest XML parse | Passed | Package, component, system plugin, and webservices plugin manifests parsed successfully. |
+| Diff whitespace check | Passed | `git diff --check` returned no whitespace errors; Git printed only standard LF-to-CRLF warnings. |
+
+Not executed:
+- Joomla install/update;
+- browser or HTTP runtime verification.
+
+
+## 2026-07-07T15:05:00+04:00 - Builder-service duplication cleanup
+
+| Check | Result | Evidence |
+|---|---|---|
+| PHP syntax: shared helper | Passed | `php -l com_wtllms/admin/src/Service/BuilderSupportService.php` returned no syntax errors. |
+| PHP syntax: JSON builder | Passed | `php -l com_wtllms/admin/src/Service/JsonBuilderService.php` returned no syntax errors. |
+| PHP syntax: TXT builder | Passed | `php -l com_wtllms/admin/src/Service/TxtBuilderService.php` returned no syntax errors. |
+| Shared helper parsing smoke | Passed | Targeted PHP smoke covered CSV parsing, newline parsing, mixed-list parsing, TXT JSON-list decoding, JSON non-decoding preservation, and repeatable-row normalization. |
+| Diff whitespace check | Passed | `git diff --check` returned no whitespace errors; only standard Windows LF-to-CRLF working-copy warnings were printed. |
+
+Not executed:
+- package rebuild;
+- Joomla install/update;
+- browser or HTTP runtime verification.
+
 ## 2026-07-04T14:55:00+04:00 - beta3 head-only LLM discovery
 
 | Check | Result | Evidence |

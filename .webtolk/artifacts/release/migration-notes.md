@@ -1,5 +1,16 @@
 # Migration Notes
 
+## 2026-07-07 - pkg_wtllms 1.0.0-beta4 selector refinement and builder cleanup
+
+- No database schema migration is required.
+- Package version is now `1.0.0-beta4`; package hash is `B4BF089BF9B2FBA40034FE8F931CA0FA61984BB390F7C43684D512AE2E01A48D`.
+- Install/update through the normal Joomla package path using `.packages/pkg_wtllms_1.0.0-beta4.zip`.
+- Markdown cleanup now supports `preserve_selectors` and no longer depends on blanket form stripping, so business content wrapped in mixed layout/form containers can be preserved intentionally.
+- The builder-service cleanup is internal: generated `llms.txt` / `llms.json` contracts are intended to stay unchanged.
+- REST contract, ACL model, and generated-file entrypoints remain unchanged from the active beta3 line.
+- This slice was package-verified locally only; Joomla install/runtime smoke was not rerun.
+
+
 ## 2026-07-04 - pkg_wtllms 1.0.0-beta3 head-only LLM discovery
 
 - No database schema migration is required.

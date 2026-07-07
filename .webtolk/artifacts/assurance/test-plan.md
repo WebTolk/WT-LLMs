@@ -1,5 +1,19 @@
 # Test Plan
 
+## 2026-07-07 - 1.0.0-beta4 selector refinement and builder cleanup release
+
+- Align package/component/system-plugin/webservices-plugin manifests and `.webtolk/build/*.json` on `1.0.0-beta4`.
+- Keep the selector-refinement payload in the release line and verify the build still reflects `preserve_selectors` plus refined cleanup behavior.
+- Keep the shared `BuilderSupportService` refactor in the release line and verify touched PHP files remain syntax-clean.
+- Expand package exclusions so root scratch files do not enter the installable ZIP.
+- Build `.packages/pkg_wtllms_1.0.0-beta4.zip` through the shared Phing packager.
+- Verify package hash/size and inspect the archive for forbidden scratch files.
+- Parse package/component/plugin manifests as XML.
+- Run `git diff --check`.
+- Update implementation, assurance, release, orchestration, context, cursor, evolve, and log artifacts with the final beta4 package evidence.
+- Do not claim Joomla install/runtime proof in this slice unless that verification is actually executed.
+
+
 ## 2026-07-04 - 1.0.0-beta3 head-only LLM discovery
 
 - Verify the regression on `https://demo-j5.web-tolk.ru/`: `.wt-llms-page-links` appears in visible page body before the fix.

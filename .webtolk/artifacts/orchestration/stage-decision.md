@@ -1,5 +1,84 @@
 # Stage Decision
 
+## 2026-07-07T15:38:16+04:00 - beta4 release built with local static/package assurance
+
+- Current stage: `release / static-assurance`.
+- Decision: package the accumulated selector-refinement and builder-service cleanup as `pkg_wtllms 1.0.0-beta4`.
+- Release basis: manifests and `.webtolk/build/*.json` are aligned on `1.0.0-beta4`; the final package is `.packages/pkg_wtllms_1.0.0-beta4.zip`, SHA256 `B4BF089BF9B2FBA40034FE8F931CA0FA61984BB390F7C43684D512AE2E01A48D`, size `106620` bytes.
+- Assurance basis: touched PHP lint passed; manifest XML parse passed; Phing build passed; archive scratch-file guard passed after exclude tightening; `git diff --check` passed with only CRLF warnings.
+- Delivery note: this slice closes local packaging and artifact synchronization only. Joomla install/update and browser/runtime proof were not rerun.
+- Open backlog: no active implementation backlog remains.
+- Next stage: `release-delivery` is locally complete for commit/push; optional future assurance would be a fresh Joomla install/runtime smoke for beta4.
+
+
+## 2026-07-07T15:05:00+04:00 - Builder-service duplication cleanup completed with local assurance
+
+- Current stage: `implementation / static-assurance`.
+- Decision: close the long-running builder-duplication P1 at source level. The shared helper is extracted, both builders now consume it, and local static/helper-smoke verification passed without changing constructor call sites.
+- Implementation basis: added `BuilderSupportService`; moved duplicated profile-loading, contact URL, rendered-text normalization, row normalization, and list-splitting behavior out of `JsonBuilderService` and `TxtBuilderService`; kept TXT-only JSON-list decoding explicit.
+- Assurance basis: `php -l` passed for the three affected service files; helper smoke covered CSV/line/mixed-list parsing and row normalization; `git diff --check` passed with only LF/CRLF warnings.
+- Not performed: package rebuild, Joomla install/update, browser/runtime proof.
+- Open backlog: no active implementation backlog remains.
+- Next stage: `intake-scope` for a new request, or `release-delivery` only if the owner wants a fresh package/install verification pass for the latest local refactor state.
+
+## 2026-07-07T14:23:58+04:00 - Recovery sync after verified July 6 live fix
+
+- Current stage: `orchestration / status-recovery`.
+- Decision: do not reopen implementation for the reported `demo-j5` Markdown regression. The real stop point is the dirty July 6 continuation whose live browser evidence already shows the issue closed for the tested JoomShopping case.
+- Flow basis: project-local `.webtolk` config, rules, context, artifact index, stage decision, handoff, TODO, logs, and evolution cursor were reloaded and compared against the recorded July 6 assurance evidence.
+- Platform basis: Joomla platform contract and local Joomla toolkit knowledge were reloaded from `E:/.agents/...` before reporting state.
+- Repository state: branch `main...origin/main`, `HEAD 4f9f17b Release pkg_wtllms 1.0.0-beta3 head-only LLM discovery`, dirty working tree with July 6 selector-refinement code/artifact changes already present.
+- Package state: latest release-verified beta3 hash remains `39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97`; latest local rebuilt beta3 package on this checkout is SHA256 `FC8FB2E2D23958045D7B6730BC3F51B24D0A141E8CA85021CD3E1AD463529092`, size `107858` bytes.
+- Assurance basis: `.webtolk/artifacts/assurance/browser-verification-report.md` records that the live plugin form contains `preserve_selectors`, saved `preserve_selectors=form.jshop`, and `test-product-1.md` again contains price, cart CTA, options, characteristics, description, breadcrumbs, and JSON-LD.
+- Open backlog: only P1 builder-service duplication cleanup remains.
+- Next stage: `intake-scope` for a new request, `release-delivery` if the owner wants the July 6 continuation formalized as a separate delivery slice, or `implementation` only for the remaining builder-service duplication cleanup.
+
+## 2026-07-06T13:52:05+04:00 - Selector-refinement implementation with remote-runtime blocker
+
+- Current stage: `implementation / static-assurance`.
+- Decision: the selector-cleanup refinement is implemented in source and packaged locally, but the stage cannot advance to completed remote assurance or release delivery from this environment.
+- Implementation basis:
+  - added `preserve_selectors`;
+  - removed blanket form/control stripping from hardcoded cleanup;
+  - made strip selectors respect protected nodes;
+  - updated cache-key dimensions and administrator field guidance.
+- Local verification basis:
+  - PHP syntax passed;
+  - plugin manifest XML parse passed;
+  - Phing package rebuild passed;
+  - local package `.packages/pkg_wtllms_1.0.0-beta3.zip` now has SHA256 `FC8FB2E2D23958045D7B6730BC3F51B24D0A141E8CA85021CD3E1AD463529092`.
+- Remote blocker:
+  - Playwright MCP repeatedly timed out on `https://demo-j5.web-tolk.ru/administrator/`;
+  - later MCP navigation also timed out on the public product URL;
+  - shell HTTPS probes to the stand failed with SSL/TLS connection errors, so fallback deploy was not available either.
+- Next stage: resume at `assurance / release-delivery` only after stand reachability is restored or another environment performs the install. The first required proof is `test-product-1.md` containing the product body after either precise strip-selector tuning or the new `preserve_selectors` setting.
+
+## 2026-07-06T12:50:12+04:00 - Markdown cleanup selector design after demo-j5 investigation
+
+- Current stage: `investigation / architecture`.
+- Decision: do not change code in this pass. The confirmed blocker is the Markdown cleanup policy, not the request trigger or the converter core.
+- Runtime basis: `demo-j5` JoomShopping product HTML keeps the business content inside `form.mb-4.row.g-0.jshop`, while the `.md` version loses title/price/options/attributes after cleanup.
+- Admin basis: the live plugin uses `extraction_method=component` and a strip list that still contains raw `form`.
+- Code basis already confirmed in the current investigation: cleanup removes forms unconditionally and then applies configured strip selectors, so the product subtree is deleted before Markdown conversion.
+- Architecture decision:
+  - add `preserve_selectors`;
+  - stop blanket form stripping;
+  - expand selector matching for exact selectors such as `form#callback` and `form.form-select#callback`;
+  - keep heuristics conservative and lower priority than protected nodes.
+- Next stage: `implementation` only after the owner asks to build this selector-refinement slice; verification must use `demo-j5` product HTML/Markdown parity and at least one real noisy-form case.
+
+## 2026-07-05T09:22:48+04:00 - Flow recovery on clean beta3 checkout
+
+- Current stage: `orchestration / status-recovery`.
+- Decision: do not advance implementation, assurance, release, or evolve in this pass. The correct stop point is already a closed `1.0.0-beta3` release line with clean repository state.
+- Flow basis: project-local `.webtolk` config, rules, context, flow-orchestrator contract, artifact-policy contract, artifact index, handoff, todo, logs, and evolution cursor were reloaded.
+- Platform basis: Joomla platform contract and local Joomla toolkit knowledge were reloaded from `E:/.agents/...` according to the current project instruction.
+- Repository state: branch `main`, `HEAD 4f9f17b Release pkg_wtllms 1.0.0-beta3`, clean working tree.
+- Package state: `.packages/pkg_wtllms_1.0.0-beta3.zip`, SHA256 `39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97`, size `105331` bytes.
+- Open backlog: only P1 builder-service duplication cleanup remains.
+- Tool policy result: Serena-first passed; PhpStorm MCP exposed only Git-root inspection in this session; shell fallback was used for non-code artifacts/docs and exact git/package/hash evidence.
+- Next stage: `intake-scope` for a new request, or `implementation` only if the owner explicitly resumes the open P1 builder-service duplication cleanup.
+
 ## 2026-07-04T14:55:00+04:00 - beta3 demo-j5 head-only LLM discovery fix
 
 - Current stage: release / assurance / evolve complete.
@@ -727,3 +806,28 @@ Current verified package:
 - Platform gate: passed for status reporting; Joomla contract and required/conditional local toolkit sources were loaded from `D:/.agents/...`.
 - Current evidence: branch `main`, head `e6b5412 Release 1.0.0-beta1`, dirty working tree with beta2 changes, package `.packages/pkg_wtllms_1.0.0-beta2.zip` SHA256 `D414E173CFB9449441D590C4BC9ACD11689D5BFB95AC843F1F4819C7848AABAF`.
 - Next skill: `intake-scope` for a new owner request, or `implementation` for the open P1 builder-service duplication cleanup after the parity surface is restated.
+
+## 2026-07-06T14:35:32+04:00 - Browser-only demo-j5 test confirms old live payload
+
+- Current stage: `implementation complete / remote assurance blocked`.
+- Decision: keep the code/package slice as complete locally, but do not mark remote assurance or release delivery complete.
+- Browser proof:
+  - public HTML product page still contains the business content inside `form.mb-4.row.g-0.jshop`;
+  - public Markdown output still misses price, cart, sizes, and characteristics while keeping breadcrumbs and JSON-LD.
+- Administrator proof:
+  - the live plugin edit form still has raw `form` in `strip_selectors`;
+  - the live plugin edit form does not expose `preserve_selectors`, which proves the new local payload is not installed on the stand.
+- Browser-only deploy outcome:
+  - attempted MCP-browser installation paths did not change the installed payload;
+  - no successful installer success message or post-install field change was observed.
+- Next stage: remote assurance can resume only after a successful stand update. The first confirmation step should be the presence of `preserve_selectors` in the live plugin form, followed by rechecking `test-product-1.md`.
+
+## 2026-07-06T15:45:10+04:00 - demo-j5 live settings corrected and product Markdown verified
+
+- Current stage: `assurance complete` for the reported JoomShopping product-page Markdown mismatch.
+- Decision: the beta3 payload is installed on `demo-j5`, and the live fix is completed by configuration rather than further code changes.
+- Applied live settings:
+  - `strip_selectors` no longer contains raw `form`;
+  - `preserve_selectors` is set to `form.jshop`.
+- Runtime proof: `test-product-1.md` now includes price, cart CTA, sizes, characteristics, and description while breadcrumbs and JSON-LD remain present.
+- Next stage: no additional implementation is required for this reported stand issue unless the owner wants broader selector presets or more page-type-specific cleanup tuning.

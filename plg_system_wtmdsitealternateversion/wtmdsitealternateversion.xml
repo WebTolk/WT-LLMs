@@ -5,7 +5,7 @@
     <creationDate>21.06.2026</creationDate>
     <copyright>Copyright (c) 2026. All rights reserved.</copyright>
     <license>GNU General Public License version 2 or later</license>
-    <version>1.0.0-beta3</version>
+    <version>1.0.0-beta4</version>
     <description>PLG_SYSTEM_WTMDSITEALTERNATEVERSION_XML_DESCRIPTION</description>
     <namespace path="src">Webtolk\Plugin\System\WtMdSiteAlternateVersion</namespace>
     <files>
@@ -94,7 +94,15 @@
                     label="PLG_SYSTEM_WTMDSITEALTERNATEVERSION_FIELD_STRIP_SELECTORS_LABEL"
                     description="PLG_SYSTEM_WTMDSITEALTERNATEVERSION_FIELD_STRIP_SELECTORS_DESC"
                     rows="4"
-                    default="nav, .nav, .navigation, .breadcrumb, .breadcrumbs, .pagination, .pager, .moduletable, .module, .sidebar, aside, form, script, style, noscript, iframe"
+                    default="nav, .nav, .navigation, .breadcrumb, .breadcrumbs, .pagination, .pager, .moduletable, .module, .sidebar, aside"
+                />
+                <field
+                    name="preserve_selectors"
+                    type="textarea"
+                    label="PLG_SYSTEM_WTMDSITEALTERNATEVERSION_FIELD_PRESERVE_SELECTORS_LABEL"
+                    description="PLG_SYSTEM_WTMDSITEALTERNATEVERSION_FIELD_PRESERVE_SELECTORS_DESC"
+                    rows="3"
+                    default=""
                 />
                 <field
                     name="token_divisor"

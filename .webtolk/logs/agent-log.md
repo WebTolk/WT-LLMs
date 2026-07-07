@@ -1,5 +1,47 @@
 # Agent Log
 
+## 2026-07-07T15:38:16+04:00 - Codex
+- Role: release/static-assurance.
+- Scope: package the current dirty continuation as `1.0.0-beta4`, close the remaining flow artifacts, and prepare the repo for git delivery.
+- Actions: bumped version-bearing manifests and `.webtolk/build` metadata, rebuilt the package, inspected the first archive for leaked scratch files, tightened package excludes, rebuilt the clean beta4 ZIP, then synchronized context, cursor, release/evolve/orchestration artifacts, and logs.
+- Status: complete for local packaging and artifact closure.
+- Tooling notes: PhpStorm MCP handled project-file reads/edits as required; shell was used only for build, hash, archive guards, PHP/XML checks, and git-state evidence outside IDE coverage.
+
+## 2026-07-07T15:05:00+04:00 - Codex
+- Role: implementation/static-assurance.
+- Scope: finish the remaining builder-duplication P1 while keeping the existing TXT/JSON generation contract intact.
+- Actions: compared both builders, extracted `BuilderSupportService`, rewired the duplicated parsing/normalization/URL logic, preserved the TXT-only JSON-list fallback explicitly, then ran syntax and helper-level smoke checks.
+- Status: complete for local code and artifact closure.
+- Tooling notes: Serena was activated first but had no active languages on this checkout; PhpStorm MCP handled project-file reads/edits; shell was used for PHP lint, diff check, and smoke execution.
+
+## 2026-07-07T14:23:58+04:00 - Codex
+- Role: orchestration/status-recovery.
+- Scope: resume from the user-requested `.webtolk` flow immersion, use PhpStorm MCP for project artifacts, and synchronize the flow state to the actual July 6 continuation.
+- Actions: reloaded `E:/.agents` Joomla platform knowledge, read the active `.webtolk` orchestration/context/evolution/log artifacts through PhpStorm MCP, reconciled them with the recorded July 6 live `demo-j5` browser proof, then updated the recovery/index/handoff/todo/context/cursor/evolution/log surfaces.
+- Status: complete for artifact recovery and handoff clarity.
+- Tooling notes: Serena remained the first project-activation layer; PhpStorm MCP handled project-file reading/editing; shell was used only for exact current timestamp, git head/state, and package hash/size evidence.
+
+## 2026-07-06T13:52:05+04:00 - Codex
+- Role: implementation/static-assurance.
+- Scope: implement the selector-cleanup redesign for Markdown output and push it as far as possible toward live `demo-j5` proof.
+- Actions: changed the system plugin cleanup policy to support protected selectors, removed blanket form/control stripping, updated cache-key dimensions and admin field texts, rebuilt the beta3 package, and attempted both MCP-browser and shell-fallback access to `demo-j5`.
+- Status: source/package work complete; remote install/runtime blocked by stand connectivity from this environment.
+- Tooling notes: MCP browser reached the public product page earlier in the investigation cycle but repeatedly timed out on `/administrator/` during this implementation cycle; shell HTTPS probes to the stand failed with SSL/TLS connection errors, so no remote install could be completed.
+
+## 2026-07-06T12:50:12+04:00 - Codex
+- Role: investigation/architecture.
+- Scope: explain the HTML/Markdown mismatch on `demo-j5`, verify the live plugin configuration in Joomla administrator, and formalize a selector-cleanup redesign without touching source code.
+- Actions: reused the already loaded Joomla platform knowledge, inspected live frontend HTML and Markdown behavior, authenticated to Joomla administrator through browser MCP, extracted the real plugin params, correlated them with the existing cleanup code path, then synchronized the `.webtolk` decision, architecture, orchestration, investigation, and log artifacts.
+- Status: complete for design only.
+- Tooling notes: browser MCP was required for administrator truth; no package build, install, or runtime mutation tools were used in this pass.
+
+## 2026-07-05T09:22:48+04:00 - Codex
+- Role: orchestration/status-recovery.
+- Scope: enter through project-local `.webtolk`, reload Joomla platform knowledge, validate the flow-orchestrator contract, and restate the current stop point from the clean beta3 checkout.
+- Actions: used Serena first for instructions and repo context, checked PhpStorm MCP VCS roots, reloaded flow config/rules/context/orchestration artifacts, reloaded Joomla platform/toolkit docs from `E:/.agents`, verified clean Git state and local beta3 package hash, then synchronized recovery/orchestration/platform/log artifacts.
+- Status: complete for artifact refresh only.
+- Tooling notes: PhpStorm MCP file-read/edit tools were not exposed in this session; shell fallback was used for non-code artifact/doc reads and exact git/package/hash evidence.
+
 ## 2026-07-04T16:27:40+04:00 - Codex
 - Role: release closure.
 - Scope: lock required flow artifacts, rebuild the package, and prepare git commit/push.
@@ -972,3 +1014,16 @@ Use `templates/logs/agent-log.template.md` for each appended entry.
 - Tools: Serena `get_symbols_overview`, `search_for_pattern`, and `find_symbol`; local Joomla core file reads; Joomla platform contract and architecture rules; PHP lint; source guard; `git diff --check`; apply_patch.
 - Status: implemented and statically verified.
 - Residual risks: no package rebuild, Joomla install/update, or runtime Markdown output verification was run in this implementation-only pass.
+
+## 2026-07-06T14:35:32+04:00 - Codex
+- Role: runtime assurance.
+- Scope: prove the current live state on `demo-j5` using only MCP-browser checks and attempt a browser-only installation path for the rebuilt package.
+- Actions: rechecked public HTML vs Markdown from the product page, authenticated to Joomla administrator through browser-session fetches, read the live plugin edit form, built local browser-helper pages for upload experiments, and tried two browser-only install paths.
+- Status: live proof complete; browser-only install attempt did not change the stand payload.
+- Tooling notes: the strongest live proof is that the plugin edit form still lacks `preserve_selectors`, so the rebuilt local package is not installed on `demo-j5`.
+
+## 2026-07-06T15:45:10+04:00 - Codex
+- Role: runtime assurance/live configuration.
+- Scope: fix the live `demo-j5` plugin configuration after beta3 install and verify the reported product-page Markdown mismatch end-to-end.
+- Actions: authenticated to Joomla administrator through browser-session fetches, read the live plugin fields, saved `strip_selectors` and `preserve_selectors` through a browser-session `plugin.apply` POST built from the real Joomla form fields, then rechecked the public Markdown output.
+- Status: complete; the tested product page now exports the expected business content to Markdown.

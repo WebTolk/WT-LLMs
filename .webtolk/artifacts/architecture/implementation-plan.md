@@ -140,3 +140,19 @@ Run PHP syntax checks, PhpStorm inspections where useful, XML parse, package bui
   - REST CRUD for intents/pages works;
   - administrator dashboard `main.generate` writes all files;
   - public `GET /api/index.php/v1/wtllms/llms.json/schema` still works without authentication.
+
+## 2026-07-06 - Markdown cleanup selector refinement slice
+
+- Remove hardcoded global form deletion from `plg_system_wtmdsitealternateversion` cleanup.
+- Add plugin parameter `preserve_selectors` with EN/RU language strings and manifest wiring.
+- Remove raw `form` from the default `strip_selectors` manifest value.
+- Extend the selector matcher to support exact simple selectors with:
+  - optional tag;
+  - optional `#id`;
+  - multiple `.class` tokens;
+  - existing comma-group and descendant-chain behavior.
+- Protect the extraction root and all `preserve_selectors` matches from explicit strip and heuristic cleanup.
+- Keep default structural cleanup limited to non-content tags such as `script`, `style`, `noscript`, `iframe`, and `template`.
+- Add or adjust cleanup mode so aggressive heuristics are optional rather than implicit.
+- Verify on `https://demo-j5.web-tolk.ru/joomshopping/zhenskaya-odezhda/test-product-1` that Markdown output contains product body fields while a precisely targeted noisy form such as `form#callback` can still be removed.
+- Update `.webtolk` architecture, investigation, assurance, orchestration, and log artifacts with the final implementation/verification evidence.

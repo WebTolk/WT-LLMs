@@ -12,14 +12,12 @@ namespace Webtolk\Component\Wtllms\Administrator\Service;
 
 defined('_JEXEC') or die;
 
-use Joomla\CMS\Factory;
-use Joomla\CMS\Event\Content\ContentPrepareEvent;
 use Joomla\CMS\Component\ComponentHelper;
+use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Event\Event;
-use Joomla\Registry\Registry;
 use RuntimeException;
 
 final class JsonBuilderService
@@ -27,13 +25,14 @@ final class JsonBuilderService
     public function __construct(
         private readonly DatabaseInterface $db,
         private readonly ComponentLogService $logger,
-        private ?PublicUrlService $publicUrlService = null
+        private ?PublicUrlService $publicUrlService = null,
+        private ?BuilderSupportService $builderSupport = null
     ) {
     }
 
     public function buildDocument(?object $document = null): array
     {
-        $profile = $this->loadProfile();
+        $profile = $this->getBuilderSupport()->loadProfile();
 
         if ((int) ($profile->raw_json_override ?? 0) === 1 && trim((string) ($profile->raw_json ?? '')) !== '') {
             $decoded = json_decode((string) $profile->raw_json, true);
@@ -84,25 +83,16 @@ final class JsonBuilderService
         return $encoded . "\n";
     }
 
-    private function loadProfile(): object
-    {
-        $query = $this->db->getQuery(true)
-            ->select('*')
-            ->from($this->db->quoteName('#__wtllms_profiles'))
-            ->where($this->db->quoteName('id') . ' = 1');
-
-        return $this->db->setQuery($query)->loadObject() ?: (object) ['id' => 1];
-    }
-
     private function buildProfile(object $profile): array
     {
         $data = [];
+        $helper = $this->getBuilderSupport();
 
         $this->setIfNotEmpty($data, 'name', trim((string) ($profile->profile_name ?? '')));
         $this->setIfNotEmpty($data, 'description', trim((string) ($profile->profile_description ?? '')));
         $this->setIfNotEmpty($data, 'type', trim((string) ($profile->profile_type ?? '')));
-        $this->setIfNotEmpty($data, 'audience', $this->splitCsv((string) ($profile->audience ?? '')));
-        $this->setIfNotEmpty($data, 'same_as', $this->splitMixedList((string) ($profile->same_as ?? '')));
+        $this->setIfNotEmpty($data, 'audience', $helper->splitCsv((string) ($profile->audience ?? '')));
+        $this->setIfNotEmpty($data, 'same_as', $helper->splitMixedList((string) ($profile->same_as ?? '')));
 
         return $data;
     }
@@ -110,15 +100,16 @@ final class JsonBuilderService
     private function buildGeo(object $profile): array
     {
         $data = [];
+        $helper = $this->getBuilderSupport();
 
         if ((int) ($profile->is_location_bound ?? 0) === 1) {
             $data['is_location_bound'] = true;
         }
 
         $this->setIfNotEmpty($data, 'country', trim((string) ($profile->country ?? '')));
-        $this->setIfNotEmpty($data, 'regions', $this->splitCsv((string) ($profile->regions ?? '')));
-        $this->setIfNotEmpty($data, 'cities', $this->splitCsv((string) ($profile->cities ?? '')));
-        $this->setIfNotEmpty($data, 'service_area', $this->splitCsv((string) ($profile->service_area ?? '')));
+        $this->setIfNotEmpty($data, 'regions', $helper->splitCsv((string) ($profile->regions ?? '')));
+        $this->setIfNotEmpty($data, 'cities', $helper->splitCsv((string) ($profile->cities ?? '')));
+        $this->setIfNotEmpty($data, 'service_area', $helper->splitCsv((string) ($profile->service_area ?? '')));
 
         return $data;
     }
@@ -126,11 +117,13 @@ final class JsonBuilderService
     private function buildContacts(object $profile): array
     {
         $data = [];
-        $this->setIfNotEmpty($data, 'primary_url', $this->buildContactsPrimaryUrl($profile));
+        $helper = $this->getBuilderSupport();
+
+        $this->setIfNotEmpty($data, 'primary_url', $helper->buildContactsPrimaryUrl($profile));
 
         $offices = [];
 
-        foreach ($this->normalizeRows($profile->offices_json ?? '') as $row) {
+        foreach ($helper->normalizeRows($profile->offices_json ?? '') as $row) {
             if (!is_array($row)) {
                 continue;
             }
@@ -138,7 +131,7 @@ final class JsonBuilderService
             $office = [];
 
             foreach (['name', 'phone', 'email', 'address', 'working_hours'] as $field) {
-                $this->setIfNotEmpty($office, $field, $this->renderPlain((string) ($row[$field] ?? '')));
+                $this->setIfNotEmpty($office, $field, $helper->renderPlain((string) ($row[$field] ?? ''), 'com_wtllms.contact'));
             }
 
             if ($office !== []) {
@@ -156,20 +149,6 @@ final class JsonBuilderService
         return $this->getPublicUrlService()->buildGeneratedFilesUrls();
     }
 
-    private function buildContactsPrimaryUrl(object $profile): string
-    {
-        if ((int) ($profile->contacts_use_menu_item ?? 0) === 1) {
-            return $this->buildMenuItemUrl((int) ($profile->contacts_menu_item ?? 0));
-        }
-
-        return $this->normalizeLinkUrl((string) ($profile->contacts_primary_url ?? ''));
-    }
-
-    private function buildMenuItemUrl(int $itemId): string
-    {
-        return $this->getPublicUrlService()->buildMenuItemUrl($itemId);
-    }
-
     private function loadIntents(): array
     {
         $query = $this->db->getQuery(true)
@@ -180,6 +159,7 @@ final class JsonBuilderService
 
         $rows = $this->db->setQuery($query)->loadObjectList();
         $intents = [];
+        $helper = $this->getBuilderSupport();
 
         foreach ($rows as $row) {
             $intent = [
@@ -188,7 +168,7 @@ final class JsonBuilderService
             ];
 
             $this->setIfNotEmpty($intent, 'category', trim((string) $row->category));
-            $this->setIfNotEmpty($intent, 'user_questions', $this->splitLines((string) $row->user_questions));
+            $this->setIfNotEmpty($intent, 'user_questions', $helper->splitLines((string) $row->user_questions));
             $this->setIfNotEmpty($intent, 'priority', trim((string) $row->priority));
             $this->setIfNotEmpty($intent, 'notes', trim((string) $row->notes));
             $intents[] = $intent;
@@ -208,6 +188,7 @@ final class JsonBuilderService
 
         $rows = $this->db->setQuery($query)->loadObjectList();
         $pages = [];
+        $helper = $this->getBuilderSupport();
 
         foreach ($rows as $row) {
             $page = [
@@ -226,7 +207,7 @@ final class JsonBuilderService
 
             $intentIds = [];
 
-            foreach ($this->normalizeRows((string) $row->intent_ids) as $id) {
+            foreach ($helper->normalizeRows((string) $row->intent_ids) as $id) {
                 $key = $intentMap[(int) $id] ?? '';
 
                 if ($key !== '') {
@@ -243,11 +224,13 @@ final class JsonBuilderService
 
     private function buildPageUrl(object $row): string
     {
+        $helper = $this->getBuilderSupport();
+
         if ((int) ($row->use_menu_item ?? 0) === 1) {
-            return $this->buildMenuItemUrl((int) ($row->menu_item_id ?? 0));
+            return $helper->buildMenuItemUrl((int) ($row->menu_item_id ?? 0));
         }
 
-        return $this->normalizeLinkUrl((string) ($row->url ?? ''));
+        return $helper->normalizeLinkUrl((string) ($row->url ?? ''));
     }
 
     private function loadIntentKeyMap(): array
@@ -265,24 +248,6 @@ final class JsonBuilderService
         }
 
         return $map;
-    }
-
-    private function renderPlain(string $value): string
-    {
-        $value = trim($value);
-
-        if ($value === '') {
-            return '';
-        }
-
-        PluginHelper::importPlugin('content');
-        $item = (object) ['text' => $value];
-        Factory::getApplication()->getDispatcher()->dispatch(
-            'onContentPrepare',
-            new ContentPrepareEvent('onContentPrepare', ['context' => 'com_wtllms.contact', 'subject' => $item, 'params' => new Registry()])
-        );
-
-        return trim(preg_replace('/\s+/u', ' ', strip_tags((string) $item->text)) ?? '');
     }
 
     private function triggerBeforeGenerate(array &$json, ?object $document, object $profile): void
@@ -326,31 +291,13 @@ final class JsonBuilderService
         return $decoded;
     }
 
-    private function splitCsv(string $value): array
-    {
-        return array_values(array_filter(array_map('trim', explode(',', $value)), static fn($item) => $item !== ''));
-    }
-
-    private function splitLines(string $value): array
-    {
-        return array_values(array_filter(array_map('trim', preg_split('/\R/u', $value) ?: []), static fn($item) => $item !== ''));
-    }
-
-    private function splitMixedList(string $value): array
-    {
-        return array_values(array_filter(array_map('trim', preg_split('/[\r\n,]+/u', $value) ?: []), static fn($item) => $item !== ''));
-    }
-
     private function applyMultilineRuleFields(array &$json, object $profile): void
     {
-        foreach (['ai_usage_guidelines', 'do_not_claim', 'preferred_sources', 'fallback_behavior'] as $field) {
-            $this->setIfNotEmpty($json, $field, $this->splitLines((string) ($profile->{$field} ?? '')));
-        }
-    }
+        $helper = $this->getBuilderSupport();
 
-    private function normalizeLinkUrl(string $url): string
-    {
-        return $this->getPublicUrlService()->normalizeSiteUrl($url);
+        foreach (['ai_usage_guidelines', 'do_not_claim', 'preferred_sources', 'fallback_behavior'] as $field) {
+            $this->setIfNotEmpty($json, $field, $helper->splitLines((string) ($profile->{$field} ?? '')));
+        }
     }
 
     private function getPublicUrlService(): PublicUrlService
@@ -358,19 +305,9 @@ final class JsonBuilderService
         return $this->publicUrlService ??= new PublicUrlService();
     }
 
-    private function normalizeRows(mixed $rows): array
+    private function getBuilderSupport(): BuilderSupportService
     {
-        if ($rows instanceof Registry) {
-            return $rows->toArray();
-        }
-
-        if (is_string($rows)) {
-            $decoded = json_decode($rows, true);
-
-            return is_array($decoded) ? array_values($decoded) : [];
-        }
-
-        return is_array($rows) ? array_values($rows) : [];
+        return $this->builderSupport ??= new BuilderSupportService($this->db, $this->getPublicUrlService());
     }
 
     private function normalizeLanguage(string $language): string

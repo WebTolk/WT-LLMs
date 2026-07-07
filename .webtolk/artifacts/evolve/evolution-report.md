@@ -1,5 +1,25 @@
 # Evolution Report
 
+## 2026-07-07 - Beta4 packaging and release-hash separation
+
+- Stable packaging rule: package-root Joomla repositories need explicit scratch-file excludes when local screenshots, helper scripts, or temporary notes accumulate at the repository root.
+- Stable release rule: a same-day release slice may need a second rebuild purely to clean leaked archive payload; archive inspection is a required truth signal, not an optional extra.
+- Stable evidence rule: keep stand-verified release hashes distinct from the latest local package hash whenever local packaging moves ahead of runtime-installed proof.
+
+## 2026-07-07 - Shared builder support layer
+
+- Stable project rule: when `llms.txt` and `llms.json` share parsing or normalization behavior, define it once in a dedicated support helper instead of letting the two builders drift.
+- Stable compatibility rule: if one builder intentionally supports a broader input shape than the other, keep that difference explicit at the call site instead of hiding it inside duplicated private helpers.
+- Stable refactor rule: for this codebase, helper extraction can stay constructor-compatible by making the shared dependency optional and lazily instantiating it from the same DB/public-URL inputs.
+
+## 2026-07-06 - Selector refinement for Markdown cleanup
+
+- Stable cleanup rule: do not strip broad containers such as `form` before checking whether they are the actual content root for the current page type.
+- Stable plugin rule: cleanup protection needs an explicit administrator surface; `preserve_selectors` is the durable escape hatch for mixed-content layouts such as JoomShopping product pages.
+- Stable precedence rule: protected nodes and their descendants win over configured strip selectors and generic cleanup heuristics.
+- Stable verification rule: for Markdown-alternate fixes, browser proof must compare the normal HTML page and the `.md` response, not only source or package state.
+- Delivery lesson: a same-version local rebuild can still carry a materially different package hash on an unreleased/dirty continuation, so artifacts must distinguish release-verified hash from the latest local rebuilt hash.
+
 ## 2026-07-04 - Head-only LLM discovery replaces visible service block
 
 - Stable product rule: LLM discovery links for this plugin belong in the HTML `<head>`, not in visible page body text.
@@ -131,11 +151,12 @@
 
 ## Current Status
 - `.webtolk` is the active project-local development-flow root.
-- `pkg_wtllms` package implementation is built and runtime-verified on `joomla.local`.
-- Current verified package path: `.packages/pkg_wtllms_0.1.30.zip`.
-- Current verified package SHA256: `46D60AAEF31ADF628C41BA9A137BFCFC6CD4E9E9865467F4EB0EA9E25EE9E4C6`.
-- Latest closed cursor/evolution id: `pkg-wtllms-0.1.30-joomla-standards-security-hardening-2026-06-29`.
-- Current audit hardening found no confirmed exploitable security vulnerability; the P1 generation-entrypoint cleanup was implemented on 2026-07-01 by removing administrator `DocumentController::generate()`, API `DocumentController::generate()`, and REST `POST v1/wtllms/document/generate`. The remaining active P1 implementation handoff is builder-service duplication cleanup.
+- Current release-verified package line is `pkg_wtllms 1.0.0-beta3`.
+- Release-verified package path: `.packages/pkg_wtllms_1.0.0-beta3.zip`.
+- Release-verified package SHA256: `39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97`.
+- Latest local rebuilt package on the active dirty continuation has SHA256 `FC8FB2E2D23958045D7B6730BC3F51B24D0A141E8CA85021CD3E1AD463529092`.
+- Latest closed cursor/evolution id is now the July 6 selector-refinement continuation.
+- The reported `demo-j5` Markdown-loss issue is already closed for the tested live case; the remaining active P1 implementation handoff is builder-service duplication cleanup.
 
 ## 2026-07-01 Admin Generation Entrypoint Cleanup
 - Removed obsolete administrator `DocumentController::generate()` after confirming no active admin `document.generate` source reference remained.

@@ -1,5 +1,20 @@
 # Release Notes
 
+## 2026-07-07 - pkg_wtllms 1.0.0-beta4 selector refinement and builder cleanup
+
+- Delivered the accumulated post-beta3 source changes as `pkg_wtllms 1.0.0-beta4`.
+- Added `preserve_selectors`, removed blanket form stripping, and made Markdown cleanup respect protected content in mixed-content layouts.
+- Extracted shared `BuilderSupportService` and removed duplicated builder parsing/normalization logic while preserving TXT/JSON output contracts.
+- Bumped package/component/system-plugin/webservices-plugin manifests and `.webtolk/build/*.json` to `1.0.0-beta4`.
+- Tightened package exclusions for root scratch files: `tmp-*.md`, `__tmp_*.py`, and `demo-j5-*.png`.
+- Final package: `.packages/pkg_wtllms_1.0.0-beta4.zip`.
+- SHA256: `B4BF089BF9B2FBA40034FE8F931CA0FA61984BB390F7C43684D512AE2E01A48D`.
+- Size: `106620` bytes.
+- Local assurance passed: touched PHP lint, manifest XML parse, Phing build, archive scratch-file guard, and `git diff --check`.
+- No database schema or REST contract change.
+- Joomla install/update and browser/runtime verification were not rerun in this beta4 slice.
+
+
 ## 2026-07-04 - pkg_wtllms 1.0.0-beta3 head-only LLM discovery
 
 - Removed visible `.wt-llms-page-links` body output from the Markdown alternate system plugin.

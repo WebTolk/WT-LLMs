@@ -35,6 +35,7 @@ use Throwable;
 final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInterface
 {
     private const CACHE_GROUP = 'plg_system_wtmdsitealternateversion_markdown';
+    private const PROTECTED_ATTRIBUTE = 'data-wtmd-protected';
 
     protected $autoloadLanguage = true;
 
@@ -337,6 +338,7 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
             return trim(strip_tags($html));
         }
 
+        $this->markProtectedNodes($dom);
         $this->removeNoise($dom);
         $this->removeConfiguredSelectors($dom);
         $this->absolutizeUrls($dom, $baseUrl);
@@ -496,12 +498,6 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
             '//style',
             '//noscript',
             '//template',
-            '//nav',
-            '//form',
-            '//button',
-            '//input',
-            '//select',
-            '//textarea',
             '//iframe',
             '//svg',
             '//canvas',
@@ -523,11 +519,52 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         $xpath = new DOMXPath($dom);
 
         foreach ($this->selectorListToXPaths($selectors) as $query) {
-            $this->removeXPathNodes($xpath, $query);
+            $this->removeXPathNodes($xpath, $query, true);
         }
     }
 
-    private function removeXPathNodes(DOMXPath $xpath, string $query): void
+    private function markProtectedNodes(DOMDocument $dom): void
+    {
+        $body = $dom->getElementsByTagName('body')->item(0);
+
+        if ($body instanceof DOMElement) {
+            $topLevelElements = [];
+
+            foreach ($body->childNodes as $child) {
+                if ($child instanceof DOMElement) {
+                    $topLevelElements[] = $child;
+                }
+            }
+
+            if (count($topLevelElements) === 1) {
+                $topLevelElements[0]->setAttribute(self::PROTECTED_ATTRIBUTE, '1');
+            }
+        }
+
+        $selectors = trim((string) $this->params->get('preserve_selectors', ''));
+
+        if ($selectors === '') {
+            return;
+        }
+
+        $xpath = new DOMXPath($dom);
+
+        foreach ($this->selectorListToXPaths($selectors) as $query) {
+            $nodes = $xpath->query($query);
+
+            if (!$nodes) {
+                continue;
+            }
+
+            foreach ($nodes as $node) {
+                if ($node instanceof DOMElement) {
+                    $node->setAttribute(self::PROTECTED_ATTRIBUTE, '1');
+                }
+            }
+        }
+    }
+
+    private function removeXPathNodes(DOMXPath $xpath, string $query, bool $respectProtected = false): void
     {
         $nodes = $xpath->query($query);
 
@@ -542,8 +579,47 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         }
 
         foreach ($remove as $node) {
+            if ($respectProtected && $this->isProtectedFromRemoval($node)) {
+                continue;
+            }
+
             $node->parentNode?->removeChild($node);
         }
+    }
+
+    private function isProtectedFromRemoval(DOMNode $node): bool
+    {
+        return $this->isInsideProtectedSubtree($node) || $this->containsProtectedDescendant($node);
+    }
+
+    private function isInsideProtectedSubtree(DOMNode $node): bool
+    {
+        $current = $node;
+
+        while ($current instanceof DOMNode) {
+            if ($current instanceof DOMElement && $current->hasAttribute(self::PROTECTED_ATTRIBUTE)) {
+                return true;
+            }
+
+            $current = $current->parentNode;
+        }
+
+        return false;
+    }
+
+    private function containsProtectedDescendant(DOMNode $node): bool
+    {
+        foreach ($node->childNodes as $child) {
+            if ($child instanceof DOMElement && $child->hasAttribute(self::PROTECTED_ATTRIBUTE)) {
+                return true;
+            }
+
+            if ($this->containsProtectedDescendant($child)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private function absolutizeUrls(DOMDocument $dom, string $baseUrl): void
@@ -946,6 +1022,8 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
                 $language,
                 (string) $this->params->get('extraction_method', 'component'),
                 (string) $this->params->get('css_selector', ''),
+                (string) $this->params->get('strip_selectors', ''),
+                (string) $this->params->get('preserve_selectors', ''),
             ]));
     }
 

@@ -1,0 +1,151 @@
+<?php
+
+/**
+ * @package     Joomla.Administrator
+ * @subpackage  com_wtllms
+ *
+ * @copyright   Copyright (c) 2026. All rights reserved.
+ * @license     GNU General Public License version 2 or later
+ */
+
+namespace Webtolk\Component\Wtllms\Administrator\Service;
+
+defined('_JEXEC') or die;
+
+use Joomla\CMS\Event\Content\ContentPrepareEvent;
+use Joomla\CMS\Factory;
+use Joomla\CMS\Plugin\PluginHelper;
+use Joomla\Database\DatabaseInterface;
+use Joomla\Registry\Registry;
+
+final class BuilderSupportService
+{
+    public function __construct(
+        private readonly DatabaseInterface $db,
+        private ?PublicUrlService $publicUrlService = null
+    ) {
+    }
+
+    public function loadProfile(): object
+    {
+        $query = $this->db->getQuery(true)
+            ->select('*')
+            ->from($this->db->quoteName('#__wtllms_profiles'))
+            ->where($this->db->quoteName('id') . ' = 1');
+
+        return $this->db->setQuery($query)->loadObject() ?: (object) ['id' => 1];
+    }
+
+    public function buildContactsPrimaryUrl(object $profile): string
+    {
+        if ((int) ($profile->contacts_use_menu_item ?? 0) === 1) {
+            return $this->buildMenuItemUrl((int) ($profile->contacts_menu_item ?? 0));
+        }
+
+        return $this->normalizeLinkUrl((string) ($profile->contacts_primary_url ?? ''));
+    }
+
+    public function buildMenuItemUrl(int $itemId): string
+    {
+        return $this->getPublicUrlService()->buildMenuItemUrl($itemId);
+    }
+
+    public function normalizeLinkUrl(string $url): string
+    {
+        return $this->getPublicUrlService()->normalizeSiteUrl($url);
+    }
+
+    public function renderPlain(string $value, string $context): string
+    {
+        $value = trim($value);
+
+        if ($value === '') {
+            return '';
+        }
+
+        PluginHelper::importPlugin('content');
+        $item = (object) ['text' => $value];
+        Factory::getApplication()->getDispatcher()->dispatch(
+            'onContentPrepare',
+            new ContentPrepareEvent('onContentPrepare', ['context' => $context, 'subject' => $item, 'params' => new Registry()])
+        );
+
+        return trim(preg_replace('/\s+/u', ' ', strip_tags((string) $item->text)) ?? '');
+    }
+
+    public function splitCsv(string $value, bool $decodeJsonList = false): array
+    {
+        if ($decodeJsonList) {
+            $jsonList = $this->decodeStringList($value);
+
+            if ($jsonList !== null) {
+                return $jsonList;
+            }
+        }
+
+        return array_values(array_filter(array_map('trim', explode(',', $value)), static fn($item) => $item !== ''));
+    }
+
+    public function splitLines(string $value, bool $decodeJsonList = false): array
+    {
+        if ($decodeJsonList) {
+            $jsonList = $this->decodeStringList($value);
+
+            if ($jsonList !== null) {
+                return $jsonList;
+            }
+        }
+
+        return array_values(array_filter(array_map('trim', preg_split('/\R/u', $value) ?: []), static fn($item) => $item !== ''));
+    }
+
+    public function splitMixedList(string $value, bool $decodeJsonList = false): array
+    {
+        if ($decodeJsonList) {
+            $jsonList = $this->decodeStringList($value);
+
+            if ($jsonList !== null) {
+                return $jsonList;
+            }
+        }
+
+        return array_values(array_filter(array_map('trim', preg_split('/[\r\n,]+/u', $value) ?: []), static fn($item) => $item !== ''));
+    }
+
+    public function normalizeRows(mixed $rows): array
+    {
+        if ($rows instanceof Registry) {
+            return $rows->toArray();
+        }
+
+        if (is_string($rows)) {
+            $decoded = json_decode($rows, true);
+
+            return is_array($decoded) ? array_values($decoded) : [];
+        }
+
+        return is_array($rows) ? array_values($rows) : [];
+    }
+
+    private function decodeStringList(string $value): ?array
+    {
+        $value = trim($value);
+
+        if ($value === '' || !str_starts_with($value, '[')) {
+            return null;
+        }
+
+        $decoded = json_decode($value, true);
+
+        if (!is_array($decoded) || json_last_error() !== JSON_ERROR_NONE) {
+            return null;
+        }
+
+        return array_values(array_filter(array_map(static fn($item) => trim((string) $item), $decoded), static fn($item) => $item !== ''));
+    }
+
+    private function getPublicUrlService(): PublicUrlService
+    {
+        return $this->publicUrlService ??= new PublicUrlService();
+    }
+}

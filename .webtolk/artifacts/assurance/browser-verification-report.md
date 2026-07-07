@@ -1,5 +1,23 @@
 # Browser Verification Report
 
+## 2026-07-06 - demo-j5 Markdown cleanup selector refinement
+
+- Stand target: `https://demo-j5.web-tolk.ru/`.
+- Intended runtime target:
+  - HTML `https://demo-j5.web-tolk.ru/joomshopping/zhenskaya-odezhda/test-product-1`
+  - Markdown `https://demo-j5.web-tolk.ru/joomshopping/zhenskaya-odezhda/test-product-1.md`
+- Local package: `.packages/pkg_wtllms_1.0.0-beta3.zip`, SHA256 `FC8FB2E2D23958045D7B6730BC3F51B24D0A141E8CA85021CD3E1AD463529092`.
+- Static verification passed:
+  - `php -l plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`
+  - plugin manifest XML parse
+  - package rebuild through Phing
+- Browser/runtime blocker:
+  - Playwright MCP could open the public product page earlier in the investigation cycle, but during this implementation cycle `/administrator/` repeatedly timed out and later even the public product URL began timing out from the MCP browser backend;
+  - shell HTTPS requests to the same stand failed with SSL/TLS connection errors, so the package could not be deployed by fallback from this environment.
+- Conclusion for this pass:
+  - source implementation and package build are ready;
+  - live install, plugin-setting update, and final HTML-vs-Markdown runtime proof on `demo-j5` remain pending until the stand becomes reachable from this environment again or the deployment is performed from a machine with working access.
+
 ## 2026-07-04 - demo-j5 beta3 head-only LLM discovery
 
 - Stand: `https://demo-j5.web-tolk.ru/`, Joomla `6.1.1`.
@@ -926,3 +944,41 @@ Notes:
   - `/llms-full.txt` returned HTTP `200`, `text/plain; charset=UTF-8`, `749` UTF-8 bytes, and is still the current technical stub;
   - `/llms.json` returned HTTP `200`, `application/json`, `18991` UTF-8 bytes, parsed as JSON, and contains 9 intents plus 23 canonical pages;
   - sample canonical URLs for Home, Articles, Cities, JoomShopping, Contacts, Many markers, and Search returned HTTP `200`.
+
+## 2026-07-06 - demo-j5 browser-only runtime proof after deployment attempts
+
+- Browser-only live checks were completed from Playwright MCP on the current public product page and through authenticated administrator fetches from the same browser session.
+- Public HTML proof on `test-product-1`:
+  - main product content is rendered inside `form.mb-4.row.g-0.jshop`;
+  - HTML contains price `50 ₽`, size selector, `В корзину`, `Характеристики`, and description text.
+- Public Markdown proof on `test-product-1.md`:
+  - HTTP `200`, `Content-Type: text/markdown; charset=utf-8`;
+  - Markdown still lacks price, cart CTA, size block, and characteristics;
+  - breadcrumbs and JSON-LD are still present.
+- Authenticated administrator proof:
+  - plugin edit page `extension_id=808` opens successfully through browser-session `fetch`;
+  - live plugin params still include raw `form` in `strip_selectors`;
+  - the live plugin form does not contain the new `preserve_selectors` field;
+  - the live plugin form does not contain the new strip-selector warning text added in the local source.
+- Browser-only deploy attempts:
+  - direct browser-side fetch upload from `https://demo-j5...` to localhost helper failed because the secure page could not fetch `http://127.0.0.1:8765/...`;
+  - local helper page with top-level installer form submit navigated to a browser timeout/error page and did not change the installed plugin payload.
+- Conclusion:
+  - `demo-j5` is still on the old installed plugin payload;
+  - the public Markdown mismatch observed now is expected for the old live code and settings;
+  - browser-only installation was not achieved with the currently exposed MCP browser primitives.
+
+## 2026-07-06 - demo-j5 plugin settings corrected after beta3 install
+
+- Stand: `https://demo-j5.web-tolk.ru/`.
+- Plugin page: `extension_id=808`.
+- Confirmed installed payload: the live plugin form contains the new `preserve_selectors` field from `1.0.0-beta3`.
+- Applied live settings:
+  - `strip_selectors = nav, .nav, .navigation, .breadcrumb, .breadcrumbs, .pagination, .pager, .moduletable, .module, .sidebar, aside`
+  - `preserve_selectors = form.jshop`
+- Save result: browser-session `plugin.apply` POST returned a success state and a fresh reload of the plugin form showed the saved values above.
+- Public runtime result after save:
+  - `test-product-1.md` returns HTTP `200` `text/markdown; charset=utf-8`;
+  - Markdown now contains price `50 ₽`, `В корзину`, size/options, characteristics, and description;
+  - breadcrumbs and JSON-LD remain present.
+- Conclusion: the main `demo-j5` product-page regression is fixed by the new beta3 payload plus the corrected plugin settings.

@@ -13,18 +13,16 @@ namespace Webtolk\Component\Wtllms\Administrator\Service;
 defined('_JEXEC') or die;
 
 use Joomla\CMS\Component\ComponentHelper;
-use Joomla\CMS\Event\Content\ContentPrepareEvent;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\Database\DatabaseInterface;
-use Joomla\Registry\Registry;
 
 final class TxtBuilderService
 {
     public function __construct(
         private readonly DatabaseInterface $db,
-        private ?PublicUrlService $publicUrlService = null
+        private ?PublicUrlService $publicUrlService = null,
+        private ?BuilderSupportService $builderSupport = null
     ) {
     }
 
@@ -47,7 +45,7 @@ final class TxtBuilderService
     private function buildDocument(string $manualContent, string $currentFile): string
     {
         $this->loadGenerationLanguage();
-        $profile = $this->loadProfile();
+        $profile = $this->getBuilderSupport()->loadProfile();
         $sections = [];
 
         $title = trim((string) ($profile->profile_name ?? ''));
@@ -89,10 +87,11 @@ final class TxtBuilderService
     {
         $sections = [];
         $profileRows = [];
+        $helper = $this->getBuilderSupport();
 
         $this->appendRow($profileRows, 'COM_WTLLMS_TXT_PROFILE_TYPE', trim((string) ($profile->profile_type ?? '')));
-        $this->appendRow($profileRows, 'COM_WTLLMS_TXT_AUDIENCE', $this->joinList($this->splitCsv((string) ($profile->audience ?? ''))));
-        $this->appendRow($profileRows, 'COM_WTLLMS_TXT_SAME_AS', $this->joinList($this->splitMixedList((string) ($profile->same_as ?? ''))));
+        $this->appendRow($profileRows, 'COM_WTLLMS_TXT_AUDIENCE', $this->joinList($helper->splitCsv((string) ($profile->audience ?? ''), true)));
+        $this->appendRow($profileRows, 'COM_WTLLMS_TXT_SAME_AS', $this->joinList($helper->splitMixedList((string) ($profile->same_as ?? ''), true)));
 
         if ($profileRows !== []) {
             array_unshift($profileRows, '## ' . Text::_('COM_WTLLMS_TXT_SECTION_PROFILE'));
@@ -102,9 +101,9 @@ final class TxtBuilderService
         $geoRows = [];
         $this->appendRow($geoRows, 'COM_WTLLMS_TXT_LOCATION_BOUND', (int) ($profile->is_location_bound ?? 0) === 1 ? Text::_('JYES') : '');
         $this->appendRow($geoRows, 'COM_WTLLMS_TXT_COUNTRY', trim((string) ($profile->country ?? '')));
-        $this->appendRow($geoRows, 'COM_WTLLMS_TXT_REGIONS', $this->joinList($this->splitCsv((string) ($profile->regions ?? ''))));
-        $this->appendRow($geoRows, 'COM_WTLLMS_TXT_CITIES', $this->joinList($this->splitCsv((string) ($profile->cities ?? ''))));
-        $this->appendRow($geoRows, 'COM_WTLLMS_TXT_SERVICE_AREA', $this->joinList($this->splitCsv((string) ($profile->service_area ?? ''))));
+        $this->appendRow($geoRows, 'COM_WTLLMS_TXT_REGIONS', $this->joinList($helper->splitCsv((string) ($profile->regions ?? ''), true)));
+        $this->appendRow($geoRows, 'COM_WTLLMS_TXT_CITIES', $this->joinList($helper->splitCsv((string) ($profile->cities ?? ''), true)));
+        $this->appendRow($geoRows, 'COM_WTLLMS_TXT_SERVICE_AREA', $this->joinList($helper->splitCsv((string) ($profile->service_area ?? ''), true)));
 
         if ($geoRows !== []) {
             array_unshift($geoRows, '## ' . Text::_('COM_WTLLMS_TXT_SECTION_GEO'));
@@ -112,9 +111,9 @@ final class TxtBuilderService
         }
 
         $contactRows = [];
-        $this->appendRow($contactRows, 'COM_WTLLMS_TXT_CONTACTS_URL', $this->buildContactsPrimaryUrl($profile));
+        $this->appendRow($contactRows, 'COM_WTLLMS_TXT_CONTACTS_URL', $helper->buildContactsPrimaryUrl($profile));
 
-        foreach ($this->normalizeRows($profile->offices_json ?? '') as $row) {
+        foreach ($helper->normalizeRows($profile->offices_json ?? '') as $row) {
             if (!is_array($row)) {
                 continue;
             }
@@ -128,9 +127,9 @@ final class TxtBuilderService
         }
 
         $rulesRows = [];
-        $this->appendListRows($rulesRows, 'COM_WTLLMS_TXT_AI_USAGE_GUIDELINES', $this->splitLines((string) ($profile->ai_usage_guidelines ?? '')));
-        $this->appendListRows($rulesRows, 'COM_WTLLMS_TXT_DO_NOT_CLAIM', $this->splitLines((string) ($profile->do_not_claim ?? '')));
-        $this->appendListRows($rulesRows, 'COM_WTLLMS_TXT_PREFERRED_SOURCES', $this->splitLines((string) ($profile->preferred_sources ?? '')));
+        $this->appendListRows($rulesRows, 'COM_WTLLMS_TXT_AI_USAGE_GUIDELINES', $helper->splitLines((string) ($profile->ai_usage_guidelines ?? ''), true));
+        $this->appendListRows($rulesRows, 'COM_WTLLMS_TXT_DO_NOT_CLAIM', $helper->splitLines((string) ($profile->do_not_claim ?? ''), true));
+        $this->appendListRows($rulesRows, 'COM_WTLLMS_TXT_PREFERRED_SOURCES', $helper->splitLines((string) ($profile->preferred_sources ?? ''), true));
         $this->appendMultilineRule($rulesRows, 'COM_WTLLMS_TXT_FALLBACK_BEHAVIOR', (string) ($profile->fallback_behavior ?? ''));
 
         if ($rulesRows !== []) {
@@ -158,16 +157,6 @@ final class TxtBuilderService
         return implode("\n", $rows);
     }
 
-    private function loadProfile(): object
-    {
-        $query = $this->db->getQuery(true)
-            ->select('*')
-            ->from($this->db->quoteName('#__wtllms_profiles'))
-            ->where($this->db->quoteName('id') . ' = 1');
-
-        return $this->db->setQuery($query)->loadObject() ?: (object) ['id' => 1];
-    }
-
     private function loadGenerationLanguage(): void
     {
         $languageTag = trim((string) ComponentHelper::getParams('com_wtllms')->get('generation_language', 'site'));
@@ -179,48 +168,11 @@ final class TxtBuilderService
         Factory::getApplication()->getLanguage()->load('com_wtllms', JPATH_ADMINISTRATOR, $languageTag, true, true);
     }
 
-    private function buildContactsPrimaryUrl(object $profile): string
-    {
-        if ((int) ($profile->contacts_use_menu_item ?? 0) === 1) {
-            return $this->buildMenuItemUrl((int) ($profile->contacts_menu_item ?? 0));
-        }
-
-        return $this->normalizeLinkUrl((string) ($profile->contacts_primary_url ?? ''));
-    }
-
-    private function buildMenuItemUrl(int $itemId): string
-    {
-        return $this->getPublicUrlService()->buildMenuItemUrl($itemId);
-    }
-
-    private function normalizeLinkUrl(string $url): string
-    {
-        return $this->getPublicUrlService()->normalizeSiteUrl($url);
-    }
-
     private function renderQuote(string $value): string
     {
-        $lines = $this->splitLines($value);
+        $lines = $this->getBuilderSupport()->splitLines($value, true);
 
         return implode("\n", array_map(static fn($line) => '> ' . $line, $lines));
-    }
-
-    private function renderPlain(string $value): string
-    {
-        $value = trim($value);
-
-        if ($value === '') {
-            return '';
-        }
-
-        PluginHelper::importPlugin('content');
-        $item = (object) ['text' => $value];
-        Factory::getApplication()->getDispatcher()->dispatch(
-            'onContentPrepare',
-            new ContentPrepareEvent('onContentPrepare', ['context' => 'com_wtllms.txt', 'subject' => $item, 'params' => new Registry()])
-        );
-
-        return trim(preg_replace('/\s+/u', ' ', strip_tags((string) $item->text)) ?? '');
     }
 
     private function appendRow(array &$rows, string $labelKey, string $value): void
@@ -245,7 +197,7 @@ final class TxtBuilderService
 
     private function appendMultilineRule(array &$rows, string $labelKey, string $value): void
     {
-        $values = $this->splitLines($value);
+        $values = $this->getBuilderSupport()->splitLines($value, true);
 
         if ($values === []) {
             return;
@@ -262,7 +214,8 @@ final class TxtBuilderService
 
     private function appendOfficeRows(array &$rows, array $office): void
     {
-        $name = $this->renderPlain((string) ($office['name'] ?? ''));
+        $helper = $this->getBuilderSupport();
+        $name = $helper->renderPlain((string) ($office['name'] ?? ''), 'com_wtllms.txt');
         $details = [];
 
         foreach ([
@@ -271,7 +224,7 @@ final class TxtBuilderService
             'address' => 'COM_WTLLMS_TXT_ADDRESS',
             'working_hours' => 'COM_WTLLMS_TXT_WORKING_HOURS',
         ] as $field => $labelKey) {
-            $value = $this->renderPlain((string) ($office[$field] ?? ''));
+            $value = $helper->renderPlain((string) ($office[$field] ?? ''), 'com_wtllms.txt');
 
             if ($value !== '') {
                 $details[] = '  - ' . Text::_($labelKey) . ': ' . $value;
@@ -294,73 +247,13 @@ final class TxtBuilderService
         return implode(', ', $values);
     }
 
-    private function splitCsv(string $value): array
-    {
-        $jsonList = $this->decodeStringList($value);
-
-        if ($jsonList !== null) {
-            return $jsonList;
-        }
-
-        return array_values(array_filter(array_map('trim', explode(',', $value)), static fn($item) => $item !== ''));
-    }
-
-    private function splitLines(string $value): array
-    {
-        $jsonList = $this->decodeStringList($value);
-
-        if ($jsonList !== null) {
-            return $jsonList;
-        }
-
-        return array_values(array_filter(array_map('trim', preg_split('/\R/u', $value) ?: []), static fn($item) => $item !== ''));
-    }
-
-    private function splitMixedList(string $value): array
-    {
-        $jsonList = $this->decodeStringList($value);
-
-        if ($jsonList !== null) {
-            return $jsonList;
-        }
-
-        return array_values(array_filter(array_map('trim', preg_split('/[\r\n,]+/u', $value) ?: []), static fn($item) => $item !== ''));
-    }
-
-    private function decodeStringList(string $value): ?array
-    {
-        $value = trim($value);
-
-        if ($value === '' || !str_starts_with($value, '[')) {
-            return null;
-        }
-
-        $decoded = json_decode($value, true);
-
-        if (!is_array($decoded) || json_last_error() !== JSON_ERROR_NONE) {
-            return null;
-        }
-
-        return array_values(array_filter(array_map(static fn($item) => trim((string) $item), $decoded), static fn($item) => $item !== ''));
-    }
-
-    private function normalizeRows(mixed $rows): array
-    {
-        if ($rows instanceof Registry) {
-            return $rows->toArray();
-        }
-
-        if (is_string($rows)) {
-            $decoded = json_decode($rows, true);
-
-            return is_array($decoded) ? array_values($decoded) : [];
-        }
-
-        return is_array($rows) ? array_values($rows) : [];
-    }
-
     private function getPublicUrlService(): PublicUrlService
     {
         return $this->publicUrlService ??= new PublicUrlService();
+    }
+
+    private function getBuilderSupport(): BuilderSupportService
+    {
+        return $this->builderSupport ??= new BuilderSupportService($this->db, $this->getPublicUrlService());
     }
 }

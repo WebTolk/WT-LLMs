@@ -1,5 +1,81 @@
 # Change Summary
 
+## 2026-07-07T15:38:16+04:00 - beta4 release packaging
+
+Packaged the already accumulated post-beta3 work as `pkg_wtllms 1.0.0-beta4` and aligned release/build metadata with the current codebase.
+
+Implemented:
+- bumped package/component/system-plugin/webservices-plugin manifests and `.webtolk/build/*.json` to `1.0.0-beta4`;
+- kept the July 6 selector-refinement code in the release line: `preserve_selectors`, protected cleanup precedence, and no blanket form stripping;
+- kept the July 7 builder-helper refactor in the release line through shared `BuilderSupportService`;
+- tightened package excludes so root scratch files do not enter the Joomla ZIP.
+
+Tested:
+- Phing built `.packages/pkg_wtllms_1.0.0-beta4.zip`;
+- PHP lint passed for `BuilderSupportService.php`, `JsonBuilderService.php`, `TxtBuilderService.php`, and `WtMdSiteAlternateVersion.php`;
+- manifest XML parse passed for package/component/system-plugin/webservices-plugin manifests;
+- archive guard confirmed no `demo-j5-*.png`, `tmp-*.md`, or `__tmp_*.py` payload leakage;
+- `git diff --check` passed with only standard LF/CRLF warnings.
+
+Not changed:
+- no database schema;
+- no WT LLMs REST contract;
+- no new Joomla stand install/update proof in this slice.
+
+
+## 2026-07-07T15:05:00+04:00 - Builder-service duplication cleanup
+
+Reduced duplicated builder logic between `JsonBuilderService` and `TxtBuilderService` without changing their external constructor call sites or the intended `llms.txt` / `llms.json` contracts.
+
+Implemented:
+- added shared `BuilderSupportService` for profile loading, contact URL resolution, text normalization, row normalization, and list splitting;
+- switched `JsonBuilderService` to the shared helper for profile fields, contacts, page URLs, multiline rule parsing, and row normalization;
+- switched `TxtBuilderService` to the same helper for profile/geo/rules parsing, contacts URL resolution, office text normalization, and multiline rule parsing;
+- kept the JSON builder on its previous non-JSON-list decoding behavior while allowing the TXT builder to preserve its existing JSON-list fallback behavior through an explicit helper flag.
+
+Tested:
+- `php -l` passed for `BuilderSupportService.php`, `JsonBuilderService.php`, and `TxtBuilderService.php`;
+- `git diff --check` passed with only pre-existing LF/CRLF working-copy warnings;
+- targeted helper smoke passed for CSV/line/mixed-list parsing and row normalization paths.
+
+Not changed:
+- no package version bump;
+- no package rebuild/install;
+- no database schema;
+- no WT LLMs REST contract;
+- no selector-cleanup or Markdown-alternate runtime behavior.
+
+## 2026-07-06T13:52:05+04:00 - Markdown cleanup selector refinement
+
+Refined Markdown cleanup so useful content can survive mixed-content layouts where the main business block lives inside a form or other wrapper that previously looked like noise.
+
+Implemented:
+- added `preserve_selectors` to protect exact DOM subtrees from cleanup;
+- made configured strip selectors lower priority than protected nodes and their descendants;
+- removed blanket stripping of `form` and interactive controls from the hardcoded cleanup layer;
+- kept only structural/non-content nodes in the hardcoded cleanup layer;
+- updated plugin help text so administrators can use exact selectors such as `form#callback` and `form.form-select#callback`;
+- removed raw `form` from the default strip-selector guidance;
+- extended the Markdown cache key with cleanup-related params to avoid stale cross-setting output;
+- rebuilt `.packages/pkg_wtllms_1.0.0-beta3.zip` with SHA256 `FC8FB2E2D23958045D7B6730BC3F51B24D0A141E8CA85021CD3E1AD463529092`.
+
+Tested:
+- PHP syntax check for `WtMdSiteAlternateVersion.php` passed;
+- plugin manifest XML parse passed;
+- package rebuild through Phing passed;
+- recorded live `demo-j5` proof confirms the plugin form contains `preserve_selectors`, saved `preserve_selectors=form.jshop`, and `test-product-1.md` again contains the product body while breadcrumbs and JSON-LD remain.
+
+Delivery state:
+- no version bump was introduced beyond `1.0.0-beta3`;
+- release-verified beta3 hash remains `39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97` from the July 4 release closure;
+- the July 6 continuation is a later local beta3 rebuild with its own hash and recorded live proof.
+
+Not changed:
+- no manifest version bump;
+- no database schema;
+- no WT LLMs REST contract;
+- no root `llms.txt`, `llms-full.txt`, or `llms.json` generation logic.
+
 ## 2026-07-04T14:55:00+04:00 - beta3 head-only LLM discovery
 
 Fixed the system plugin so LLM discovery resources are advertised in the HTML head only and are no longer rendered as visible page text.

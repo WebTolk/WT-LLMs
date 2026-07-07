@@ -2,6 +2,54 @@
 
 Use `templates/logs/task-log.template.md` for each appended entry.
 
+## 2026-07-07T15:38:16+04:00 - Beta4 release packaging and local assurance
+- Agent/role: Codex release/static-assurance.
+- Task/scope: turn the accumulated selector-refinement and builder-cleanup work into `pkg_wtllms 1.0.0-beta4`, clean the package payload, and synchronize release/evolve artifacts before git delivery.
+- Files changed/analyzed: version-bearing package/component/plugin manifests; `.webtolk/build/*.json`; `.webtolk/context/project-context.yaml`; `.webtolk/evolutions/cursor.json`; release/assurance/evolve/orchestration artifacts; `.webtolk/logs/*`; `.packages/pkg_wtllms_1.0.0-beta4.zip`.
+- Current status: local release packaging complete and ready for commit/push.
+- Verification: Phing rebuilt beta4; final SHA256 is `B4BF089BF9B2FBA40034FE8F931CA0FA61984BB390F7C43684D512AE2E01A48D`; size is `106620`; archive scratch-file guard passed after exclude tightening; touched PHP lint, manifest XML parse, and `git diff --check` passed.
+- Follow-up/residual risks: Joomla install/update and browser/runtime proof were not rerun for beta4; latest stand-verified package remains beta3.
+
+## 2026-07-07T15:05:00+04:00 - Builder-service duplication cleanup
+- Agent/role: Codex implementation/static-assurance.
+- Task/scope: close the remaining P1 by extracting shared builder behavior from `JsonBuilderService` and `TxtBuilderService`, then run local verification.
+- Files changed/analyzed: `com_wtllms/admin/src/Service/BuilderSupportService.php`; `com_wtllms/admin/src/Service/JsonBuilderService.php`; `com_wtllms/admin/src/Service/TxtBuilderService.php`; `.webtolk/artifacts/*`; `.webtolk/logs/*`.
+- Current status: completed for source refactor and local assurance.
+- Verification: `php -l` passed for all three service files; helper smoke passed for parsing/normalization behavior; `git diff --check` passed with only LF/CRLF warnings.
+- Follow-up/residual risks: no package rebuild/install/runtime proof was run in this slice; next step is fresh intake or optional release-delivery if the owner wants package/runtime verification for the dirty checkout.
+
+## 2026-07-07T14:23:58+04:00 - Recovery sync after verified July 6 continuation
+- Agent/role: Codex orchestration/status-recovery.
+- Task/scope: reload `.webtolk`, reload Joomla platform knowledge from `E:/.agents`, compare recovery/orchestration/context artifacts with the recorded July 6 live proof, and synchronize required flow artifacts without touching source code.
+- Files changed/analyzed: `.webtolk/artifacts/artifact-index.md`; `.webtolk/artifacts/investigation/status-recovery-2026-07-07.md`; `.webtolk/artifacts/orchestration/{stage-decision.md,next-skill-handoff.md,todo.md}`; `.webtolk/artifacts/architecture/platform-readiness.md`; `.webtolk/artifacts/evolve/evolution-report.md`; `.webtolk/artifacts/implementation/change-summary.md`; `.webtolk/context/project-context.yaml`; `.webtolk/evolutions/cursor.json`; `.webtolk/logs/*`.
+- Current status: completed for artifact synchronization.
+- Verification: current head remains `4f9f17b`; working tree is dirty because the July 6 selector-refinement continuation already exists locally; local beta3 package SHA256 is `FC8FB2E2D23958045D7B6730BC3F51B24D0A141E8CA85021CD3E1AD463529092`; recorded browser proof confirms `preserve_selectors=form.jshop` restores the tested `demo-j5` product Markdown content.
+- Follow-up/residual risks: no fresh browser/install/runtime mutation was run in this pass; the only active backlog item remains builder-service duplication cleanup.
+
+## 2026-07-06T13:52:05+04:00 - Markdown cleanup selector refinement implementation
+- Agent/role: Codex implementation/static-assurance.
+- Task/scope: implement the designed selector-cleanup refinement for Markdown output, rebuild the package, and verify it as far as this environment allows.
+- Files changed/analyzed: `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`; `plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`; plugin EN/RU language files; `.packages/pkg_wtllms_1.0.0-beta3.zip`; `.webtolk/artifacts/*`; `.webtolk/logs/*`.
+- Current status: implementation complete; local static assurance complete; remote deploy/runtime assurance blocked by stand reachability from this environment.
+- Verification: PHP syntax passed; plugin manifest XML parse passed; Phing rebuilt `.packages/pkg_wtllms_1.0.0-beta3.zip` with SHA256 `FC8FB2E2D23958045D7B6730BC3F51B24D0A141E8CA85021CD3E1AD463529092`.
+- Follow-up/residual risks: the live `demo-j5` proof that `test-product-1.md` now keeps product fields is still pending because MCP browser access to `/administrator/` timed out and shell HTTPS access failed with SSL/TLS errors.
+
+## 2026-07-06T12:50:12+04:00 - demo-j5 Markdown cleanup selector investigation and design
+- Agent/role: Codex investigation/architecture.
+- Task/scope: inspect why `test-product-1.md` diverges from the HTML JoomShopping product page on `demo-j5`, verify live plugin settings through Joomla administrator, and design a safer selector-cleanup strategy without changing code.
+- Files changed/analyzed: live `demo-j5` HTML/Markdown output; live Joomla administrator plugin params; `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`; `plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`; `.webtolk/artifacts/investigation/markdown-selector-cleanup-design-2026-07-06.md`; `.webtolk/artifacts/domain/decision-log.md`; `.webtolk/artifacts/architecture/{architecture.md,implementation-plan.md}`; `.webtolk/artifacts/orchestration/*`; `.webtolk/logs/*`.
+- Current status: completed as a read-only investigation/design pass.
+- Verification: confirmed product content is rendered in `form.mb-4.row.g-0.jshop` on HTML, absent on `.md`, and removed by the current cleanup policy because forms are stripped implicitly and through saved raw `form` selectors.
+- Follow-up/residual risks: no source or stand changes were made yet; implementation must verify both product-content preservation and precise noisy-form removal on `demo-j5`.
+
+## 2026-07-05T09:22:48+04:00 - Flow recovery on clean beta3 checkout
+- Agent/role: Codex orchestration/status-recovery.
+- Task/scope: reload `.webtolk`, reload Joomla platform knowledge from `E:/.agents`, verify current git/package/artifact state, and record the real stop point.
+- Files changed/analyzed: `.webtolk/context/project-context.yaml`, `.webtolk/artifacts/investigation/status-recovery-2026-07-05.md`, `.webtolk/artifacts/artifact-index.md`, `.webtolk/artifacts/orchestration/stage-decision.md`, `.webtolk/artifacts/orchestration/next-skill-handoff.md`, `.webtolk/artifacts/architecture/platform-readiness.md`, `.webtolk/logs/*`.
+- Current status: completed for recovery/artifact refresh.
+- Verification: `main` is clean at `4f9f17b`; local package `.packages/pkg_wtllms_1.0.0-beta3.zip` exists with SHA256 `39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97`; required stage artifacts are present.
+- Follow-up/residual risks: no fresh runtime/browser verification was run in this pass; open backlog remains P1 builder-service duplication cleanup.
+
 ## 2026-07-04T16:27:40+04:00 - Final beta3 package rebuild and artifact lock
 - Agent/role: Codex release closure.
 - Task/scope: fix all required `.webtolk` artifacts, rebuild package, then prepare git commit/push.
@@ -1042,3 +1090,19 @@ Use `templates/logs/task-log.template.md` for each appended entry.
 - Tools: Serena symbol overview/search/method inspection; local Joomla platform docs; local Joomla 5.4.5/6.1.0 core module reads; PHP lint; source guard; `git diff --check`; apply_patch.
 - Status: implemented and statically verified. No package rebuild or Joomla stand update was performed.
 - Follow-up: rebuild/install and HTTP Markdown output verification are needed when this follow-up is released.
+
+## 2026-07-06T14:35:32+04:00 - demo-j5 browser-only live test and deploy attempts
+- Agent/role: Codex runtime assurance.
+- Task/scope: verify the current public HTML/Markdown mismatch on `demo-j5`, inspect the live plugin form through MCP-browser admin fetches, and attempt a browser-only package install path.
+- Files changed/analyzed: live public product HTML/Markdown, live plugin edit HTML for `extension_id=808`, local helper pages under `.packages/`, `.webtolk/artifacts/*`, `.webtolk/logs/*`.
+- Current status: live proof completed; browser-only deploy attempt failed to update the stand.
+- Verification: HTML still contains the product form and commerce fields; Markdown still misses price/cart/size/characteristics; live plugin form still lacks `preserve_selectors` and still keeps raw `form` in `strip_selectors`.
+- Follow-up/residual risks: `demo-j5` remains on the old plugin payload; a successful stand update is still required before the new selector strategy can be runtime-verified.
+
+## 2026-07-06T15:45:10+04:00 - demo-j5 live plugin setting correction and re-test
+- Agent/role: Codex runtime assurance/live configuration.
+- Task/scope: correct `demo-j5` plugin settings after beta3 install and re-run the product-page Markdown proof.
+- Files changed/analyzed: live plugin form `extension_id=808`; live product HTML/Markdown output; `.webtolk/artifacts/assurance/browser-verification-report.md`; `.webtolk/artifacts/orchestration/stage-decision.md`; `.webtolk/logs/*`.
+- Current status: completed on the stand.
+- Verification: saved `strip_selectors` without raw `form`; saved `preserve_selectors=form.jshop`; public `test-product-1.md` now contains price, cart CTA, sizes, characteristics, description, breadcrumbs, and JSON-LD.
+- Follow-up/residual risks: this proof is for the tested JoomShopping product pattern; other layouts with different useful form wrappers may still need their own preserve selectors.

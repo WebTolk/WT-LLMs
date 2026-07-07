@@ -1,5 +1,68 @@
 # Verification Log
 
+## 2026-07-07T15:38:16+04:00 - Beta4 release packaging and local assurance
+- Scope: verify the local `1.0.0-beta4` package and the corresponding artifact closure state.
+- Passed: `php -l com_wtllms/admin/src/Service/BuilderSupportService.php`.
+- Passed: `php -l com_wtllms/admin/src/Service/JsonBuilderService.php`.
+- Passed: `php -l com_wtllms/admin/src/Service/TxtBuilderService.php`.
+- Passed: `php -l plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`.
+- Passed: package/component/system-plugin/webservices-plugin manifests parsed successfully as XML.
+- Passed: `php E:\.agents\tools\phing-packager\phing-latest.phar -f phing.xml "3. Package release"` rebuilt `.packages/pkg_wtllms_1.0.0-beta4.zip`.
+- Passed: final package SHA256 is `B4BF089BF9B2FBA40034FE8F931CA0FA61984BB390F7C43684D512AE2E01A48D`; size is `106620`; last write is `2026-07-07T15:38:16+04:00`.
+- Passed: archive scratch-file guard found no `demo-j5-*.png`, `tmp-*.md`, or `__tmp_*.py` entries in the final ZIP.
+- Passed: `git diff --check` returned no whitespace errors; Git printed only standard LF-to-CRLF working-copy warnings.
+- Note: Joomla install/update and browser/runtime verification were not rerun for beta4; latest stand proof remains beta3 plus the July 6 demo-j5 configuration correction.
+
+## 2026-07-07T15:05:00+04:00 - Builder-service duplication cleanup
+- Scope: verify the shared-helper refactor that closes the remaining builder-service duplication P1.
+- Passed: `php -l com_wtllms/admin/src/Service/BuilderSupportService.php`.
+- Passed: `php -l com_wtllms/admin/src/Service/JsonBuilderService.php`.
+- Passed: `php -l com_wtllms/admin/src/Service/TxtBuilderService.php`.
+- Passed: targeted helper smoke verified CSV parsing, line parsing, mixed-list parsing, TXT JSON-list decoding, JSON non-decoding preservation, and repeatable-row normalization.
+- Passed: `git diff --check` returned no whitespace errors; Git printed only standard LF-to-CRLF working-copy warnings.
+- Note: package rebuild, Joomla install/update, and browser/runtime verification were not rerun in this refactor-only slice.
+
+## 2026-07-07T14:23:58+04:00 - Recovery sync on the July 6 continuation
+- Scope: verify the real stop point and artifact truth after the already recorded selector-refinement live proof.
+- Passed: Serena instructions and project context were already loaded before repo analysis.
+- Passed: Joomla platform contract plus required/conditional local toolkit sources were reloaded from `E:/.agents`.
+- Passed: `git log -1 --oneline` still returns `4f9f17b Release pkg_wtllms 1.0.0-beta3 head-only LLM discovery`.
+- Passed: current working tree is intentionally dirty because July 6 selector-refinement code/artifact changes are already present locally.
+- Passed: `.packages/pkg_wtllms_1.0.0-beta3.zip` exists with SHA256 `FC8FB2E2D23958045D7B6730BC3F51B24D0A141E8CA85021CD3E1AD463529092`, size `107858`, last write `2026-07-06T13:36:58+04:00`.
+- Passed: recorded browser proof on `demo-j5` confirms the live plugin form contains `preserve_selectors`, saved `preserve_selectors=form.jshop`, and `test-product-1.md` again contains the product body while breadcrumbs and JSON-LD remain.
+- Passed: required orchestration, context, cursor, recovery, and stage artifacts are present after synchronization.
+- Note: this pass reused the existing July 6 runtime evidence and did not rerun browser/install checks.
+
+## 2026-07-06T13:52:05+04:00 - Markdown cleanup selector refinement
+- Scope: verify the implemented selector-cleanup refinement and the readiness of the rebuilt package.
+- Passed: `php -l plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`.
+- Passed: plugin manifest XML parsed successfully.
+- Passed: Phing rebuilt `.packages/pkg_wtllms_1.0.0-beta3.zip`.
+- Passed: rebuilt package SHA256 is `FC8FB2E2D23958045D7B6730BC3F51B24D0A141E8CA85021CD3E1AD463529092`; size is `107858`; last write is `2026-07-06T13:36:58.3545203+04:00`.
+- Blocked: Playwright MCP repeatedly timed out on `https://demo-j5.web-tolk.ru/administrator/` and later on the public product URL during this cycle.
+- Blocked: shell HTTPS access to `https://demo-j5.web-tolk.ru/` failed with SSL/TLS connection errors, so fallback package deploy was not possible from this environment.
+- Note: the final live assurance target remains unchanged: verify that `test-product-1.md` contains the product body while breadcrumbs and JSON-LD still remain present.
+
+## 2026-07-06T12:50:12+04:00 - demo-j5 Markdown cleanup selector investigation
+- Scope: verify the real reason why `test-product-1.md` does not reflect the HTML product page and capture a safe implementation target.
+- Passed: the HTML product page contains the main product body inside `form.mb-4.row.g-0.jshop`.
+- Passed: the Markdown page keeps frontmatter, breadcrumbs, and JSON-LD but does not contain product title/price/options/characteristics from the HTML body.
+- Passed: live Joomla administrator plugin params confirm `extraction_method=component` and a saved strip list that still contains raw `form`.
+- Passed: current source/behavior correlation confirms the cleanup layer removes forms before Markdown conversion, so the missing content is caused by cleanup policy rather than by route detection or response rendering.
+- Passed: design artifacts now define protected selectors, exact selector targeting, and removal of blanket form stripping as the required fix direction.
+- Note: this pass is read-only. No code, package, or stand state was changed.
+
+## 2026-07-05T09:22:48+04:00 - beta3 status recovery refresh
+- Scope: verify the current `.webtolk` recovery state on the clean `1.0.0-beta3` checkout.
+- Passed: Serena instructions and project context were loaded before repo analysis.
+- Passed: PhpStorm MCP reports one Git VCS root at the project root.
+- Passed: project-local flow config, rules, context, flow-orchestrator contract, artifact-policy contract, orchestration artifacts, logs, and cursor were reloaded.
+- Passed: Joomla platform contract plus required/conditional local toolkit sources were reloaded from `E:/.agents`.
+- Passed: `git status --short` returned a clean working tree and `git log -1 --oneline` returned `4f9f17b Release pkg_wtllms 1.0.0-beta3`.
+- Passed: `.packages/pkg_wtllms_1.0.0-beta3.zip` exists with SHA256 `39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97`, size `105331`, last write `2026-07-04T16:27:40+04:00`.
+- Passed: required stage artifacts are present and the open backlog remains only builder-service duplication cleanup in `.webtolk/artifacts/orchestration/todo.md`.
+- Note: no runtime/browser/package-install verification was rerun in this pass; this recovery relies on the already recorded 2026-07-04 beta3 runtime evidence.
+
 ## 2026-07-04T16:27:40+04:00 - Final beta3 package rebuild before commit
 - Scope: rebuild the installable package after all required `.webtolk` artifacts were fixed.
 - Passed: `php E:\.agents\tools\phing-packager\phing-latest.phar -f phing.xml "3. Package release"` completed successfully.
@@ -1106,3 +1169,21 @@ Use `templates/logs/verification-log.template.md` for each appended entry.
 - status: passed_static
 - risks: package rebuild/install and HTTP Markdown runtime verification were not run in this pass.
 - evidence: local Joomla 5.4.5/6.1.0 `mod_breadcrumbs` uses `getPathway()`, `getDefault()` Home, multilanguage Home resolution, duplicate Home cleanup, and `Route::_()` in template; plugin source now contains equivalent pathway-based Markdown rendering and `## Breadcrumbs`; `php -l` passed; `git diff --check` reported no whitespace errors.
+
+## 2026-07-06T14:35:32+04:00 - demo-j5 browser-only runtime proof
+- Scope: prove the current installed state on `demo-j5` and check whether browser-only deploy attempts changed it.
+- Passed: public HTML `test-product-1` still exposes the main product block inside `form.mb-4.row.g-0.jshop` with price `50 ₽`, sizes, cart CTA, characteristics, and description.
+- Passed: public Markdown `test-product-1.md` still returns HTTP `200 text/markdown` and still lacks price, cart CTA, sizes, and characteristics while keeping breadcrumbs and JSON-LD.
+- Passed: authenticated browser-session fetch to the live plugin edit page shows raw `form` still present in `strip_selectors`.
+- Passed: authenticated browser-session fetch to the live plugin edit page shows no `preserve_selectors` field and no new selector warning text, proving the rebuilt local payload is not installed on the stand.
+- Failed: browser-only install attempt through localhost-helper upload strategies did not produce a changed installed payload on `demo-j5`.
+- Note: the next remote assurance step must begin by confirming that `preserve_selectors` appears in the live plugin form after a successful stand update.
+
+## 2026-07-06T15:45:10+04:00 - demo-j5 corrected plugin settings runtime proof
+- Scope: verify the reported product-page Markdown issue after applying corrected live plugin settings on `demo-j5`.
+- Passed: live plugin form confirms beta3 payload by exposing `preserve_selectors`.
+- Passed: live plugin form reload after save shows `strip_selectors = nav, .nav, .navigation, .breadcrumb, .breadcrumbs, .pagination, .pager, .moduletable, .module, .sidebar, aside`.
+- Passed: live plugin form reload after save shows `preserve_selectors = form.jshop`.
+- Passed: public HTML `test-product-1` still contains the product body inside `form.mb-4.row.g-0.jshop`.
+- Passed: public Markdown `test-product-1.md` now contains price `50 ₽`, `В корзину`, size/options, characteristics, and description, while keeping breadcrumbs and JSON-LD.
+- Conclusion: the stand issue is resolved for the tested JoomShopping product page.

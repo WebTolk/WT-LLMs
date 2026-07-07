@@ -143,3 +143,15 @@ Reason: the administrator workflow writes all generated files together through `
 ## D36: Keep only the public `llms.json` agent schema from the old API contract
 Decision: preserve public unauthenticated access only for `GET /api/index.php/v1/wtllms/llms.json/schema`; remove the generic descriptor endpoint and the old preview/generate endpoint set.
 Reason: the owner asked to keep only the public `llms.json` schema behavior from the old API. All other routes may be redesigned to match the current administrator logic.
+
+## D37: Preserve selectors must override Markdown cleanup stripping
+Decision: add a dedicated `preserve_selectors` contract for the Markdown cleanup pipeline, and make it higher priority than both explicit strip selectors and generic noise removal.
+Reason: real Joomla business content can live inside wrappers that look noisy in isolation, including commerce forms. The administrator needs a deterministic way to protect business content while still removing local widgets and utility blocks.
+
+## D38: Stop unconditional form stripping in Markdown cleanup
+Decision: remove blanket `<form>` deletion from the Markdown cleanup defaults and treat forms as removable only through exact selectors or narrow heuristics.
+Reason: JoomShopping product pages render the primary product body inside a form. Blanket form stripping removes title, price, variant selectors, cart CTA, and attributes before Markdown conversion.
+
+## D39: Expand selector support to exact simple selectors with tag, id, and multiple classes
+Decision: the selector subset for cleanup rules must support exact simple selectors composed of optional tag, optional `#id`, and zero or more `.class` tokens, plus descendant chains and comma groups.
+Reason: precise rules such as `form#callback` and `form.form-select#callback` are necessary to remove real noise safely without deleting product or article content.

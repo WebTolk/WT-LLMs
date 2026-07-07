@@ -1,5 +1,36 @@
 # Review Findings
 
+## 2026-07-07 - 1.0.0-beta4 release packaging
+
+Findings:
+- The first local `beta4` archive accidentally included root scratch evidence files (`demo-j5-*.png`, `tmp-*.md`, `__tmp_check_urls.py`) because package excludes were still too narrow.
+- The release payload also had to carry forward two real code changes together: selector-refinement in the Markdown system plugin and the builder-service deduplication refactor.
+
+Resolution:
+- Expanded `.webtolk/build/package.config.json` excludes for the scratch-file patterns.
+- Rebuilt `.packages/pkg_wtllms_1.0.0-beta4.zip` after the exclusion fix.
+- Kept the selector-refinement and builder-helper refactor in the beta4 release line and aligned all version-bearing files on `1.0.0-beta4`.
+
+Residual risk:
+- No blocking local package/static finding remains after the rebuild.
+- Joomla install/update and browser/runtime verification were not rerun in this beta4 slice.
+
+
+## 2026-07-07 - Builder-service duplication cleanup
+
+Findings:
+- `JsonBuilderService` and `TxtBuilderService` kept parallel helper logic for profile loading, contact URL resolution, rendered-text normalization, repeatable-row normalization, and list splitting.
+- The TXT builder had additional JSON-list fallback handling in its list splitters, while the JSON builder intentionally did not; this difference had to stay explicit instead of being flattened by refactor.
+
+Resolution:
+- Extracted the shared logic into `BuilderSupportService`.
+- Rewired both builders to use the helper while preserving the TXT-only JSON-list decoding through an explicit boolean flag.
+- Kept both builder constructor call sites backward-compatible by making the helper dependency optional.
+
+Residual risk:
+- No blocking local static finding remains.
+- This slice did not include package rebuild/install or browser/runtime verification; those remain separate delivery checks if the owner wants a fresh package proof for this refactor.
+
 ## 2026-07-04 - 1.0.0-beta3 head-only LLM discovery
 
 Findings:

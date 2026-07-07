@@ -1,8 +1,23 @@
 {
-  "last_patch_id": "pkg-wtllms-1.0.0-beta3-head-only-llm-discovery-2026-07-04",
-  "last_evolution_id": "pkg-wtllms-1.0.0-beta3-head-only-llm-discovery-2026-07-04",
-  "updated_at": "2026-07-04T16:27:40+04:00",
+  "last_patch_id": "pkg-wtllms-1.0.0-beta4-selector-refinement-builder-cleanup-2026-07-07",
+  "last_evolution_id": "pkg-wtllms-1.0.0-beta4-selector-refinement-builder-cleanup-2026-07-07",
+  "updated_at": "2026-07-07T15:38:16+04:00",
   "applied_updates": [
+    {
+      "id": "pkg-wtllms-1.0.0-beta4-selector-refinement-builder-cleanup-2026-07-07",
+      "stage": "release",
+      "summary": "Bumped package/component/system-plugin/webservices-plugin/build metadata to `1.0.0-beta4`, carried forward the selector-refinement payload and the shared `BuilderSupportService` refactor, tightened package excludes for scratch files, rebuilt `.packages/pkg_wtllms_1.0.0-beta4.zip` as SHA256 `B4BF089BF9B2FBA40034FE8F931CA0FA61984BB390F7C43684D512AE2E01A48D`, and completed local static/package verification only without rerunning Joomla install/update or browser/runtime proof."
+    },
+    {
+      "id": "pkg-wtllms-builder-service-duplication-cleanup-2026-07-07",
+      "stage": "implementation",
+      "summary": "Extracted shared builder logic into `com_wtllms/admin/src/Service/BuilderSupportService.php`, rewired `JsonBuilderService` and `TxtBuilderService` to use it for profile loading, list parsing, row normalization, contact URL resolution, and rendered-text normalization, preserved the TXT-only JSON-list decoding difference explicitly, and locally verified the refactor with PHP lint, helper smoke, and git diff whitespace checks."
+    },
+    {
+      "id": "pkg-wtllms-1.0.0-beta3-markdown-selector-refinement-2026-07-06",
+      "stage": "assurance",
+      "summary": "Refined Markdown cleanup in `plg_system_wtmdsitealternateversion` by adding `preserve_selectors`, protecting preserved nodes from configured strip selectors and cleanup heuristics, removing blanket form stripping, rebuilding `.packages/pkg_wtllms_1.0.0-beta3.zip` as SHA256 `FC8FB2E2D23958045D7B6730BC3F51B24D0A141E8CA85021CD3E1AD463529092`, and recording live `demo-j5` proof that `preserve_selectors=form.jshop` restores the tested product-page Markdown body while breadcrumbs and JSON-LD remain."
+    },
     {
       "id": "pkg-wtllms-1.0.0-beta3-head-only-llm-discovery-2026-07-04",
       "stage": "release",

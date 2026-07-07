@@ -1,5 +1,21 @@
 # Platform Readiness
 
+## 2026-07-07T14:23:58+04:00 - Recovery sync on the July 6 continuation
+- Reloaded the Joomla platform contract from `E:/.agents/platforms/joomla/platform.json`.
+- Reloaded required local Joomla knowledge from `E:/.agents/docs/joomla-toolkit/README.md` and `E:/.agents/docs/joomla-toolkit/joomla-architecture-rules.md`.
+- Reloaded conditional extension/API knowledge from `E:/.agents/docs/joomla-toolkit/joomla-extension-structures.md` and `E:/.agents/docs/joomla-toolkit/joomla6-rest-api-core-full.md` because the active package contains a component, a system plugin, a webservices plugin, and REST routes.
+- Reconfirmed the current platform conclusion from the latest live proof: the Markdown alternate cleanup may protect exact content roots such as `form.jshop`, while discovery metadata still belongs in `onBeforeCompileHead` through `Document::addHeadLink()`.
+- No platform blocker was found for status reporting or for the remaining builder-service duplication cleanup.
+- No implementation, package rebuild, install/update, browser rerun, database change, or stand mutation was performed in this recovery refresh.
+
+## 2026-07-05T09:22:48+04:00 - beta3 status-recovery refresh
+- Reloaded the Joomla platform contract from `E:/.agents/platforms/joomla/platform.json`.
+- Reloaded required local Joomla knowledge from `E:/.agents/docs/joomla-toolkit/README.md` and `E:/.agents/docs/joomla-toolkit/joomla-architecture-rules.md`.
+- Reloaded conditional extension/API knowledge from `E:/.agents/docs/joomla-toolkit/joomla-extension-structures.md` and `E:/.agents/docs/joomla-toolkit/joomla6-rest-api-core-full.md` because the active package contains a component, a system plugin, a webservices plugin, and REST routes.
+- Reconfirmed the current platform conclusion from the latest delivered slice: LLM discovery metadata belongs in `onBeforeCompileHead` through `Document::addHeadLink()`; visible body output is not part of the active `1.0.0-beta3` contract.
+- No platform blocker was found for status reporting or for the next P1 builder-service duplication cleanup.
+- No implementation, assurance, release, package install, browser check, database update, or stand mutation was performed in this refresh.
+
 ## 2026-07-04T14:55:00+04:00 - beta3 demo-j5 head-only LLM discovery
 - Reloaded the Joomla platform contract from `E:/.agents/platforms/joomla/platform.json`.
 - Reloaded required local Joomla knowledge from `E:/.agents/docs/joomla-toolkit/README.md` and `E:/.agents/docs/joomla-toolkit/joomla-architecture-rules.md`.
