@@ -1,5 +1,20 @@
 # Review Findings
 
+## 2026-07-07 - demo-j5 beta4 external HTML vs Markdown parity
+
+Findings:
+- The homepage Markdown alternate is incomplete: `https://demo-j5.web-tolk.ru/?markdown=1` keeps only a skeletal shell and misses visible homepage content such as CTA text blocks, slider content, and featured product widgets that are present on `https://demo-j5.web-tolk.ru/`.
+- The JoomShopping category-root Markdown alternate is incomplete: `https://demo-j5.web-tolk.ru/joomshopping.md` keeps the category heading/breadcrumb shell but drops the visible product-card listing and prices rendered on `https://demo-j5.web-tolk.ru/joomshopping`.
+- The selector-refinement target that drove beta4 appears successful on the tested product pages: `test-product-1.md` and `testovyj-tovar-5.md` preserve the main product content from the external stand.
+
+Resolution:
+- No source change was made in this pass.
+- Captured browser evidence for `10` HTML/Markdown page pairs and recorded the full comparison in `.webtolk/artifacts/assurance/demo-j5-10-page-html-vs-md-2026-07-07.md`.
+
+Residual risk:
+- The homepage and JoomShopping category-root routes still do not provide full content parity for Markdown consumers on the public stand.
+- Non-browser HTTPS checks from this environment currently report TLS/certificate failures for `demo-j5`, which limits repeatable shell-based external verification.
+
 ## 2026-07-07 - 1.0.0-beta4 release packaging
 
 Findings:

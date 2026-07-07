@@ -1,5 +1,21 @@
 # Test Cases
 
+## 2026-07-07T17:31:45+04:00 - demo-j5 beta4 external 10-page HTML vs Markdown check
+
+| Check | Result | Evidence |
+|---|---|---|
+| Home page parity | Failed | `.webtolk/tmp/demo-j5-home-html.md` vs `.webtolk/tmp/demo-j5-home-md.md`: Markdown misses visible homepage CTA/slider/product-widget content. |
+| Articles list parity | Passed | `.webtolk/tmp/demo-j5-articles-html.md` vs `.webtolk/tmp/demo-j5-articles-md.md`. |
+| Article 1 parity | Passed | `.webtolk/tmp/demo-j5-article1-html.md` vs `.webtolk/tmp/demo-j5-article1-md.md`. |
+| Article 2 parity | Passed with minor loss | `.webtolk/tmp/demo-j5-article2-html.md` vs `.webtolk/tmp/demo-j5-article2-md.md`: main article body remains present. |
+| JoomShopping category-root parity | Failed | `.webtolk/tmp/demo-j5-catalog-html.md` vs `.webtolk/tmp/demo-j5-catalog-md.md`: Markdown drops the visible product-card listing and prices. |
+| JoomShopping product 1 parity | Passed | `.webtolk/tmp/demo-j5-product1-html.md` and `.webtolk/tmp/demo-j5-product1-md.md` both contain product title, price, options, characteristics, and description. |
+| JoomShopping product 5 parity | Passed | `.webtolk/tmp/demo-j5-product5-html.md` and `.webtolk/tmp/demo-j5-product5-md.md` both contain product title, price, options, and description. |
+| Contacts parity | Passed | `.webtolk/tmp/demo-j5-contacts-html.md` vs `.webtolk/tmp/demo-j5-contacts-md.md`: business/contact content remains present. |
+| WT Yandex map page parity: few markers | Passed | `.webtolk/tmp/demo-j5-few-markers-html.md` vs `.webtolk/tmp/demo-j5-few-markers-md.md`. |
+| WT Yandex map page parity: many markers | Passed | `.webtolk/tmp/demo-j5-many-markers-html.md` vs `.webtolk/tmp/demo-j5-many-markers-md.md`. |
+| External verification transport | Passed with shell fallback blocked | Public stand pages were reachable in Playwright; non-browser HTTPS probes from this environment reported TLS/certificate failures, so browser snapshots were used as the main evidence source. |
+
 ## 2026-07-07T15:38:16+04:00 - beta4 release packaging
 
 | Check | Result | Evidence |

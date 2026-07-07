@@ -1,5 +1,37 @@
 # Task Log
 
+## 2026-07-07T20:41:00+04:00 - zhenskaya-odezhda category-page verification
+- Agent/role: Codex assurance.
+- Task/scope: check `https://demo-j5.web-tolk.ru/joomshopping/zhenskaya-odezhda` and its Markdown alternate to answer whether nested categories and category products reach Markdown on an actual JoomShopping category page.
+- Files changed/analyzed: `.webtolk/tmp/demo-j5-category-zhenskaya-odezhda.html`; `.webtolk/tmp/demo-j5-category-zhenskaya-odezhda.md.txt`; `.webtolk/artifacts/assurance/demo-j5-10-page-html-vs-md-2026-07-07.md`; `.webtolk/logs/*`.
+- Current status: verification complete.
+- Verification: nested subcategory `Аксессуары`, category products, prices, and `Купить` links are present in Markdown for this route.
+- Follow-up/residual risks: root `/joomshopping` still differs because its missing content is separate module output.
+
+## 2026-07-07T18:18:00+04:00 - JoomShopping category-root cause check on demo-j5
+- Agent/role: Codex investigation.
+- Task/scope: isolate whether the `/joomshopping` Markdown mismatch is caused by JoomShopping component loss or by surrounding page composition.
+- Files changed/analyzed: `.webtolk/tmp/demo-j5-catalog-html.md`; `.webtolk/tmp/demo-j5-catalog-md.md`; `.webtolk/tmp/demo-j5-ext-offset360.json`; `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`; `.webtolk/artifacts/investigation/demo-j5-joomshopping-category-root-cause-2026-07-07.md`; `.webtolk/artifacts/orchestration/stage-decision.md`; `.webtolk/logs/*`.
+- Current status: completed as a read-only root-cause pass.
+- Verification: the Markdown page already contains the JoomShopping category-shell content; the missing cards/prices belong to separate modules outside the component buffer, mainly `WT Joomshopping Swiper.js carousel`.
+- Follow-up/residual risks: whether Markdown should include those modules is now a product-scope decision, not just a technical bug diagnosis.
+
+## 2026-07-07T18:05:00+04:00 - plugin-settings impact check for remaining demo-j5 Markdown gaps
+- Agent/role: Codex investigation.
+- Task/scope: verify whether the current Markdown system-plugin settings influence the two remaining external mismatches on `demo-j5`: homepage and JoomShopping category root.
+- Files changed/analyzed: `.webtolk/tmp/*` external evidence snapshots; `plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`; `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`; `.webtolk/artifacts/investigation/demo-j5-plugin-settings-impact-2026-07-07.md`; `.webtolk/artifacts/orchestration/stage-decision.md`; `.webtolk/logs/*`.
+- Current status: completed as a read-only investigation.
+- Verification: current settings do influence the issue; `extraction_method=component` and module-stripping selectors are both relevant, while `preserve_selectors=form.jshop` explains only the already fixed product-page case.
+- Follow-up/residual risks: final proof of the exact winning config still needs a controlled runtime config experiment on the stand.
+
+## 2026-07-07T17:31:45+04:00 - demo-j5 external 10-page HTML vs Markdown assurance
+- Agent/role: Codex browser-assurance and flow synchronization.
+- Task/scope: verify the owner-installed beta4 package on `demo-j5` from the outside by comparing `10` public HTML pages with their Markdown alternates, then persist the real runtime stop point in `.webtolk`.
+- Files changed/analyzed: public `demo-j5` HTML/Markdown routes; local snapshot evidence in `.webtolk/tmp/`; `.webtolk/artifacts/assurance/*`; `.webtolk/artifacts/artifact-index.md`; `.webtolk/artifacts/orchestration/stage-decision.md`; `.webtolk/logs/*`.
+- Current status: external assurance complete with two confirmed parity failures.
+- Verification: articles, tested product pages, contacts, and WT Yandex map item pages preserved main content; homepage Markdown and JoomShopping category-root Markdown did not preserve full visible body content.
+- Follow-up/residual risks: next real backlog is homepage/category-root Markdown parity investigation; shell/Python HTTPS probes to `demo-j5` reported TLS/certificate failures in this environment, so browser snapshots were the reliable evidence path.
+
 Use `templates/logs/task-log.template.md` for each appended entry.
 
 ## 2026-07-07T15:38:16+04:00 - Beta4 release packaging and local assurance

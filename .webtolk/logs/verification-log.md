@@ -1,5 +1,41 @@
 # Verification Log
 
+## 2026-07-07T20:41:00+04:00 - zhenskaya-odezhda category-page Markdown check
+- Scope: verify whether `https://demo-j5.web-tolk.ru/joomshopping/zhenskaya-odezhda.md` contains the nested subcategory and the category product listing.
+- Passed: Markdown contains nested subcategory `Аксессуары`.
+- Passed: Markdown contains the category product listing, including `Тестовый товар 1`, `Тестовый товар 5`, other listed products, prices, and `Купить` links.
+- Passed: HTML and Markdown both expose the same category-level business content shape for this route.
+- Conclusion: this JoomShopping category page works correctly in Markdown; the previously isolated JoomShopping issue remains specific to the root `/joomshopping` route.
+
+## 2026-07-07T18:18:00+04:00 - JoomShopping category-root cause check on demo-j5
+- Scope: verify whether `/joomshopping.md` loses JoomShopping component content or only extra page modules.
+- Passed: external HTML snapshot shows the category-shell content first and the `WT Joomshopping Swiper.js carousel` block after that content.
+- Passed: external Markdown snapshot contains the category-shell content but not the carousel or last-seen-products module blocks.
+- Passed: current extraction mode in the flow evidence is `extraction_method=component`, and source confirms that this mode prefers the component buffer.
+- Passed: installed-extension evidence includes `WT Joomshopping Swiper.js carousel` and `WT JShopping Last Seen Products`.
+- Conclusion: `/joomshopping.md` is missing separate module output, not the JoomShopping category component body itself.
+
+## 2026-07-07T18:05:00+04:00 - plugin-settings impact check for demo-j5 homepage/category-root mismatch
+- Scope: verify whether the current Markdown plugin settings influence the two remaining external parity failures.
+- Passed: existing live-admin evidence already recorded in the flow confirms `extraction_method=component` on `demo-j5`.
+- Passed: source confirms `getSourceHtml()` returns the component buffer first when `extraction_method=component`.
+- Passed: plugin manifest and source confirm `strip_selectors` includes `.module` and `.moduletable` and is part of the cleanup path.
+- Passed: external evidence shows homepage module content and category-root carousel/product-card content are present in HTML but absent in Markdown.
+- Passed: current product-page success aligns with `preserve_selectors=form.jshop` helping the product form subtree only.
+- Conclusion: plugin settings do influence the remaining mismatch; the current issue is no longer the old product-form cleanup bug alone.
+
+## 2026-07-07T17:31:45+04:00 - demo-j5 beta4 external 10-page HTML vs Markdown check
+- Scope: externally verify the owner-installed beta4 package on `https://demo-j5.web-tolk.ru/` by comparing `10` public HTML pages with their Markdown alternates.
+- Passed: `articles-com-content` Markdown preserves the main article-list content.
+- Passed: both tested article pages preserve the main visible body content.
+- Passed: `test-product-1.md` preserves product title, price, options, characteristics, description, breadcrumbs, and JSON-LD.
+- Passed: `testovyj-tovar-5.md` preserves product title, price, options, description, breadcrumbs, and JSON-LD.
+- Passed: `contacts-com-contact.md`, `few-markers.md`, and `many-markers.md` preserve the main business/article content.
+- Failed: `/?markdown=1` is skeletal compared with `/` and misses visible homepage CTA, slider, and featured-product module content.
+- Failed: `/joomshopping.md` drops the visible product-card listing and prices rendered on `/joomshopping`.
+- Passed with shell fallback blocked: Playwright reached all public targets; non-browser HTTPS probes from this environment reported TLS/certificate failures, so browser snapshots were used as the authoritative evidence path.
+- Evidence: `.webtolk/tmp/demo-j5-*-html.md`, `.webtolk/tmp/demo-j5-*-md.md`, and `.webtolk/artifacts/assurance/demo-j5-10-page-html-vs-md-2026-07-07.md`.
+
 ## 2026-07-07T15:38:16+04:00 - Beta4 release packaging and local assurance
 - Scope: verify the local `1.0.0-beta4` package and the corresponding artifact closure state.
 - Passed: `php -l com_wtllms/admin/src/Service/BuilderSupportService.php`.

@@ -1,5 +1,43 @@
 # Stage Decision
 
+## 2026-07-07T18:18:00+04:00 - JoomShopping category-root loss is module output, not lost component body
+
+- Current stage: `investigation-ready`.
+- Decision: do not treat `/joomshopping.md` as a JoomShopping category parsing bug.
+- Verified cause:
+  - the category component body that JoomShopping itself renders is already present in Markdown;
+  - the missing product cards/prices belong to separate page modules, primarily `WT Joomshopping Swiper.js carousel`, plus the visible last-seen-products module block;
+  - current `extraction_method=component` excludes those module blocks before Markdown conversion.
+- Practical implication: including that content would be a broader extraction-scope/product decision, not a narrow selector bugfix.
+- Next stage: decide whether Markdown should stay component-scoped for such routes or intentionally include selected module output.
+
+## 2026-07-07T18:05:00+04:00 - plugin settings are implicated in the two remaining parity gaps
+
+- Current stage: `investigation-ready`.
+- Decision: keep the product-page selector fix as closed for the tested routes and treat the remaining homepage/category-root mismatch as a settings-plus-extraction problem.
+- Verified config impact:
+  - recorded live admin evidence already shows `extraction_method=component` on `demo-j5`;
+  - source returns the component buffer first in that mode;
+  - configured/default strip selectors include `.module` and `.moduletable`.
+- Practical implication:
+  - homepage and category-root module content can be lost before conversion because it is outside the component buffer;
+  - even broader extraction would still need strip-selector review.
+- Next stage: controlled runtime comparison of `component` vs broader extraction mode, then strip-selector narrowing if needed.
+
+## 2026-07-07T17:31:45+04:00 - demo-j5 beta4 external assurance found two remaining parity gaps
+
+- Current stage: `assurance / investigation-ready`.
+- Decision: do not reopen the earlier product-page selector-refinement work. The tested product routes now look correct from the public stand, but two broader Markdown parity gaps remain on other route types.
+- Assurance basis:
+  - external browser-first comparison covered `10` HTML pages and their Markdown alternates on `https://demo-j5.web-tolk.ru/`;
+  - article list, article pages, tested product pages, contacts, and WT Yandex map item pages preserved their main visible content;
+  - homepage Markdown and JoomShopping category-root Markdown did not preserve full visible body content.
+- Findings that remain open:
+  - `/?markdown=1` is skeletal compared with `/`;
+  - `/joomshopping.md` drops the visible product-card listing and prices from `/joomshopping`.
+- Environment note: shell/Python HTTPS probes to the stand reported TLS/certificate failures in this environment, so the assurance evidence is browser-snapshot based.
+- Next stage: `investigation` for homepage/category-root Markdown extraction parity, unless the owner wants to stop at the verified product-page fix and document the remaining gaps as accepted scope.
+
 ## 2026-07-07T15:38:16+04:00 - beta4 release built with local static/package assurance
 
 - Current stage: `release / static-assurance`.

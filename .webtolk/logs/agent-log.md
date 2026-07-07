@@ -1,5 +1,33 @@
 # Agent Log
 
+## 2026-07-07T20:41:00+04:00 - Codex
+- Role: assurance.
+- Scope: verify the specific JoomShopping category page `zhenskaya-odezhda` after the owner asked whether nested categories and category products reach Markdown.
+- Actions: fetched the live HTML and Markdown bodies into `.webtolk/tmp`, compared them for the nested subcategory, product names, prices, and buy links, then persisted the result in assurance/log artifacts.
+- Status: complete.
+- Tooling notes: shell fetch was used for this targeted route because browser evidence was no longer needed once the question narrowed to exact text presence.
+
+## 2026-07-07T18:18:00+04:00 - Codex
+- Role: investigation.
+- Scope: determine what is specifically special about the JoomShopping category-root page on `demo-j5` and why its Markdown page loses the visible product cards.
+- Actions: compared the external HTML and Markdown snapshots for `/joomshopping`, separated the category component body from the following module blocks, then matched that against the current plugin extraction mode and the installed extension evidence.
+- Status: complete for read-only root-cause analysis.
+- Tooling notes: PhpStorm MCP was used for indexed source and extension-evidence lookup; shell was used for exact snapshot-text inspection and flow updates.
+
+## 2026-07-07T18:05:00+04:00 - Codex
+- Role: investigation.
+- Scope: determine whether the remaining homepage/category-root Markdown mismatch on `demo-j5` is still pure code behavior or already influenced by the saved plugin configuration.
+- Actions: correlated the current external evidence in `.webtolk/tmp/` with the saved live-admin configuration already recorded in the flow, then matched that against the plugin manifest and extraction/cleanup code paths.
+- Status: complete for read-only config impact analysis.
+- Tooling notes: PhpStorm MCP was used for project-indexed source lookup; shell was used for exact snapshot-text inspection and flow updates.
+
+## 2026-07-07T17:31:45+04:00 - Codex
+- Role: browser-assurance and flow synchronization.
+- Scope: check the owner-installed beta4 package on `demo-j5` from the outside across `10` HTML/Markdown page pairs and make the resulting stop point explicit in `.webtolk`.
+- Actions: captured and compared `20` public page snapshots, confirmed that the earlier product-page regression target is fixed on the tested routes, isolated two remaining parity gaps on the homepage and JoomShopping category-root routes, then updated assurance/orchestration/log artifacts.
+- Status: complete for external verification and artifact closure.
+- Tooling notes: Playwright browser evidence was the primary external verification path; shell was used only to inspect local snapshot files and update artifact state because non-browser HTTPS clients reported TLS/certificate failures against `demo-j5`.
+
 ## 2026-07-07T15:38:16+04:00 - Codex
 - Role: release/static-assurance.
 - Scope: package the current dirty continuation as `1.0.0-beta4`, close the remaining flow artifacts, and prepare the repo for git delivery.
