@@ -1,11 +1,25 @@
 # Task Log
 
+## 2026-07-09T12:16:48+04:00 - Product-question closure by plugin-parameter clarification
+- Agent/role: Codex orchestration.
+- Task/scope: record the owner clarification that the remaining root/home Markdown scope choice is not an open product backlog item because it is already controlled by the plugin extraction parameter.
+- Files changed/analyzed: .webtolk/artifacts/orchestration/{stage-decision.md,next-skill-handoff.md,todo.md}; .webtolk/artifacts/artifact-index.md; .webtolk/context/project-context.yaml; .webtolk/artifacts/investigation/status-recovery-2026-07-09.md; .webtolk/logs/*.
+- Current status: completed for artifact clarification only.
+- Verification: no code change is needed; active flow state no longer treats whole-page vs component-only extraction as an unresolved product question.
+- Follow-up/residual risks: if route parity is revisited later, first inspect the saved plugin parameter before opening a code task.
+## 2026-07-09T11:28:48+04:00 - Flow immersion and artifact reconciliation
+- Agent/role: Codex orchestration/status-recovery.
+- Task/scope: reload the project-local `.webtolk` flow, reload Joomla platform knowledge from `E:/.agents`, verify the real git/package stop point, reconcile stale commit references, and synchronize required artifacts/logs without touching source code or stand runtime.
+- Files changed/analyzed: `.webtolk/artifacts/investigation/status-recovery-2026-07-09.md`; `.webtolk/artifacts/artifact-index.md`; `.webtolk/artifacts/orchestration/{stage-decision.md,next-skill-handoff.md}`; `.webtolk/artifacts/architecture/platform-readiness.md`; `.webtolk/context/project-context.yaml`; `.webtolk/evolutions/cursor.json`; `.webtolk/logs/*`.
+- Current status: completed for recovery/artifact sync.
+- Verification: `main` is clean at `6653ac8`, tracks `origin/main`, and is ahead/behind `0/0`; the latest local package remains beta4 with static/package-only proof; the only open item is the product-scope decision for `/` and `/joomshopping`.
+- Follow-up/residual risks: no code, package, browser runtime, or database state changed in this pass; if the owner resumes demo-j5 Markdown parity, decide extraction scope before implementation.
 ## 2026-07-07T21:16:04+04:00 - End-of-day flow closure
 - Agent/role: Codex orchestration/closure.
 - Task/scope: persist the final stop point after the demo-j5 Markdown parity investigation and pushed commit so the next session can resume without reconstruction.
 - Files changed/analyzed: `.webtolk/artifacts/orchestration/next-skill-handoff.md`; `.webtolk/artifacts/orchestration/todo.md`; `.webtolk/context/project-context.yaml`; `.webtolk/artifacts/artifact-index.md`; `.webtolk/evolutions/cursor.json`; `.webtolk/artifacts/orchestration/stage-decision.md`; `.webtolk/logs/*`.
 - Current status: closure checkpoint complete.
-- Verification: repository is clean at pushed commit `1020e71`; current open item is only the product-scope decision for `/` and `/joomshopping` Markdown extraction.
+- Verification: repository is clean at pushed commit `6653ac8`; current open item is only the product-scope decision for `/` and `/joomshopping` Markdown extraction.
 - Follow-up/residual risks: no technical blocker is open; any continuation should begin with an owner decision on target Markdown scope for root/home routes.
 
 ## 2026-07-07T20:41:00+04:00 - zhenskaya-odezhda category-page verification
@@ -1146,3 +1160,17 @@ Use `templates/logs/task-log.template.md` for each appended entry.
 - Current status: completed on the stand.
 - Verification: saved `strip_selectors` without raw `form`; saved `preserve_selectors=form.jshop`; public `test-product-1.md` now contains price, cart CTA, sizes, characteristics, description, breadcrumbs, and JSON-LD.
 - Follow-up/residual risks: this proof is for the tested JoomShopping product pattern; other layouts with different useful form wrappers may still need their own preserve selectors.
+
+## 2026-07-09T12:37:00+04:00 - demo-j5 full-body render check
+- Task: verify what really changes on `demo-j5` if the Markdown system plugin uses `extraction_method=full`, and confirm whether that affects the current `/llms.txt`.
+- Files: `.webtolk/tmp/demo-j5-home-2026-07-09.html`; `.webtolk/tmp/render-demo-j5-full-body.php`; `.webtolk/tmp/demo-j5-home-full-body-2026-07-09.md`; `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`; `com_wtllms/admin/src/Model/DocumentModel.php`; `com_wtllms/admin/src/Service/TxtBuilderService.php`; `.webtolk/artifacts/investigation/demo-j5-full-body-render-check-2026-07-09.md`; `.webtolk/artifacts/orchestration/next-skill-handoff.md`; `.webtolk/logs/*`.
+- Tools: PhpStorm indexed search first; shell fallback for fresh HTTP capture, exact file reads, and temporary PHP reproduction of the plugin cleanup pipeline; controlled file-edit fallback because `apply_patch` is unavailable in the current Windows sandbox wrapper.
+- Status: completed as a read-only investigation slice. No package rebuild, stand mutation, database change, or remote admin save was performed.
+- Follow-up: if `full` is considered for future `llms-full.txt` or broad page capture, first revise the strip/noise policy because current `.moduletable/.module` cleanup still removes useful homepage modules while offcanvas/cart noise survives.
+
+## 2026-07-09T13:17:22+04:00 - stable 1.0.0 release packaging
+- Task/scope: formalize the current beta4 payload as `pkg_wtllms 1.0.0`, rebuild the installable ZIP, and synchronize release/assurance/orchestration/context artifacts before VCS delivery.
+- Files changed/analyzed: version-bearing package/component/plugin manifests; `.webtolk/build/*.json`; `.webtolk/context/project-context.yaml`; `.webtolk/evolutions/cursor.json`; release/implementation/assurance/orchestration/platform artifacts; `.webtolk/logs/*`; `.packages/pkg_wtllms_1.0.0.zip`.
+- Tools: PhpStorm indexed search for release-bearing files first; shell fallback for package build, hash/archive guards, exact non-code artifact edits, and EOF normalization because direct IDE write tools were not exposed in this session.
+- Verification: Phing rebuilt `1.0.0`; final SHA256 is `6355AA9962134B780FB6E2E6F3ADA3767609E39F52EE3AEE9A6B9F8992057AD9`; size is `106605`; archive has `91` entries and zero forbidden local/scratch entries; touched PHP lint, manifest-version guard, and `git diff --check` passed.
+- Follow-up/residual risks: Joomla install/update and browser/runtime proof were not rerun for the exact stable archive; latest stand evidence still comes from the owner-installed beta4 package on `demo-j5`.

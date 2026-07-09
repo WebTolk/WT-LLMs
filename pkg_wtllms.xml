@@ -2,7 +2,7 @@
 <extension type="package" method="upgrade">
     <name>PKG_WTLLMS</name>
     <packagename>wtllms</packagename>
-    <version>1.0.0-beta4</version>
+    <version>1.0.0</version>
     <creationDate>21.06.2026</creationDate>
     <author>AI Content Tools</author>
     <copyright>Copyright (c) 2026. All rights reserved.</copyright>

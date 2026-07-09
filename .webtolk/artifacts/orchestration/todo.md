@@ -15,5 +15,5 @@
 ## Reconciliation Notes
 
 - There is no active implementation backlog at the moment.
-- There is one unresolved product-scope question from the demo-j5 investigation: whether Markdown for `/` and `/joomshopping` should intentionally include surrounding module output or remain component-scoped.
-- The next action is fresh `intake-scope` unless the owner explicitly resumes that product-scope decision.
+- There is no unresolved product-scope question from the demo-j5 investigation: the owner clarified that whole-page vs component-only Markdown extraction is already controlled by the existing plugin parameter.
+- The next action is fresh `intake-scope`; if demo-j5 parity is revisited later, check the saved plugin extraction parameter first.

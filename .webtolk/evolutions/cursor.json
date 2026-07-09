@@ -1,12 +1,17 @@
 {
-  "last_patch_id": "pkg-wtllms-demo-j5-markdown-parity-investigation-2026-07-07",
-  "last_evolution_id": "pkg-wtllms-demo-j5-markdown-parity-investigation-2026-07-07",
-  "updated_at": "2026-07-07T21:16:04+04:00",
+  "last_patch_id": "pkg-wtllms-1.0.0-stable-release-2026-07-09",
+  "last_evolution_id": "pkg-wtllms-1.0.0-stable-release-2026-07-09",
+  "updated_at": "2026-07-09T13:17:22+04:00",
   "applied_updates": [
+    {
+      "id": "pkg-wtllms-1.0.0-stable-release-2026-07-09",
+      "stage": "release",
+      "summary": "Formalized the current beta4 payload as stable `1.0.0`, bumped package/component/system-plugin/webservices-plugin/build metadata from `1.0.0-beta4` to `1.0.0`, rebuilt `.packages/pkg_wtllms_1.0.0.zip` as SHA256 `6355AA9962134B780FB6E2E6F3ADA3767609E39F52EE3AEE9A6B9F8992057AD9`, verified ZIP manifest versions plus forbidden-entry guards, and synchronized `.webtolk` release/orchestration/context/log state without rerunning Joomla install/update or browser/runtime proof for this exact archive."
+    },
     {
       "id": "pkg-wtllms-demo-j5-markdown-parity-investigation-2026-07-07",
       "stage": "assurance",
-      "summary": "Compared 10 public HTML pages and Markdown alternates on demo-j5, confirmed remaining mismatches on `/` and `/joomshopping`, proved current plugin settings (`extraction_method=component`, module-oriented strip selectors) influence those gaps, isolated `/joomshopping` root loss as missing surrounding module output rather than lost JoomShopping category component content, verified `joomshopping/zhenskaya-odezhda.md` already contains nested subcategory and category product listing, and committed/pushed the synchronized flow artifacts as `1020e71`."
+      "summary": "Compared 10 public HTML pages and Markdown alternates on demo-j5, confirmed remaining mismatches on `/` and `/joomshopping`, proved current plugin settings (`extraction_method=component`, module-oriented strip selectors) influence those gaps, isolated `/joomshopping` root loss as missing surrounding module output rather than lost JoomShopping category component content, verified `joomshopping/zhenskaya-odezhda.md` already contains nested subcategory and category product listing, and committed/pushed the synchronized flow artifacts as `6653ac8`."
     },
     {
       "id": "pkg-wtllms-1.0.0-beta4-selector-refinement-builder-cleanup-2026-07-07",

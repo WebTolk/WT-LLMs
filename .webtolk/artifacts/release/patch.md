@@ -1,5 +1,18 @@
 # Patch
 
+## pkg-wtllms-1.0.0-stable-release-2026-07-09
+
+- Stage: release.
+- Package: `.packages/pkg_wtllms_1.0.0.zip`.
+- SHA256: `6355AA9962134B780FB6E2E6F3ADA3767609E39F52EE3AEE9A6B9F8992057AD9`.
+- Size: `106605` bytes.
+- Scope: formalize the existing beta4 payload as the stable `1.0.0` release line.
+- Code delta vs beta4: no new functional source change; this stable release carries forward the existing selector-refinement and shared-builder refactor.
+- Version change: package, component, system plugin, webservices plugin, and `.webtolk/build/*.json` now declare `1.0.0`.
+- Verification: touched PHP lint; XML/ZIP manifest version guard; Phing release build; forbidden-entry archive guard; `git diff --check`.
+- Runtime note: Joomla install/update and browser/runtime verification were not rerun for this exact stable delivery slice.
+
+
 ## pkg-wtllms-1.0.0-beta4-selector-refinement-builder-cleanup-2026-07-07
 
 - Stage: release.
@@ -252,6 +265,19 @@
 
 ### Patch
 
+## pkg-wtllms-1.0.0-stable-release-2026-07-09
+
+- Stage: release.
+- Package: `.packages/pkg_wtllms_1.0.0.zip`.
+- SHA256: `6355AA9962134B780FB6E2E6F3ADA3767609E39F52EE3AEE9A6B9F8992057AD9`.
+- Size: `106605` bytes.
+- Scope: formalize the existing beta4 payload as the stable `1.0.0` release line.
+- Code delta vs beta4: no new functional source change; this stable release carries forward the existing selector-refinement and shared-builder refactor.
+- Version change: package, component, system plugin, webservices plugin, and `.webtolk/build/*.json` now declare `1.0.0`.
+- Verification: touched PHP lint; XML/ZIP manifest version guard; Phing release build; forbidden-entry archive guard; `git diff --check`.
+- Runtime note: Joomla install/update and browser/runtime verification were not rerun for this exact stable delivery slice.
+
+
 ## pkg-wtllms-1.0.0-beta4-selector-refinement-builder-cleanup-2026-07-07
 
 - Stage: release.
@@ -286,6 +312,19 @@ SHA256: `DE1A834811E1A0896F07F3B1C66401FEB63C2E32F93290030DC12165536DE861`
 ## Historical 0.1.0 Patch
 
 ### Patch
+
+## pkg-wtllms-1.0.0-stable-release-2026-07-09
+
+- Stage: release.
+- Package: `.packages/pkg_wtllms_1.0.0.zip`.
+- SHA256: `6355AA9962134B780FB6E2E6F3ADA3767609E39F52EE3AEE9A6B9F8992057AD9`.
+- Size: `106605` bytes.
+- Scope: formalize the existing beta4 payload as the stable `1.0.0` release line.
+- Code delta vs beta4: no new functional source change; this stable release carries forward the existing selector-refinement and shared-builder refactor.
+- Version change: package, component, system plugin, webservices plugin, and `.webtolk/build/*.json` now declare `1.0.0`.
+- Verification: touched PHP lint; XML/ZIP manifest version guard; Phing release build; forbidden-entry archive guard; `git diff --check`.
+- Runtime note: Joomla install/update and browser/runtime verification were not rerun for this exact stable delivery slice.
+
 
 ## pkg-wtllms-1.0.0-beta4-selector-refinement-builder-cleanup-2026-07-07
 
@@ -330,6 +369,19 @@ Rebuilt on 2026-06-16 with package, component, and plugin manifest `creationDate
 ## Current 0.1.8 Patch
 
 ### Patch
+
+## pkg-wtllms-1.0.0-stable-release-2026-07-09
+
+- Stage: release.
+- Package: `.packages/pkg_wtllms_1.0.0.zip`.
+- SHA256: `6355AA9962134B780FB6E2E6F3ADA3767609E39F52EE3AEE9A6B9F8992057AD9`.
+- Size: `106605` bytes.
+- Scope: formalize the existing beta4 payload as the stable `1.0.0` release line.
+- Code delta vs beta4: no new functional source change; this stable release carries forward the existing selector-refinement and shared-builder refactor.
+- Version change: package, component, system plugin, webservices plugin, and `.webtolk/build/*.json` now declare `1.0.0`.
+- Verification: touched PHP lint; XML/ZIP manifest version guard; Phing release build; forbidden-entry archive guard; `git diff --check`.
+- Runtime note: Joomla install/update and browser/runtime verification were not rerun for this exact stable delivery slice.
+
 
 ## pkg-wtllms-1.0.0-beta4-selector-refinement-builder-cleanup-2026-07-07
 
@@ -377,6 +429,19 @@ SHA256: `973871838100A8629A5DF42196817803A0A62D0A39BEA8C8D25264D7D4C97037`
 ## Historical 0.1.7 Patch
 
 ### Patch
+
+## pkg-wtllms-1.0.0-stable-release-2026-07-09
+
+- Stage: release.
+- Package: `.packages/pkg_wtllms_1.0.0.zip`.
+- SHA256: `6355AA9962134B780FB6E2E6F3ADA3767609E39F52EE3AEE9A6B9F8992057AD9`.
+- Size: `106605` bytes.
+- Scope: formalize the existing beta4 payload as the stable `1.0.0` release line.
+- Code delta vs beta4: no new functional source change; this stable release carries forward the existing selector-refinement and shared-builder refactor.
+- Version change: package, component, system plugin, webservices plugin, and `.webtolk/build/*.json` now declare `1.0.0`.
+- Verification: touched PHP lint; XML/ZIP manifest version guard; Phing release build; forbidden-entry archive guard; `git diff --check`.
+- Runtime note: Joomla install/update and browser/runtime verification were not rerun for this exact stable delivery slice.
+
 
 ## pkg-wtllms-1.0.0-beta4-selector-refinement-builder-cleanup-2026-07-07
 
@@ -426,6 +491,19 @@ SHA256: `BAEF4CF448492C1E5BD672F2FF1E72986CDCAB1F44229A1A7BAF0C81BD86037B`
 
 ### Patch
 
+## pkg-wtllms-1.0.0-stable-release-2026-07-09
+
+- Stage: release.
+- Package: `.packages/pkg_wtllms_1.0.0.zip`.
+- SHA256: `6355AA9962134B780FB6E2E6F3ADA3767609E39F52EE3AEE9A6B9F8992057AD9`.
+- Size: `106605` bytes.
+- Scope: formalize the existing beta4 payload as the stable `1.0.0` release line.
+- Code delta vs beta4: no new functional source change; this stable release carries forward the existing selector-refinement and shared-builder refactor.
+- Version change: package, component, system plugin, webservices plugin, and `.webtolk/build/*.json` now declare `1.0.0`.
+- Verification: touched PHP lint; XML/ZIP manifest version guard; Phing release build; forbidden-entry archive guard; `git diff --check`.
+- Runtime note: Joomla install/update and browser/runtime verification were not rerun for this exact stable delivery slice.
+
+
 ## pkg-wtllms-1.0.0-beta4-selector-refinement-builder-cleanup-2026-07-07
 
 - Stage: release.
@@ -473,6 +551,19 @@ SHA256: `BFC11A1DF023DCFD009D1E3A067BB9F8F617C2EBEE1519ED26533C50CE6FAABF`
 
 ### Patch
 
+## pkg-wtllms-1.0.0-stable-release-2026-07-09
+
+- Stage: release.
+- Package: `.packages/pkg_wtllms_1.0.0.zip`.
+- SHA256: `6355AA9962134B780FB6E2E6F3ADA3767609E39F52EE3AEE9A6B9F8992057AD9`.
+- Size: `106605` bytes.
+- Scope: formalize the existing beta4 payload as the stable `1.0.0` release line.
+- Code delta vs beta4: no new functional source change; this stable release carries forward the existing selector-refinement and shared-builder refactor.
+- Version change: package, component, system plugin, webservices plugin, and `.webtolk/build/*.json` now declare `1.0.0`.
+- Verification: touched PHP lint; XML/ZIP manifest version guard; Phing release build; forbidden-entry archive guard; `git diff --check`.
+- Runtime note: Joomla install/update and browser/runtime verification were not rerun for this exact stable delivery slice.
+
+
 ## pkg-wtllms-1.0.0-beta4-selector-refinement-builder-cleanup-2026-07-07
 
 - Stage: release.
@@ -518,6 +609,19 @@ SHA256: `5441209AEA1B80A985CF361DC9CB928EA409BC392AA33DDAD93CF9A24D1AD9CD`
 ## Historical 0.1.4 Patch
 
 ### Patch
+
+## pkg-wtllms-1.0.0-stable-release-2026-07-09
+
+- Stage: release.
+- Package: `.packages/pkg_wtllms_1.0.0.zip`.
+- SHA256: `6355AA9962134B780FB6E2E6F3ADA3767609E39F52EE3AEE9A6B9F8992057AD9`.
+- Size: `106605` bytes.
+- Scope: formalize the existing beta4 payload as the stable `1.0.0` release line.
+- Code delta vs beta4: no new functional source change; this stable release carries forward the existing selector-refinement and shared-builder refactor.
+- Version change: package, component, system plugin, webservices plugin, and `.webtolk/build/*.json` now declare `1.0.0`.
+- Verification: touched PHP lint; XML/ZIP manifest version guard; Phing release build; forbidden-entry archive guard; `git diff --check`.
+- Runtime note: Joomla install/update and browser/runtime verification were not rerun for this exact stable delivery slice.
+
 
 ## pkg-wtllms-1.0.0-beta4-selector-refinement-builder-cleanup-2026-07-07
 
@@ -570,6 +674,19 @@ SHA256: `8EB14A85C606CBF5CA8C3AE188284BD1F3CC8F98071C8DCDF06945447576A4B6`
 
 ### Patch
 
+## pkg-wtllms-1.0.0-stable-release-2026-07-09
+
+- Stage: release.
+- Package: `.packages/pkg_wtllms_1.0.0.zip`.
+- SHA256: `6355AA9962134B780FB6E2E6F3ADA3767609E39F52EE3AEE9A6B9F8992057AD9`.
+- Size: `106605` bytes.
+- Scope: formalize the existing beta4 payload as the stable `1.0.0` release line.
+- Code delta vs beta4: no new functional source change; this stable release carries forward the existing selector-refinement and shared-builder refactor.
+- Version change: package, component, system plugin, webservices plugin, and `.webtolk/build/*.json` now declare `1.0.0`.
+- Verification: touched PHP lint; XML/ZIP manifest version guard; Phing release build; forbidden-entry archive guard; `git diff --check`.
+- Runtime note: Joomla install/update and browser/runtime verification were not rerun for this exact stable delivery slice.
+
+
 ## pkg-wtllms-1.0.0-beta4-selector-refinement-builder-cleanup-2026-07-07
 
 - Stage: release.
@@ -615,6 +732,19 @@ SHA256: `29811ADD8F4B268A5DFCAF379BE052EB0E318F848C0EF1A24B0E9D5541370A19`
 
 ### Patch
 
+## pkg-wtllms-1.0.0-stable-release-2026-07-09
+
+- Stage: release.
+- Package: `.packages/pkg_wtllms_1.0.0.zip`.
+- SHA256: `6355AA9962134B780FB6E2E6F3ADA3767609E39F52EE3AEE9A6B9F8992057AD9`.
+- Size: `106605` bytes.
+- Scope: formalize the existing beta4 payload as the stable `1.0.0` release line.
+- Code delta vs beta4: no new functional source change; this stable release carries forward the existing selector-refinement and shared-builder refactor.
+- Version change: package, component, system plugin, webservices plugin, and `.webtolk/build/*.json` now declare `1.0.0`.
+- Verification: touched PHP lint; XML/ZIP manifest version guard; Phing release build; forbidden-entry archive guard; `git diff --check`.
+- Runtime note: Joomla install/update and browser/runtime verification were not rerun for this exact stable delivery slice.
+
+
 ## pkg-wtllms-1.0.0-beta4-selector-refinement-builder-cleanup-2026-07-07
 
 - Stage: release.
@@ -657,6 +787,19 @@ SHA256: `D7112867336A6904547E5222D6C4ADB3216AFE019A974666D06DF7A8BAF91B2E`
 ## Historical 0.1.1 Patch
 
 ### Patch
+
+## pkg-wtllms-1.0.0-stable-release-2026-07-09
+
+- Stage: release.
+- Package: `.packages/pkg_wtllms_1.0.0.zip`.
+- SHA256: `6355AA9962134B780FB6E2E6F3ADA3767609E39F52EE3AEE9A6B9F8992057AD9`.
+- Size: `106605` bytes.
+- Scope: formalize the existing beta4 payload as the stable `1.0.0` release line.
+- Code delta vs beta4: no new functional source change; this stable release carries forward the existing selector-refinement and shared-builder refactor.
+- Version change: package, component, system plugin, webservices plugin, and `.webtolk/build/*.json` now declare `1.0.0`.
+- Verification: touched PHP lint; XML/ZIP manifest version guard; Phing release build; forbidden-entry archive guard; `git diff --check`.
+- Runtime note: Joomla install/update and browser/runtime verification were not rerun for this exact stable delivery slice.
+
 
 ## pkg-wtllms-1.0.0-beta4-selector-refinement-builder-cleanup-2026-07-07
 
@@ -709,6 +852,19 @@ SHA256: `69BC12BB73670012B63B4233B2FE37F2E10375A918BEA4C907BF42EED3FA47DF`
 ## Historical 0.1.27 Patch
 
 ### Patch
+
+## pkg-wtllms-1.0.0-stable-release-2026-07-09
+
+- Stage: release.
+- Package: `.packages/pkg_wtllms_1.0.0.zip`.
+- SHA256: `6355AA9962134B780FB6E2E6F3ADA3767609E39F52EE3AEE9A6B9F8992057AD9`.
+- Size: `106605` bytes.
+- Scope: formalize the existing beta4 payload as the stable `1.0.0` release line.
+- Code delta vs beta4: no new functional source change; this stable release carries forward the existing selector-refinement and shared-builder refactor.
+- Version change: package, component, system plugin, webservices plugin, and `.webtolk/build/*.json` now declare `1.0.0`.
+- Verification: touched PHP lint; XML/ZIP manifest version guard; Phing release build; forbidden-entry archive guard; `git diff --check`.
+- Runtime note: Joomla install/update and browser/runtime verification were not rerun for this exact stable delivery slice.
+
 
 ## pkg-wtllms-1.0.0-beta4-selector-refinement-builder-cleanup-2026-07-07
 

@@ -1,5 +1,23 @@
 # Changed Files
 
+## 2026-07-09T13:17:22+04:00 - stable 1.0.0 release packaging
+
+- `pkg_wtllms.xml`
+- `com_wtllms/wtllms.xml`
+- `plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `plg_webservices_wtllms/wtllms.xml`
+- `.webtolk/build/package.config.json`
+- `.webtolk/build/component.config.json`
+- `.webtolk/build/plugin.config.json`
+  - Bumped release/build metadata from `1.0.0-beta4` to `1.0.0`.
+- `.packages/pkg_wtllms_1.0.0.zip`
+  - Rebuilt the installable stable package.
+  - SHA256: `6355AA9962134B780FB6E2E6F3ADA3767609E39F52EE3AEE9A6B9F8992057AD9`.
+  - Size: `106605` bytes.
+- `.webtolk/artifacts/*`, `.webtolk/context/project-context.yaml`, `.webtolk/evolutions/cursor.json`, `.webtolk/logs/*`
+  - Refreshed implementation, assurance, release, orchestration, evolve, context, and evidence state for the stable `1.0.0` baseline.
+
+
 ## 2026-07-07T15:38:16+04:00 - beta4 release packaging
 
 - `pkg_wtllms.xml`

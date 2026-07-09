@@ -1,5 +1,19 @@
 # Release Notes
 
+## 2026-07-09 - pkg_wtllms 1.0.0 stable release
+
+- Formalized the current beta4 source payload as the stable `pkg_wtllms 1.0.0` release.
+- Kept the selector-refinement payload: `preserve_selectors`, protected cleanup precedence, and no blanket form stripping.
+- Kept the shared `BuilderSupportService` refactor in the stable release line with no new source delta beyond version metadata and flow closure.
+- Bumped package/component/system-plugin/webservices-plugin manifests and `.webtolk/build/*.json` to `1.0.0`.
+- Final package: `.packages/pkg_wtllms_1.0.0.zip`.
+- SHA256: `6355AA9962134B780FB6E2E6F3ADA3767609E39F52EE3AEE9A6B9F8992057AD9`.
+- Size: `106605` bytes.
+- Local assurance passed: Phing build, archive manifest/version guard, forbidden-entry guard, touched PHP lint, and `git diff --check`.
+- No database schema or REST contract change.
+- Joomla install/update and browser/runtime verification were not rerun for this exact stable archive.
+
+
 ## 2026-07-07 - pkg_wtllms 1.0.0-beta4 selector refinement and builder cleanup
 
 - Delivered the accumulated post-beta3 source changes as `pkg_wtllms 1.0.0-beta4`.

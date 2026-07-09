@@ -1,5 +1,27 @@
 # Change Summary
 
+## 2026-07-09T13:17:22+04:00 - stable 1.0.0 release packaging
+
+Formalized the existing beta4 payload as `pkg_wtllms 1.0.0` and aligned release/build metadata with the current codebase.
+
+Implemented:
+- bumped package/component/system-plugin/webservices-plugin manifests and `.webtolk/build/*.json` from `1.0.0-beta4` to `1.0.0`;
+- kept the selector-refinement release payload unchanged in the stable line;
+- kept the shared `BuilderSupportService` refactor unchanged in the stable line;
+- synchronized `.webtolk` release/orchestration/context/evolution/log artifacts to the new stable package baseline.
+
+Tested:
+- Phing built `.packages/pkg_wtllms_1.0.0.zip`;
+- PHP lint passed for `BuilderSupportService.php`, `JsonBuilderService.php`, `TxtBuilderService.php`, and `WtMdSiteAlternateVersion.php`;
+- archive guard confirmed `91` entries, zero forbidden local/scratch entries, and `1.0.0` in all four manifests inside the ZIP;
+- `git diff --check` passed after EOF normalization.
+
+Not changed:
+- no database schema;
+- no WT LLMs REST contract;
+- no new Joomla stand install/update proof in this slice.
+
+
 ## 2026-07-07T15:38:16+04:00 - beta4 release packaging
 
 Packaged the already accumulated post-beta3 work as `pkg_wtllms 1.0.0-beta4` and aligned release/build metadata with the current codebase.

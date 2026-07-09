@@ -1,5 +1,20 @@
 # Review Findings
 
+## 2026-07-09 - 1.0.0 stable release packaging
+
+Findings:
+- No new blocking package/static finding appeared while formalizing the beta4 payload as `1.0.0`.
+- This stable release is a version-line formalization of the existing selector-refinement and shared-builder payload, not a new functional code delta.
+
+Resolution:
+- Aligned all version-bearing manifests and `.webtolk/build/*.json` on `1.0.0`.
+- Rebuilt `.packages/pkg_wtllms_1.0.0.zip` and rechecked archive metadata, forbidden entries, and touched PHP syntax.
+
+Residual risk:
+- No blocking local static/package finding remains.
+- Joomla install/update and browser/runtime verification were not rerun for this exact stable archive.
+
+
 ## 2026-07-07 - demo-j5 beta4 external HTML vs Markdown parity
 
 Findings:

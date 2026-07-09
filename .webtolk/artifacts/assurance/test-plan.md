@@ -1,5 +1,18 @@
 # Test Plan
 
+## 2026-07-09 - 1.0.0 stable release packaging
+
+- Align package/component/system-plugin/webservices-plugin manifests and `.webtolk/build/*.json` on `1.0.0`.
+- Keep the beta4 source payload unchanged while formalizing it as the stable release line.
+- Build `.packages/pkg_wtllms_1.0.0.zip` through the shared Phing packager.
+- Verify package hash/size and inspect the archive for forbidden local and scratch files.
+- Verify all four manifest versions inside the ZIP are `1.0.0`.
+- Run touched PHP lint for the shared builder-helper files and Markdown system plugin.
+- Run `git diff --check`.
+- Update implementation, assurance, release, orchestration, context, cursor, evolve, and log artifacts with the final stable package evidence.
+- Do not claim Joomla install/runtime proof in this slice unless that verification is actually executed.
+
+
 ## 2026-07-07 - 1.0.0-beta4 selector refinement and builder cleanup release
 
 - Align package/component/system-plugin/webservices-plugin manifests and `.webtolk/build/*.json` on `1.0.0-beta4`.

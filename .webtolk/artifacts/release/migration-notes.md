@@ -1,5 +1,16 @@
 # Migration Notes
 
+## 2026-07-09 - pkg_wtllms 1.0.0 stable release
+
+- No database schema migration is required.
+- Package version is now `1.0.0`; package hash is `6355AA9962134B780FB6E2E6F3ADA3767609E39F52EE3AEE9A6B9F8992057AD9`.
+- Install/update through the normal Joomla package path using `.packages/pkg_wtllms_1.0.0.zip`.
+- This stable release formalizes the beta4 payload without changing the underlying selector-refinement or builder-service contracts.
+- Markdown cleanup still supports `preserve_selectors`, and the shared builder-helper cleanup remains internal.
+- REST contract, ACL model, generation entrypoint, and generated-file behavior remain unchanged from the active beta3/beta4 line.
+- This slice was package-verified locally only; Joomla install/runtime smoke was not rerun for the exact `1.0.0` archive.
+
+
 ## 2026-07-07 - pkg_wtllms 1.0.0-beta4 selector refinement and builder cleanup
 
 - No database schema migration is required.

@@ -1,5 +1,12 @@
 # Browser Verification Report
 
+## 2026-07-09 - stable 1.0.0 release packaging
+
+- No new browser verification was executed for the exact `1.0.0` archive.
+- Latest external runtime evidence still comes from the owner-installed `1.0.0-beta4` package on `https://demo-j5.web-tolk.ru/`.
+- Local stable packaging evidence for `1.0.0` is static/package-only: build, ZIP guards, manifest-version checks, and touched PHP lint.
+
+
 ## 2026-07-07 - demo-j5 beta4 external 10-page HTML vs Markdown check
 
 - Stand target: `https://demo-j5.web-tolk.ru/`.

@@ -1,5 +1,26 @@
 # Test Cases
 
+## 2026-07-09T13:17:22+04:00 - stable 1.0.0 release packaging
+
+| Check | Result | Evidence |
+|---|---|---|
+| Version alignment | Passed | `pkg_wtllms.xml`, `com_wtllms/wtllms.xml`, both plugin manifests, and `.webtolk/build/*.json` declare `1.0.0`. |
+| Phing package build | Passed | `php E:\.agents\tools\phing-packager\phing-latest.phar -f phing.xml "3. Package release"` created `.packages/pkg_wtllms_1.0.0.zip`. |
+| Package hash | Passed | SHA256 `6355AA9962134B780FB6E2E6F3ADA3767609E39F52EE3AEE9A6B9F8992057AD9`. |
+| Package size | Passed | `106605` bytes; last write `2026-07-09 13:17:22 +04:00`. |
+| Archive forbidden-entry guard | Passed | ZIP contains `91` entries and zero forbidden `.webtolk`, `.packages`, IDE, VCS, root scratch, or helper-file entries. |
+| Archive manifest versions | Passed | `pkg_wtllms.xml`, `com_wtllms/wtllms.xml`, `plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`, and `plg_webservices_wtllms/wtllms.xml` inside the ZIP all declare `1.0.0`. |
+| PHP syntax: shared helper | Passed | `php -l com_wtllms/admin/src/Service/BuilderSupportService.php` returned no syntax errors. |
+| PHP syntax: JSON builder | Passed | `php -l com_wtllms/admin/src/Service/JsonBuilderService.php` returned no syntax errors. |
+| PHP syntax: TXT builder | Passed | `php -l com_wtllms/admin/src/Service/TxtBuilderService.php` returned no syntax errors. |
+| PHP syntax: Markdown system plugin | Passed | `php -l plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php` returned no syntax errors. |
+| Diff whitespace check | Passed | `git diff --check` passed after EOF normalization. |
+
+Not executed:
+- Joomla install/update;
+- browser or HTTP runtime verification.
+
+
 ## 2026-07-07T17:31:45+04:00 - demo-j5 beta4 external 10-page HTML vs Markdown check
 
 | Check | Result | Evidence |

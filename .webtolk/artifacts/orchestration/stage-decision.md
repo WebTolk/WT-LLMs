@@ -1,10 +1,41 @@
 # Stage Decision
 
+## 2026-07-09T13:17:22+04:00 - stable 1.0.0 release packaging completed locally
+
+- Current stage: `release-delivery`.
+- Decision: formalize the existing beta4 payload as stable `1.0.0` without adding a new functional code delta.
+- Release basis: package/component/system-plugin/webservices-plugin manifests and `.webtolk/build/*.json` are aligned on `1.0.0`; the final package is `.packages/pkg_wtllms_1.0.0.zip`, SHA256 `6355AA9962134B780FB6E2E6F3ADA3767609E39F52EE3AEE9A6B9F8992057AD9`, size `106605` bytes.
+- Assurance basis: Phing build passed; archive forbidden-entry and manifest-version guards passed; touched PHP lint passed; `git diff --check` passed after EOF normalization.
+- Delivery note: this closes local packaging and artifact synchronization for the stable line only. Joomla install/update and browser/runtime proof were not rerun for the exact `1.0.0` archive.
+- Next stage: after VCS delivery, the repository returns to `intake-ready`; optional future assurance is a fresh Joomla install/runtime smoke for the stable package.
+
+
+## 2026-07-09T12:16:48+04:00 - extraction-scope question closed by existing plugin parameter
+
+- Current stage: intake-ready.
+- Decision: do not keep / and /joomshopping Markdown scope as an open product backlog item. The owner clarified that this is already solved by the system-plugin parameter deciding whether Markdown uses the whole page or only the component output.
+- Repository state: branch main...origin/main, clean working tree, HEAD 6653ac8 Close day with demo-j5 investigation checkpoint, ahead/behind /0.
+- Practical implication:
+  - remaining parity differences on root/home routes are currently a runtime/plugin-configuration choice;
+  - there is no active implementation task unless the owner later requests a code change beyond the existing parameterized behavior.
+- Next stage: fresh intake-scope for the next owner request.
+## 2026-07-09T11:28:48+04:00 - flow immersion refresh and closure-commit reconciliation
+
+- Current stage: `intake-ready`.
+- Decision: keep the repository closed for implementation. This slice only reloads flow truth, reloads Joomla platform knowledge, and corrects stale orchestration/context references to the real closure commit.
+- Repository state: branch `main...origin/main`, clean working tree, `HEAD 6653ac8 Close day with demo-j5 investigation checkpoint`, ahead/behind `0/0`.
+- Verified project state:
+  - the latest committed closure is `6653ac8`, not the stale `1020e71` references left in some older flow artifacts;
+  - the latest local package remains `.packages/pkg_wtllms_1.0.0-beta4.zip` with local static/package verification only;
+  - no active implementation backlog remains in `todo.md`;
+  - the only open question is whether `/` and `/joomshopping` Markdown should include surrounding module output or remain component-scoped.
+- Tool policy result: Serena-first passed, shared Joomla knowledge was loaded before status reporting, and shell was used only as controlled fallback for non-code flow docs, git/package evidence, and artifact synchronization.
+- Next stage: start fresh from `intake-scope` unless the owner explicitly resumes the root/home extraction-scope decision.
 ## 2026-07-07T21:16:04+04:00 - end-of-day checkpoint after demo-j5 investigation push
 
 - Current stage: `intake-ready`.
 - Decision: close today's slice with no active implementation work left in the repository.
-- Repository state: branch `main`, clean working tree, latest pushed commit `1020e71 Document demo-j5 Markdown parity investigation`.
+- Repository state: branch `main`, clean working tree, latest pushed commit `6653ac8 Close day with demo-j5 investigation checkpoint`.
 - Verified investigation state:
   - product-page Markdown fix remains good on the tested routes;
   - `/joomshopping.md` misses surrounding module output, not the JoomShopping category component body;

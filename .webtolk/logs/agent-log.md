@@ -1,5 +1,17 @@
 # Agent Log
 
+## 2026-07-09T12:16:48+04:00 - Codex
+- Role: orchestration.
+- Scope: remove the remaining product-question ambiguity from the active flow state after the owner clarified that extraction scope is already controlled by plugin parameters.
+- Actions: updated orchestration, artifact-index, project-context, recovery note, and logs so whole-page vs component-only Markdown extraction is treated as existing configurable behavior rather than backlog.
+- Status: complete.
+- Tooling notes: shell fallback only for artifact synchronization; no source code or stand runtime changes were made.
+## 2026-07-09T11:28:48+04:00 - Codex
+- Role: orchestration/status-recovery.
+- Scope: immerse in the current project flow, reload the shared Joomla knowledge layer, verify the real clean stop point, and reconcile stale `.webtolk` commit references with the actual repository head.
+- Actions: reloaded `E:/.agents` platform/knowledge sources, re-read active `.webtolk` orchestration/context/index/log artifacts, verified git head/upstream/package truth, then updated recovery, platform, orchestration, context, cursor, and log surfaces to the actual `6653ac8` checkpoint.
+- Status: complete for artifact recovery and truth alignment.
+- Tooling notes: Serena remained the first activation layer; shell was used as controlled fallback for non-code artifact/doc reads and exact git/upstream/package evidence.
 ## 2026-07-07T21:16:04+04:00 - Codex
 - Role: orchestration/closure.
 - Scope: finish today's work by synchronizing resumable flow artifacts with the already pushed demo-j5 investigation result.
@@ -1062,3 +1074,8 @@ Use `templates/logs/agent-log.template.md` for each appended entry.
 - Scope: fix the live `demo-j5` plugin configuration after beta3 install and verify the reported product-page Markdown mismatch end-to-end.
 - Actions: authenticated to Joomla administrator through browser-session fetches, read the live plugin fields, saved `strip_selectors` and `preserve_selectors` through a browser-session `plugin.apply` POST built from the real Joomla form fields, then rechecked the public Markdown output.
 - Status: complete; the tested product page now exports the expected business content to Markdown.
+
+## 2026-07-09T13:17:22+04:00 - stable 1.0.0 release packaging
+- Scope: move the current beta4 payload to the stable `1.0.0` release line and close the release artifacts for VCS delivery.
+- Actions: aligned manifests and `.webtolk/build` metadata on `1.0.0`, rebuilt the ZIP, checked archive/hash/version guards, synchronized context/cursor/release/assurance surfaces, and normalized EOF so git static checks stay clean.
+- Residual risks: no new local static/package finding remains; exact `1.0.0` Joomla install/runtime proof was not rerun.

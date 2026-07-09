@@ -1,8 +1,23 @@
 # Verification Log
 
+## 2026-07-09T12:16:48+04:00 - Product-question closure by owner clarification
+- Scope: verify that the active flow no longer treats root/home Markdown extraction scope as an unresolved product question.
+- Passed: orchestration artifacts now describe whole-page vs component-only Markdown extraction as existing plugin-parameter behavior.
+- Passed: project-context.yaml no longer carries this item as an open decision.
+- Passed: no code, package, browser, or database action was required for this clarification.
+- Conclusion: the repository remains intake-ready with no open implementation or product backlog.
+## 2026-07-09T11:28:48+04:00 - Flow immersion and artifact reconciliation
+- Scope: verify the real current stop point after reloading `.webtolk` and Joomla platform knowledge on the current checkout.
+- Passed: `git log -1 --oneline` returns `6653ac8 Close day with demo-j5 investigation checkpoint`.
+- Passed: `git status --short` returned a clean working tree.
+- Passed: upstream is `origin/main` and `git rev-list --left-right --count "HEAD...@{u}"` returned `0 0`.
+- Passed: required orchestration, context, cursor, and stage artifacts are present after synchronization.
+- Passed: Joomla platform contract plus required and conditional local toolkit sources were reloaded from `E:/.agents`.
+- Passed: stale `.webtolk` references to `1020e71` were reconciled to the actual closure commit `6653ac8`.
+- Conclusion: the repository is intake-ready; the only open item is the product-scope decision for `/` and `/joomshopping` Markdown extraction.
 ## 2026-07-07T21:16:04+04:00 - End-of-day closure checkpoint
 - Scope: verify the final resumable state after the pushed demo-j5 Markdown parity investigation.
-- Passed: `git log -1 --oneline` returns `1020e71 Document demo-j5 Markdown parity investigation`.
+- Passed: `git log -1 --oneline` returns `6653ac8 Close day with demo-j5 investigation checkpoint`.
 - Passed: branch `main` is clean against `origin/main` after the previous push.
 - Passed: handoff, TODO, project context, artifact index, stage decision, evolution cursor, and logs now point to the same current stop point.
 - Conclusion: the repository and flow are closed for today; the next session can start from `intake-scope` or resume the product-scope decision for root/home Markdown routes.
@@ -1230,3 +1245,23 @@ Use `templates/logs/verification-log.template.md` for each appended entry.
 - Passed: public HTML `test-product-1` still contains the product body inside `form.mb-4.row.g-0.jshop`.
 - Passed: public Markdown `test-product-1.md` now contains price `50 ₽`, `В корзину`, size/options, characteristics, and description, while keeping breadcrumbs and JSON-LD.
 - Conclusion: the stand issue is resolved for the tested JoomShopping product page.
+
+## 2026-07-09T12:37:00+04:00 - demo-j5 full-body render check
+- Scope: verify the effect of `extraction_method=full` on the current `demo-j5` homepage and separate that from the generated `/llms.txt` document behavior.
+- Passed: live `https://demo-j5.web-tolk.ru/` HTML on 2026-07-09 still exposes head links for Markdown alternate, `/llms.txt`, `/llms-full.txt`, and `/llms.json`.
+- Passed: source confirms `extraction_method=full` uses `bodyInnerHtml($fullHtml)` and still runs `removeNoise()` plus configured `strip_selectors`.
+- Passed: source confirms the current generated `/llms.txt` is written by `com_wtllms` `DocumentModel::generateRootFiles()` through `TxtBuilderService::buildLlmsTxt()`, so the system-plugin extraction mode does not re-render the current `/llms.txt`.
+- Passed: reproduced full-body conversion of the fresh live homepage contains `WT Bootstrap image slider`, `Читать материалы Joomla`, `Смотреть товары`, menu links, and `Корзина пуста`.
+- Passed: the same reproduced full-body conversion still does not contain `WT Joomshopping Swiper.js carousel`, `Тестовый товар 1`, or `Модуль просмотренных товаров WT JShopping Last Seen Products`.
+- Conclusion: `full` broadens page Markdown capture, but on the current homepage it still removes useful module blocks via `.moduletable/.module` and still leaks offcanvas/cart chrome into the body.
+
+## 2026-07-09T13:17:22+04:00 - stable 1.0.0 release packaging
+- Scope: verify the local stable package build and artifact closure state for `pkg_wtllms 1.0.0`.
+- Passed: package/component/system-plugin/webservices-plugin manifests and `.webtolk/build/*.json` are aligned on `1.0.0`.
+- Passed: `php E:\.agents\tools\phing-packager\phing-latest.phar -f phing.xml "3. Package release"` rebuilt `.packages/pkg_wtllms_1.0.0.zip`.
+- Passed: final package SHA256 is `6355AA9962134B780FB6E2E6F3ADA3767609E39F52EE3AEE9A6B9F8992057AD9`; size is `106605` bytes; ZIP entry count is `91`.
+- Passed: forbidden-entry guard found no `.webtolk`, `.packages`, IDE, VCS, root scratch, helper, or `.tmp` payload leakage.
+- Passed: all four manifests inside the ZIP declare `1.0.0`.
+- Passed: `php -l` succeeded for `BuilderSupportService.php`, `JsonBuilderService.php`, `TxtBuilderService.php`, and `WtMdSiteAlternateVersion.php`.
+- Passed: `git diff --check` succeeded after EOF normalization.
+- Note: Joomla install/update and browser/runtime verification were not rerun for this exact archive.
