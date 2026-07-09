@@ -217,3 +217,8 @@
 - For permission-sensitive administrator views, hide toolbar actions with `ContentHelper::getActions()` even when Joomla controller/model layers already enforce ACL; this aligns UI affordances with the real permission model and avoids misleading controls.
 - If a view already registers `form.validate` through WebAssetManager, keeping template-level `HTMLHelper::_('behavior.formvalidator')` is redundant legacy surface and should be removed.
 - Treat Joomla core controller/model defaults as evidence in security audits before reporting vulnerabilities; default `FormController`/`AdminModel` ACL checks prevent several false positives.
+
+## 2026-07-09 Package Installer Script Learnings
+- When a requested delivery change modifies installable package behavior after a stable tag candidate already exists, treat it as a new patch release rather than silently rebuilding the same stable version.
+- The global Joomla `installer-script` template is usable for package roots in this flow, but only after recording the catalog id/template id and explicitly auditing donor behaviors such as plugin auto-enable.
+- For this project, package-level installer UX can be added without changing child-extension runtime logic; the safe boundary is compatibility checks and messaging only, while extension-state mutations stay in the component installer when they are intentionally install-only.

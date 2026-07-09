@@ -1,8 +1,13 @@
 {
-  "last_patch_id": "pkg-wtllms-1.0.0-stable-release-2026-07-09",
-  "last_evolution_id": "pkg-wtllms-1.0.0-stable-release-2026-07-09",
-  "updated_at": "2026-07-09T13:17:22+04:00",
+  "last_patch_id": "pkg-wtllms-1.0.0-public-release-2026-07-09",
+  "last_evolution_id": "pkg-wtllms-1.0.0-public-release-2026-07-09",
+  "updated_at": "2026-07-09T14:17:29+04:00",
   "applied_updates": [
+    {
+      "id": "pkg-wtllms-1.0.0-public-release-2026-07-09",
+      "stage": "release",
+      "summary": "Prepared the public 1.0.0 release with the package-level installer script, clarified post-install onboarding copy, rebuilt .packages/pkg_wtllms_1.0.0.zip SHA256 3F9EB3DE9384B05FA46723653DCFC1B910B6B5B14BC3C144F3588A6231DAC377, and verified the archive contains root script.php with no forbidden local payload leakage."
+    },
     {
       "id": "pkg-wtllms-1.0.0-stable-release-2026-07-09",
       "stage": "release",

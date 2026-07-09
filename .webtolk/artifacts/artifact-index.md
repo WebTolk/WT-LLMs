@@ -26,14 +26,14 @@ This index records the active development-flow artifacts after formalizing the c
 
 ## Current Status
 
-- Current baseline: local stable release metadata is aligned on `1.0.0`, `.packages/pkg_wtllms_1.0.0.zip` is built with static/package verification, and flow artifacts are synchronized for release delivery in this slice.
+- Current baseline: public release metadata is aligned on `1.0.0`, `.packages/pkg_wtllms_1.0.0.zip` is built with static/package verification, and flow artifacts are synchronized for public release delivery.
 - Latest committed source point before this release closure remains `6653ac8 Close day with demo-j5 investigation checkpoint`.
-- Latest closed local cursor/evolution id: `pkg-wtllms-1.0.0-stable-release-2026-07-09`.
-- Current repository state: the current working slice prepares the stable `1.0.0` VCS delivery with release metadata and flow updates included.
+- Latest closed local cursor/evolution id: `pkg-wtllms-1.0.0-public-release-2026-07-09`.
+- Current repository state: the current working slice prepares the public release `1.0.0` with code, package, and flow updates included.
 - Current checkout root: `E:/dev/md-site-alternate-version-joomla-plugin`.
 - Latest stand under active external check: owner-installed beta4 on `https://demo-j5.web-tolk.ru/`, verified through browser snapshots on `2026-07-07`.
-- Latest local stable package: `.packages/pkg_wtllms_1.0.0.zip`, SHA256 `6355AA9962134B780FB6E2E6F3ADA3767609E39F52EE3AEE9A6B9F8992057AD9`, size `106605` bytes, last write `2026-07-09T13:17:22+04:00`.
-- Current release scope: formalize the selector-refinement payload, shared builder cleanup, and cleaned package exclusions as the stable `1.0.0` release line.
+- Latest local package release: `.packages/pkg_wtllms_1.0.0.zip`, SHA256 `3F9EB3DE9384B05FA46723653DCFC1B910B6B5B14BC3C144F3588A6231DAC377`, size `110174` bytes, last write `2026-07-09T14:17:29+04:00`.
+- Current release scope: deliver the public `1.0.0` package with selector refinement, shared builder cleanup, package-level installer script, and clarified post-install onboarding copy.
 - Runtime note: the external `10`-page comparison shows strong parity on article pages, tested product pages, contacts, and WT Yandex map item pages, but not on the homepage or the JoomShopping category-root page.
 - Current open backlog: no active implementation or product backlog remains; whole-page vs component-only Markdown extraction is already controlled by the plugin parameter.
 

@@ -1767,3 +1767,43 @@ Verification:
 - `.webtolk/logs/agent-log.md`
 - `.webtolk/logs/verification-log.md`
 - `.webtolk/logs/tool-telemetry.ndjson`
+
+## 2026-07-09 Package Installer Script Release Bump
+- `script.php`
+- `pkg_wtllms.xml`
+- `language/en-GB/pkg_wtllms.sys.ini`
+- `language/ru-RU/pkg_wtllms.sys.ini`
+- `com_wtllms/wtllms.xml`
+- `plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`
+- `plg_webservices_wtllms/wtllms.xml`
+- `.webtolk/build/package.config.json`
+- `.webtolk/build/component.config.json`
+- `.webtolk/build/plugin.config.json`
+- `.packages/pkg_wtllms_1.0.0.zip`
+- `.webtolk/context/project-context.yaml`
+- `.webtolk/artifacts/implementation/change-summary.md`
+- `.webtolk/artifacts/implementation/changed-files.md`
+- `.webtolk/artifacts/assurance/test-cases.md`
+- `.webtolk/artifacts/release/release-notes.md`
+- `.webtolk/artifacts/release/migration-notes.md`
+- `.webtolk/artifacts/release/patch.md`
+- `.webtolk/artifacts/architecture/platform-readiness.md`
+- `.webtolk/artifacts/orchestration/stage-decision.md`
+- `.webtolk/artifacts/evolve/evolution-report.md`
+- `.webtolk/artifacts/artifact-index.md`
+- `.webtolk/evolutions/cursor.json`
+- `.webtolk/logs/task-log.md`
+- `.webtolk/logs/agent-log.md`
+- `.webtolk/logs/verification-log.md`
+- `.webtolk/logs/tool-telemetry.ndjson`
+
+## 2026-07-09 Post-Install Copy Clarification
+- `language/en-GB/pkg_wtllms.sys.ini`
+- `language/ru-RU/pkg_wtllms.sys.ini`
+- `.webtolk/artifacts/implementation/change-summary.md`
+- `.webtolk/artifacts/implementation/changed-files.md`
+- `.webtolk/artifacts/assurance/test-cases.md`
+- `.webtolk/artifacts/orchestration/stage-decision.md`
+- `.webtolk/logs/task-log.md`
+- `.webtolk/logs/agent-log.md`
+- `.webtolk/logs/verification-log.md`

@@ -1265,3 +1265,19 @@ Use `templates/logs/verification-log.template.md` for each appended entry.
 - Passed: `php -l` succeeded for `BuilderSupportService.php`, `JsonBuilderService.php`, `TxtBuilderService.php`, and `WtMdSiteAlternateVersion.php`.
 - Passed: `git diff --check` succeeded after EOF normalization.
 - Note: Joomla install/update and browser/runtime verification were not rerun for this exact archive.
+
+## 2026-07-09T13:52:27+04:00 - package installer script release bump
+- Scope: verify the new package-level installer-script slice and its release-versioning closure.
+- Passed: root `script.php` is present in source and packaged payload and uses `PKG_WTLLMS` installer constants rather than donor `PKG_LIB_WTMAX` identifiers.
+- Passed: source and packaged `pkg_wtllms.xml` contain `<scriptfile>script.php</scriptfile>`.
+- Passed: `php -l script.php` returned no syntax errors.
+- Passed: package/component/system-plugin/webservices-plugin manifests and `.webtolk/build/*.json` are aligned on `1.0.0`.
+- Passed: Phing rebuilt `.packages/pkg_wtllms_1.0.0.zip`; final SHA256 is `3F9EB3DE9384B05FA46723653DCFC1B910B6B5B14BC3C144F3588A6231DAC377`; size is `110174`; archive entry count is `92`.
+- Passed: archive guard found root `script.php`, package EN/RU sys language files, and no forbidden `.webtolk`, `.packages`, IDE, VCS, helper, or `.tmp` payload leakage.
+- Note: `git diff --check` still reports the pre-existing LF/CRLF working-copy warning on the two changed package sys INI files, but no whitespace error blocked the package build.
+- Note: Joomla install/update and browser/runtime verification were not rerun for this exact archive.
+
+## 2026-07-09T14:00:00+04:00 - post-install copy clarification
+- Scope: verify that the package installer copy now explains WT LLMs purpose and AI onboarding flow.
+- Passed: EN and RU `PKG_WTLLMS_WHATS_NEW` text now describes structured site data, generated public AI files, the protected REST API, and the public endpoint `/api/index.php/v1/wtllms/llms.json/schema` for AI-assisted filling.
+- Passed: this slice changes only language text; installer PHP logic, manifests, package version, and archive state are unchanged.

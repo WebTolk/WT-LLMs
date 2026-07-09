@@ -220,3 +220,8 @@ Additional current-cycle checks:
 
 ## Blockers
 None.
+
+## 2026-07-09 Package Installer Template Readiness
+- Global source template usage is compliant with the project file-template policy: catalog `joomla-branded-extension-classes`, template id `installer-script`, target root `script.php`.
+- Adaptation decisions are aligned with local Joomla/package rules: package-level compatibility check stays in a Joomla installer service-provider script, the compatibility floor is `Joomla 5.0.0` plus `PHP 8.1.0`, and package-level plugin auto-enable is intentionally omitted.
+- The omission of package-level plugin auto-enable matches the project context rule that the Markdown alternate system plugin stays disabled by default and that webservices auto-enable remains component-install-only.

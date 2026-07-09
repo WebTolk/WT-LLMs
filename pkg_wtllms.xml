@@ -8,6 +8,7 @@
     <copyright>Copyright (c) 2026. All rights reserved.</copyright>
     <license>GNU General Public License version 2 or later</license>
     <description>PKG_WTLLMS_XML_DESCRIPTION</description>
+    <scriptfile>script.php</scriptfile>
     <languages folder="language">
         <language tag="en-GB">en-GB/pkg_wtllms.ini</language>
         <language tag="en-GB">en-GB/pkg_wtllms.sys.ini</language>

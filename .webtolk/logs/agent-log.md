@@ -1079,3 +1079,16 @@ Use `templates/logs/agent-log.template.md` for each appended entry.
 - Scope: move the current beta4 payload to the stable `1.0.0` release line and close the release artifacts for VCS delivery.
 - Actions: aligned manifests and `.webtolk/build` metadata on `1.0.0`, rebuilt the ZIP, checked archive/hash/version guards, synchronized context/cursor/release/assurance surfaces, and normalized EOF so git static checks stay clean.
 - Residual risks: no new local static/package finding remains; exact `1.0.0` Joomla install/runtime proof was not rerun.
+
+## 2026-07-09T13:52:27+04:00 - Codex
+- Role: implementation/release.
+- Scope: add a package-level installer script from the global Joomla template catalog and reconcile release versioning after the stable `1.0.0` push.
+- Actions: located the global `InstallerScript/script.php` donor and catalog record, adapted the template into root `script.php`, expanded package installer language files, added package manifest `scriptfile`, recognized that the changed install behavior requires a patch-version bump, aligned manifests/build configs on `1.0.0`, rebuilt the package, and synchronized the flow artifacts.
+- Status: implemented and statically/package verified.
+- Residual risks: exact `1.0.0` Joomla install/runtime verification is still pending.
+
+## 2026-07-09T14:00:00+04:00 - Codex
+- Role: implementation/assurance.
+- Scope: refine the package installer onboarding copy so the post-install message is product-descriptive and explicitly mentions REST plus the public AI-agent schema endpoint.
+- Actions: rewrote EN/RU `PKG_WTLLMS_WHATS_NEW` text to describe structured AI-site data, generated public files, protected REST API usage, and the public fill-in contract endpoint.
+- Status: completed as a text-only source slice.

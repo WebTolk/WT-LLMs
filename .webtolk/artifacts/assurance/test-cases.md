@@ -627,3 +627,14 @@ Not executed:
 - Playwright lost execution context during `0.1.8` installer submit navigation; installed metadata, installed-code checks, and post-install browser DOM checks passed.
 - During `0.1.23`, `scripts/build-package.ps1` created empty output directories and did not produce a ZIP before interruption. Direct `php E:\.agents\tools\phing-packager\bin\packager.php package --config=.webtolk\build\package.config.json --output-dir=<absolute project .packages dir>` completed in seconds and produced the verified ZIP.
 - During `0.1.23`, Playwright regular button clicks on the Joomla login submit button timed out waiting for element stability; `browser_run_code` with forced click logged in successfully and the browser installer path was retained.
+
+## 2026-07-09 Package Installer Script Assurance
+- Package installer template adaptation: Passed. Root `script.php` comes from global catalog `joomla-branded-extension-classes` template `installer-script`, adapted to `PKG_WTLLMS`, `Joomla 5.0.0`, `PHP 8.1.0`, and no package-level plugin auto-enable.
+- Package manifest scriptfile: Passed. Source and packaged `pkg_wtllms.xml` contain `<scriptfile>script.php</scriptfile>`.
+- Package installer archive guard: Passed. `.packages/pkg_wtllms_1.0.0.zip` SHA256 `3F9EB3DE9384B05FA46723653DCFC1B910B6B5B14BC3C144F3588A6231DAC377` contains root `script.php`, both package sys language files, no forbidden local entries, and `92` archive entries.
+- PHP lint package installer script: Passed. `php -l script.php` returned no syntax errors.
+
+## 2026-07-09 Post-Install Copy Assurance
+- EN post-install copy mentions structured AI data, generated public files, the protected REST API, and the public schema endpoint: Passed.
+- RU post-install copy mentions structured AI data, generated public files, the protected REST API, and the public schema endpoint: Passed.
+- Scope is text-only: no installer PHP logic, manifest, or package version changed in this slice: Passed.

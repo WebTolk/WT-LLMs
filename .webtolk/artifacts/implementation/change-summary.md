@@ -697,3 +697,15 @@ Not changed:
 - `Generate Files` now remains only in `view=main` as the dashboard action `main.generate`.
 - Removed the no-longer-used `allowGenerate` flags from the shared edit-view layer.
 - Rebuilt `.packages/pkg_wtllms_0.1.27.zip` with SHA256 `0FE9CF1F64CD4A1B23FA78BA83DF613BBE7A46A9848F767EF035FF119DC3717D` and reinstalled it on `joomla.local`.
+
+## 2026-07-09 Package Installer Script Release Bump
+- Copied the package-level installer scaffold from the global Joomla file-template catalog `joomla-branded-extension-classes`, template id `installer-script`, into root `script.php`.
+- Recorded the required manual substitutions for this template use: `joomla_element=pkg_wtllms`, language prefix `PKG_WTLLMS`, compatibility floor `Joomla 5.0.0` and `PHP 8.1.0`, WT LLMs-specific post-install copy, and explicit removal of the donor `enablePlugin()` behavior.
+- Added package manifest `<scriptfile>script.php</scriptfile>` and expanded `language/*/pkg_wtllms.sys.ini` with the installer-script message keys used by the new package-level installer.
+- Because this changes installable package behavior beyond metadata, bumped package/component/plugin/build metadata from `1.0.0` to `1.0.0` before rebuilding the release ZIP.
+- Rebuilt `.packages/pkg_wtllms_1.0.0.zip` with SHA256 `3F9EB3DE9384B05FA46723653DCFC1B910B6B5B14BC3C144F3588A6231DAC377`, size `110174` bytes, and `92` archive entries.
+
+## 2026-07-09 Post-Install Copy Clarification
+- Rewrote the package installer post-install text to explain what WT LLMs does in practical terms instead of generic release copy.
+- Added concise product messaging about structured site data, generated public AI files, the protected REST API surface, and the public AI-agent schema endpoint `/api/index.php/v1/wtllms/llms.json/schema`.
+- Kept the change text-only inside `language/*/pkg_wtllms.sys.ini`; installer runtime logic and package versioning were not changed in this slice.

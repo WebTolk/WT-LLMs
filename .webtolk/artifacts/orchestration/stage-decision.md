@@ -912,3 +912,14 @@ Current verified package:
   - `preserve_selectors` is set to `form.jshop`.
 - Runtime proof: `test-product-1.md` now includes price, cart CTA, sizes, characteristics, and description while breadcrumbs and JSON-LD remain present.
 - Next stage: no additional implementation is required for this reported stand issue unless the owner wants broader selector presets or more page-type-specific cleanup tuning.
+
+## 2026-07-09T13:52:27+04:00 - public 1.0.0 release alignment
+- Current stage: `release` and `evolve` complete for the public `1.0.0` slice.
+- Decision: the owner fixed the public release version at `1.0.0`, so the package-installer and post-install-copy additions are folded into the public `1.0.0` payload instead of being released under a separate patch number.
+- Release evidence: `.packages/pkg_wtllms_1.0.0.zip`, SHA256 `3F9EB3DE9384B05FA46723653DCFC1B910B6B5B14BC3C144F3588A6231DAC377`, size `110174`, `92` entries, root `script.php` present, no forbidden local payload entries.
+- Template evidence: package root `script.php` comes from global catalog `joomla-branded-extension-classes` template `installer-script`, adapted to `PKG_WTLLMS`, `Joomla 5.0.0`, `PHP 8.1.0`, and no package-level plugin auto-enable.
+- Residual risk: this exact `1.0.0` archive has static/package verification only; Joomla install/update and browser/runtime proof remain pending.
+## 2026-07-09T14:00:00+04:00 - post-install copy clarification
+- Current stage: `implementation` and `assurance` complete for the text-only installer-message slice.
+- Decision: keep this request as a source-text refinement only. The copy clarification is included in the rebuilt public `1.0.0` package; no extra version bump beyond `1.0.0` is used.
+- Evidence: both `pkg_wtllms.sys.ini` files now describe the component purpose, generated AI files, REST API, and the public AI-agent schema endpoint `/api/index.php/v1/wtllms/llms.json/schema`.

@@ -284,3 +284,11 @@ On the fallback Windows Joomla 6.1 stand, `cli/joomla.php extension:install` can
 `0.1.27` btn-success text follow-up is also a metadata-only rebuild. It removes the inner text styling from the top generate button so the label uses the standard Joomla button text colors and sizing.
 
 `0.1.27` toolbar-generate cleanup is also a metadata-only rebuild. It removes `Generate Files` from component edit toolbars and leaves generation available only on the main dashboard.
+
+## 2026-07-09 - 1.0.0 public release packaging notes
+
+The public 1.0.0 package includes a package-level Joomla installer script and the matching package installer language keys.
+
+This release does not change the WT LLMs database schema, REST endpoints, ACL model, generated file format, or the child-extension runtime code beyond synchronized version metadata, package installer wiring, and post-install onboarding copy.
+
+The root installer script performs package-level compatibility checks and shows package-branded post-install/update messaging. It does **not** auto-enable plg_system_wtmdsitealternateversion; that plugin remains intentionally disabled by default. Existing install-only auto-enable of plg_webservices_wtllms remains in com_wtllms/script.php only.

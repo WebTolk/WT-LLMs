@@ -1174,3 +1174,16 @@ Use `templates/logs/task-log.template.md` for each appended entry.
 - Tools: PhpStorm indexed search for release-bearing files first; shell fallback for package build, hash/archive guards, exact non-code artifact edits, and EOF normalization because direct IDE write tools were not exposed in this session.
 - Verification: Phing rebuilt `1.0.0`; final SHA256 is `6355AA9962134B780FB6E2E6F3ADA3767609E39F52EE3AEE9A6B9F8992057AD9`; size is `106605`; archive has `91` entries and zero forbidden local/scratch entries; touched PHP lint, manifest-version guard, and `git diff --check` passed.
 - Follow-up/residual risks: Joomla install/update and browser/runtime proof were not rerun for the exact stable archive; latest stand evidence still comes from the owner-installed beta4 package on `demo-j5`.
+
+## 2026-07-09T13:52:27+04:00 - package installer script release bump
+- Task/scope: add a package-level installer script from the global WebTolk/Joomla template set, adapt it for WT LLMs, and rebuild the installable package under correct release versioning rules.
+- Files changed/analyzed: `script.php`; `pkg_wtllms.xml`; `language/*/pkg_wtllms.sys.ini`; component/system-plugin/webservices-plugin manifests; `.webtolk/build/*.json`; `.packages/pkg_wtllms_1.0.0.zip`; `.webtolk` implementation/assurance/release/platform/orchestration/evolve/context/cursor/log artifacts.
+- Tools: PhpStorm indexed search first; shell fallback for template reads under `E:\.agents`, exact text edits because `apply_patch` is unavailable in the current Windows sandbox wrapper, package rebuild, and archive/hash guards.
+- Verification: `php -l script.php` passed; package/component/plugin manifests parsed as XML; Phing rebuilt `.packages/pkg_wtllms_1.0.0.zip`; final SHA256 is `3F9EB3DE9384B05FA46723653DCFC1B910B6B5B14BC3C144F3588A6231DAC377`; size is `110174`; archive has `92` entries; root `script.php` and package sys language files are present; forbidden-entry guard passed.
+- Follow-up/residual risks: the exact `1.0.0` archive has not yet been installed and browser-verified on a Joomla stand.
+
+## 2026-07-09T14:00:00+04:00 - post-install copy clarification
+- Task/scope: expand the package installer post-install description so it briefly explains what WT LLMs does, why it is useful, and how REST plus the public AI-agent schema endpoint fit the onboarding flow.
+- Files changed/analyzed: `language/en-GB/pkg_wtllms.sys.ini`; `language/ru-RU/pkg_wtllms.sys.ini`; `.webtolk` implementation/assurance/orchestration/log artifacts.
+- Tools: PhpStorm file reads first; shell fallback for exact text edits and artifact synchronization because `apply_patch` remains unavailable in the current Windows sandbox wrapper.
+- Verification: both language files now mention structured site data, generated public AI files, protected REST API, and public `/api/index.php/v1/wtllms/llms.json/schema`; no PHP, manifest, version, or package payload logic changed.

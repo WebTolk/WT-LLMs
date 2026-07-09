@@ -78,12 +78,12 @@ deployment:
   verified_package_sha256: 39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97
   verified_at: 2026-07-04T14:55:00+04:00
   latest_rebuilt_package: .packages/pkg_wtllms_1.0.0.zip
-  latest_rebuilt_package_sha256: 6355AA9962134B780FB6E2E6F3ADA3767609E39F52EE3AEE9A6B9F8992057AD9
-  latest_rebuilt_at: 2026-07-09T13:17:22+04:00
+  latest_rebuilt_package_sha256: 3F9EB3DE9384B05FA46723653DCFC1B910B6B5B14BC3C144F3588A6231DAC377
+  latest_rebuilt_at: 2026-07-09T14:17:29+04:00
   latest_canonical_package: .packages/pkg_wtllms_1.0.0.zip
-  latest_canonical_package_sha256: 6355AA9962134B780FB6E2E6F3ADA3767609E39F52EE3AEE9A6B9F8992057AD9
+  latest_canonical_package_sha256: 3F9EB3DE9384B05FA46723653DCFC1B910B6B5B14BC3C144F3588A6231DAC377
   local_package_available: true
-  local_package_note: Release-verified demo-j5 install/runtime package remains `.packages/pkg_wtllms_1.0.0-beta3.zip` SHA256 `39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97` from 2026-07-04. The latest local stable package is `.packages/pkg_wtllms_1.0.0.zip`, rebuilt on 2026-07-09 as SHA256 `6355AA9962134B780FB6E2E6F3ADA3767609E39F52EE3AEE9A6B9F8992057AD9` by formalizing the beta4 payload as stable `1.0.0`. This exact stable archive has local static/package verification only; Joomla install/update and browser/runtime proof were not rerun.
+  local_package_note: Release-verified demo-j5 install/runtime package remains `.packages/pkg_wtllms_1.0.0-beta3.zip` SHA256 `39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97` from 2026-07-04. The latest local stable package is `.packages/pkg_wtllms_1.0.0.zip`, rebuilt on 2026-07-09 as SHA256 `3F9EB3DE9384B05FA46723653DCFC1B910B6B5B14BC3C144F3588A6231DAC377` for the public `1.0.0` release with the package-level installer script and clarified post-install onboarding copy. This exact public `1.0.0` archive has local static/package verification only; Joomla install/update and browser/runtime proof were not rerun.
   demo_j5_markdown_investigation:
     verified_at: 2026-07-07T21:16:04+04:00
     latest_commit: 6653ac8
@@ -163,6 +163,7 @@ constraints:
     - Webservices plugin auto-enable is install-only. Package updates must not re-enable `plugin/webservices/wtllms` if an administrator deliberately disabled it.
     - Since `1.0.0-beta3`, `plg_system_wtmdsitealternateversion` adds LLM discovery only through HTML `<head>` links on normal site HTML output: Markdown alternate, `/llms.txt` with `rel="llms-txt"`, `/llms-full.txt` as `alternate` `text/plain`, and `/llms.json` as `alternate` `application/json`, when the plugin is enabled and alternate links are enabled.
     - Since `1.0.0-beta3`, visible `.wt-llms-page-links` body output and its plugin parameters (`add_llms_page_links`, `llms_page_links_position`) are removed because LLM discovery must not be rendered as visible page text.
+    - Since 1.0.0, the package root includes a Joomla installer script.php adapted from the global WebTolk template catalog; it adds package-level compatibility checks and branded post-install messaging, but it does not auto-enable plg_system_wtmdsitealternateversion.
     - The 2026-07-04 local `1.0.0-beta3` rebuild produces `.packages/pkg_wtllms_1.0.0-beta3.zip` SHA256 `39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97`; size `105331` bytes; archive contains 90 entries and excludes root `*.tmp` files, `admin-dashboard.yml`, and local metadata.
     - The 2026-07-06 selector-refinement continuation keeps the public package version at `1.0.0-beta3` but changes the local rebuilt archive hash to `FC8FB2E2D23958045D7B6730BC3F51B24D0A141E8CA85021CD3E1AD463529092`; live proof requires `preserve_selectors` support and confirms `form.jshop` can be preserved without reintroducing blanket form stripping.
     - Local Joomla knowledge and local Joomla source are the first source of truth for Joomla API/deprecation decisions; external docs are secondary when local knowledge is missing or ambiguous.
