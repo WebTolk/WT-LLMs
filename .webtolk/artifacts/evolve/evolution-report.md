@@ -151,11 +151,11 @@
 
 ## Current Status
 - `.webtolk` is the active project-local development-flow root.
-- Current release-verified package line is `pkg_wtllms 1.0.0-beta3`.
-- Release-verified package path: `.packages/pkg_wtllms_1.0.0-beta3.zip`.
-- Release-verified package SHA256: `39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97`.
-- Latest local rebuilt package on the active dirty continuation has SHA256 `FC8FB2E2D23958045D7B6730BC3F51B24D0A141E8CA85021CD3E1AD463529092`.
-- Latest closed cursor/evolution id is now the July 6 selector-refinement continuation.
+- Current release-verified package line is `pkg_wtllms 1.0.0`.
+- Release-verified package path: `.packages/pkg_wtllms_1.0.0.zip`.
+- Release-verified package SHA256: `D029F6C29B7AF6C23B101557A2A0EFCDF3AE98DA02BB72B6C913A9C305B9F184`.
+- Latest local rebuilt package on the active public-release continuation has SHA256 `D029F6C29B7AF6C23B101557A2A0EFCDF3AE98DA02BB72B6C913A9C305B9F184`.
+- Latest closed cursor/evolution id is now the public-release publication closure.
 - The reported `demo-j5` Markdown-loss issue is already closed for the tested live case; the remaining active P1 implementation handoff is builder-service duplication cleanup.
 
 ## 2026-07-01 Admin Generation Entrypoint Cleanup
@@ -222,3 +222,8 @@
 - When a requested delivery change modifies installable package behavior after a stable tag candidate already exists, treat it as a new patch release rather than silently rebuilding the same stable version.
 - The global Joomla `installer-script` template is usable for package roots in this flow, but only after recording the catalog id/template id and explicitly auditing donor behaviors such as plugin auto-enable.
 - For this project, package-level installer UX can be added without changing child-extension runtime logic; the safe boundary is compatibility checks and messaging only, while extension-state mutations stay in the component installer when they are intentionally install-only.
+
+## 2026-07-09 Public Release Publication Learnings
+- When SW JProjects generates working public XML feed URLs that still require `debug=1`, carry the exact working URLs into the package manifest instead of assuming the shorter public route is already live.
+- For bilingual public WebTolk releases, publication completeness includes three SEO layers in SW JProjects: project page, versions page, and documentation page, plus matching RU/EN screenshot slots.
+- SW JProjects version major/minor/patch widgets should be re-read after save before trusting the generated feed; the first persisted `0.0.0` save on version `586` required an explicit correction to `1.0.0`.

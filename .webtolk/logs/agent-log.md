@@ -1092,3 +1092,16 @@ Use `templates/logs/agent-log.template.md` for each appended entry.
 - Scope: refine the package installer onboarding copy so the post-install message is product-descriptive and explicitly mentions REST plus the public AI-agent schema endpoint.
 - Actions: rewrote EN/RU `PKG_WTLLMS_WHATS_NEW` text to describe structured AI-site data, generated public files, protected REST API usage, and the public fill-in contract endpoint.
 - Status: completed as a text-only source slice.
+
+## 2026-07-09T17:32:19+04:00 - Codex
+- Role: assurance/documentation.
+- Scope: produce the final RU/EN screenshot set for public WT LLMs documentation from the live Joomla administrator UI.
+- Actions: created screenshot target folders; confirmed live component routes and plugin edit route; discovered Playwright screenshot hangs; built a local Node helper that drives Chrome DevTools Protocol, logs into Joomla, switches backend language, captures the required routes at 1920x1080, records per-shot runtime metadata, and restores admin language back to u-RU.
+- Status: completed; canonical screenshots and capture metadata are saved under .webtolk/artifacts/assurance/screenshots/2026-07-09-public-release/ and .webtolk/tmp/doc-screenshot-capture-summary.json.
+- Residual note: obsolete intermediate PNGs may remain locked on disk; use the screenshot-folder README.md as the canonical index.
+
+## 2026-07-09T17:58:00+04:00 - Codex
+- Role: release/publication closure.
+- Scope: complete the public WT LLMs `1.0.0` delivery by publishing SW JProjects metadata, embedding the exact live feed URLs into the package manifest, rebuilding the ZIP, and reconciling the flow artifacts.
+- Actions: created project `118`; created version `586`; filled RU/EN SEO fields; uploaded screenshot slots from the local artifact bundle; verified XML update/changelog feeds; updated `pkg_wtllms.xml`; rebuilt `.packages/pkg_wtllms_1.0.0.zip`; synchronized context/cursor/release/evolve/log surfaces.
+- Status: completed; the remaining step is VCS delivery.

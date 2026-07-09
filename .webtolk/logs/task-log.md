@@ -1187,3 +1187,17 @@ Use `templates/logs/task-log.template.md` for each appended entry.
 - Files changed/analyzed: `language/en-GB/pkg_wtllms.sys.ini`; `language/ru-RU/pkg_wtllms.sys.ini`; `.webtolk` implementation/assurance/orchestration/log artifacts.
 - Tools: PhpStorm file reads first; shell fallback for exact text edits and artifact synchronization because `apply_patch` remains unavailable in the current Windows sandbox wrapper.
 - Verification: both language files now mention structured site data, generated public AI files, protected REST API, and public `/api/index.php/v1/wtllms/llms.json/schema`; no PHP, manifest, version, or package payload logic changed.
+
+## 2026-07-09T17:32:19+04:00 - documentation screenshots for public 1.0.0 admin UI
+- Task/scope: capture Russian and English documentation screenshots for the WT LLMs component and plugin admin UI, keep 16:9 / 1920x1080, split longer views into multiple screenshots, and save the result in project agent artifacts.
+- Files changed/analyzed: live Joomla administrator routes com_wtllms view=main/profile/pages and com_plugins view=plugin extension_id=396; .webtolk/tmp/capture-doc-screenshots.py; .webtolk/tmp/capture-addon-settings-screenshots.js; .webtolk/tmp/doc-screenshot-capture-summary.json; .webtolk/artifacts/assurance/screenshots/2026-07-09-public-release/**; implementation/assurance/orchestration/log artifacts.
+- Tools: PhpStorm indexed search for artifact/context navigation; Playwright MCP for live admin login/context probing; shell fallback for exact file edits and PNG header inspection because pply_patch/iew_image are not reliable in the current Windows sandbox wrapper; Node + Chrome CDP helper for final screenshot pixel capture after Playwright screenshot timeouts.
+- Verification: canonical screenshot set saved for u-RU and n-GB; all canonical PNG headers are 1920x1080; profile/pages lower sections were captured separately; plugin edit screen fit in a single viewport.
+- Risks: screenshot folder may still contain a few older intermediate PNGs from the earlier failed naming scheme because direct deletion returned access denied; the folder README marks the canonical documentation set.
+
+## 2026-07-09T17:58:00+04:00 - Public Release Publication Metadata
+- Task: publish the stable WT LLMs release metadata on `web-tolk.ru`, wire the exact update/changelog XML URLs into the package manifest, rebuild the package, and synchronize required `.webtolk` artifacts before VCS delivery.
+- Files: `pkg_wtllms.xml`; `.packages/pkg_wtllms_1.0.0.zip`; `.webtolk/context/project-context.yaml`; `.webtolk/evolutions/cursor.json`; release/assurance/orchestration/evolve artifacts; `.webtolk/logs/*`.
+- Tools: Serena initial instructions and activation; PhpStorm indexed lookup/edit support; Playwright browser admin workflow on `web-tolk.ru`; shell fallback for local Joomla/platform docs, package rebuild/hash/archive guards, ZIP manifest inspection, and artifact synchronization.
+- Status: completed with public publication metadata closed.
+- Follow-up: commit and push the synchronized public `1.0.0` slice.

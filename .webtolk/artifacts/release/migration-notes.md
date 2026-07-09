@@ -292,3 +292,12 @@ The public 1.0.0 package includes a package-level Joomla installer script and th
 This release does not change the WT LLMs database schema, REST endpoints, ACL model, generated file format, or the child-extension runtime code beyond synchronized version metadata, package installer wiring, and post-install onboarding copy.
 
 The root installer script performs package-level compatibility checks and shows package-branded post-install/update messaging. It does **not** auto-enable plg_system_wtmdsitealternateversion; that plugin remains intentionally disabled by default. Existing install-only auto-enable of plg_webservices_wtllms remains in com_wtllms/script.php only.
+
+## 2026-07-09 - SW JProjects publication wiring
+
+- No database schema migration is required.
+- Public release metadata now lives in SW JProjects project `118` and version `586` on `web-tolk.ru`.
+- The package manifest now carries the published update server URL `https://web-tolk.ru/component/swjprojects/jupdate?element=wtllms&debug=1`.
+- The package manifest now carries the published changelog URL `https://web-tolk.ru/jchangelog?element=wtllms&debug=1`.
+- On `2026-07-09`, the equivalent non-debug public URLs still returned `404`, so the exact working `debug=1` URLs were intentionally preserved in the manifest instead of guessed alternates.
+- This slice changes release distribution metadata only; it does not change WT LLMs schema, runtime routes, or generated file formats.

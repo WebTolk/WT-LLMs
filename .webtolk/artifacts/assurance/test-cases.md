@@ -638,3 +638,26 @@ Not executed:
 - EN post-install copy mentions structured AI data, generated public files, the protected REST API, and the public schema endpoint: Passed.
 - RU post-install copy mentions structured AI data, generated public files, the protected REST API, and the public schema endpoint: Passed.
 - Scope is text-only: no installer PHP logic, manifest, or package version changed in this slice: Passed.
+
+## 2026-07-09 Documentation Screenshot Cases
+| Case | Status | Evidence |
+| --- | --- | --- |
+| RU component dashboard screenshot | Passed | `.webtolk/artifacts/assurance/screenshots/2026-07-09-public-release/ru-RU/component-main-dashboard-ru-RU.png`; runtime title `WT LLMs: дашборд`; PNG header `1920x1080` |
+| RU component profile top/bottom screenshots | Passed | `.webtolk/artifacts/assurance/screenshots/2026-07-09-public-release/ru-RU/component-profile-top-ru-RU.png` and `component-profile-bottom-ru-RU.png`; runtime scroll height `1234`; bottom capture reached `scrollY=154` |
+| RU component pages top/bottom screenshots | Passed | `.webtolk/artifacts/assurance/screenshots/2026-07-09-public-release/ru-RU/component-pages-top-ru-RU.png` and `component-pages-bottom-ru-RU.png`; runtime scroll height `1228`; bottom capture reached `scrollY=148` |
+| RU plugin screenshot | Passed | `.webtolk/artifacts/assurance/screenshots/2026-07-09-public-release/ru-RU/plugin-settings-ru-RU.png`; runtime title `Плагины: Веб-сервисы - WT LLMs`; scroll height `1080` |
+| EN component dashboard screenshot | Passed | `.webtolk/artifacts/assurance/screenshots/2026-07-09-public-release/en-GB/component-main-dashboard-en-GB.png`; runtime title `WT LLMs Dashboard`; PNG header `1920x1080` |
+| EN component profile top/bottom screenshots | Passed | `.webtolk/artifacts/assurance/screenshots/2026-07-09-public-release/en-GB/component-profile-top-en-GB.png` and `component-profile-bottom-en-GB.png`; runtime scroll height `1228`; bottom capture reached `scrollY=148` |
+| EN component pages top/bottom screenshots | Passed | `.webtolk/artifacts/assurance/screenshots/2026-07-09-public-release/en-GB/component-pages-top-en-GB.png` and `component-pages-bottom-en-GB.png`; runtime scroll height `1228`; bottom capture reached `scrollY=148` |
+| EN plugin screenshot | Passed | `.webtolk/artifacts/assurance/screenshots/2026-07-09-public-release/en-GB/plugin-settings-en-GB.png`; runtime title `Plugins: Web Services - WT LLMs`; scroll height `1080` |
+| Screenshot geometry guard | Passed | all canonical PNG files in the screenshot set parse as `1920x1080` via PNG IHDR inspection |
+
+## 2026-07-09 Public Release Publication Cases
+| Case | Status | Evidence |
+| --- | --- | --- |
+| SW JProjects project `118` saved unpublished with bilingual SEO fields | Passed | project save alert confirmed; category `Компоненты`, free download, RU/EN title/intro/full text/meta data persisted |
+| SW JProjects screenshot slots filled from local artifact bundle | Passed | saved preview image paths resolve under `/images/swjprojects/projects/118/ru-RU/meta*.png` and `/images/swjprojects/projects/118/en-GB/meta*.png` |
+| SW JProjects version `586` saved as `1.0.0` with uploaded public package | Passed | major/minor/patch recheck after save shows `1/0/0`; version page save alert confirmed |
+| Public update server XML for WT LLMs | Passed with route caveat | `https://web-tolk.ru/component/swjprojects/jupdate?element=wtllms&debug=1` returns HTTP `200 application/xml`; body includes `<version>1.0.0</version>` and `version_id=586` |
+| Public changelog XML for WT LLMs | Passed with route caveat | `https://web-tolk.ru/jchangelog?element=wtllms&debug=1` returns HTTP `200 application/xml`; non-debug URL remained `404` on `2026-07-09` |
+| Rebuilt public package embeds update server and changelog URLs | Passed | rebuilt `pkg_wtllms.xml` inside `.packages/pkg_wtllms_1.0.0.zip` contains `<updateservers>` and `<changelogurl>`; SHA256 `D029F6C29B7AF6C23B101557A2A0EFCDF3AE98DA02BB72B6C913A9C305B9F184` |

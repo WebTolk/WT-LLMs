@@ -876,3 +876,11 @@ Verified package baseline is now:
   - the useful homepage carousel/last-seen blocks are wrapped by those selectors.
 - Required next step if `full` is chosen for future `llms-full.txt` or wide-page capture:
   - revise strip/noise rules first; changing only `extraction_method` is not sufficient.
+
+## 2026-07-09T17:58:00+04:00 - Public Release Publication Closed
+- Current public release package: `.packages/pkg_wtllms_1.0.0.zip`.
+- Current public release SHA256: `D029F6C29B7AF6C23B101557A2A0EFCDF3AE98DA02BB72B6C913A9C305B9F184`.
+- Publication ids: SW JProjects project `118`, version `586`.
+- Public XML feed URLs: `https://web-tolk.ru/component/swjprojects/jupdate?element=wtllms&debug=1` and `https://web-tolk.ru/jchangelog?element=wtllms&debug=1`.
+- Screenshot bundle for docs/publication: `.webtolk/artifacts/assurance/screenshots/2026-07-09-public-release/`.
+- Resume point: fresh `intake-scope` for the next owner request. If publication metadata is revisited, reopen project `118` and version `586` first.

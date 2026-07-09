@@ -20,4 +20,10 @@
         <folder type="plugin" id="wtmdsitealternateversion" group="system" method="upgrade">plg_system_wtmdsitealternateversion</folder>
         <folder type="plugin" id="wtllms" group="webservices" method="upgrade">plg_webservices_wtllms</folder>
     </files>
+    <updateservers>
+        <server type="extension" priority="1" name="WT LLMs">
+            https://web-tolk.ru/component/swjprojects/jupdate?element=wtllms&amp;debug=1
+        </server>
+    </updateservers>
+    <changelogurl>https://web-tolk.ru/jchangelog?element=wtllms&amp;debug=1</changelogurl>
 </extension>

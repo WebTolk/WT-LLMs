@@ -1,8 +1,13 @@
 {
-  "last_patch_id": "pkg-wtllms-1.0.0-public-release-2026-07-09",
-  "last_evolution_id": "pkg-wtllms-1.0.0-public-release-2026-07-09",
-  "updated_at": "2026-07-09T14:17:29+04:00",
+  "last_patch_id": "pkg-wtllms-1.0.0-public-release-publication-2026-07-09",
+  "last_evolution_id": "pkg-wtllms-1.0.0-public-release-publication-2026-07-09",
+  "updated_at": "2026-07-09T17:55:36+04:00",
   "applied_updates": [
+    {
+      "id": "pkg-wtllms-1.0.0-public-release-publication-2026-07-09",
+      "stage": "release",
+      "summary": "Published WT LLMs in SW JProjects as project 118 and version 586 with bilingual SEO metadata and screenshots, verified update/changelog XML feeds at the working debug=1 URLs, embedded those URLs into pkg_wtllms.xml, rebuilt .packages/pkg_wtllms_1.0.0.zip as SHA256 D029F6C29B7AF6C23B101557A2A0EFCDF3AE98DA02BB72B6C913A9C305B9F184, and synchronized .webtolk release/evolve/log state."
+    },
     {
       "id": "pkg-wtllms-1.0.0-public-release-2026-07-09",
       "stage": "release",

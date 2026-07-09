@@ -1281,3 +1281,21 @@ Use `templates/logs/verification-log.template.md` for each appended entry.
 - Scope: verify that the package installer copy now explains WT LLMs purpose and AI onboarding flow.
 - Passed: EN and RU `PKG_WTLLMS_WHATS_NEW` text now describes structured site data, generated public AI files, the protected REST API, and the public endpoint `/api/index.php/v1/wtllms/llms.json/schema` for AI-assisted filling.
 - Passed: this slice changes only language text; installer PHP logic, manifests, package version, and archive state are unchanged.
+
+## 2026-07-09T17:32:19+04:00 - documentation screenshot verification
+- Passed: canonical screenshot set exists for both u-RU and n-GB under .webtolk/artifacts/assurance/screenshots/2026-07-09-public-release/README.md.
+- Passed: all canonical screenshot PNGs parse as 1920x1080 from the PNG IHDR header.
+- Passed: live runtime metadata confirms RU and EN component titles on iew=main, iew=profile, and iew=pages and confirms the plugin edit route xtension_id=396 in both languages.
+- Passed: profile and pages bottom shots moved below the fold (scrollY=154 / 148), satisfying the no-long-screenshot requirement.
+- Passed: plugin edit screen reported scrollHeight=1080, so a single screenshot per language is sufficient.
+- Note: Playwright MCP screenshot capture remained non-functional on this stand; final PNG pixels were captured by the local Node + Chrome CDP helper and cross-checked through the emitted JSON metadata.
+
+## 2026-07-09T17:58:00+04:00 - public release publication metadata verification
+- Scope: verify public release metadata publication, XML feeds, rebuilt manifest payload, and final package hash for WT LLMs `1.0.0`.
+- Passed: SW JProjects project `118` saved unpublished with filled bilingual SEO fields and uploaded screenshot slots.
+- Passed: SW JProjects version `586` saved as `1.0.0` with uploaded `.packages/pkg_wtllms_1.0.0.zip` and RU/EN changelog rows.
+- Passed: `https://web-tolk.ru/component/swjprojects/jupdate?element=wtllms&debug=1` returned HTTP `200 application/xml` and included `<version>1.0.0</version>` plus `version_id=586`.
+- Passed: `https://web-tolk.ru/jchangelog?element=wtllms&debug=1` returned HTTP `200 application/xml`.
+- Passed: rebuilt package SHA256 is `D029F6C29B7AF6C23B101557A2A0EFCDF3AE98DA02BB72B6C913A9C305B9F184`.
+- Passed: packaged `pkg_wtllms.xml` contains `<updateservers>` and `<changelogurl>` with the working public SW JProjects URLs.
+- Note: the same public routes without `debug=1` still returned `404` on `2026-07-09`, so the manifest intentionally preserves the exact working URLs.

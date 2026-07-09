@@ -923,3 +923,15 @@ Current verified package:
 - Current stage: `implementation` and `assurance` complete for the text-only installer-message slice.
 - Decision: keep this request as a source-text refinement only. The copy clarification is included in the rebuilt public `1.0.0` package; no extra version bump beyond `1.0.0` is used.
 - Evidence: both `pkg_wtllms.sys.ini` files now describe the component purpose, generated AI files, REST API, and the public AI-agent schema endpoint `/api/index.php/v1/wtllms/llms.json/schema`.
+
+## 2026-07-09 Documentation Screenshot Assurance Slice
+- Current stage: `assurance`.
+- Decision: completed the requested RU/EN documentation screenshot capture for the component and plugin admin surfaces on the live Joomla stand and stored the canonical set under `.webtolk/artifacts/assurance/screenshots/2026-07-09-public-release/`.
+- Fallback note: kept DevTools-first navigation/browser verification, but screenshot pixels were captured via local Node + Chrome CDP because the exposed Playwright screenshot primitive timed out repeatedly on this stand.
+- Residual note: older intermediate PNGs from an earlier failed naming scheme may still remain alongside the canonical set if the host keeps them locked; the `README.md` in the screenshot folder defines the authoritative files for documentation use.
+
+## 2026-07-09T17:58:00+04:00 - public release publication metadata closed
+- Current stage: `release` and `evolve` complete.
+- Decision: the public `1.0.0` delivery is now closed not only at archive level, but also at publication-metadata level: SW JProjects project/version pages, bilingual SEO copy, screenshot slots, published XML feeds, package manifest URLs, and flow artifacts are synchronized.
+- Release evidence: `.packages/pkg_wtllms_1.0.0.zip`, SHA256 `D029F6C29B7AF6C23B101557A2A0EFCDF3AE98DA02BB72B6C913A9C305B9F184`; SW JProjects project `118`; SW JProjects version `586`; update URL `https://web-tolk.ru/component/swjprojects/jupdate?element=wtllms&debug=1`; changelog URL `https://web-tolk.ru/jchangelog?element=wtllms&debug=1`.
+- Residual risk: the exact public `1.0.0` archive now has package verification plus external publication/feed verification, but still no fresh Joomla install/update runtime smoke for this exact rebuilt hash.

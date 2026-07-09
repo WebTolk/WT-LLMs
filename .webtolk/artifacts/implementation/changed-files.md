@@ -1807,3 +1807,39 @@ Verification:
 - `.webtolk/logs/task-log.md`
 - `.webtolk/logs/agent-log.md`
 - `.webtolk/logs/verification-log.md`
+
+## 2026-07-09 Documentation Screenshot Capture
+- `.webtolk/tmp/capture-doc-screenshots.py`
+- `.webtolk/tmp/capture-addon-settings-screenshots.js`
+- `.webtolk/tmp/doc-screenshot-capture-summary.json`
+- `.webtolk/artifacts/assurance/screenshots/2026-07-09-public-release/README.md`
+- `.webtolk/artifacts/assurance/screenshots/2026-07-09-public-release/ru-RU/*.png`
+- `.webtolk/artifacts/assurance/screenshots/2026-07-09-public-release/en-GB/*.png`
+- `.webtolk/artifacts/implementation/change-summary.md`
+- `.webtolk/artifacts/implementation/changed-files.md`
+- `.webtolk/artifacts/assurance/browser-verification-report.md`
+- `.webtolk/artifacts/assurance/test-cases.md`
+- `.webtolk/artifacts/orchestration/stage-decision.md`
+- `.webtolk/logs/task-log.md`
+- `.webtolk/logs/agent-log.md`
+- `.webtolk/logs/verification-log.md`
+
+## 2026-07-09 Public Release Publication Metadata
+- `pkg_wtllms.xml`
+- `.packages/pkg_wtllms_1.0.0.zip`
+- `.webtolk/context/project-context.yaml`
+- `.webtolk/evolutions/cursor.json`
+- `.webtolk/artifacts/implementation/change-summary.md`
+- `.webtolk/artifacts/assurance/browser-verification-report.md`
+- `.webtolk/artifacts/assurance/test-cases.md`
+- `.webtolk/artifacts/orchestration/stage-decision.md`
+- `.webtolk/artifacts/orchestration/next-skill-handoff.md`
+- `.webtolk/artifacts/release/release-notes.md`
+- `.webtolk/artifacts/release/migration-notes.md`
+- `.webtolk/artifacts/release/patch.md`
+- `.webtolk/artifacts/evolve/evolution-report.md`
+- `.webtolk/artifacts/artifact-index.md`
+- `.webtolk/logs/task-log.md`
+- `.webtolk/logs/agent-log.md`
+- `.webtolk/logs/verification-log.md`
+- `.webtolk/logs/tool-telemetry.ndjson`

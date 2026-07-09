@@ -690,3 +690,19 @@ Audit slice closing points 9, 11, and 12.
 ### Package
 - `.packages/pkg_wtllms_0.1.27.zip`
 - SHA256: `0FE9CF1F64CD4A1B23FA78BA83DF613BBE7A46A9848F767EF035FF119DC3717D`
+
+## 1.0.0 Public Release Publication Metadata
+
+### Changed
+- Created the public WT LLMs product record in SW JProjects on `web-tolk.ru` with bilingual SEO copy and uploaded documentation screenshots.
+- Created version `1.0.0` in SW JProjects, uploaded the stable package, and published XML update/changelog feeds for the package line.
+- Added the working SW JProjects update server and changelog URLs to `pkg_wtllms.xml` and rebuilt the stable package.
+
+### Verified
+- SW JProjects project `118` is saved unpublished with filled RU/EN project, version, and documentation metadata.
+- SW JProjects version `586` is saved as `1.0.0` and serves XML feeds through `jupdate` and `jchangelog`.
+- Rebuilt package `.packages/pkg_wtllms_1.0.0.zip` contains `<updateservers>` and `<changelogurl>` pointing to the published feeds.
+
+### Package
+- `.packages/pkg_wtllms_1.0.0.zip`
+- SHA256: `D029F6C29B7AF6C23B101557A2A0EFCDF3AE98DA02BB72B6C913A9C305B9F184`

@@ -709,3 +709,15 @@ Not changed:
 - Rewrote the package installer post-install text to explain what WT LLMs does in practical terms instead of generic release copy.
 - Added concise product messaging about structured site data, generated public AI files, the protected REST API surface, and the public AI-agent schema endpoint `/api/index.php/v1/wtllms/llms.json/schema`.
 - Kept the change text-only inside `language/*/pkg_wtllms.sys.ini`; installer runtime logic and package versioning were not changed in this slice.
+
+## 2026-07-09 Documentation Screenshot Capture
+- Added a reproducible local screenshot-capture helper under `.webtolk/tmp` to document the public `1.0.0` admin UI in Russian and English.
+- Captured the WT LLMs component dashboard, profile, and canonical pages views at `1920x1080` / `16:9` on `joomla.local`.
+- Captured the `Web Services - WT LLMs` plugin edit screen on the same stand; the plugin page fits into a single viewport, while `profile` and `pages` required top/bottom pairs.
+- Saved the canonical documentation set in `.webtolk/artifacts/assurance/screenshots/2026-07-09-public-release/` and indexed it with a local `README.md` plus JSON capture metadata.
+- DevTools-first browser navigation remained in use for the live Joomla verification path; direct Playwright screenshot capture timed out repeatedly, so image capture fell back to a local Node + Chrome CDP helper and that fallback is logged here.
+
+## 2026-07-09 Public Release Publication Metadata
+- Created public SW JProjects release metadata for WT LLMs on `web-tolk.ru`: project `118` plus version `586` with bilingual SEO text, screenshots, changelog entries, update server wiring, and free-download settings.
+- Embedded the published SW JProjects update server and changelog URLs into `pkg_wtllms.xml` and rebuilt the stable `1.0.0` package.
+- Verified the rebuilt ZIP now contains `<updateservers>` plus `<changelogurl>` and that the published XML feeds return HTTP `200`.

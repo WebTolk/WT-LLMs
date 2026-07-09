@@ -1006,3 +1006,20 @@ SHA256: `0FE9CF1F64CD4A1B23FA78BA83DF613BBE7A46A9848F767EF035FF119DC3717D`
 - PHP syntax checks passed.
 - Joomla CLI reinstall passed on `joomla.local`.
 - Source, packaged, and installed guards confirm `document.generate` is gone and `main.generate` remains only in the dashboard.
+
+## 2026-07-09 Public Release Publication Metadata
+
+### Main Changes
+- Published WT LLMs in SW JProjects with bilingual SEO fields, screenshots, release metadata, and changelog rows.
+- Embedded the published update/changelog XML endpoints into `pkg_wtllms.xml`.
+- Rebuilt the stable package so the public `1.0.0` archive matches the live publication metadata.
+
+### Verified Package
+`.packages/pkg_wtllms_1.0.0.zip`
+
+SHA256: `D029F6C29B7AF6C23B101557A2A0EFCDF3AE98DA02BB72B6C913A9C305B9F184`
+
+### Verification
+- External SW JProjects project save, screenshot upload, and version save passed.
+- Published update and changelog XML feeds returned HTTP `200`.
+- Rebuilt ZIP contains the expected `updateservers` and `changelogurl` nodes.

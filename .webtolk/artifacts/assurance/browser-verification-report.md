@@ -997,3 +997,43 @@ Notes:
   - Markdown now contains price `50 ₽`, `В корзину`, size/options, characteristics, and description;
   - breadcrumbs and JSON-LD remain present.
 - Conclusion: the main `demo-j5` product-page regression is fixed by the new beta3 payload plus the corrected plugin settings.
+
+## 2026-07-09 Public Release Documentation Screenshots
+- Stand: `http://joomla.local/administrator/`.
+- Languages captured: `ru-RU` and `en-GB`.
+- Viewport: `1920x1080` (`16:9`).
+- Live routes captured:
+  - `index.php?option=com_wtllms&view=main`
+  - `index.php?option=com_wtllms&view=profile`
+  - `index.php?option=com_wtllms&view=pages`
+  - `index.php?option=com_plugins&view=plugin&layout=edit&extension_id=396`
+- Runtime capture metadata summary:
+  - `view=main` titles rendered as `WT LLMs: дашборд` / `WT LLMs Dashboard`.
+  - `view=profile` titles rendered as RU/EN profile screens; scroll heights were `1234` and `1228`, so top/bottom pairs were captured.
+  - `view=pages` titles rendered as RU/EN canonical pages screens; scroll height was `1228`, so top/bottom pairs were captured.
+  - plugin edit title rendered as `Плагины: Веб-сервисы - WT LLMs` / `Plugins: Web Services - WT LLMs`; scroll height was exactly `1080`, so one screenshot per language was sufficient.
+- Saved screenshot index: `.webtolk/artifacts/assurance/screenshots/2026-07-09-public-release/README.md`.
+- Capture metadata: `.webtolk/tmp/doc-screenshot-capture-summary.json`.
+- Tooling note: Playwright MCP navigation/login/DOM probing worked, but `browser_take_screenshot` and `page.screenshot()` hung repeatedly. Final PNG capture used a local Node helper with Chrome DevTools Protocol against the same live Joomla stand.
+
+## 2026-07-09 Public Release SW JProjects Publication
+- Stand: `https://web-tolk.ru/administrator/`.
+- Authentication: administrator session created with the owner-provided account `webtolkai`.
+- Project publication proof:
+  - created SW JProjects project `id=118`;
+  - project state kept unpublished;
+  - category `Компоненты`, extra category `Расширения для Joomla 4 - Joomla 6`, download type `free`;
+  - bilingual RU/EN titles, intro text, detailed descriptions, project meta tags, versions-page meta tags, and documentation-page meta tags were filled from an SEO standpoint;
+  - project URLs saved for GitHub, documentation, support, and demo;
+  - relation row saved for `llmstxt.org`.
+- Screenshot publication proof:
+  - uploaded RU/EN metadata, versions, and documentation screenshots from `.webtolk/artifacts/assurance/screenshots/2026-07-09-public-release/`;
+  - saved preview images now resolve under `/images/swjprojects/projects/118/{lang}/meta*.png`.
+- Version publication proof:
+  - created SW JProjects version `id=586` and uploaded `.packages/pkg_wtllms_1.0.0.zip`;
+  - corrected the saved major/minor/patch widget values to `1/0/0` after the first save persisted `0/0/0`;
+  - saved bilingual version metadata plus RU/EN changelog rows.
+- Published feed proof:
+  - update server URL `https://web-tolk.ru/component/swjprojects/jupdate?element=wtllms&debug=1` returns HTTP `200 application/xml` and includes `<version>1.0.0</version>` plus `version_id=586` in the download URL;
+  - changelog URL `https://web-tolk.ru/jchangelog?element=wtllms&debug=1` returns HTTP `200 application/xml` and includes `pkg_wtllms` `1.0.0`;
+  - non-debug public URLs still returned `404` on `2026-07-09`, so the working `debug=1` URLs were carried into the package manifest.
