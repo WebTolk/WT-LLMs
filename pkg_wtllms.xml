@@ -22,8 +22,8 @@
     </files>
     <updateservers>
         <server type="extension" priority="1" name="WT LLMs">
-            https://web-tolk.ru/component/swjprojects/jupdate?element=wtllms&amp;debug=1
+            https://web-tolk.ru/component/swjprojects/jupdate?element=wtllms
         </server>
     </updateservers>
-    <changelogurl>https://web-tolk.ru/jchangelog?element=wtllms&amp;debug=1</changelogurl>
+    <changelogurl>https://web-tolk.ru/jchangelog?element=wtllms</changelogurl>
 </extension>
