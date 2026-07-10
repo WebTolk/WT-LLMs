@@ -772,3 +772,10 @@ Rebuilt the current pkg_wtllms 1.0.0 package after the final MVC/layout cleanup.
 - Output: .packages/pkg_wtllms_1.0.0.zip.
 - SHA256: $hash.
 - Size: $(E:\dev\md-site-alternate-version-joomla-plugin\.packages\pkg_wtllms_1.0.0.zip.Length) bytes.
+
+## 2026-07-10T15:26:38+04:00 - administrator menu nesting restore
+
+- Fixed plg_system_wtllmsadminmenu so admin menu nesting is based on parsed option:view keys instead of exact raw links.
+- This restores Intents, Canonical Pages, and Import under llms.json even when singleton links include id=1.
+- Synced the fixed plugin file to installed joomla.local; installed extension wtllmsadminmenu is enabled.
+- Rebuilt .packages/pkg_wtllms_1.0.0.zip, SHA256 $hash, size $(E:\dev\md-site-alternate-version-joomla-plugin\.packages\pkg_wtllms_1.0.0.zip.Length) bytes.

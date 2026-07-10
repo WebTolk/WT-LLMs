@@ -1424,3 +1424,12 @@ aw_json, or llms_full matches in the smoke grep.
 - Size: $(E:\dev\md-site-alternate-version-joomla-plugin\.packages\pkg_wtllms_1.0.0.zip.Length) bytes.
 - Archive guard passed: removed cleanup markers are absent (Document, _document_edit, _ai_file_edit, FileEditView, AiFileEditView, Llmsfull, llms_full, wtllms_documents, old document/dotted REST route markers).
 - Archive guard passed: expected current files are present (LlmstxtModel, LlmstxtTable, GenerationService, explicit llmstxt/default.php, explicit llmsjson/default.php, admin preset XML).
+
+## 2026-07-10T15:26:38+04:00 - administrator menu nesting restore verification
+
+- Local Joomla docs/core used: PreprocessMenuItemsEvent, administrator mod_menu, mod_submenu, and MenusHelper confirm onPreprocessMenuItems is the correct event for administrator menu preprocessing.
+- PHP lint passed for source and installed plg_system_wtllmsadminmenu/src/Extension/WtllmsAdminMenu.php.
+- Link-key smoke passed: llmsjson&id=1 resolves to com_wtllms:llmsjson, import&id=1 resolves to com_wtllms:import, and intents resolves to com_wtllms:intents.
+- Installed DB check passed: hds5i_extensions has system plugin wtllmsadminmenu enabled (nabled=1).
+- Package rebuilt: .packages/pkg_wtllms_1.0.0.zip, SHA256 $hash, size $(E:\dev\md-site-alternate-version-joomla-plugin\.packages\pkg_wtllms_1.0.0.zip.Length) bytes.
+- Archive verification passed: fixed WtllmsAdminMenu.php, component preset XML, and component manifest are present in the package.

@@ -13,12 +13,12 @@ final class WtllmsAdminMenu extends CMSPlugin implements SubscriberInterface
 {
     protected $autoloadLanguage = true;
 
-    private const JSON_PARENT_LINK = 'index.php?option=com_wtllms&view=llmsjson';
+    private const JSON_PARENT_KEY = 'com_wtllms:llmsjson';
 
-    private const CHILD_LINKS = [
-        'index.php?option=com_wtllms&view=intents',
-        'index.php?option=com_wtllms&view=pages',
-        'index.php?option=com_wtllms&view=import',
+    private const CHILD_KEYS = [
+        'com_wtllms:intents',
+        'com_wtllms:pages',
+        'com_wtllms:import',
     ];
 
     public static function getSubscribedEvents(): array
@@ -43,7 +43,7 @@ final class WtllmsAdminMenu extends CMSPlugin implements SubscriberInterface
         }
 
         $items = $event->getItems();
-        $jsonItem = $this->findItemByLink($items, self::JSON_PARENT_LINK);
+        $jsonItem = $this->findItemByKey($items, self::JSON_PARENT_KEY);
 
         if (!$jsonItem instanceof NodeInterface) {
             return;
@@ -66,10 +66,10 @@ final class WtllmsAdminMenu extends CMSPlugin implements SubscriberInterface
     /**
      * @param array<int, object> $items
      */
-    private function findItemByLink(array $items, string $expectedLink): ?object
+    private function findItemByKey(array $items, string $expectedKey): ?object
     {
         foreach ($items as $item) {
-            if ($this->normalizeLink((string) ($item->link ?? '')) === $expectedLink) {
+            if ($this->buildMenuKey((string) ($item->link ?? '')) === $expectedKey) {
                 return $item;
             }
         }
@@ -79,11 +79,31 @@ final class WtllmsAdminMenu extends CMSPlugin implements SubscriberInterface
 
     private function isLlmsJsonChild(object $item): bool
     {
-        return in_array($this->normalizeLink((string) ($item->link ?? '')), self::CHILD_LINKS, true);
+        return in_array($this->buildMenuKey((string) ($item->link ?? '')), self::CHILD_KEYS, true);
     }
 
-    private function normalizeLink(string $link): string
+    private function buildMenuKey(string $link): string
     {
-        return str_replace('&amp;', '&', trim($link));
+        $link = html_entity_decode(trim($link), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $query = parse_url($link, PHP_URL_QUERY);
+
+        if ($query === null && str_starts_with($link, 'option=')) {
+            $query = $link;
+        }
+
+        if (!is_string($query) || $query === '') {
+            return '';
+        }
+
+        parse_str($query, $params);
+
+        $option = (string) ($params['option'] ?? '');
+        $view = (string) ($params['view'] ?? '');
+
+        if ($option === '' || $view === '') {
+            return '';
+        }
+
+        return $option . ':' . $view;
     }
 }

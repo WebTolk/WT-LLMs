@@ -1259,3 +1259,11 @@ Completed requested cleanup implementation and verification. Active source/packa
 - Status: completed for source and installed stand file sync.
 - Verification: source and installed grep guards passed; PHP lint passed for changed source and installed files.
 - Follow-up/residual risks: package rebuild/browser UI retest remains separate from this source cleanup slice.
+
+## 2026-07-10T15:26:38+04:00 - Restore administrator menu nesting
+- Agent/role: Codex implementation/static-assurance.
+- Task/scope: fix broken WT LLMs administrator menu nesting after singleton links gained id=1.
+- Files changed/analyzed: plg_system_wtllmsadminmenu/src/Extension/WtllmsAdminMenu.php, local Joomla menu preprocessing docs/core, installed joomla.local plugin payload, package ZIP.
+- Status: completed for source, installed stand file sync, and package rebuild.
+- Verification: PHP lint, link-key smoke, installed plugin enabled check, package archive guard.
+- Follow-up/residual risks: browser visual retest was not run; installed plugin code and enabled state are corrected for immediate admin refresh.
