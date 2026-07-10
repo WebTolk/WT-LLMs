@@ -902,3 +902,31 @@ Current package: `.packages/pkg_wtllms_1.0.0.zip`, SHA256 `3E2444270A4ACFBD9ADE2
 Verified on `joomla.local` through clean CLI uninstall/install. Installed DB has only `#__wtllms_llmstxt` for the singleton llms.txt entity and only content type `com_wtllms.llmstxt`. Webservices plugin is enabled by plugin install SQL; system plugin remains disabled by Joomla default. Public schema route is `/api/index.php/v1/wtllms/llmsjson/schema`; protected singleton route is `/api/index.php/v1/wtllms/llmstxt`.
 
 Known tooling note: packager creates a valid ZIP but returns a Windows cleanup warning while trying to unlink staging files; the leftover stage directory was manually removed.
+
+## 2026-07-10T15:40:00+04:00 - Current Resume Point
+
+- Current stage: orchestration / status-recovery after the admin menu nesting and MVC cleanup follow-ups.
+- Current HEAD: 90171a7 Restore WT LLMs admin menu nesting.
+- Working tree: one uncommitted source change remains in com_wtllms/admin/src/Service/GenerationService.php.
+- Current package: .packages/pkg_wtllms_1.0.0.zip, SHA256 3AFC96BA8E0BD78AE45C1E3B2E4B60A0F2221F64FF41709727ECAB63B4142956, size 108469 bytes.
+- Latest completed verification in logs: source/package checks and installed-file/DB checks for menu nesting; browser visual retest is still not recorded.
+- Next skill: intake-scope for a new request, or code-assurance if the owner wants to close the remaining browser/UI smoke and the dirty GenerationService.php delta.
+## 2026-07-10T18:55:00+04:00 - Current Resume Point
+
+- Current stage: assurance complete for `joomla.local` save/generate regression recovery.
+- Local stand: `E:\OSPanel\home\joomla.local\public` has the fixed component runtime files synced.
+- Confirmed fixed failures: stale logger API, stale public URL API, dashboard POST CSRF mismatch, missing singleton `jform[id]`, and missing import storage columns.
+- Fresh verification: `llmstxt.apply`, `profile.apply`, `import.apply`, and `main.generate` all return 303 on `joomla.local`; public `/llms.txt` and `/llms.json` return 200 and JSON parses successfully.
+- DB note: `hds5i_wtllms_profiles` now contains `raw_json_override` and `raw_json`; import override was smoke-tested with a marker and restored to disabled (`raw_json_override=0`, empty raw JSON).
+- Next required step before release/package delivery: rebuild `.packages/pkg_wtllms_1.0.0.zip`, verify archive contents include `sql/updates/mysql/1.0.0.sql`, then optionally reinstall/update-smoke the rebuilt package.
+
+## 2026-07-10T19:55:51+04:00 - Current Resume Point
+
+- Current stage: assurance complete for the full local `joomla.local` cycle.
+- Current package: `.packages/pkg_wtllms_1.0.0.zip`, SHA256 `1885C0540919227632F64308F074ADE6F3DAB0804A5BB90C8293E5E751929E96`, size `109344` bytes.
+- Current stand: `E:/OSPanel/home/joomla.local/public` has WT LLMs installed after final reinstall. Component and webservices/admin-menu plugins are enabled; Markdown system plugin is restored to disabled.
+- Verified: browser install/update/uninstall/final reinstall; admin CRUD for profile/llmstxt/import/intents/pages; REST CRUD for `/profile`, `/llmstxt`, `/import`, `/intents`, `/pages`; admin generation; public `/llms.txt` and valid `/llms.json`; Markdown alternate via `/?markdown=1`, `Accept: text/markdown`, and advertised `/ru.md`.
+- Local helper scripts on stand: `tmp/wtllms-verify-state.php` and `tmp/wtllms-verify-crud.php` were created through PhpStorm MCP and can be rerun for state checks.
+- Important REST note: Joomla API on this stand requires `Accept: application/vnd.api+json` or `*/*`; `Accept: application/json` returns 406.
+- Open decision only if owner wants stricter cleanup: whether package uninstall should delete generated public root files `/llms.txt` and `/llms.json`. Current lifecycle is clean for extension rows, schema, content types, menus, installed directories, and package manifests.
+- VCS handoff: owner requested commit and push after this assurance checkpoint; commit/push verification should use this section plus package hash `1885C0540919227632F64308F074ADE6F3DAB0804A5BB90C8293E5E751929E96`.

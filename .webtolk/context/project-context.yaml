@@ -68,8 +68,8 @@ repository:
 
 deployment:
   test_joomla_instance: D:/OSPanel/home/WT-LLMs/public
-  fallback_test_joomla_instance: D:/OSPanel/home/joomla.local/public
-  verified_test_joomla_instance: D:/OSPanel/home/joomla.local/public
+  fallback_test_joomla_instance: E:/OSPanel/home/joomla.local/public
+  verified_test_joomla_instance: E:/OSPanel/home/joomla.local/public
   admin_url: http://joomla.local/administrator
   site_url: http://joomla.local/
   package_output: .packages
@@ -78,12 +78,12 @@ deployment:
   verified_package_sha256: 39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97
   verified_at: 2026-07-04T14:55:00+04:00
   latest_rebuilt_package: .packages/pkg_wtllms_1.0.0.zip
-  latest_rebuilt_package_sha256: 3E2444270A4ACFBD9ADE2CD919C65C279F080D9A1F26B4B1E45BF3308CF807EE
-  latest_rebuilt_at: 2026-07-10T09:25:00+04:00
+  latest_rebuilt_package_sha256: 1885C0540919227632F64308F074ADE6F3DAB0804A5BB90C8293E5E751929E96
+  latest_rebuilt_at: 2026-07-10T19:43:00+04:00
   latest_canonical_package: .packages/pkg_wtllms_1.0.0.zip
-  latest_canonical_package_sha256: 3E2444270A4ACFBD9ADE2CD919C65C279F080D9A1F26B4B1E45BF3308CF807EE
+  latest_canonical_package_sha256: 1885C0540919227632F64308F074ADE6F3DAB0804A5BB90C8293E5E751929E96
   local_package_available: true
-  local_package_note: Release-verified demo-j5 install/runtime package remains `.packages/pkg_wtllms_1.0.0-beta3.zip` SHA256 `39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97` from 2026-07-04. The latest local stable package is `.packages/pkg_wtllms_1.0.0.zip`, rebuilt on 2026-07-09 at 22:58:20 +04:00 as SHA256 `8049164596F7BAF9B0FD69F6795FC99CBA4D7AAB23E421850BB1E0AF53551A9C` after commit `d3b7e41 update server urls` removed `debug=1` from the SW JProjects update/changelog URLs in `pkg_wtllms.xml`. This exact public `1.0.0` archive has local package/hash inspection only in this recovery pass; Joomla install/update and browser/runtime proof were not rerun.
+  local_package_note: Current locally runtime-verified package is `.packages/pkg_wtllms_1.0.0.zip`, rebuilt on 2026-07-10 at 19:43 +04:00, SHA256 `1885C0540919227632F64308F074ADE6F3DAB0804A5BB90C8293E5E751929E96`, size `109344` bytes. Browser verification on `joomla.local` covered clean install, same-package update, package uninstall, final reinstall, administrator CRUD, REST CRUD, admin generation, public `/llms.txt` and `/llms.json`, and Markdown alternate generation.
   demo_j5_markdown_investigation:
     verified_at: 2026-07-07T21:16:04+04:00
     latest_commit: 6653ac8
@@ -228,7 +228,7 @@ tooling:
       toolchain: php
       policy: configured-toolchain
 
-notes:
+notes: |-
   - Since `0.1.4`, `llms-full.txt` is in scope as a separate administrator view, stored field, and generated root file.
   - Since `0.1.5`, preview toolbar mapping is `llmstxt -> /llms.txt`, `llmsfull -> /llms-full.txt`, and `llmsjson -> /llms.json`.
   - Since the audit point 3 cleanup on `2026-06-23`, the old manual `llms.json` fields `json_header`, `json_sections`, and `json_footer` are not part of active form XML or install SQL.
@@ -281,13 +281,15 @@ notes:
   - As of the 2026-07-10 cleanup, component installer scripts are SQL-free; current SQL operations are owned by SQL files.
   - Final 2026-07-10 package `.packages/pkg_wtllms_1.0.0.zip` SHA256 `3E2444270A4ACFBD9ADE2CD919C65C279F080D9A1F26B4B1E45BF3308CF807EE` clean-installs on `joomla.local`; installed DB has `#__wtllms_llmstxt`, no `#__wtllms_documents`, and content type `com_wtllms.llmstxt` only.
   - System plugin is installed disabled by Joomla default; component generation does not depend on it.
+  - As of the 2026-07-10 full local cycle assurance, `.packages/pkg_wtllms_1.0.0.zip` SHA256 `1885C0540919227632F64308F074ADE6F3DAB0804A5BB90C8293E5E751929E96` clean-installs, updates, uninstalls, and reinstalls on `joomla.local`; admin CRUD, REST CRUD, generation, public AI files, and Markdown alternate generation passed.
+  - Installer scripts remain SQL-free for this release; schema and update mutations are owned by component SQL files, including `com_wtllms/admin/sql/install.mysql.utf8.sql` and `com_wtllms/admin/sql/updates/mysql/1.0.0.sql`.
 
-  public_release_publication:
-    verified_at: 2026-07-09T17:55:36+04:00
-    swjprojects_project_id: 118
-    swjprojects_project_state: unpublished
-    swjprojects_version_id: 586
-    swjprojects_version_state: published
-    update_server_url: https://web-tolk.ru/component/swjprojects/jupdate?element=wtllms
-    changelog_url: https://web-tolk.ru/jchangelog?element=wtllms
-    screenshots_bundle: .webtolk/artifacts/assurance/screenshots/2026-07-09-public-release
+public_release_publication:
+  verified_at: 2026-07-09T17:55:36+04:00
+  swjprojects_project_id: 118
+  swjprojects_project_state: unpublished
+  swjprojects_version_id: 586
+  swjprojects_version_state: published
+  update_server_url: https://web-tolk.ru/component/swjprojects/jupdate?element=wtllms
+  changelog_url: https://web-tolk.ru/jchangelog?element=wtllms
+  screenshots_bundle: .webtolk/artifacts/assurance/screenshots/2026-07-09-public-release

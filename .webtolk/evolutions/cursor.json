@@ -1,8 +1,13 @@
 {
-  "last_patch_id": "pkg-wtllms-1.0.0-public-release-publication-2026-07-09",
-  "last_evolution_id": "pkg-wtllms-1.0.0-public-release-publication-2026-07-09",
-  "updated_at": "2026-07-09T17:55:36+04:00",
+  "last_patch_id": "pkg-wtllms-1.0.0-full-local-cycle-assurance-2026-07-10",
+  "last_evolution_id": "pkg-wtllms-1.0.0-full-local-cycle-assurance-2026-07-10",
+  "updated_at": "2026-07-10T19:55:51+04:00",
   "applied_updates": [
+    {
+      "id": "pkg-wtllms-1.0.0-full-local-cycle-assurance-2026-07-10",
+      "stage": "assurance",
+      "summary": "Rebuilt .packages/pkg_wtllms_1.0.0.zip as SHA256 1885C0540919227632F64308F074ADE6F3DAB0804A5BB90C8293E5E751929E96, verified browser clean install/update/uninstall/final reinstall on joomla.local, passed administrator and REST CRUD for profile/llmstxt/import/intents/pages, passed admin generation, public /llms.txt and /llms.json checks, Markdown alternate generation, PHP lint, archive guards, and synchronized the .webtolk assurance handoff."
+    },
     {
       "id": "pkg-wtllms-1.0.0-public-release-publication-2026-07-09",
       "stage": "release",

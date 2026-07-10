@@ -28,9 +28,10 @@ final class GenerationService
             throw new RuntimeException(Text::_('COM_WTLLMS_ERROR_LLMSTXT_NOT_FOUND'), 404);
         }
 
-        $txtBuilder = new TxtBuilderService($this->db);
-        $jsonBuilder = new JsonBuilderService($this->db);
+        $logger = $this->logger ?? new ComponentLogService($this->db);
         $publicUrlService = new PublicUrlService();
+        $txtBuilder = new TxtBuilderService($this->db, $publicUrlService);
+        $jsonBuilder = new JsonBuilderService($this->db, $logger, $publicUrlService);
 
         $llmsTxtPath = JPATH_ROOT . '/llms.txt';
         $llmsJsonPath = JPATH_ROOT . '/llms.json';
@@ -44,9 +45,8 @@ final class GenerationService
             throw new RuntimeException($table->getError() ?: Text::_('JLIB_DATABASE_ERROR_STORE_FAILED'), 500);
         }
 
-        $publicUrls = $publicUrlService->getAiFileUrls();
-        $logger = $this->logger ?? new ComponentLogService($this->db);
-        $logger->log('llmstxt', 'info', Text::_('COM_WTLLMS_LOG_REST_LLMS_TXT_GENERATED'), $publicUrls);
+        $publicUrls = $publicUrlService->buildGeneratedFilesUrls();
+        $logger->info(Text::_('COM_WTLLMS_LOG_REST_LLMS_TXT_GENERATED'), $publicUrls);
 
         Factory::getApplication()->getDispatcher()->dispatch(
             'onWtllmsAfterGenerateJson',

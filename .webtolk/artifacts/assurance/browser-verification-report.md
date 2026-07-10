@@ -1037,3 +1037,10 @@ Notes:
   - update server URL `https://web-tolk.ru/component/swjprojects/jupdate?element=wtllms&debug=1` returns HTTP `200 application/xml` and includes `<version>1.0.0</version>` plus `version_id=586` in the download URL;
   - changelog URL `https://web-tolk.ru/jchangelog?element=wtllms&debug=1` returns HTTP `200 application/xml` and includes `pkg_wtllms` `1.0.0`;
   - non-debug public URLs still returned `404` on `2026-07-09`, so the working `debug=1` URLs were carried into the package manifest.
+
+## 2026-07-10T19:55:51+04:00 - browser verification report addendum
+- Browser MCP used for Joomla administrator installer upload, update, Manage uninstall, final reinstall, admin CRUD form POSTs, REST API fetches, main generation, and Markdown alternate verification.
+- Install/update/uninstall UI messages were observed in administrator pages: `Установка компонента успешно завершена`, `Спасибо за обновление расширения WT LLMs`, and `Удаление пакета PKG_WTLLMS успешно завершено`.
+- REST browser fetch evidence used Joomla API `Accept: application/vnd.api+json`; `Accept: application/json` was observed to trigger Joomla API 406 on this stand.
+- Markdown browser evidence: normal `/` head links include `text/markdown`, `/llms.txt`, and `/llms.json`; advertised `http://joomla.local/ru.md` returns `text/markdown` with frontmatter.
+- The Markdown system plugin was enabled only for verification through `com_plugins` and restored to disabled through the same admin controller.

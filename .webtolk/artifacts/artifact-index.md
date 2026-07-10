@@ -65,3 +65,22 @@ This index records the active development-flow artifacts after formalizing the c
 - assurance/test-plan.md, test-cases.md, review-findings.md: final lint/source/package/installed/DB/REST verification evidence.
 - logs/verification-log.md: exact command-level evidence summary and final package hash.
 - orchestration/next-skill-handoff.md: resumable state after clean install verification.
+
+## 2026-07-10 flow immersion refresh
+
+- Current HEAD: 90171a7 Restore WT LLMs admin menu nesting.
+- Current dirty file: com_wtllms/admin/src/Service/GenerationService.php.
+- Current package: .packages/pkg_wtllms_1.0.0.zip, SHA256 3AFC96BA8E0BD78AE45C1E3B2E4B60A0F2221F64FF41709727ECAB63B4142956, size 108469 bytes.
+- Current resume point: fresh intake-scope, unless the owner wants code-assurance for browser/admin UI smoke and the remaining dirty generation-service delta.
+## 2026-07-10T18:55:00+04:00 - local stand save/generate recovery
+
+- Implementation: `.webtolk/artifacts/implementation/change-summary.md` records singleton form, logger, generation URL, CSRF, and import schema fixes.
+- Assurance: `.webtolk/logs/verification-log.md` records PhpStorm MCP checks, PHP lint, `git diff --check`, HTTP admin save smoke, DB smoke, and public file generation smoke.
+- Handoff: `.webtolk/artifacts/orchestration/next-skill-handoff.md` records the current resume point and package rebuild prerequisite.
+
+## 2026-07-10 full local cycle assurance
+
+- New assurance artifact: `.webtolk/artifacts/assurance/full-local-cycle-assurance-2026-07-10.md`.
+- Current runtime-verified package: `.packages/pkg_wtllms_1.0.0.zip`, SHA256 `1885C0540919227632F64308F074ADE6F3DAB0804A5BB90C8293E5E751929E96`, size `109344` bytes.
+- Verified surfaces: browser install/update/uninstall/reinstall, administrator CRUD, REST CRUD, admin generation, public AI files, Markdown alternate generation, static guards, and PHP lint.
+- Current resume point: `.webtolk/artifacts/orchestration/next-skill-handoff.md` section `2026-07-10T19:55:51+04:00 - Current Resume Point`.

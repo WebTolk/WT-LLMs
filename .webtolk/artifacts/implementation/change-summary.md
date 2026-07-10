@@ -770,12 +770,37 @@ Known limits: package rebuild and browser install/update smoke remain pending.
 Rebuilt the current pkg_wtllms 1.0.0 package after the final MVC/layout cleanup.
 
 - Output: .packages/pkg_wtllms_1.0.0.zip.
-- SHA256: $hash.
-- Size: $(E:\dev\md-site-alternate-version-joomla-plugin\.packages\pkg_wtllms_1.0.0.zip.Length) bytes.
+- SHA256: 3AFC96BA8E0BD78AE45C1E3B2E4B60A0F2221F64FF41709727ECAB63B4142956.
+- Size: 108469 bytes.
 
 ## 2026-07-10T15:26:38+04:00 - administrator menu nesting restore
 
 - Fixed plg_system_wtllmsadminmenu so admin menu nesting is based on parsed option:view keys instead of exact raw links.
 - This restores Intents, Canonical Pages, and Import under llms.json even when singleton links include id=1.
 - Synced the fixed plugin file to installed joomla.local; installed extension wtllmsadminmenu is enabled.
-- Rebuilt .packages/pkg_wtllms_1.0.0.zip, SHA256 $hash, size $(E:\dev\md-site-alternate-version-joomla-plugin\.packages\pkg_wtllms_1.0.0.zip.Length) bytes.
+- Rebuilt .packages/pkg_wtllms_1.0.0.zip, SHA256 3AFC96BA8E0BD78AE45C1E3B2E4B60A0F2221F64FF41709727ECAB63B4142956, size 108469 bytes.
+
+## 2026-07-10T15:40:00+04:00 - flow immersion status checkpoint
+
+- Reloaded project-local `.webtolk` config, rules, orchestration artifacts, logs, cursor, and artifact index.
+- Reloaded Joomla platform knowledge from `E:/.agents/platforms/joomla/platform.json` plus required local Joomla toolkit docs before reporting state.
+- Current HEAD is `90171a7 Restore WT LLMs admin menu nesting`.
+- Current working tree has one uncommitted code change in `com_wtllms/admin/src/Service/GenerationService.php`: generation now passes a shared `PublicUrlService` and logger into `TxtBuilderService` / `JsonBuilderService`.
+- Current package is `.packages/pkg_wtllms_1.0.0.zip`, SHA256 `3AFC96BA8E0BD78AE45C1E3B2E4B60A0F2221F64FF41709727ECAB63B4142956`, size `108469` bytes.
+## 2026-07-10T18:55:00+04:00 - local stand save/generate regression recovery
+
+- Fixed local administrator save regressions found after the singleton/layout cleanup.
+- Added explicit singleton `jform[id]=1` hidden fields to `llmstxt`, `profile`, and `import` default layouts so Joomla form controllers keep saving the intended singleton row.
+- Replaced stale `ComponentLogService::log()` calls with the actual `info()` API in `LlmstxtModel` and `GenerationService`.
+- Replaced stale `PublicUrlService::getAiFileUrls()` with `buildGeneratedFilesUrls()` in `GenerationService`.
+- Updated `MainController::generate()` to validate CSRF from the real request method: POST for the dashboard form and GET for existing toolbar links.
+- Restored the schema contract for import settings by adding `raw_json_override` and `raw_json` to component install SQL and update SQL `1.0.0.sql`; applied the same ALTER to the local `joomla.local` DB.
+- Synced changed runtime files into the installed `E:\OSPanel\home\joomla.local\public\administrator\components\com_wtllms` component copy for live smoke testing.
+
+## 2026-07-10T19:55:51+04:00 - package/runtime assurance closure
+- Rebuilt the current source as `.packages/pkg_wtllms_1.0.0.zip` SHA256 `1885C0540919227632F64308F074ADE6F3DAB0804A5BB90C8293E5E751929E96`, size `109344` bytes.
+- Confirmed package and component installer scripts remain SQL-free; all schema operations for this release live in SQL files.
+- Confirmed browser install, update, uninstall, and final reinstall pass on `joomla.local`.
+- Confirmed administrator CRUD and REST CRUD for current active views/routes, including singleton `profile`, `llmstxt`, `import`, and list CRUD for `intents` and `pages`.
+- Confirmed active file generation writes `/llms.txt` and `/llms.json` only; `/llms-full.txt` remains absent.
+- Confirmed Markdown alternate generation still works when the system plugin is temporarily enabled and the plugin is restored to disabled afterwards.

@@ -64,6 +64,7 @@ $status = $this->fileStatus ?? [];
             <?php endforeach; ?>
         </fieldset>
     <?php endif; ?>
+    <input type="hidden" name="jform[id]" value="1">
     <input type="hidden" name="task" value="">
     <?php echo HTMLHelper::_('form.token'); ?>
 </form>

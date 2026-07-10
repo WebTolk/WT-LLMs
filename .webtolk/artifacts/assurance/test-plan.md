@@ -236,3 +236,12 @@ Checks required for this cleanup slice:
 - SQL guard for installer scripts: no SQL operations in PHP installer scripts; SQL operations only in SQL files.
 - Package build and archive inspection for new MVC/service files and absent old files.
 - Joomla clean-install verification on `joomla.local` with DB table/content type checks and REST route smoke.
+
+## 2026-07-10T19:55:51+04:00 - full local cycle assurance plan
+- Verify delivery artifact: rebuild package, inspect hash/size/archive, lint installer scripts, guard old markers.
+- Verify lifecycle: clean install, same-ZIP update, package uninstall, final reinstall through Joomla administrator browser UI.
+- Verify administrator CRUD: profile, llmstxt, import, intents, pages through real admin form actions and CSRF tokens.
+- Verify REST CRUD: public schema, protected unauthenticated denial, authenticated singleton and list CRUD through Joomla API routes.
+- Verify generation: admin main dashboard generation, public `/llms.txt`, public valid `/llms.json`, absent `/llms-full.txt`.
+- Verify Markdown alternate: temporary plugin enable, head links, query/Accept/suffix Markdown output, restore disabled state.
+- Verify static assurance: source old-marker guard, `git diff --check`, PhpStorm inspections, PHP lint all active PHP files.

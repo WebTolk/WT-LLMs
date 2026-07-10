@@ -1267,3 +1267,25 @@ Completed requested cleanup implementation and verification. Active source/packa
 - Status: completed for source, installed stand file sync, and package rebuild.
 - Verification: PHP lint, link-key smoke, installed plugin enabled check, package archive guard.
 - Follow-up/residual risks: browser visual retest was not run; installed plugin code and enabled state are corrected for immediate admin refresh.
+
+## 2026-07-10T15:40:00+04:00 - Flow immersion and current handoff refresh
+- Task/scope: reload .webtolk development flow, load Joomla platform knowledge, reconcile current package/hash/git state, and fill required status artifacts before reporting.
+- Files changed/analyzed: .webtolk/config/config.yaml, rules, MCP registries, project context, orchestration artifacts, artifact index, task/verification logs, GenerationService.php, current package ZIP.
+- Tools: shell fallback for non-code flow documents, local Joomla docs, git status/log, package hash, and artifact synchronization after checking project MCP policy.
+- Status: completed for status recovery.
+- Follow-up/residual risks: working tree still has one uncommitted GenerationService.php source change; browser UI smoke for the latest menu/generation cleanup is not recorded.
+## 2026-07-10T18:55:00+04:00 - local stand save/generate regression recovery
+
+- Continued from the owner report that save flows broke after cleanup.
+- Loaded project flow/platform context, `E:/.agents/platforms/joomla/platform.json`, and current Joomla 6.1 docs from `E:/.agents/docs/Joomla-6-1-docs/`.
+- Fixed and synced source/runtime for singleton save forms, logger calls, generated-file URL calls, request-method-aware token checking, and import schema persistence.
+- Verified `llmstxt.apply`, `profile.apply`, `import.apply`, and `main.generate` on `joomla.local` with HTTP/DB/file evidence.
+
+## 2026-07-10T19:55:51+04:00 - full local lifecycle and CRUD assurance
+- Task: verify the current clean WT LLMs package through browser install/update/uninstall, administrator CRUD, REST CRUD, file generation, and Markdown alternate generation on `joomla.local`.
+- Files/artifacts: `.packages/pkg_wtllms_1.0.0.zip`; `.webtolk/artifacts/assurance/full-local-cycle-assurance-2026-07-10.md`; Joomla-local `tmp/wtllms-verify-state.php` and `tmp/wtllms-verify-crud.php`.
+- Tools: PhpStorm MCP for source/stand file reads and verification-script creation; Playwright MCP browser for Joomla administrator install/update/uninstall, admin CRUD, REST fetch, and Markdown checks; PHP scripts from `joomla.local`; shell fallback for package/hash/archive/lint and artifact synchronization.
+- Status: completed. Package hash `1885C0540919227632F64308F074ADE6F3DAB0804A5BB90C8293E5E751929E96`, size `109344` bytes.
+- Follow-up: review/stage the changed source and flow artifacts; no runtime blocker remains on the local stand.
+- Flow artifact note: `project-context.yaml` was normalized through PhpStorm MCP so the historical `notes` text is valid YAML and the current package/context fields parse cleanly.
+- VCS note: owner requested commit and push after this checkpoint; stage and handoff artifacts were updated before staging.

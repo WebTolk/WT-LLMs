@@ -1891,3 +1891,10 @@ Primary changed areas:
 - Updated com_wtllms/admin/src/View/Llmstxt/HtmlView.php to remove obsolete partial-contract properties.
 - Updated com_wtllms/admin/src/Model/LlmstxtModel.php to provide status byte counts used by the explicit template.
 - Synced the same files to installed joomla.local; removed installed 	mpl/_ai_file_edit.php.
+
+## 2026-07-10T19:55:51+04:00 - full local assurance changed/evidence files
+- Source/runtime changes already in working tree: singleton templates, `MainController.php`, `LlmstxtModel.php`, `GenerationService.php`, install/update SQL, package language copy, and root/component installer scripts.
+- New assurance artifact: `.webtolk/artifacts/assurance/full-local-cycle-assurance-2026-07-10.md`.
+- New local stand verification helpers: `E:/OSPanel/home/joomla.local/public/tmp/wtllms-verify-state.php`, `E:/OSPanel/home/joomla.local/public/tmp/wtllms-verify-crud.php`.
+- Rebuilt package artifact: `.packages/pkg_wtllms_1.0.0.zip`, SHA256 `1885C0540919227632F64308F074ADE6F3DAB0804A5BB90C8293E5E751929E96`.
+- Flow updates: task log, agent log, verification log, change summary, test plan, test cases, browser verification report, review findings, stage decision, next handoff, artifact index, project context, cursor, and tool telemetry.

@@ -1140,3 +1140,26 @@ u-RU.
 ## 2026-07-10T09:25:00+04:00 agent checkpoint
 
 Implemented the approved cleanup plan. Used Joomla platform knowledge and local Joomla core/history evidence. Used shell fallback for Windows file operations and package/runtime verification. Clean-installed package on `joomla.local`, cleaned old dev DB artifacts, rebuilt `.packages/pkg_wtllms_1.0.0.zip` SHA256 `3E2444270A4ACFBD9ADE2CD919C65C279F080D9A1F26B4B1E45BF3308CF807EE`.
+
+## 2026-07-10T15:40:00+04:00 - Flow immersion and status recovery refresh
+- Agent/role: Codex orchestration/status-recovery.
+- Task/scope: reload project-local `.webtolk`, load Joomla platform knowledge, reconcile current package/git state, and fill required handoff artifacts before reporting.
+- Files analyzed/changed: `.webtolk` config/rules/context/orchestration/log artifacts, `E:/.agents/platforms/joomla/platform.json`, local Joomla toolkit docs, current package ZIP, `com_wtllms/admin/src/Service/GenerationService.php` diff.
+- Tool policy: PhpStorm/Serena policy checked from registry; shell used as controlled fallback because direct document MCP file-reading tools were not exposed for `.webtolk`/local docs in this session.
+- Status: completed; current handoff is intake-ready unless owner chooses code-assurance for dirty generation-service delta and browser UI smoke.
+## 2026-07-10T18:55:00+04:00 - agent actions
+
+- Used PhpStorm MCP for project source searches/build diagnostics after the owner opened `joomla.local` in PhpStorm.
+- Used shell fallback for local Joomla runtime HTTP smoke, DB inspection/ALTER, installed component file sync, PHP lint, git diff checks, and `.webtolk` artifact appends.
+- Applied approved elevated `Copy-Item` only where the installed OSPanel component copy denied normal writes.
+- Left package rebuild as a documented next step; current stand runtime is fixed and verified, but archive delivery is not yet refreshed for these latest changes.
+
+## 2026-07-10T19:55:51+04:00 - full local cycle assurance
+- Rebuilt `.packages/pkg_wtllms_1.0.0.zip` from current source and verified archive root/component installer scripts are PHP-valid and SQL-free.
+- Created `tmp/wtllms-verify-state.php` and `tmp/wtllms-verify-crud.php` through PhpStorm MCP in the open `joomla.local` project.
+- Used browser MCP for clean install, same-ZIP update, package uninstall, final reinstall, admin CRUD, REST CRUD, file generation, and Markdown alternate verification.
+- Verified `Accept: application/vnd.api+json` is required for this Joomla API smoke; `Accept: application/json` returns 406 on this stand.
+- Restored the Markdown system plugin to disabled after testing.
+- Ran source/package guards, PhpStorm inspections, `git diff --check`, and PHP lint for 60 active PHP files.
+- Normalized `.webtolk/context/project-context.yaml` through PhpStorm MCP after IDE inspection exposed historical YAML ambiguity in the `notes` block; context and cursor now report no IDE errors.
+- Prepared VCS delivery by owner request: final stage/handoff artifacts point to the verified `1885C0540919227632F64308F074ADE6F3DAB0804A5BB90C8293E5E751929E96` package and local assurance report.

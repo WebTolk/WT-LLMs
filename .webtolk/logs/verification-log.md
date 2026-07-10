@@ -1,5 +1,11 @@
 # Verification Log
 
+## 2026-07-10T20:08:00+04:00 - Flow artifact parser check
+- Scope: verify `.webtolk` context/cursor after the full local cycle assurance handoff.
+- Passed: PhpStorm MCP inspection reports no errors for `.webtolk/context/project-context.yaml` after normalizing historical `notes` text to a YAML block scalar and keeping `public_release_publication` top-level.
+- Passed: PhpStorm MCP inspection reports no errors for `.webtolk/evolutions/cursor.json`; the current assurance id is present in top-level fields and as the first applied update.
+- Passed: Joomla-local PHP verification scripts still report the final installed stand state and REST CRUD marker cleanup.
+
 ## 2026-07-09T12:16:48+04:00 - Product-question closure by owner clarification
 - Scope: verify that the active flow no longer treats root/home Markdown extraction scope as an unresolved product question.
 - Passed: orchestration artifacts now describe whole-page vs component-only Markdown extraction as existing plugin-parameter behavior.
@@ -1420,8 +1426,8 @@ aw_json, or llms_full matches in the smoke grep.
 ## 2026-07-10T15:04:36+04:00 - package rebuild after MVC cleanup
 
 - Package rebuilt: .packages/pkg_wtllms_1.0.0.zip.
-- SHA256: $hash.
-- Size: $(E:\dev\md-site-alternate-version-joomla-plugin\.packages\pkg_wtllms_1.0.0.zip.Length) bytes.
+- SHA256: 3AFC96BA8E0BD78AE45C1E3B2E4B60A0F2221F64FF41709727ECAB63B4142956.
+- Size: 108469 bytes.
 - Archive guard passed: removed cleanup markers are absent (Document, _document_edit, _ai_file_edit, FileEditView, AiFileEditView, Llmsfull, llms_full, wtllms_documents, old document/dotted REST route markers).
 - Archive guard passed: expected current files are present (LlmstxtModel, LlmstxtTable, GenerationService, explicit llmstxt/default.php, explicit llmsjson/default.php, admin preset XML).
 
@@ -1431,5 +1437,32 @@ aw_json, or llms_full matches in the smoke grep.
 - PHP lint passed for source and installed plg_system_wtllmsadminmenu/src/Extension/WtllmsAdminMenu.php.
 - Link-key smoke passed: llmsjson&id=1 resolves to com_wtllms:llmsjson, import&id=1 resolves to com_wtllms:import, and intents resolves to com_wtllms:intents.
 - Installed DB check passed: hds5i_extensions has system plugin wtllmsadminmenu enabled (nabled=1).
-- Package rebuilt: .packages/pkg_wtllms_1.0.0.zip, SHA256 $hash, size $(E:\dev\md-site-alternate-version-joomla-plugin\.packages\pkg_wtllms_1.0.0.zip.Length) bytes.
+- Package rebuilt: .packages/pkg_wtllms_1.0.0.zip, SHA256 3AFC96BA8E0BD78AE45C1E3B2E4B60A0F2221F64FF41709727ECAB63B4142956, size 108469 bytes.
 - Archive verification passed: fixed WtllmsAdminMenu.php, component preset XML, and component manifest are present in the package.
+
+## 2026-07-10T15:40:00+04:00 - flow immersion verification
+
+- Loaded .webtolk/config/config.yaml, .webtolk/rules/axioms.md, .webtolk/rules/base.md, project context, MCP registries, cursor, orchestration artifacts, and logs.
+- Loaded Joomla platform contract and required local Joomla toolkit docs from E:/.agents.
+- Current git check: git log -1 --oneline reports 90171a7 Restore WT LLMs admin menu nesting; git status --short reports one modified source file, com_wtllms/admin/src/Service/GenerationService.php.
+- Current package check: .packages/pkg_wtllms_1.0.0.zip SHA256 $hash, size $size bytes, last write 2026-07-10T15:25+04:00.
+## 2026-07-10T18:55:00+04:00 - local stand save/generate regression verification
+
+- Platform docs loaded: `E:\.agents\docs\Joomla-6-1-docs\core-api-overview-docs-new\cms\application\index.md`; relevant contract: `CMSApplication::checkToken($method = 'post')` delegates token source by method. Review log also confirms `Input::getMethod()` in Joomla 6.1 input docs.
+- PhpStorm MCP checks passed: source search has no active `->log(` or `getAiFileUrls` matches under `com_wtllms`; limited project build diagnostics returned success for changed files.
+- PHP lint passed: `MainController.php`, `LlmstxtModel.php`, `GenerationService.php`, and singleton templates `llmstxt/default.php`, `profile/default.php`, `import/default.php`.
+- Whitespace guard passed: `git diff --check` returned exit code 0; only line-ending warnings were reported.
+- Admin HTTP smoke passed on `joomla.local`: `llmstxt.apply` -> 303 and marker visible after reload; `profile.apply` -> 303 and marker visible after reload; `import.apply` -> 303.
+- DB smoke passed: `hds5i_wtllms_llmstxt.id=1` contains the llms save marker; `hds5i_wtllms_profiles.profile_name` contains the profile save marker; import marker persisted with `raw_json_override=1` and was then restored to `raw_json_override=0` with empty raw JSON.
+- Generation smoke passed: dashboard POST `main.generate` -> 303; `http://joomla.local/llms.txt` -> 200; `http://joomla.local/llms.json` -> 200 and `ConvertFrom-Json` parses successfully; root files updated at local time 2026-07-10 18:47:43.
+- Component log evidence: `administrator/logs/com_wtllms.php` contains fresh Russian entries for REST llms.txt saved, profile saved, import settings saved, generated JSON before-generate, and generated root files.
+
+## 2026-07-10T19:55:51+04:00 - full local lifecycle, CRUD, generation, Markdown assurance
+- Package: `.packages/pkg_wtllms_1.0.0.zip`, SHA256 `1885C0540919227632F64308F074ADE6F3DAB0804A5BB90C8293E5E751929E96`, size `109344` bytes, archive extracted to `.webtolk/tmp/archive-check-1885c054`.
+- Archive/script checks passed: root `script.php` and `com_wtllms/script.php` passed `php -l`; SQL-operation grep against both installer scripts returned no matches; `raw_json_override` and `raw_json` are present in install SQL and update SQL `1.0.0.sql`.
+- Clean install, same-ZIP update, package uninstall, and final reinstall passed through Joomla administrator browser workflow; DB/filesystem probes confirmed clean schema and installed-file state at each lifecycle gate.
+- Admin CRUD passed for profile, llmstxt, import, intents, and pages through real admin form actions and CSRF tokens; marker DB probe confirmed persistence and temporary-row cleanup.
+- REST CRUD passed with `Accept: application/vnd.api+json`: schema 200 public, profile 401 unauthenticated, authenticated singleton/list CRUD passed, temporary REST rows cleaned.
+- Generation passed: admin `main.generate` success; `/llms.txt` 200 text/plain with marker; `/llms.json` 200 valid JSON with marker; `/llms-full.txt` 404.
+- Markdown alternate passed: plugin temporarily enabled through `com_plugins` and restored disabled; normal `/` head links include Markdown, `/llms.txt`, `/llms.json`; `/?markdown=1`, `Accept: text/markdown`, and advertised `/ru.md` returned Markdown with frontmatter.
+- Static assurance passed: active-source old-marker grep returned no matches; `git diff --check` exited 0 with line-ending warnings only; PhpStorm inspections returned no errors; PHP lint passed for 60 active PHP files.

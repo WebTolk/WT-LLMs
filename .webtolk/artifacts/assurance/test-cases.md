@@ -679,3 +679,16 @@ Skipped: browser/package smoke, PHPStan, PHP-CS-Fixer.
 - PASS: clean Joomla install on `joomla.local` produced table `#__wtllms_llmstxt`, no `#__wtllms_documents`, columns exactly `id,asset_id,title,llms_txt,last_generated_at,created,created_by,modified,modified_by,checked_out,checked_out_time`, and only content type `com_wtllms.llmstxt`.
 - PASS: public REST schema `GET /api/index.php/v1/wtllms/llmsjson/schema` returned HTTP 200 JSON; protected `GET /api/index.php/v1/wtllms/llmstxt` returned HTTP 401 unauthenticated.
 - NOTE: shared packager still returns a Windows cleanup warning after ZIP creation; the produced ZIP is valid and leftover `.packages/.stage` was manually removed.
+
+## 2026-07-10T19:55:51+04:00 - executed full local cycle cases
+- PASS: package rebuild/hash/size: `.packages/pkg_wtllms_1.0.0.zip` SHA256 `1885C0540919227632F64308F074ADE6F3DAB0804A5BB90C8293E5E751929E96`, `109344` bytes.
+- PASS: archive/root and component installer scripts linted and SQL-operation grep returned no matches.
+- PASS: browser clean install created current extension rows, four WT tables, import columns, and only `com_wtllms.llmstxt` content type.
+- PASS: browser update with same ZIP did not duplicate extension rows/content types.
+- PASS: browser package uninstall removed extension rows, WT tables, WT content type, component/plugin directories, and package manifest.
+- PASS: browser final reinstall restored package for functional checks.
+- PASS: admin CRUD through form POSTs with CSRF tokens for profile, llmstxt, import, intents, pages; temporary intent/page rows cleaned.
+- PASS: REST CRUD with `Accept: application/vnd.api+json`; schema 200 public, protected profile 401 without auth, authenticated singleton and list CRUD passed.
+- PASS: admin `main.generate` updated `/llms.txt` and `/llms.json`; JSON parsed; `/llms-full.txt` returned 404.
+- PASS: Markdown alternate query, Accept header, and advertised `/ru.md` returned `text/markdown` with frontmatter; plugin was restored disabled.
+- PASS: active-source old-marker grep, `git diff --check`, PhpStorm inspections, and PHP lint for 60 files.

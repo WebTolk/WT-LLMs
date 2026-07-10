@@ -1,6 +1,6 @@
 # WT LLMs для Joomla
 
-WT LLMs - пакет расширений Joomla для подготовки AI-friendly данных сайта и публикации корневых файлов `/llms.txt`, `/llms-full.txt` и `/llms.json`.
+WT LLMs - пакет расширений Joomla для подготовки AI-friendly данных сайта и публикации корневых файлов `/llms.txt` и `/llms.json`.
 
 Пакет включает:
 
@@ -17,9 +17,8 @@ WT LLMs - пакет расширений Joomla для подготовки AI-
 - контакты, офисы и правила использования информации AI;
 - важные пользовательские намерения;
 - канонические страницы сайта и связь страниц с намерениями;
-- генерация структурированного `/llms.json` и текстовых `/llms.txt`, `/llms-full.txt`.
+- генерация структурированного `/llms.json` и текстового `/llms.txt`.
 
-`/llms-full.txt` сейчас является технической заглушкой для будущего расширенного контекста. Для рабочих AI-интеграций основными источниками являются `/llms.json` и `/llms.txt`.
 
 ## Возможности
 
@@ -28,7 +27,7 @@ WT LLMs - пакет расширений Joomla для подготовки AI-
 - Публичная схема для AI-агентов: `GET /api/index.php/v1/wtllms/llms.json/schema`.
 - Защищенный REST API для чтения и изменения данных:
   - `GET/PATCH /api/index.php/v1/wtllms/profile`;
-  - `GET/PATCH /api/index.php/v1/wtllms/document`;
+  - `GET/PATCH /api/index.php/v1/wtllms/llmstxt`;
   - `GET/PATCH /api/index.php/v1/wtllms/import`;
   - CRUD `/api/index.php/v1/wtllms/intents`;
   - CRUD `/api/index.php/v1/wtllms/pages`.
@@ -59,7 +58,6 @@ WT LLMs - пакет расширений Joomla для подготовки AI-
 После генерации проверьте файлы:
 
 - `/llms.txt`;
-- `/llms-full.txt`;
 - `/llms.json`.
 
 ## REST API

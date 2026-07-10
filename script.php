@@ -58,6 +58,10 @@ return new class () implements ServiceProviderInterface {
 
                 public function postflight(string $type, InstallerAdapter $adapter): bool
                 {
+                    if ($type === 'uninstall') {
+                        $this->cleanupInstalledArtifacts();
+                    }
+
                     $smile = '';
 
                     if ($type !== 'uninstall') {
@@ -94,6 +98,67 @@ return new class () implements ServiceProviderInterface {
                     return true;
                 }
 
+                private function cleanupInstalledArtifacts(): void
+                {
+                    $paths = [
+                        JPATH_ADMINISTRATOR . '/components/com_wtllms',
+                        JPATH_ROOT . '/components/com_wtllms',
+                        JPATH_ROOT . '/api/components/com_wtllms',
+                        JPATH_ROOT . '/plugins/system/wtmdsitealternateversion',
+                        JPATH_ROOT . '/plugins/system/wtllmsadminmenu',
+                        JPATH_ROOT . '/plugins/webservices/wtllms',
+                    ];
+
+                    foreach ($paths as $path) {
+                        $this->deleteDirectory($path);
+                    }
+                }
+
+                private function deleteDirectory(string $path): void
+                {
+                    if (!is_dir($path)) {
+                        return;
+                    }
+
+                    $realPath = realpath($path);
+
+                    if ($realPath === false || !$this->isKnownInstallPath($realPath)) {
+                        return;
+                    }
+
+                    $iterator = new \RecursiveIteratorIterator(
+                        new \RecursiveDirectoryIterator($realPath, \FilesystemIterator::SKIP_DOTS),
+                        \RecursiveIteratorIterator::CHILD_FIRST
+                    );
+
+                    foreach ($iterator as $item) {
+                        $itemPath = $item->getPathname();
+
+                        if ($item->isDir() && !$item->isLink()) {
+                            @rmdir($itemPath);
+                        } else {
+                            @unlink($itemPath);
+                        }
+                    }
+
+                    @rmdir($realPath);
+                }
+
+                private function isKnownInstallPath(string $realPath): bool
+                {
+                    $roots = [
+                        realpath(JPATH_ROOT),
+                        realpath(JPATH_ADMINISTRATOR),
+                    ];
+
+                    foreach ($roots as $root) {
+                        if (is_string($root) && str_starts_with($realPath, $root . DIRECTORY_SEPARATOR)) {
+                            return true;
+                        }
+                    }
+
+                    return false;
+                }
                 private function checkCompatible(): bool
                 {
                     if (!(new Version())->isCompatible($this->minimumJoomla)) {

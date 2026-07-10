@@ -48,9 +48,7 @@ class LlmstxtModel extends AdminModel
         $saved = parent::save($data);
 
         if ($saved) {
-            (new ComponentLogService($this->getDatabase()))->log(
-                'llmstxt',
-                'info',
+            (new ComponentLogService())->info(
                 Text::_('COM_WTLLMS_LOG_REST_LLMS_TXT_SAVED'),
                 ['id' => (int) ($data['id'] ?? 1)]
             );

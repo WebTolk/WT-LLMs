@@ -15,7 +15,8 @@ final class MainController extends BaseController
 {
     public function generate(): void
     {
-        $this->checkToken('get');
+        $tokenMethod = Factory::getApplication()->getInput()->getMethod() === 'POST' ? 'post' : 'get';
+        $this->checkToken($tokenMethod);
 
         $this->checkAccess();
 

@@ -662,3 +662,10 @@ Resolved findings:
 
 Residual verification gap:
 - Local runtime reinstall/browser confirmation is blocked by Joomla stand cache permission errors in dministrator/cache/language; static lint/XML/package/source guards passed.
+
+## 2026-07-10T19:55:51+04:00 - assurance review findings update
+- No current lifecycle blocker remains on `joomla.local`: install/update/uninstall/final reinstall pass through the browser administrator workflow.
+- No SQL operations are present in package or component installer scripts for this release; this matches the project rule that schema operations belong to SQL files.
+- No active-source matches remain for old `llms-full`/`llmsfull`/`llms_full`, stale `getAiFileUrls`, or stale `ComponentLogService::log()` markers outside excluded build/flow directories.
+- Joomla API content negotiation finding: use `Accept: application/vnd.api+json` or `*/*` for WT LLMs REST smoke; `Accept: application/json` alone returns 406 on the verified Joomla 6.1.1 stand.
+- Generated root `/llms.txt` and `/llms.json` remain after package uninstall as user-generated public files; extension rows, schema, content types, menus, installed directories, and package manifests are removed cleanly.

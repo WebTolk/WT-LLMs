@@ -40,6 +40,8 @@ CREATE TABLE IF NOT EXISTS `#__wtllms_profiles` (
     `preferred_sources` text,
     `fallback_behavior` text,
     `extensions_json` mediumtext,
+    `raw_json_override` tinyint NOT NULL DEFAULT 0,
+    `raw_json` mediumtext,
     `created` datetime NOT NULL,
     `created_by` int unsigned NOT NULL DEFAULT 0,
     `modified` datetime DEFAULT NULL,

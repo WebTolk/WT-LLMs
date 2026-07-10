@@ -22,6 +22,7 @@ $schemaUrl = Uri::root() . 'api/index.php/v1/wtllms/llmsjson/schema';
             <?php echo $field->renderField(); ?>
         <?php endforeach; ?>
     </fieldset>
+    <input type="hidden" name="jform[id]" value="1">
     <input type="hidden" name="task" value="">
     <?php echo HTMLHelper::_('form.token'); ?>
 </form>

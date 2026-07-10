@@ -950,3 +950,30 @@ Current verified package:
 Stage: assurance complete for the cleanup slice.
 
 Decision: ready for owner review. The active package and installed local stand are clean for the confirmed old `Document`/`llmsfull`/old SQL/table noise. Remaining work, if desired, is browser UI smoke for administrator edit/save/generate flows.
+
+## 2026-07-10T15:40:00+04:00 - flow immersion checkpoint
+
+- Current stage: orchestration / status-recovery.
+- Decision: do not advance implementation from this reporting pass. Project flow and Joomla platform knowledge were reloaded; current state is summarized for owner handoff.
+- Current HEAD: 90171a7 Restore WT LLMs admin menu nesting.
+- Working tree: one modified source file, com_wtllms/admin/src/Service/GenerationService.php.
+- Current package: .packages/pkg_wtllms_1.0.0.zip, SHA256 3AFC96BA8E0BD78AE45C1E3B2E4B60A0F2221F64FF41709727ECAB63B4142956, size 108469 bytes.
+- Tool policy result: project MCP policy was checked; shell was used as controlled fallback for .webtolk artifact reads, local Joomla docs, git status/hash checks, and artifact synchronization because direct PhpStorm/Serena document tools were not exposed in this session.
+- Next stage: intake-scope for a new owner request, or code-assurance if the owner wants a browser/UI smoke and review of the current uncommitted GenerationService.php delta.
+## 2026-07-10T18:55:00+04:00 - local stand save/generate regression recovery
+
+- Current stage: assurance complete for the local save/generate regression recovery.
+- Decision: implementation changes are accepted locally because the administrator POST tasks now succeed on `joomla.local` and generation updates valid public files.
+- Platform evidence: current local Joomla 6.1 docs were loaded from `E:/.agents/docs/Joomla-6-1-docs/`; `CMSApplication::checkToken($method = 'post')` and `Input::getMethod()` confirm the request-method-aware CSRF fix for `main.generate`.
+- Runtime evidence: `llmstxt.apply`, `profile.apply`, and `import.apply` return 303; `llms.txt` and `profile` markers are visible after reload; import settings persisted in DB with `raw_json_override=1` and were then restored to `0`.
+- Generation evidence: `main.generate` returns 303, `/llms.txt` returns HTTP 200, `/llms.json` returns HTTP 200 and parses as JSON; root files updated on 2026-07-10 18:47:43 local time.
+- Residual: package `.packages/pkg_wtllms_1.0.0.zip` has not yet been rebuilt after these latest source/schema fixes.
+
+## 2026-07-10T19:55:51+04:00 - full local cycle assurance complete
+
+- Current stage: assurance complete for the requested clean install/update/uninstall, administrator CRUD, REST CRUD, file generation, and Markdown alternate verification on `joomla.local`.
+- Decision: the rebuilt `.packages/pkg_wtllms_1.0.0.zip` is the current locally verified package, SHA256 `1885C0540919227632F64308F074ADE6F3DAB0804A5BB90C8293E5E751929E96`, size `109344` bytes.
+- Evidence: `.webtolk/artifacts/assurance/full-local-cycle-assurance-2026-07-10.md` plus task, agent, verification, and tool telemetry logs.
+- Installer-script SQL rule: confirmed; package and component installer scripts have no SQL operations. SQL is in install/update/uninstall SQL files.
+- Residual risk: generated root files remain after uninstall by current behavior; they are not package-installed files. Decide separately if owner wants uninstall to delete generated public AI files.
+- Next stage: VCS delivery by owner request, then owner review tomorrow. If release publication is reopened, use the `1885C0540919227632F64308F074ADE6F3DAB0804A5BB90C8293E5E751929E96` package hash as the local runtime-verified artifact.
