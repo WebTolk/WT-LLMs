@@ -21,7 +21,7 @@ use Joomla\CMS\Router\Route;
             <form action="<?php echo Route::_('index.php?option=com_wtllms&task=main.generate'); ?>"
                   method="post">
                 <button type="submit"
-                        class="btn btn-success w-100 text-start d-flex align-items-center gap-3 py-3 px-4"
+                        class="btn btn-success text-start d-flex align-items-center gap-3 py-3 px-4"
                         <?php echo $this->canGenerate ? '' : 'disabled'; ?>>
                     <span class="icon-refresh fs-2" aria-hidden="true"></span>
                     <span class="d-flex flex-column">
@@ -35,7 +35,7 @@ use Joomla\CMS\Router\Route;
         <div class="col-12">
             <div class="row g-4 align-items-stretch">
                 <?php foreach ($this->files as $file) : ?>
-                    <div class="col-12 col-md">
+                    <div class="col-12 col-md-4">
                         <?php if ($file['is_ready']) : ?>
                             <a class="card rounded-0 shadow-sm h-100 text-reset text-decoration-none"
                                href="<?php echo $this->escape((string) $file['url']); ?>"

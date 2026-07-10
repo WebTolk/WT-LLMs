@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<menu
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="https://developer.joomla.org/xml-schema/menus_1_0.xsd">
+    <menuitem title="COM_WTLLMS" type="component" element="com_wtllms" link="index.php?option=com_wtllms&amp;view=main" class="file-alt">
+        <menuitem title="COM_WTLLMS_MENU_MAIN" type="component" element="com_wtllms" link="index.php?option=com_wtllms&amp;view=main" class="home" />
+        <menuitem title="COM_WTLLMS_MENU_LLMS_JSON_PROFILE" type="component" element="com_wtllms" link="index.php?option=com_wtllms&amp;view=profile&amp;id=1" class="address" />
+        <menuitem title="COM_WTLLMS_MENU_LLMS_TXT" type="component" element="com_wtllms" link="index.php?option=com_wtllms&amp;view=llmstxt&amp;id=1" class="file-alt" />
+        <menuitem title="COM_WTLLMS_MENU_LLMS_JSON" type="component" element="com_wtllms" link="index.php?option=com_wtllms&amp;view=llmsjson&amp;id=1" class="code">
+            <menuitem title="COM_WTLLMS_MENU_LLMS_JSON_INTENTS" type="component" element="com_wtllms" link="index.php?option=com_wtllms&amp;view=intents" class="list" />
+            <menuitem title="COM_WTLLMS_MENU_LLMS_JSON_PAGES" type="component" element="com_wtllms" link="index.php?option=com_wtllms&amp;view=pages" class="file-alt" />
+            <menuitem title="COM_WTLLMS_MENU_LLMS_JSON_IMPORT" type="component" element="com_wtllms" link="index.php?option=com_wtllms&amp;view=import&amp;id=1" class="upload" />
+        </menuitem>
+    </menuitem>
+</menu>

@@ -18,7 +18,7 @@ use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
-use Webtolk\Component\Wtllms\Administrator\Model\DocumentModel;
+use Webtolk\Component\Wtllms\Administrator\Model\LlmstxtModel;
 
 final class HtmlView extends BaseHtmlView
 {
@@ -30,8 +30,8 @@ final class HtmlView extends BaseHtmlView
 
     public function display($tpl = null): void
     {
-        /** @var DocumentModel $model */
-        $model = $this->getModel('Document');
+        /** @var LlmstxtModel $model */
+        $model = $this->getModel('Llmstxt');
 
         $this->item = $model->getItem() ?: (object) ['id' => 1, 'last_generated_at' => ''];
         $this->files = $this->prepareFileCards($model->getDashboardFiles($this->item));
@@ -47,7 +47,6 @@ final class HtmlView extends BaseHtmlView
     {
         $titles = [
             'llms_txt' => 'llms.txt',
-            'llms_full_txt' => 'llms-full.txt',
             'llms_json' => 'llms.json',
         ];
 
@@ -57,17 +56,8 @@ final class HtmlView extends BaseHtmlView
             $sizeBytes = $file['size_bytes'] ?? null;
 
             $files[$key]['title'] = $titles[$key] ?? (string) ($file['filename'] ?? '');
+            $files[$key]['status'] = $status;
             $files[$key]['note_label'] = '';
-
-            if ($status === 'planned') {
-                $files[$key]['generated_label'] = '';
-                $files[$key]['size_label'] = '';
-                $files[$key]['status_label'] = '';
-                $files[$key]['note_label'] = Text::_('COM_WTLLMS_MAIN_LLMS_FULL_FUTURE');
-                $files[$key]['is_ready'] = false;
-
-                continue;
-            }
 
             $files[$key]['generated_label'] = $generatedAt === ''
                 ? Text::_('COM_WTLLMS_MAIN_FILE_GENERATED_UNKNOWN')

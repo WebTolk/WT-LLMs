@@ -1096,7 +1096,8 @@ Use `templates/logs/agent-log.template.md` for each appended entry.
 ## 2026-07-09T17:32:19+04:00 - Codex
 - Role: assurance/documentation.
 - Scope: produce the final RU/EN screenshot set for public WT LLMs documentation from the live Joomla administrator UI.
-- Actions: created screenshot target folders; confirmed live component routes and plugin edit route; discovered Playwright screenshot hangs; built a local Node helper that drives Chrome DevTools Protocol, logs into Joomla, switches backend language, captures the required routes at 1920x1080, records per-shot runtime metadata, and restores admin language back to u-RU.
+- Actions: created screenshot target folders; confirmed live component routes and plugin edit route; discovered Playwright screenshot hangs; built a local Node helper that drives Chrome DevTools Protocol, logs into Joomla, switches backend language, captures the required routes at 1920x1080, records per-shot runtime metadata, and restores admin language back to
+u-RU.
 - Status: completed; canonical screenshots and capture metadata are saved under .webtolk/artifacts/assurance/screenshots/2026-07-09-public-release/ and .webtolk/tmp/doc-screenshot-capture-summary.json.
 - Residual note: obsolete intermediate PNGs may remain locked on disk; use the screenshot-folder README.md as the canonical index.
 
@@ -1105,3 +1106,37 @@ Use `templates/logs/agent-log.template.md` for each appended entry.
 - Scope: complete the public WT LLMs `1.0.0` delivery by publishing SW JProjects metadata, embedding the exact live feed URLs into the package manifest, rebuilding the ZIP, and reconciling the flow artifacts.
 - Actions: created project `118`; created version `586`; filled RU/EN SEO fields; uploaded screenshot slots from the local artifact bundle; verified XML update/changelog feeds; updated `pkg_wtllms.xml`; rebuilt `.packages/pkg_wtllms_1.0.0.zip`; synchronized context/cursor/release/evolve/log surfaces.
 - Status: completed; the remaining step is VCS delivery.
+
+## 2026-07-10T08:02:20+04:00 - Codex
+- Role: orchestration/status recovery.
+- Scope: enter the project through `.webtolk`, load the required Joomla platform knowledge, reconcile current release/package state after the later `update server urls` commit, and fill recovery artifacts.
+- Actions: read flow config/rules/context/orchestration contracts; loaded Joomla platform contract and local toolkit docs from `E:/.agents`; checked git state, recent commits, current package hash, and packaged manifest URLs; wrote `status-recovery-2026-07-10.md`; updated context, artifact index, stage decision, handoff, and logs.
+- Status: completed; no source code was changed.
+- Residual risk: current `.packages/pkg_wtllms_1.0.0.zip` SHA256 `8049164596F7BAF9B0FD69F6795FC99CBA4D7AAB23E421850BB1E0AF53551A9C` has not been freshly install/update/browser verified on Joomla.
+
+## 2026-07-10T08:45:00+04:00 - Codex
+- Role: SQL/install-state auditor.
+- Scope: verify old DB columns and installed payload tails against current forms/models and source package truth.
+- Actions: searched active source/package for old fields, inspected current and installed forms/models/views, queried `joomla.local` schema/data/history read-only, and separated active contracts from garbage.
+- Status: completed read-only.
+- Findings: installed `hds5i_wtllms_documents` still has non-empty `json_header`, `json_sections`, `json_footer`, and `last_generation_result`; installed old update SQL files remain; `llms_full_txt` is physically retained but current UI/model behavior treats `llms-full.txt` as a stub.
+
+## 2026-07-10T08:35:47+04:00 - implementation checkpoint
+
+- Agent: Codex.
+- Scope: `llms-full.txt` placeholder removal and `#__wtllms_documents`/`DocumentModel` clarification.
+- Analyzed: `DocumentModel`, `DocumentTable`, admin `llmstxt`/`llmsjson`, main dashboard, REST controller/routes, install SQL, installed DB.
+- Decision: keep `DocumentModel` for now because it backs active singleton `llms.txt` state and generation. Record naming as architecture debt.
+- Changed: removed `llms_full_txt` schema/form/stub UI/generation/discovery/API-schema references; added installer cleanup.
+- Residual risk: browser/package smoke pending.
+
+## 2026-07-10T08:42:25+04:00 - pre-release noise audit
+
+- Task: audit current forms-first codebase for stale noise before public release.
+- Files analyzed: admin forms, MVC/controllers/models/views/tables, REST webservices, SQL/install scripts, package archive, installed `joomla.local` payload, `.webtolk` current/release artifacts.
+- Status: report written to `.webtolk/artifacts/investigation/pre-release-noise-audit-2026-07-10.md`.
+- Key findings: `Document*` layer and REST `/document` are stale naming/entrypoint noise around `llms.txt`; generation should move from model to service; package and installed payload are stale; `.webtolk` current artifacts contain old `llms-full` and `document` requirements.
+
+## 2026-07-10T09:25:00+04:00 agent checkpoint
+
+Implemented the approved cleanup plan. Used Joomla platform knowledge and local Joomla core/history evidence. Used shell fallback for Windows file operations and package/runtime verification. Clean-installed package on `joomla.local`, cleaned old dev DB artifacts, rebuilt `.packages/pkg_wtllms_1.0.0.zip` SHA256 `3E2444270A4ACFBD9ADE2CD919C65C279F080D9A1F26B4B1E45BF3308CF807EE`.

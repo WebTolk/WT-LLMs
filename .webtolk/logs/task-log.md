@@ -1192,7 +1192,8 @@ Use `templates/logs/task-log.template.md` for each appended entry.
 - Task/scope: capture Russian and English documentation screenshots for the WT LLMs component and plugin admin UI, keep 16:9 / 1920x1080, split longer views into multiple screenshots, and save the result in project agent artifacts.
 - Files changed/analyzed: live Joomla administrator routes com_wtllms view=main/profile/pages and com_plugins view=plugin extension_id=396; .webtolk/tmp/capture-doc-screenshots.py; .webtolk/tmp/capture-addon-settings-screenshots.js; .webtolk/tmp/doc-screenshot-capture-summary.json; .webtolk/artifacts/assurance/screenshots/2026-07-09-public-release/**; implementation/assurance/orchestration/log artifacts.
 - Tools: PhpStorm indexed search for artifact/context navigation; Playwright MCP for live admin login/context probing; shell fallback for exact file edits and PNG header inspection because pply_patch/iew_image are not reliable in the current Windows sandbox wrapper; Node + Chrome CDP helper for final screenshot pixel capture after Playwright screenshot timeouts.
-- Verification: canonical screenshot set saved for u-RU and n-GB; all canonical PNG headers are 1920x1080; profile/pages lower sections were captured separately; plugin edit screen fit in a single viewport.
+- Verification: canonical screenshot set saved for
+u-RU and n-GB; all canonical PNG headers are 1920x1080; profile/pages lower sections were captured separately; plugin edit screen fit in a single viewport.
 - Risks: screenshot folder may still contain a few older intermediate PNGs from the earlier failed naming scheme because direct deletion returned access denied; the folder README marks the canonical documentation set.
 
 ## 2026-07-09T17:58:00+04:00 - Public Release Publication Metadata
@@ -1201,3 +1202,60 @@ Use `templates/logs/task-log.template.md` for each appended entry.
 - Tools: Serena initial instructions and activation; PhpStorm indexed lookup/edit support; Playwright browser admin workflow on `web-tolk.ru`; shell fallback for local Joomla/platform docs, package rebuild/hash/archive guards, ZIP manifest inspection, and artifact synchronization.
 - Status: completed with public publication metadata closed.
 - Follow-up: commit and push the synchronized public `1.0.0` slice.
+
+## 2026-07-10T08:02:20+04:00 - Flow Recovery After Update Server URL Commit
+- Task: reload `.webtolk`, load Joomla platform knowledge from `E:/.agents`, reconcile current git/package state, and record the current resume point.
+- Files: `.webtolk/artifacts/investigation/status-recovery-2026-07-10.md`; `.webtolk/context/project-context.yaml`; `.webtolk/artifacts/artifact-index.md`; `.webtolk/artifacts/orchestration/stage-decision.md`; `.webtolk/artifacts/orchestration/next-skill-handoff.md`; `.webtolk/logs/*`.
+- Tools: local flow artifact reads; Joomla platform contract/toolkit docs; git status/log/show; package hash/archive inspection; shell fallback for non-code evidence; PowerShell artifact updates after `apply_patch` sandbox failure.
+- Status: completed for status recovery. Working tree was clean before artifact updates; current HEAD is `d3b7e41 update server urls`; current local package hash is `8049164596F7BAF9B0FD69F6795FC99CBA4D7AAB23E421850BB1E0AF53551A9C`.
+- Follow-up: fresh `intake-scope` for the next owner request; if release assurance resumes, run Joomla install/update and browser/runtime smoke for the exact `804916...` archive.
+
+## 2026-07-10T08:45:00+04:00 - SQL Tail Audit
+- Task: read-only audit of old SQL columns/data and installed-instance garbage for WT LLMs.
+- Files analyzed: source/package SQL, forms, models, services, installed `joomla.local` component files, installed MariaDB schema/data, content history rows.
+- Tools: Serena initial instructions; local Joomla platform docs already loaded; rg/Get-Content fallback; MariaDB read-only `SHOW`/`SELECT` queries with `--ssl=0`.
+- Status: completed read-only. Findings recorded in `.webtolk/artifacts/investigation/sql-tail-audit-2026-07-10.md`.
+- Follow-up: decide whether to implement a cleanup migration/postflight for installed `json_header`, `json_sections`, `json_footer`, `last_generation_result`, old update SQL files, and the half-retired `llms_full_txt` contract.
+
+## 2026-07-10T08:35:47+04:00 - llms-full stub removal and installed DB cleanup
+
+- Task: remove `llms_full_txt` field/model surface/form/db tails and answer `DocumentModel` usage question.
+- Files: component form, install SQL, installer script, admin MVC, services, language files, manifest, system plugin discovery link, `.webtolk` artifacts.
+- Tools: Serena instructions/project activation, Joomla platform docs, shell fallback, PHP syntax lint, MariaDB client/mysqldump, git diff check.
+- Status: Source cleanup completed. Installed `joomla.local` DB columns/history/menu cleaned after backups. Obsolete installed files removed with elevated scoped `Remove-Item`.
+- Follow-up: package rebuild and Joomla browser install/update smoke remain pending.
+
+## 2026-07-10T08:42:25+04:00 - pre-release noise audit
+
+- Task: audit current forms-first codebase for stale noise before public release.
+- Files analyzed: admin forms, MVC/controllers/models/views/tables, REST webservices, SQL/install scripts, package archive, installed `joomla.local` payload, `.webtolk` current/release artifacts.
+- Status: report written to `.webtolk/artifacts/investigation/pre-release-noise-audit-2026-07-10.md`.
+- Key findings: `Document*` layer and REST `/document` are stale naming/entrypoint noise around `llms.txt`; generation should move from model to service; package and installed payload are stale; `.webtolk` current artifacts contain old `llms-full` and `document` requirements.
+
+## 2026-07-10T09:25:00+04:00 final cleanup checkpoint
+
+Completed requested cleanup implementation and verification. Active source/package/installed stand now use `llmstxt` MVC naming, `GenerationService`, `/v1/wtllms/llmstxt`, `/v1/wtllms/llmsjson/schema`, and `#__wtllms_llmstxt`. Removed confirmed `llmsfull` and `Document` noise from active payload. Installer scripts contain no SQL operations; SQL operations are in SQL files.
+
+## 2026-07-10T14:40:09+04:00 - singleton default layout and MVC cleanup
+- Agent/role: Codex implementation/static-assurance.
+- Task/scope: answer the Joomla MVC layout question, remove the custom DisplayController view/layout inference, replace singleton edit layouts with default layouts, and clean the temporary shared view naming/inline-style regression.
+- Files changed/analyzed: Joomla 6.1 local docs/core BaseController and HtmlView; com_wtllms display controller, singleton views/templates/controllers, component manifest, admin preset, installed joomla.local component payload.
+- Status: completed for source and installed local stand file sync.
+- Verification: PHP lint and XML parse passed; source and installed grep guards found no old AiFileEditView/inline-style/alias markers and no singleton layout=edit links.
+- Follow-up/residual risks: browser click-through was not rerun in this slice; installed files are synchronized for direct admin retest.
+
+## 2026-07-10T14:45:05+04:00 - Remove shared FileEditView abstraction
+- Agent/role: Codex implementation/static-assurance.
+- Task/scope: redesign the singleton file views without FileEditView.php, keeping Joomla MVC explicit and moving common behavior away from view inheritance.
+- Files changed/analyzed: Llmstxt/HtmlView.php, Llmsjson/HtmlView.php, removed FileEditView.php, installed joomla.local component payload.
+- Status: completed for source and installed stand file sync.
+- Verification: source/installed grep guards passed; PHP lint passed for both source and installed views.
+- Follow-up/residual risks: browser UI retest is still separate; this slice is source and installed-file cleanup.
+
+## 2026-07-10T14:55:09+04:00 - Remove shared _ai_file_edit.php partial
+- Agent/role: Codex implementation/static-assurance.
+- Task/scope: remove the unclear shared AI file edit partial and make llmstxt / llmsjson default templates explicit.
+- Files changed/analyzed: llmstxt/default.php, llmsjson/default.php, Llmstxt/HtmlView.php, Llmsjson/HtmlView.php, LlmstxtModel.php, removed _ai_file_edit.php, installed joomla.local component payload.
+- Status: completed for source and installed stand file sync.
+- Verification: source and installed grep guards passed; PHP lint passed for changed source and installed files.
+- Follow-up/residual risks: package rebuild/browser UI retest remains separate from this source cleanup slice.

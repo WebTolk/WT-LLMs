@@ -5,7 +5,7 @@ namespace Webtolk\Component\Wtllms\Api\Controller;
 defined('_JEXEC') or die;
 
 use Joomla\CMS\Language\Text;
-use Webtolk\Component\Wtllms\Administrator\Model\DocumentModel;
+use Webtolk\Component\Wtllms\Administrator\Model\LlmstxtModel;
 use Webtolk\Component\Wtllms\Administrator\Model\ImportModel;
 use Webtolk\Component\Wtllms\Administrator\Model\IntentModel;
 use Webtolk\Component\Wtllms\Administrator\Model\IntentsModel;
@@ -43,12 +43,12 @@ final class WtllmsController extends AbstractApiController
         $this->sendJson(['data' => $model->getApiData()]);
     }
 
-    public function displayDocument($cachable = false, $urlparams = []): static
+    public function displayLlmstxt($cachable = false, $urlparams = []): static
     {
         $this->assertAccess('core.manage');
 
-        /** @var DocumentModel $model */
-        $model = $this->getAdministratorModel('Document', DocumentModel::class);
+        /** @var LlmstxtModel $model */
+        $model = $this->getAdministratorModel('Llmstxt', LlmstxtModel::class);
         $item = $model->getApiData();
 
         if ($item === false) {
@@ -60,20 +60,18 @@ final class WtllmsController extends AbstractApiController
         return $this;
     }
 
-    public function editDocument(): void
+    public function editLlmstxt(): void
     {
         $this->assertAccess('core.edit', 'JLIB_APPLICATION_ERROR_EDIT_NOT_PERMITTED');
 
-        /** @var DocumentModel $model */
-        $model = $this->getAdministratorModel('Document', DocumentModel::class);
-        $savedId = $model->saveApi($this->getJsonInput());
+        /** @var LlmstxtModel $model */
+        $model = $this->getAdministratorModel('Llmstxt', LlmstxtModel::class);
+        $item = $model->saveApi($this->getJsonInput());
 
-        if ($savedId === false) {
-            $status = $this->getModelError($model) === Text::_('COM_WTLLMS_ERROR_DOCUMENT_NOT_FOUND') ? 404 : 400;
+        if ($item === false) {
+            $status = $this->getModelError($model) === Text::_('COM_WTLLMS_ERROR_LLMSTXT_NOT_FOUND') ? 404 : 400;
             $this->failJson($this->getModelError($model), $status);
         }
-
-        $item = $model->getApiData((int) $savedId);
 
         $this->sendJson(['data' => $item]);
     }

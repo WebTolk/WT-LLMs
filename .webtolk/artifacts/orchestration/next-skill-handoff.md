@@ -884,3 +884,21 @@ Verified package baseline is now:
 - Public XML feed URLs: `https://web-tolk.ru/component/swjprojects/jupdate?element=wtllms&debug=1` and `https://web-tolk.ru/jchangelog?element=wtllms&debug=1`.
 - Screenshot bundle for docs/publication: `.webtolk/artifacts/assurance/screenshots/2026-07-09-public-release/`.
 - Resume point: fresh `intake-scope` for the next owner request. If publication metadata is revisited, reopen project `118` and version `586` first.
+
+## 2026-07-10T08:02:20+04:00 - Current Resume Point
+- Current stage: `orchestration / status-recovery` complete.
+- Current git state: `main` clean at `d3b7e41 update server urls`, with `origin/main` at the same commit, before the 2026-07-10 status artifact refresh.
+- Current local package: `.packages/pkg_wtllms_1.0.0.zip`.
+- Current local package SHA256: `8049164596F7BAF9B0FD69F6795FC99CBA4D7AAB23E421850BB1E0AF53551A9C`.
+- Current package manifest URLs: `https://web-tolk.ru/component/swjprojects/jupdate?element=wtllms` and `https://web-tolk.ru/jchangelog?element=wtllms`.
+- Reconciliation note: earlier `D029...` flow entries describe the previous `debug=1` publication rebuild; use `804916...` for the current local archive.
+- Next skill: `intake-scope` for a new owner request.
+- If release assurance is requested: install/update the exact `804916...` package on a Joomla stand, then verify package metadata, update/changelog feeds, administrator UI, generation, public schema, and `/llms.txt` / `/llms-full.txt` / `/llms.json`.
+
+## 2026-07-10 final handoff
+
+Current package: `.packages/pkg_wtllms_1.0.0.zip`, SHA256 `3E2444270A4ACFBD9ADE2CD919C65C279F080D9A1F26B4B1E45BF3308CF807EE`.
+
+Verified on `joomla.local` through clean CLI uninstall/install. Installed DB has only `#__wtllms_llmstxt` for the singleton llms.txt entity and only content type `com_wtllms.llmstxt`. Webservices plugin is enabled by plugin install SQL; system plugin remains disabled by Joomla default. Public schema route is `/api/index.php/v1/wtllms/llmsjson/schema`; protected singleton route is `/api/index.php/v1/wtllms/llmstxt`.
+
+Known tooling note: packager creates a valid ZIP but returns a Windows cleanup warning while trying to unlink staging files; the leftover stage directory was manually removed.

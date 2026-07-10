@@ -1843,3 +1843,51 @@ Verification:
 - `.webtolk/logs/agent-log.md`
 - `.webtolk/logs/verification-log.md`
 - `.webtolk/logs/tool-telemetry.ndjson`
+
+
+## Checkpoint 2026-07-10T08:36:37+04:00 - llms-full stub cleanup
+
+Files changed: `com_wtllms/admin/forms/document.xml`, `com_wtllms/admin/sql/install.mysql.utf8.sql`, `com_wtllms/admin/src/Model/DocumentModel.php`, `com_wtllms/admin/src/Controller/DocumentController.php`, `DisplayController.php`, `MainController.php`, `DocumentEditView.php`, `Main/HtmlView.php`, `TxtBuilderService.php`, `PublicUrlService.php`, `SchemaDescriptorService.php`, component language files, `com_wtllms/script.php`, `com_wtllms/wtllms.xml`, and `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`.
+
+Files deleted: `com_wtllms/admin/src/View/Llmsfull/HtmlView.php`, `com_wtllms/admin/tmpl/llmsfull/edit.php`.
+
+Reason: remove placeholder `llms-full.txt` contract and storage. `DocumentModel` remains because it still backs active singleton `llms.txt` state, generation, content history, main dashboard, and REST `/document`.
+
+Follow-up: separate architecture slice is needed if the `DocumentModel`/`DocumentTable`/`#__wtllms_documents` naming should be renamed to `Llmstxt` or a clearer singleton state name.
+
+## 2026-07-10 final cleanup checkpoint
+
+Primary changed areas:
+- `com_wtllms/admin/src/Model/LlmstxtModel.php`, `Table/LlmstxtTable.php`, `View/AiFileEditView.php`, `Controller/LlmstxtController.php`, `Service/GenerationService.php` added as the current llmstxt MVC/service surface.
+- Removed old `Document*`, `View/Document`, `tmpl/document`, `Llmsfull`, and `_document_edit.php` files.
+- `com_wtllms/admin/sql/install.mysql.utf8.sql` and `uninstall.mysql.utf8.sql` now own the `#__wtllms_llmstxt` schema and `com_wtllms.llmstxt` content type.
+- `com_wtllms/script.php` is now SQL-free.
+- `plg_webservices_wtllms/src/Extension/Wtllms.php` routes use `/v1/wtllms/llmstxt` and `/v1/wtllms/llmsjson/schema`; `plg_webservices_wtllms/sql/install.mysql.utf8.sql` enables the plugin on first install.
+- `scripts/build-package.ps1` now targets `pkg_wtllms_1.0.0.zip` and clears `pkg_wtllms-*` stage directories.
+
+## 2026-07-10T14:40:09+04:00 - singleton default layout cleanup
+
+- com_wtllms/admin/src/Controller/DisplayController.php - removed custom display/layout/id inference; kept only explicit shared-model binding for main, llmstxt, and llmsjson.
+- com_wtllms/admin/src/View/FileEditView.php - added neutral shared file edit view; replaces AiFileEditView.php.
+- com_wtllms/admin/src/View/Llmstxt/HtmlView.php, com_wtllms/admin/src/View/Llmsjson/HtmlView.php - now extend FileEditView and use the active 	itleKey property.
+- com_wtllms/admin/tmpl/llmstxt/default.php, llmsjson/default.php, profile/default.php, import/default.php - singleton forms now use Joomla's default layout.
+- Deleted/removed from active source: singleton dit.php layouts and com_wtllms/admin/src/View/AiFileEditView.php.
+- com_wtllms/wtllms.xml, com_wtllms/admin/presets/wtllms.xml, singleton controllers/templates - removed unnecessary layout=edit links for singleton forms.
+- Installed joomla.local payload was synchronized for the same component files and old installed singleton dit.php / AiFileEditView.php files were removed.
+
+## 2026-07-10T14:45:05+04:00 - remove shared file edit view
+
+- Deleted com_wtllms/admin/src/View/FileEditView.php.
+- Updated com_wtllms/admin/src/View/Llmstxt/HtmlView.php to extend Joomla HtmlView directly and own its display/toolbar logic.
+- Updated com_wtllms/admin/src/View/Llmsjson/HtmlView.php to extend Joomla HtmlView directly and own its display/toolbar logic.
+- Synced the same changes to installed joomla.local; removed installed src/View/FileEditView.php.
+
+## 2026-07-10T14:55:09+04:00 - remove shared ai file edit partial
+
+- Deleted com_wtllms/admin/tmpl/_ai_file_edit.php.
+- Updated com_wtllms/admin/tmpl/llmstxt/default.php with explicit llms.txt form/status markup.
+- Updated com_wtllms/admin/tmpl/llmsjson/default.php with explicit llms.json view-info markup.
+- Updated com_wtllms/admin/src/View/Llmsjson/HtmlView.php to remove unused model/form/status loading.
+- Updated com_wtllms/admin/src/View/Llmstxt/HtmlView.php to remove obsolete partial-contract properties.
+- Updated com_wtllms/admin/src/Model/LlmstxtModel.php to provide status byte counts used by the explicit template.
+- Synced the same files to installed joomla.local; removed installed 	mpl/_ai_file_edit.php.

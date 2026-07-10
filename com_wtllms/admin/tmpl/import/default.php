@@ -9,7 +9,7 @@ use Joomla\CMS\Uri\Uri;
 
 HTMLHelper::_('behavior.keepalive');
 
-$schemaUrl = Uri::root() . 'api/index.php/v1/wtllms/llms.json/schema';
+$schemaUrl = Uri::root() . 'api/index.php/v1/wtllms/llmsjson/schema';
 ?>
 <div class="alert alert-info wtllms-view-info" role="note">
     <h2 class="h5"><?php echo Text::_('COM_WTLLMS_VIEWINFO_IMPORT_TITLE'); ?></h2>

@@ -18,6 +18,7 @@
     <files>
         <folder type="component" id="com_wtllms">com_wtllms</folder>
         <folder type="plugin" id="wtmdsitealternateversion" group="system" method="upgrade">plg_system_wtmdsitealternateversion</folder>
+        <folder type="plugin" id="wtllmsadminmenu" group="system" method="upgrade">plg_system_wtllmsadminmenu</folder>
         <folder type="plugin" id="wtllms" group="webservices" method="upgrade">plg_webservices_wtllms</folder>
     </files>
     <updateservers>

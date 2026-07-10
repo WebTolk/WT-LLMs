@@ -12,15 +12,62 @@ namespace Webtolk\Component\Wtllms\Administrator\View\Llmstxt;
 
 defined('_JEXEC') or die;
 
-use Webtolk\Component\Wtllms\Administrator\View\DocumentEditView;
+use Joomla\CMS\Factory;
+use Joomla\CMS\Form\Form;
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
+use Joomla\CMS\Toolbar\ToolbarHelper;
+use Throwable;
+use Webtolk\Component\Wtllms\Administrator\Model\LlmstxtModel;
 
-final class HtmlView extends DocumentEditView
+final class HtmlView extends BaseHtmlView
 {
-    public array $mainFieldsets = ['llms_txt'];
+    public ?Form $form = null;
 
-    public string $activeView = 'llmstxt';
+    public ?object $item = null;
 
-    protected string $toolbarTitleKey = 'COM_WTLLMS_MANAGER_LLMS_TXT_EDIT';
+    public ?array $fileStatus = null;
 
-    protected string $previewFile = 'llms.txt';
+
+
+
+    public function display($tpl = null): void
+    {
+        /** @var LlmstxtModel $model */
+        $model = $this->getModel('Llmstxt');
+
+        $this->form       = $model->getForm();
+        $this->item       = $model->getItem(1);
+        $this->fileStatus = $model->getLlmsTxtFileStatus($this->item);
+
+        $this->addToolbar();
+        $this->getDocument()->getWebAssetManager()->useScript('form.validate');
+
+        parent::display($tpl);
+    }
+
+    private function addToolbar(): void
+    {
+        Factory::getApplication()->getInput()->set('hidemainmenu', true);
+        ToolbarHelper::title(Text::_('COM_WTLLMS_MANAGER_LLMS_TXT_EDIT'), 'file-alt');
+
+        if (Factory::getApplication()->getIdentity()->authorise('core.edit', 'com_wtllms')) {
+            ToolbarHelper::apply('llmstxt.apply');
+            ToolbarHelper::save('llmstxt.save');
+        }
+
+        try {
+            $this->getDocument()->getToolbar()
+                ->linkButton('generate')
+                ->text('COM_WTLLMS_TOOLBAR_GENERATE')
+                ->icon('icon-refresh')
+                ->url('index.php?option=com_wtllms&task=main.generate&' . Factory::getApplication()->getFormToken() . '=1');
+        } catch (Throwable) {
+            ToolbarHelper::custom('main.generate', 'refresh', '', 'COM_WTLLMS_TOOLBAR_GENERATE', false);
+        }
+
+        if (!empty($this->item->id)) {
+            $this->getDocument()->getToolbar()->versions('com_wtllms.llmstxt', $this->item->id);
+        }
+    }
 }

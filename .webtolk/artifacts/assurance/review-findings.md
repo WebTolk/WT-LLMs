@@ -629,3 +629,36 @@ No blocking findings remain after package update and Joomla 6.1 browser verifica
 ## 2026-06-28 Toolbar Generate Cleanup
 - No code findings in the toolbar cleanup slice.
 - Source, packaged, and installed guards confirm `document.generate` was removed from edit toolbars and `main.generate` remains only in the dashboard.
+
+
+## Checkpoint 2026-07-10T08:36:37+04:00 - llms-full stub cleanup
+
+Summary: `llms-full.txt` placeholder removed. No live source references remain outside installer cleanup. Installed `joomla.local` schema/history/menu/filesystem tails were cleaned after backups.
+
+Finding: `DocumentModel` is misnamed for the current UI, but it is still active and should not be deleted in this cleanup. It supports `llmstxt`, `llmsjson`, main dashboard, generation, REST `/document`, table binding, and content history.
+
+Residual risk: browser/package smoke remains pending. Renaming `DocumentModel`/`DocumentTable`/`com_wtllms.document` needs a separate migration/refactor plan because content history and REST compatibility are involved.
+
+## 2026-07-10 final review checkpoint
+
+No blocking findings remain for the requested cleanup slice.
+
+Resolved findings:
+- Old installed dev payload survived an upgrade install because Joomla does not remove deleted files or rerun install SQL as a rename migration. Resolved by clean uninstall/reinstall on the local stand and manual removal of old dev DB artifacts from the installed instance.
+- `CMSObject` was not retained in the new shared edit view; `Session::checkToken()` was replaced with `BaseController::checkToken('get')`.
+- Webservices plugin auto-enable was moved from PHP installer logic to plugin install SQL, keeping installer scripts SQL-free.
+
+Residual note:
+- Browser administrator UI smoke was not rerun in this checkpoint; CLI install plus source/package/installed/DB/REST guards passed.
+
+## 2026-07-10 admin menu regression follow-up
+
+No source-level blocker remains in the menu correction after local Joomla documentation review.
+
+Resolved findings:
+- Lost iew in component menu links was caused by using separate iew attributes together with link in manifest submenu entries; Joomla core ignores separate iew when link exists. Submenu links now include iew inside link.
+- Deep submenu nesting should not be implemented by installer SQL. Component installer script is SQL-free again; nesting is done at render preprocessing by a dedicated administrator-only system plugin.
+- Root component menu now declares iew="main" through manifest-supported root menu attributes.
+
+Residual verification gap:
+- Local runtime reinstall/browser confirmation is blocked by Joomla stand cache permission errors in dministrator/cache/language; static lint/XML/package/source guards passed.

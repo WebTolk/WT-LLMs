@@ -123,7 +123,6 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
 
         $document->addHeadLink($this->getMarkdownUrl(), 'alternate', 'rel', ['type' => 'text/markdown']);
         $document->addHeadLink('/llms.txt', 'llms-txt', 'rel', ['type' => 'text/plain']);
-        $document->addHeadLink('/llms-full.txt', 'alternate', 'rel', ['type' => 'text/plain', 'title' => 'llms-full.txt']);
         $document->addHeadLink('/llms.json', 'alternate', 'rel', ['type' => 'application/json', 'title' => 'llms.json']);
     }
 

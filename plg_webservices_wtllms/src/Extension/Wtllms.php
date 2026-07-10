@@ -35,8 +35,8 @@ final class Wtllms extends CMSPlugin implements SubscriberInterface
         $router->addRoutes([
             new Route(['GET'], 'v1/wtllms/profile', 'wtllms.displayProfile', [], $defaults),
             new Route(['PATCH'], 'v1/wtllms/profile', 'wtllms.editProfile', [], $defaults),
-            new Route(['GET'], 'v1/wtllms/document', 'wtllms.displayDocument', [], $defaults),
-            new Route(['PATCH'], 'v1/wtllms/document', 'wtllms.editDocument', [], $defaults),
+            new Route(['GET'], 'v1/wtllms/llmstxt', 'wtllms.displayLlmstxt', [], $defaults),
+            new Route(['PATCH'], 'v1/wtllms/llmstxt', 'wtllms.editLlmstxt', [], $defaults),
             new Route(['GET'], 'v1/wtllms/import', 'wtllms.displayImport', [], $defaults),
             new Route(['PATCH'], 'v1/wtllms/import', 'wtllms.editImport', [], $defaults),
             new Route(['GET'], 'v1/wtllms/intents', 'wtllms.displayIntents', [], $defaults),
@@ -49,7 +49,7 @@ final class Wtllms extends CMSPlugin implements SubscriberInterface
             new Route(['POST'], 'v1/wtllms/pages', 'wtllms.addPage', [], $defaults),
             new Route(['PATCH'], 'v1/wtllms/pages/:id', 'wtllms.editPage', ['id' => '(\d+)'], $defaults),
             new Route(['DELETE'], 'v1/wtllms/pages/:id', 'wtllms.deletePage', ['id' => '(\d+)'], $defaults),
-            new Route(['GET'], 'v1/wtllms/llms.json/schema', 'wtllms.displaySchema', [], $publicDefaults),
+            new Route(['GET'], 'v1/wtllms/llmsjson/schema', 'wtllms.displaySchema', [], $publicDefaults),
         ]);
     }
 }

@@ -661,3 +661,21 @@ Not executed:
 | Public update server XML for WT LLMs | Passed with route caveat | `https://web-tolk.ru/component/swjprojects/jupdate?element=wtllms&debug=1` returns HTTP `200 application/xml`; body includes `<version>1.0.0</version>` and `version_id=586` |
 | Public changelog XML for WT LLMs | Passed with route caveat | `https://web-tolk.ru/jchangelog?element=wtllms&debug=1` returns HTTP `200 application/xml`; non-debug URL remained `404` on `2026-07-09` |
 | Rebuilt public package embeds update server and changelog URLs | Passed | rebuilt `pkg_wtllms.xml` inside `.packages/pkg_wtllms_1.0.0.zip` contains `<updateservers>` and `<changelogurl>`; SHA256 `D029F6C29B7AF6C23B101557A2A0EFCDF3AE98DA02BB72B6C913A9C305B9F184` |
+
+
+## Checkpoint 2026-07-10T08:36:37+04:00 - llms-full stub cleanup
+
+Executed: source search found only installer cleanup references; PHP `-l` passed for changed files and active payload; installed `hds5i_wtllms_documents` no longer has `llms_full_txt`, `json_header`, `json_sections`, `json_footer`, or `last_generation_result`; old history key count is `0`; old menu item count is `0`; obsolete installed `Llmsfull` folders and `/llms-full.txt` were removed; `git diff --check` passed with LF/CRLF warnings only.
+
+Failures handled: normal `Remove-Item` on installed files failed with Windows `Access denied`; scoped elevated `Remove-Item -Force` succeeded.
+
+Skipped: browser/package smoke, PHPStan, PHP-CS-Fixer.
+
+## 2026-07-10 final assurance results
+
+- PASS: `php -l` across `com_wtllms`, `plg_webservices_wtllms`, and `plg_system_wtmdsitealternateversion` returned no syntax errors.
+- PASS: source grep returned no active old `Document*`, `document.xml`, `llmsfull`, `llms_full_txt`, `#__wtllms_documents`, `com_wtllms.document`, `/v1/wtllms/document`, `/llms.json/schema`, `CMSObject`, `JFactory`, `jexit()`, or `Session::checkToken` matches.
+- PASS: archive `.packages/pkg_wtllms_1.0.0.zip` contains `LlmstxtModel`, `LlmstxtTable`, `GenerationService`, `llmstxt.xml`, and webservices plugin install SQL; old Document/Llmsfull paths are absent.
+- PASS: clean Joomla install on `joomla.local` produced table `#__wtllms_llmstxt`, no `#__wtllms_documents`, columns exactly `id,asset_id,title,llms_txt,last_generated_at,created,created_by,modified,modified_by,checked_out,checked_out_time`, and only content type `com_wtllms.llmstxt`.
+- PASS: public REST schema `GET /api/index.php/v1/wtllms/llmsjson/schema` returned HTTP 200 JSON; protected `GET /api/index.php/v1/wtllms/llmstxt` returned HTTP 401 unauthenticated.
+- NOTE: shared packager still returns a Windows cleanup warning after ZIP creation; the produced ZIP is valid and leftover `.packages/.stage` was manually removed.

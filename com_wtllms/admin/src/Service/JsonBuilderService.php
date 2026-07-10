@@ -30,7 +30,7 @@ final class JsonBuilderService
     ) {
     }
 
-    public function buildDocument(?object $document = null): array
+    public function buildDocument(?object $llmstxt = null): array
     {
         $profile = $this->getBuilderSupport()->loadProfile();
 
@@ -67,7 +67,7 @@ final class JsonBuilderService
             $json['extensions'] = $extensions;
         }
 
-        $this->triggerBeforeGenerate($json, $document, $profile);
+        $this->triggerBeforeGenerate($json, $llmstxt, $profile);
 
         return $json;
     }
@@ -250,7 +250,7 @@ final class JsonBuilderService
         return $map;
     }
 
-    private function triggerBeforeGenerate(array &$json, ?object $document, object $profile): void
+    private function triggerBeforeGenerate(array &$json, ?object $llmstxt, object $profile): void
     {
         PluginHelper::importPlugin('wtllms');
         $event = new Event(
@@ -258,7 +258,7 @@ final class JsonBuilderService
             [
                 'context' => 'com_wtllms.llmsjson',
                 'subject' => &$json,
-                'document' => $document,
+                'llmstxt' => $llmstxt,
                 'profile' => $profile,
                 'params' => ComponentHelper::getParams('com_wtllms'),
             ]

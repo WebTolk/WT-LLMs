@@ -1283,7 +1283,8 @@ Use `templates/logs/verification-log.template.md` for each appended entry.
 - Passed: this slice changes only language text; installer PHP logic, manifests, package version, and archive state are unchanged.
 
 ## 2026-07-09T17:32:19+04:00 - documentation screenshot verification
-- Passed: canonical screenshot set exists for both u-RU and n-GB under .webtolk/artifacts/assurance/screenshots/2026-07-09-public-release/README.md.
+- Passed: canonical screenshot set exists for both
+u-RU and n-GB under .webtolk/artifacts/assurance/screenshots/2026-07-09-public-release/README.md.
 - Passed: all canonical screenshot PNGs parse as 1920x1080 from the PNG IHDR header.
 - Passed: live runtime metadata confirms RU and EN component titles on iew=main, iew=profile, and iew=pages and confirms the plugin edit route xtension_id=396 in both languages.
 - Passed: profile and pages bottom shots moved below the fold (scrollY=154 / 148), satisfying the no-long-screenshot requirement.
@@ -1299,3 +1300,127 @@ Use `templates/logs/verification-log.template.md` for each appended entry.
 - Passed: rebuilt package SHA256 is `D029F6C29B7AF6C23B101557A2A0EFCDF3AE98DA02BB72B6C913A9C305B9F184`.
 - Passed: packaged `pkg_wtllms.xml` contains `<updateservers>` and `<changelogurl>` with the working public SW JProjects URLs.
 - Note: the same public routes without `debug=1` still returned `404` on `2026-07-09`, so the manifest intentionally preserves the exact working URLs.
+
+## 2026-07-10T08:02:20+04:00 - status recovery package/hash verification
+- Scope: verify current local package and git state after commit `d3b7e41 update server urls`.
+- Passed: `git status --short` was empty before recovery artifact edits.
+- Passed: recent git log shows `d3b7e41 (HEAD -> main, origin/main) update server urls`.
+- Passed: current `.packages/pkg_wtllms_1.0.0.zip` exists with SHA256 `8049164596F7BAF9B0FD69F6795FC99CBA4D7AAB23E421850BB1E0AF53551A9C`.
+- Passed: packaged `pkg_wtllms.xml` contains update server URL `https://web-tolk.ru/component/swjprojects/jupdate?element=wtllms` and changelog URL `https://web-tolk.ru/jchangelog?element=wtllms`.
+- Note: no Joomla install/update, browser admin, REST, frontend runtime, or external HTTP feed check was run in this status-only recovery pass.
+
+## 2026-07-10T08:45:00+04:00 - SQL tail audit verification
+- Passed: current source and package install SQL do not contain `json_header`, `json_sections`, `json_footer`, `last_generation_result`, or `source_type`.
+- Passed: active `profile.xml` owns `extensions_json`; active `import.xml` owns `raw_json_override` and `raw_json`; Profile API excludes raw import fields.
+- Passed: active `llmstxt` view renders only `llms_txt`; active `llmsjson` renders no old document JSON fields; active `llmsfull` renders a placeholder template without a form.
+- Passed: `joomla.local` installed DB contains obsolete `hds5i_wtllms_documents` columns `json_header`, `json_sections`, `json_footer`, and `last_generation_result` with non-empty legacy values.
+- Passed: installed `hds5i_history` has `12` rows for `com_wtllms.document.1`, and recent snapshots include old legacy keys.
+- Note: no DB or source changes were made.
+
+## 2026-07-10T08:35:47+04:00 - llms-full cleanup verification
+
+- PHP lint: passed for changed PHP files and active payload.
+- Source search: `llms-full|llms_full|LLMS_FULL|Llmsfull|llmsfull|buildLlmsFull` now appears only in installer cleanup code.
+- Installed DB: `hds5i_wtllms_documents` no longer has `llms_full_txt`, `json_header`, `json_sections`, `json_footer`, `last_generation_result`.
+- Installed content history: old key count `0` for `com_wtllms.document.1`.
+- Installed admin menu: old `COM_WTLLMS_MENU_LLMS_FULL_TXT` count `0`.
+- Installed files: old `src/View/Llmsfull`, `tmpl/llmsfull`, and `/llms-full.txt` removed after elevated scoped deletion.
+- Git diff check: passed; only LF/CRLF warnings.
+- Backups: `.webtolk/tmp/db-backups/joomla-local-hds5i-wtllms-documents-before-llms-full-cleanup-20260710-083119.sql`, `.webtolk/tmp/db-backups/joomla-local-content-history-menu-before-llms-full-cleanup-20260710-083230.sql`.
+
+## 2026-07-10T08:42:25+04:00 - pre-release noise audit
+
+- Task: audit current forms-first codebase for stale noise before public release.
+- Files analyzed: admin forms, MVC/controllers/models/views/tables, REST webservices, SQL/install scripts, package archive, installed `joomla.local` payload, `.webtolk` current/release artifacts.
+- Status: report written to `.webtolk/artifacts/investigation/pre-release-noise-audit-2026-07-10.md`.
+- Key findings: `Document*` layer and REST `/document` are stale naming/entrypoint noise around `llms.txt`; generation should move from model to service; package and installed payload are stale; `.webtolk` current artifacts contain old `llms-full` and `document` requirements.
+
+## 2026-07-10T09:25:00+04:00 final cleanup verification
+
+- `php -l` all PHP files under `com_wtllms`, `plg_webservices_wtllms`, `plg_system_wtmdsitealternateversion`: PASS.
+- Source grep old markers (`DocumentModel`, `DocumentTable`, `DocumentController`, `DocumentEditView`, `document.xml`, `llmsfull`, `llms_full_txt`, `#__wtllms_documents`, `com_wtllms.document`, `/v1/wtllms/document`, `/llms.json/schema`, `CMSObject`, `Session::checkToken`, `JFactory`, `jexit()`): PASS, no active matches.
+- Installer script SQL grep for `script.php` and `com_wtllms/script.php`: PASS, no SQL operations.
+- Package built: `.packages/pkg_wtllms_1.0.0.zip`, SHA256 `3E2444270A4ACFBD9ADE2CD919C65C279F080D9A1F26B4B1E45BF3308CF807EE`, size `103862` bytes at final build time.
+- Archive grep old paths/routes: PASS, no Document/Llmsfull/old table/old route matches.
+- Joomla clean install on `http://joomla.local` via CLI: PASS, extension IDs after final install component `406`, system plugin `407`, webservices plugin `408`, package `409`.
+- Installed DB: `#__wtllms_llmstxt` exists, `#__wtllms_documents` missing; content types only `com_wtllms.llmstxt`.
+- REST smoke: public `/api/index.php/v1/wtllms/llmsjson/schema` HTTP 200 JSON; protected `/api/index.php/v1/wtllms/llmstxt` HTTP 401 unauthenticated.
+
+- Final content type JSON decode after SQL namespace escaping fix: `table=json_ok`, `field_mappings=json_ok`, `content_history_options=json_ok`; final package SHA256 `3E2444270A4ACFBD9ADE2CD919C65C279F080D9A1F26B4B1E45BF3308CF807EE`.
+
+## 2026-07-10T12:43:25+04:00 - admin menu docs-backed correction
+
+- Local Joomla docs used: E:\.agents\docs\Joomla-6-1-docs\core-api-overview-docs\cms\event\menu-preprocess-menu-items-event.md, ...\cms\menu\administrator-menu-item.md, ...\cms\menu\administrator-menu.md, and Joomla core ComponentAdapter.php / MenusHelper.php from E:\.agents\docs\Joomla-core\6.x\6.1.0.
+- Finding: component manifest dministration/submenu creates only flat submenu items; nested admin hierarchy is handled by preset XML and/or onPreprocessMenuItems plugin preprocessing.
+- Fixed: com_wtllms/script.php is SQL-free again; admin root menu now uses iew="main"; submenu links carry iew inside link; package includes plg_system_wtllmsadminmenu.
+- Fixed: plg_system_wtllmsadminmenu listens to onPreprocessMenuItems for administrator menu contexts and moves Intents/Pages/Import under llms.json before rendering, without writing to #__menu.
+- Static verification: XML parse PASS for pkg_wtllms.xml, com_wtllms/wtllms.xml, plg_system_wtllmsadminmenu/wtllmsadminmenu.xml, com_wtllms/admin/presets/wtllms.xml; PHP lint PASS for component script, plugin provider, plugin extension.
+- Source guard: no active matches for #__menu, Joomla\\CMS\\Filesystem\\File, File::read, or File::write in the checked source set.
+- Package built: .packages/pkg_wtllms_1.0.0.zip, SHA256 8BFD8E8BBF7C3ED63C256F1D305632D12F848E101502DFE1C626281D34DE34F7; archive contains plg_system_wtllmsadminmenu, component preset, updated component manifest, and SQL-free component script.
+- Runtime install verification: BLOCKED by local stand permission loop writing E:\OSPanel\home\joomla.local\public\administrator\cache\language\language-en-GB-joomla.ini.*.php; CLI install timed out after repeated Permission denied warnings.
+- Cleanup note: packager staging directories under .packages\.stage\pkg_wtllms-* also remain blocked by local filesystem permissions after safe in-workspace delete attempt.
+
+## 2026-07-10T13:08:09.8436333+04:00 - main dashboard missing file badge warning
+
+- Issue: administrator `index.php?option=com_wtllms` emitted a PHP warning at installed `tmpl/main/default.php` line 60 before the Файл не сгенерирован badge.
+- Cause: template reads `$file['status']`; `Main\HtmlView::prepareFileCards()` computed fallback status locally but did not write normalized status back to each file card.
+- Fix: `com_wtllms/admin/src/View/Main/HtmlView.php` now assigns `$files[$key]['status'] = $status;` before template rendering.
+- Installed stand sync: copied fixed `HtmlView.php` to `E:\OSPanel\home\joomla.local\public\administrator\components\com_wtllms\src\View\Main\HtmlView.php`.
+- Verification: `php -l` PASS for source and installed HtmlView.php.
+
+## 2026-07-10T13:12:23.0910752+04:00 - main generate button width cleanup
+
+- Change: removed `w-100` from the `view=main` generation button class in `com_wtllms/admin/tmpl/main/default.php`.
+- Installed stand sync: copied the fixed template to `E:\OSPanel\home\joomla.local\public\administrator\components\com_wtllms\tmpl\main\default.php`.
+- Verification: `php -l` PASS for source and installed template; source, installed file, and package archive show `btn btn-success text-start ...` without `w-100`.
+- Package rebuilt: `.packages/pkg_wtllms_1.0.0.zip`, SHA256 `01BCED7B04C3F6AC9B44F22BE60461B73E00A211ED756EEBA06E201579212EBA`.
+## 2026-07-10T14:01:22.9703727+04:00 - package uninstall database cleanup
+
+- Issue: after package uninstall on joomla.local, database tables hds5i_wtllms_intents, hds5i_wtllms_pages, and hds5i_wtllms_profiles remained; component files were already removed.
+- Cause: com_wtllms/admin/sql/uninstall.mysql.utf8.sql only dropped #__wtllms_llmstxt, while active MVC uses #__wtllms_profiles, #__wtllms_intents, and #__wtllms_pages too. Install SQL was also incomplete for the current active MVC schema.
+- Fix: install SQL now creates #__wtllms_llmstxt, #__wtllms_profiles, #__wtllms_intents, and #__wtllms_pages; uninstall SQL deletes com_wtllms.llmstxt content type and drops all four tables.
+- Stand cleanup: backed up leftover tables to .webtolk/tmp/db-backups/joomla-local-wtllms-leftover-tables-before-drop-20260710-135935.sql, then dropped leftover hds5i_wtllms_* tables and removed stale content type.
+- SQL smoke: applying fixed install SQL with prefix hds5i_ created all four tables and one content type; applying fixed uninstall SQL removed all hds5i_wtllms_% tables and left content type count  .
+- Package rebuilt: .packages/pkg_wtllms_1.0.0.zip, SHA256 6F0D48ED3D7D57D754E47CE3E17E473182824075EDE4FFE270013313C7BFE195.
+- Archive verification: package uninstall SQL contains DROP statements for llmstxt, profiles, intents, pages; package install SQL creates only current active tables and has no documents,
+aw_json, or llms_full matches in the smoke grep.
+
+## 2026-07-10T14:10:45.4396203+04:00 - llmstxt edit view warnings cleanup
+
+- Issue: `view=llmstxt` emitted undefined-property warnings for `$llmsTxtFileStatus` and `$sideFieldsets` in `tmpl/_ai_file_edit.php`; toolbar label key `COM_WTLLMS_TOOLBAR_GENERATE` was also missing from component language files.
+- Fix: `AiFileEditView` now exposes `$llmsTxtFileStatus` as an alias of normalized `$fileStatus` and defines default empty `$sideFieldsets`; EN/RU `COM_WTLLMS_TOOLBAR_GENERATE` strings were added.
+- Installed stand sync: copied fixed `AiFileEditView.php` and EN/RU `com_wtllms.ini` to `E:\OSPanel\home\joomla.local\public\administrator\components\com_wtllms`.
+- Verification: `php -l` PASS for source and installed `AiFileEditView.php`; package archive contains the new properties and toolbar language strings.
+- Package rebuilt: `.packages/pkg_wtllms_1.0.0.zip`, SHA256 `D0ED40A13B3A3098A9B8A6F74E73A06138E76EC57637AEA97E42DCE15D22C29D`.
+
+## 2026-07-10T14:40:09+04:00 - singleton default layout and view cleanup verification
+
+- Platform check: local Joomla 6.1 docs and core BaseController::display() / HtmlView confirm Joomla uses input iew and layout directly and does not know whether a view is a list or edit view.
+- Source guard passed: no active AiFileEditView, llmsTxtFileStatus, 	oolbarTitleKey, ddInlineStyle, or wtllms-file-status matches remain in com_wtllms.
+- Source guard passed: singleton views profile, llmstxt, llmsjson, and import no longer route through layout=edit; only real item edit layouts intent and page still use layout=edit.
+- PHP lint passed for DisplayController.php, FileEditView.php, Llmstxt/HtmlView.php, Llmsjson/HtmlView.php, LlmstxtModel.php, _ai_file_edit.php, and singleton default.php templates.
+- XML parse passed for com_wtllms/wtllms.xml and com_wtllms/admin/presets/wtllms.xml.
+- Installed stand sync passed after approved file write: joomla.local component has singleton default.php files, no old singleton dit.php files, and no old shared AiFileEditView.php markers.
+
+## 2026-07-10T14:45:05+04:00 - shared file edit view removal verification
+
+- Source guard passed: no active matches for FileEditView, AiFileEditView, 	oolbarTitleKey, llmsTxtFileStatus, or ddInlineStyle in source or installed joomla.local component payload.
+- PHP lint passed for source com_wtllms/admin/src/View/Llmstxt/HtmlView.php and Llmsjson/HtmlView.php.
+- PHP lint passed for installed joomla.local Llmstxt/HtmlView.php and Llmsjson/HtmlView.php.
+- Installed file guard passed: E:\OSPanel\home\joomla.local\public\administrator\components\com_wtllms\src\View\FileEditView.php does not exist.
+
+## 2026-07-10T14:55:09+04:00 - shared ai file edit partial removal verification
+
+- Source guard passed: no active matches for _ai_file_edit, mainFieldsets, sideFieldsets, ctiveView, FileEditView, AiFileEditView, llmsTxtFileStatus, 	oolbarTitleKey, or ddInlineStyle in com_wtllms/admin/src and com_wtllms/admin/tmpl.
+- Source PHP lint passed for llmstxt/default.php, llmsjson/default.php, Llmstxt/HtmlView.php, Llmsjson/HtmlView.php, and LlmstxtModel.php.
+- Installed guard passed: no active old partial/view markers in installed joomla.local component src or 	mpl.
+- Installed PHP lint passed for installed llmstxt/default.php, llmsjson/default.php, Llmstxt/HtmlView.php, and Llmsjson/HtmlView.php.
+- Installed file guard passed: E:\OSPanel\home\joomla.local\public\administrator\components\com_wtllms\tmpl\_ai_file_edit.php does not exist.
+
+## 2026-07-10T15:04:36+04:00 - package rebuild after MVC cleanup
+
+- Package rebuilt: .packages/pkg_wtllms_1.0.0.zip.
+- SHA256: $hash.
+- Size: $(E:\dev\md-site-alternate-version-joomla-plugin\.packages\pkg_wtllms_1.0.0.zip.Length) bytes.
+- Archive guard passed: removed cleanup markers are absent (Document, _document_edit, _ai_file_edit, FileEditView, AiFileEditView, Llmsfull, llms_full, wtllms_documents, old document/dotted REST route markers).
+- Archive guard passed: expected current files are present (LlmstxtModel, LlmstxtTable, GenerationService, explicit llmstxt/default.php, explicit llmsjson/default.php, admin preset XML).

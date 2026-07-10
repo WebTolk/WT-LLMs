@@ -26,20 +26,9 @@ final class TxtBuilderService
     ) {
     }
 
-    public function buildLlmsTxt(object $document): string
+    public function buildLlmsTxt(object $llmstxt): string
     {
-        return $this->buildDocument((string) ($document->llms_txt ?? ''), 'llms.txt');
-    }
-
-    public function buildLlmsFullTxt(object $document): string
-    {
-        $this->loadGenerationLanguage();
-
-        return implode("\n\n", [
-            '# llms-full.txt',
-            Text::_('COM_WTLLMS_LLMS_FULL_STUB_FILE_BODY'),
-            $this->buildAiFilesMarkdown('llms-full.txt'),
-        ]) . "\n";
+        return $this->buildDocument((string) ($llmstxt->llms_txt ?? ''), 'llms.txt');
     }
 
     private function buildDocument(string $manualContent, string $currentFile): string
@@ -144,7 +133,6 @@ final class TxtBuilderService
     {
         $files = [
             'llms.txt' => 'COM_WTLLMS_TXT_LINK_LLMS_TXT',
-            'llms-full.txt' => 'COM_WTLLMS_TXT_LINK_LLMS_FULL',
             'llms.json' => 'COM_WTLLMS_TXT_LINK_LLMS_JSON',
         ];
         $rows = ['## ' . Text::_('COM_WTLLMS_TXT_SECTION_AI_FILES')];

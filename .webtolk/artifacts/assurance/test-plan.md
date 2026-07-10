@@ -218,3 +218,21 @@
 - Modify content, regenerate, and verify changed frontend files.
 - Verify Joomla content history has both current and changed version notes.
 - Update package through browser installer and re-check component/front/history.
+
+
+## Checkpoint 2026-07-10T08:36:37+04:00 - llms-full stub cleanup
+
+Checks: source search for `llms-full|llms_full|LLMS_FULL|Llmsfull|llmsfull|buildLlmsFull`; PHP syntax lint for changed files and active payload; installed DB column/history/menu verification; installed obsolete file path verification; `git diff --check`.
+
+Exit gate: no active-source `llms-full` references except installer cleanup; PHP lint passes; installed DB has no removed columns/history/menu tails; obsolete installed files do not exist; no whitespace errors.
+
+Browser/runtime checks still required after package rebuild: administrator update/install, main dashboard render, generate action, `/llms.txt`, `/llms.json`, REST `/v1/wtllms/document` GET/PATCH.
+
+## 2026-07-10 final assurance checkpoint
+
+Checks required for this cleanup slice:
+- PHP syntax lint for all active component and plugin PHP files.
+- Source/package/installed grep guards for old `Document*`, `llmsfull`, `llms_full_txt`, old table, old content type, old REST routes, and deprecated Joomla API markers.
+- SQL guard for installer scripts: no SQL operations in PHP installer scripts; SQL operations only in SQL files.
+- Package build and archive inspection for new MVC/service files and absent old files.
+- Joomla clean-install verification on `joomla.local` with DB table/content type checks and REST route smoke.

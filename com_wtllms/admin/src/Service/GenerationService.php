@@ -1,0 +1,65 @@
+<?php
+
+namespace Webtolk\Component\Wtllms\Administrator\Service;
+
+defined('_JEXEC') or die;
+
+use Joomla\CMS\Date\Date;
+use Joomla\CMS\Event\GenericEvent;
+use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Text;
+use Joomla\Database\DatabaseInterface;
+use RuntimeException;
+use Webtolk\Component\Wtllms\Administrator\Table\LlmstxtTable;
+
+final class GenerationService
+{
+    public function __construct(
+        private readonly DatabaseInterface $db,
+        private readonly ?ComponentLogService $logger = null
+    ) {
+    }
+
+    public function generate(int $id = 1): array
+    {
+        $table = new LlmstxtTable($this->db, Factory::getApplication()->getDispatcher());
+
+        if (!$table->load($id)) {
+            throw new RuntimeException(Text::_('COM_WTLLMS_ERROR_LLMSTXT_NOT_FOUND'), 404);
+        }
+
+        $txtBuilder = new TxtBuilderService($this->db);
+        $jsonBuilder = new JsonBuilderService($this->db);
+        $publicUrlService = new PublicUrlService();
+
+        $llmsTxtPath = JPATH_ROOT . '/llms.txt';
+        $llmsJsonPath = JPATH_ROOT . '/llms.json';
+
+        $this->writeTextFile($llmsTxtPath, $txtBuilder->buildLlmsTxt($table));
+        $this->writeTextFile($llmsJsonPath, $jsonBuilder->encode($jsonBuilder->buildDocument($table)));
+
+        $table->last_generated_at = (new Date())->toSql();
+
+        if (!$table->store()) {
+            throw new RuntimeException($table->getError() ?: Text::_('JLIB_DATABASE_ERROR_STORE_FAILED'), 500);
+        }
+
+        $publicUrls = $publicUrlService->getAiFileUrls();
+        $logger = $this->logger ?? new ComponentLogService($this->db);
+        $logger->log('llmstxt', 'info', Text::_('COM_WTLLMS_LOG_REST_LLMS_TXT_GENERATED'), $publicUrls);
+
+        Factory::getApplication()->getDispatcher()->dispatch(
+            'onWtllmsAfterGenerateJson',
+            new GenericEvent('onWtllmsAfterGenerateJson', ['context' => 'com_wtllms.llmsjson', 'llmstxt' => $table, 'result' => $publicUrls])
+        );
+
+        return $publicUrls;
+    }
+
+    private function writeTextFile(string $path, string $content): void
+    {
+        if (file_put_contents($path, $content) === false) {
+            throw new RuntimeException(Text::sprintf('COM_WTLLMS_ERROR_WRITE_FILE_FAILED', $path), 500);
+        }
+    }
+}

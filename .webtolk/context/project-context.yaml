@@ -29,7 +29,7 @@ platform:
       - E:/.agents/docs/joomla-toolkit/joomla6-rest-api-core-full.md
       - E:/.agents/docs/Joomla-core/5.x/5.4.5/
       - E:/.agents/docs/Joomla-core/6.x/6.1.0/
-    loaded_at: 2026-07-09T11:28:48+04:00
+    loaded_at: 2026-07-10T08:02:20+04:00
     loaded_for_stage: orchestration/status-recovery
     evidence_artifact: .webtolk/artifacts/architecture/platform-readiness.md
   checks:
@@ -78,12 +78,12 @@ deployment:
   verified_package_sha256: 39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97
   verified_at: 2026-07-04T14:55:00+04:00
   latest_rebuilt_package: .packages/pkg_wtllms_1.0.0.zip
-  latest_rebuilt_package_sha256: D029F6C29B7AF6C23B101557A2A0EFCDF3AE98DA02BB72B6C913A9C305B9F184
-  latest_rebuilt_at: 2026-07-09T17:55:36+04:00
+  latest_rebuilt_package_sha256: 3E2444270A4ACFBD9ADE2CD919C65C279F080D9A1F26B4B1E45BF3308CF807EE
+  latest_rebuilt_at: 2026-07-10T09:25:00+04:00
   latest_canonical_package: .packages/pkg_wtllms_1.0.0.zip
-  latest_canonical_package_sha256: D029F6C29B7AF6C23B101557A2A0EFCDF3AE98DA02BB72B6C913A9C305B9F184
+  latest_canonical_package_sha256: 3E2444270A4ACFBD9ADE2CD919C65C279F080D9A1F26B4B1E45BF3308CF807EE
   local_package_available: true
-  local_package_note: Release-verified demo-j5 install/runtime package remains `.packages/pkg_wtllms_1.0.0-beta3.zip` SHA256 `39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97` from 2026-07-04. The latest local stable package is `.packages/pkg_wtllms_1.0.0.zip`, rebuilt on 2026-07-09 as SHA256 `D029F6C29B7AF6C23B101557A2A0EFCDF3AE98DA02BB72B6C913A9C305B9F184` after embedding the public SW JProjects update server and changelog URLs into `pkg_wtllms.xml`. This exact public `1.0.0` archive has local static/package verification plus external SW JProjects publication/feed verification only; Joomla install/update and browser/runtime proof were not rerun.
+  local_package_note: Release-verified demo-j5 install/runtime package remains `.packages/pkg_wtllms_1.0.0-beta3.zip` SHA256 `39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97` from 2026-07-04. The latest local stable package is `.packages/pkg_wtllms_1.0.0.zip`, rebuilt on 2026-07-09 at 22:58:20 +04:00 as SHA256 `8049164596F7BAF9B0FD69F6795FC99CBA4D7AAB23E421850BB1E0AF53551A9C` after commit `d3b7e41 update server urls` removed `debug=1` from the SW JProjects update/changelog URLs in `pkg_wtllms.xml`. This exact public `1.0.0` archive has local package/hash inspection only in this recovery pass; Joomla install/update and browser/runtime proof were not rerun.
   demo_j5_markdown_investigation:
     verified_at: 2026-07-07T21:16:04+04:00
     latest_commit: 6653ac8
@@ -173,7 +173,7 @@ constraints:
     - Browser verification is required for administrator package install/update.
     - Browser verification is required for component save/generate.
     - Verify `/llms.txt`, `/llms-full.txt`, and `/llms.json` from frontend after current and changed saves.
-    - Verify Joomla content history rows for `com_wtllms.document`.
+    - Verify Joomla content history rows for `com_wtllms.llmstxt`.
 
 environments:
   local:
@@ -275,6 +275,11 @@ notes:
   - `0.1.25` runtime smoke passed on the Joomla test stand: browser installer completed, installed versions are `0.1.25`, Profile no longer renders raw JSON fields, Import renders before-form schema guidance and raw fields, admin menu nests Import under `llms.json`, public schema exposes `import_fields`, and REST Basic Auth generation verified raw-import plus final structured llms.json behavior.
   - Latest `0.1.25` package was built from repository root through the global Phing bridge as `.packages/pkg_wtllms_0.1.25.zip`, SHA256 `701F822D7012984133630920A04E212BC4D4FD6464C1431B9DD4B714A5A5B78A`, browser-installed on `joomla.local`, and Profile fieldset tabs were browser-verified.
   - Latest `0.1.25` PHP 8.1 compatibility rebuild is `.packages/pkg_wtllms_0.1.25.zip`, SHA256 `507E3F9AC8E80BBFD11C936FC2CC3A5E902290E7FA9F380EE20E695C0AEEC10F`; PHP 8.1.34 lint passed for all 62 active payload PHP files. Browser reinstall is pending for this exact rebuild.
+  - As of the 2026-07-10 cleanup, `llmsfull` / `llms_full_txt` are removed from active source, package, and clean installed stand.
+  - As of the 2026-07-10 cleanup, the singleton llms.txt entity is `LlmstxtModel` / `LlmstxtTable`, stored in `#__wtllms_llmstxt`, and versioned as `com_wtllms.llmstxt`.
+  - As of the 2026-07-10 cleanup, REST uses `/api/index.php/v1/wtllms/llmstxt` and `/api/index.php/v1/wtllms/llmsjson/schema`; dotted REST route names are not part of the active contract.
+  - As of the 2026-07-10 cleanup, component installer scripts are SQL-free; current SQL operations are owned by SQL files.
+  - Final 2026-07-10 package `.packages/pkg_wtllms_1.0.0.zip` SHA256 `3E2444270A4ACFBD9ADE2CD919C65C279F080D9A1F26B4B1E45BF3308CF807EE` clean-installs on `joomla.local`; installed DB has `#__wtllms_llmstxt`, no `#__wtllms_documents`, and content type `com_wtllms.llmstxt` only.
   - System plugin is installed disabled by Joomla default; component generation does not depend on it.
 
   public_release_publication:
@@ -283,6 +288,6 @@ notes:
     swjprojects_project_state: unpublished
     swjprojects_version_id: 586
     swjprojects_version_state: published
-    update_server_url: https://web-tolk.ru/component/swjprojects/jupdate?element=wtllms&debug=1
-    changelog_url: https://web-tolk.ru/jchangelog?element=wtllms&debug=1
+    update_server_url: https://web-tolk.ru/component/swjprojects/jupdate?element=wtllms
+    changelog_url: https://web-tolk.ru/jchangelog?element=wtllms
     screenshots_bundle: .webtolk/artifacts/assurance/screenshots/2026-07-09-public-release

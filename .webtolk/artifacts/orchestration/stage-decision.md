@@ -935,3 +935,18 @@ Current verified package:
 - Decision: the public `1.0.0` delivery is now closed not only at archive level, but also at publication-metadata level: SW JProjects project/version pages, bilingual SEO copy, screenshot slots, published XML feeds, package manifest URLs, and flow artifacts are synchronized.
 - Release evidence: `.packages/pkg_wtllms_1.0.0.zip`, SHA256 `D029F6C29B7AF6C23B101557A2A0EFCDF3AE98DA02BB72B6C913A9C305B9F184`; SW JProjects project `118`; SW JProjects version `586`; update URL `https://web-tolk.ru/component/swjprojects/jupdate?element=wtllms&debug=1`; changelog URL `https://web-tolk.ru/jchangelog?element=wtllms&debug=1`.
 - Residual risk: the exact public `1.0.0` archive now has package verification plus external publication/feed verification, but still no fresh Joomla install/update runtime smoke for this exact rebuilt hash.
+
+## 2026-07-10T08:02:20+04:00 - flow recovery after update-server URL commit
+- Current stage: `orchestration / status-recovery`.
+- Decision: no implementation is open. Resume from `intake-scope` for the next owner request.
+- Git evidence: `main` is clean at `d3b7e41 update server urls`, matching `origin/main`, before the 2026-07-10 status artifact refresh.
+- Package evidence: current `.packages/pkg_wtllms_1.0.0.zip` SHA256 is `8049164596F7BAF9B0FD69F6795FC99CBA4D7AAB23E421850BB1E0AF53551A9C`, size `110275`, last write `2026-07-09T22:58:20+04:00`.
+- Reconciliation: previous `D029F6C29B7AF6C23B101557A2A0EFCDF3AE98DA02BB72B6C913A9C305B9F184` is the 2026-07-09 publication-metadata rebuild before the later non-debug URL cleanup.
+- Platform gate: Joomla platform contract and local toolkit sources were loaded from `E:/.agents`.
+- Residual risk: the exact `804916...` archive still needs fresh Joomla install/update and browser/runtime verification before claiming runtime release proof.
+
+## 2026-07-10 final stage decision
+
+Stage: assurance complete for the cleanup slice.
+
+Decision: ready for owner review. The active package and installed local stand are clean for the confirmed old `Document`/`llmsfull`/old SQL/table noise. Remaining work, if desired, is browser UI smoke for administrator edit/save/generate flows.

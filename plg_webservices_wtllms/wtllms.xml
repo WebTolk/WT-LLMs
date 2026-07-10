@@ -8,9 +8,15 @@
     <version>1.0.0</version>
     <description>PLG_WEBSERVICES_WTLLMS_XML_DESCRIPTION</description>
     <namespace path="src">Webtolk\Plugin\WebServices\Wtllms</namespace>
+    <install>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file>
+        </sql>
+    </install>
     <files>
         <folder>language</folder>
         <folder>services</folder>
+        <folder>sql</folder>
         <folder plugin="wtllms">src</folder>
     </files>
     <config>

@@ -16,7 +16,7 @@ This index records the active development-flow artifacts after formalizing the c
 ## Required Stage Artifacts
 
 - Intake: `.webtolk/artifacts/intake/brief.md`; `.webtolk/artifacts/intake/scope.md`
-- Investigation: `.webtolk/artifacts/investigation/investigation-report.md`; `.webtolk/artifacts/investigation/impact-analysis.md`; `.webtolk/artifacts/investigation/status-recovery-2026-07-07.md`; `.webtolk/artifacts/investigation/status-recovery-2026-07-09.md`; `.webtolk/artifacts/investigation/markdown-selector-cleanup-design-2026-07-06.md`; `.webtolk/artifacts/investigation/demo-j5-plugin-settings-impact-2026-07-07.md`; `.webtolk/artifacts/investigation/demo-j5-joomshopping-category-root-cause-2026-07-07.md`; `.webtolk/artifacts/investigation/demo-j5-full-body-render-check-2026-07-09.md`
+- Investigation: `.webtolk/artifacts/investigation/investigation-report.md`; `.webtolk/artifacts/investigation/impact-analysis.md`; `.webtolk/artifacts/investigation/status-recovery-2026-07-07.md`; `.webtolk/artifacts/investigation/status-recovery-2026-07-09.md`; `.webtolk/artifacts/investigation/status-recovery-2026-07-10.md`; `.webtolk/artifacts/investigation/sql-tail-audit-2026-07-10.md`; `.webtolk/artifacts/investigation/markdown-selector-cleanup-design-2026-07-06.md`; `.webtolk/artifacts/investigation/demo-j5-plugin-settings-impact-2026-07-07.md`; `.webtolk/artifacts/investigation/demo-j5-joomshopping-category-root-cause-2026-07-07.md`; `.webtolk/artifacts/investigation/demo-j5-full-body-render-check-2026-07-09.md`
 - Domain: `.webtolk/artifacts/domain/decision-log.md`
 - Architecture: `.webtolk/artifacts/architecture/architecture.md`; `.webtolk/artifacts/architecture/implementation-plan.md`; `.webtolk/artifacts/architecture/platform-readiness.md`; `.webtolk/artifacts/architecture/technical-specification.md`
 - Implementation: `.webtolk/artifacts/implementation/changed-files.md`; `.webtolk/artifacts/implementation/change-summary.md`
@@ -26,25 +26,42 @@ This index records the active development-flow artifacts after formalizing the c
 
 ## Current Status
 
-- Current baseline: public release metadata is aligned on `1.0.0`, `.packages/pkg_wtllms_1.0.0.zip` is built with static/package verification, and flow artifacts are synchronized for public release delivery.
-- Latest committed source point before this release closure remains `6653ac8 Close day with demo-j5 investigation checkpoint`.
+- Current baseline: public release metadata is aligned on `1.0.0`, `.packages/pkg_wtllms_1.0.0.zip` exists locally, and flow artifacts are synchronized through the 2026-07-10 status recovery.
+- Latest committed source point is `d3b7e41 update server urls` on `main` / `origin/main`.
 - Latest closed local cursor/evolution id: `pkg-wtllms-1.0.0-public-release-publication-2026-07-09`.
-- Current repository state: the current working slice prepares the public release `1.0.0` with code, package, and flow updates included.
+- Current repository state: working tree clean after public release commits before the 2026-07-10 status artifact refresh.
 - Current checkout root: `E:/dev/md-site-alternate-version-joomla-plugin`.
 - Latest stand under active external check: owner-installed beta4 on `https://demo-j5.web-tolk.ru/`, verified through browser snapshots on `2026-07-07`.
-- Latest local package release: `.packages/pkg_wtllms_1.0.0.zip`, SHA256 `D029F6C29B7AF6C23B101557A2A0EFCDF3AE98DA02BB72B6C913A9C305B9F184`, size `110291` bytes, last write `2026-07-09T17:55:36+04:00`.
+- Latest local package release: `.packages/pkg_wtllms_1.0.0.zip`, SHA256 `8049164596F7BAF9B0FD69F6795FC99CBA4D7AAB23E421850BB1E0AF53551A9C`, size `110275` bytes, last write `2026-07-09T22:58:20+04:00`.
 - Current release scope: deliver the public `1.0.0` package with selector refinement, shared builder cleanup, package-level installer script, and clarified post-install onboarding copy.
 - Runtime note: the external `10`-page comparison shows strong parity on article pages, tested product pages, contacts, and WT Yandex map item pages, but not on the homepage or the JoomShopping category-root page.
-- Current open backlog: no active implementation or product backlog remains; whole-page vs component-only Markdown extraction is already controlled by the plugin parameter.
+- Current open backlog: no active implementation or product backlog remains; whole-page vs component-only Markdown extraction is already controlled by the plugin parameter. Fresh Joomla install/update runtime smoke is still pending for the exact `804916...` package.
 
 ## Practical Resume Point
 
 - Resume from `intake-scope` for the next owner request.
+- If release assurance is requested, start from `.packages/pkg_wtllms_1.0.0.zip` SHA256 `8049164596F7BAF9B0FD69F6795FC99CBA4D7AAB23E421850BB1E0AF53551A9C`.
 - If the owner resumes demo-j5 Markdown parity, inspect the saved plugin extraction parameter first because whole-page vs component-only scope is already configurable.
 
 ## 2026-07-09 Public Release Publication Metadata
 
 - External publication surface: SW JProjects project `118` and version `586` on `web-tolk.ru`.
-- Public XML feeds: `https://web-tolk.ru/component/swjprojects/jupdate?element=wtllms&debug=1` and `https://web-tolk.ru/jchangelog?element=wtllms&debug=1`.
+- Public XML feeds now recorded in the package manifest without `debug=1`: `https://web-tolk.ru/component/swjprojects/jupdate?element=wtllms` and `https://web-tolk.ru/jchangelog?element=wtllms`.
 - Publication screenshot bundle: `.webtolk/artifacts/assurance/screenshots/2026-07-09-public-release/`.
-- Rebuilt archive after manifest wiring: `.packages/pkg_wtllms_1.0.0.zip`, SHA256 `D029F6C29B7AF6C23B101557A2A0EFCDF3AE98DA02BB72B6C913A9C305B9F184`.
+- Rebuilt archive after the later `d3b7e41` URL cleanup: `.packages/pkg_wtllms_1.0.0.zip`, SHA256 `8049164596F7BAF9B0FD69F6795FC99CBA4D7AAB23E421850BB1E0AF53551A9C`.
+
+- `.webtolk/artifacts/architecture/implementation-plan.md` - current implementation plan for llms-full cleanup.
+- `.webtolk/artifacts/implementation/changed-files.md` - changed files for llms-full cleanup.
+- `.webtolk/artifacts/implementation/change-summary.md` - summary of llms-full cleanup.
+- `.webtolk/artifacts/assurance/test-plan.md` - test plan for llms-full cleanup.
+- `.webtolk/artifacts/assurance/test-cases.md` - executed cases for llms-full cleanup.
+- `.webtolk/artifacts/assurance/review-findings.md` - review findings for llms-full cleanup.
+- `.webtolk/artifacts/investigation/pre-release-noise-audit-2026-07-10.md` - forms-first pre-release stale noise audit.
+
+## 2026-07-10 final cleanup additions
+
+- implementation/change-summary.md: final cleanup checkpoint for `Document -> Llmstxt`, `GenerationService`, SQL/table cleanup, and package hash.
+- implementation/changed-files.md: final changed area map.
+- assurance/test-plan.md, test-cases.md, review-findings.md: final lint/source/package/installed/DB/REST verification evidence.
+- logs/verification-log.md: exact command-level evidence summary and final package hash.
+- orchestration/next-skill-handoff.md: resumable state after clean install verification.

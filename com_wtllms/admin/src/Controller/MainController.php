@@ -1,47 +1,35 @@
 <?php
 
-/**
- * @package     Joomla.Administrator
- * @subpackage  com_wtllms
- *
- * @copyright   Copyright (c) 2026. All rights reserved.
- * @license     GNU General Public License version 2 or later
- */
-
 namespace Webtolk\Component\Wtllms\Administrator\Controller;
 
 defined('_JEXEC') or die;
 
-use Joomla\CMS\Access\Exception\NotAllowed;
+use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Controller\BaseController;
 use Joomla\CMS\Router\Route;
-use Webtolk\Component\Wtllms\Administrator\Model\DocumentModel;
+use Joomla\Database\DatabaseInterface;
+use Webtolk\Component\Wtllms\Administrator\Service\GenerationService;
 
 final class MainController extends BaseController
 {
     public function generate(): void
     {
-        $this->checkToken();
+        $this->checkToken('get');
 
-        if (!$this->app->getIdentity()->authorise('core.edit', 'com_wtllms')) {
-            throw new NotAllowed('JLIB_APPLICATION_ERROR_EDIT_NOT_PERMITTED', 403);
-        }
+        $this->checkAccess();
 
-        if (!$this->app->getIdentity()->authorise('wtllms.generate', 'com_wtllms')) {
-            throw new NotAllowed('JERROR_ALERTNOAUTHOR', 403);
-        }
+        $service = new GenerationService(Factory::getContainer()->get(DatabaseInterface::class));
+        $service->generate(1);
 
-        /** @var DocumentModel $model */
-        $model = $this->getModel('Document', 'Administrator', ['base_path' => $this->basePath]);
-
-        try {
-            $result = $model->generateFiles(1);
-            $this->setMessage(Text::sprintf('COM_WTLLMS_GENERATE_SUCCESS', $result['llms_txt'], $result['llms_full_txt'], $result['llms_json']));
-        } catch (\Throwable $exception) {
-            $this->setMessage($exception->getMessage(), 'error');
-        }
-
+        $this->setMessage(Text::_('COM_WTLLMS_GENERATE_SUCCESS'));
         $this->setRedirect(Route::_('index.php?option=com_wtllms&view=main', false));
+    }
+
+    private function checkAccess(): void
+    {
+        if (!Factory::getApplication()->getIdentity()->authorise('wtllms.generate', 'com_wtllms')) {
+            throw new \RuntimeException(Text::_('JERROR_ALERTNOAUTHOR'), 403);
+        }
     }
 }

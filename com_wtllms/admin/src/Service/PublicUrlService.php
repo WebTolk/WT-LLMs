@@ -23,7 +23,6 @@ final class PublicUrlService
     {
         return [
             'llms_txt' => $this->buildRootFileUrl('llms.txt'),
-            'llms_full_txt' => $this->buildRootFileUrl('llms-full.txt'),
             'llms_json' => $this->buildRootFileUrl('llms.json'),
         ];
     }

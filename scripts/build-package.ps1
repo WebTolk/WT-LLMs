@@ -5,8 +5,8 @@ $packager = 'E:\.agents\tools\phing-packager\bin\packager.php'
 $php = 'php'
 $buildId = [System.Guid]::NewGuid().ToString('N').Substring(0, 8)
 $outputDir = Join-Path $root ".packages\package-final-$buildId"
-$packageZip = Join-Path $outputDir 'pkg_wtllms_0.1.27.zip'
-$canonicalPackageZip = Join-Path $root '.packages\pkg_wtllms_0.1.27.zip'
+$packageZip = Join-Path $outputDir 'pkg_wtllms_1.0.0.zip'
+$canonicalPackageZip = Join-Path $root '.packages\pkg_wtllms_1.0.0.zip'
 $stageDir = Join-Path $root '.packages\.stage'
 
 function Clear-PackagerStage {
@@ -14,7 +14,7 @@ function Clear-PackagerStage {
         return
     }
 
-    Get-ChildItem -LiteralPath $stageDir -Directory -Filter 'pkg_wtllms-0.1.27-*' |
+    Get-ChildItem -LiteralPath $stageDir -Directory -Filter 'pkg_wtllms-*' |
         Remove-Item -Force -Recurse -ErrorAction SilentlyContinue
 }
 

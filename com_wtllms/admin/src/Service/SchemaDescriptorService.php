@@ -18,7 +18,7 @@ final class SchemaDescriptorService
     {
         return [
             'schema_version' => '1.0',
-            'endpoint' => '/api/index.php/v1/wtllms/llms.json/schema',
+            'endpoint' => '/api/index.php/v1/wtllms/llmsjson/schema',
             'target_document' => '/llms.json',
             'purpose' => 'A fill-in contract for AI agents that prepare structured site knowledge for /llms.json.',
             'audience' => [
@@ -34,10 +34,10 @@ final class SchemaDescriptorService
                     'why' => 'Defines the site or organization identity, geography, contact rules, and AI answer policy.',
                 ],
                 [
-                    'step' => 'document',
-                    'endpoint' => '/api/index.php/v1/wtllms/document',
+                    'step' => 'llmstxt',
+                    'endpoint' => '/api/index.php/v1/wtllms/llmstxt',
                     'method' => 'PATCH',
-                    'why' => 'Stores the manual singleton text content used for /llms.txt and /llms-full.txt before file generation.',
+                    'why' => 'Stores the manual singleton llms.txt content before file generation.',
                 ],
                 [
                     'step' => 'import',
@@ -70,7 +70,7 @@ final class SchemaDescriptorService
             ],
             'source_endpoints' => [
                 'profile' => '/api/index.php/v1/wtllms/profile',
-                'document' => '/api/index.php/v1/wtllms/document',
+                'llmstxt' => '/api/index.php/v1/wtllms/llmstxt',
                 'import' => '/api/index.php/v1/wtllms/import',
                 'intents' => '/api/index.php/v1/wtllms/intents',
                 'pages' => '/api/index.php/v1/wtllms/pages',
@@ -377,7 +377,7 @@ final class SchemaDescriptorService
                 'contacts' => 'object with primary_url and offices',
                 'canonical_pages' => 'array of important pages',
                 'intents' => 'array of user intent definitions',
-                'ai_files' => 'object with llms_txt, llms_full_txt, and llms_json absolute URLs',
+                'ai_files' => 'object with llms_txt and llms_json absolute URLs',
                 'ai_usage_guidelines' => 'array of positive AI answer rules',
                 'do_not_claim' => 'array of unsupported claims to avoid',
                 'preferred_sources' => 'array of internal URLs to prefer as factual sources',

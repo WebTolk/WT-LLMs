@@ -156,3 +156,18 @@ Run PHP syntax checks, PhpStorm inspections where useful, XML parse, package bui
 - Add or adjust cleanup mode so aggressive heuristics are optional rather than implicit.
 - Verify on `https://demo-j5.web-tolk.ru/joomshopping/zhenskaya-odezhda/test-product-1` that Markdown output contains product body fields while a precisely targeted noisy form such as `form#callback` can still be removed.
 - Update `.webtolk` architecture, investigation, assurance, orchestration, and log artifacts with the final implementation/verification evidence.
+
+
+## Checkpoint 2026-07-10T08:36:37+04:00 - llms-full stub cleanup
+
+Objective: remove the temporary `llms-full.txt` stub surface and its DB storage while keeping the active singleton `DocumentModel`/`#__wtllms_documents` contract for `llms.txt` and generation state.
+
+Preconditions: Joomla platform knowledge loaded; Serena instructions loaded; investigation confirmed `DocumentModel` is still referenced by `llmstxt`, `llmsjson`, main dashboard, content history, REST `/v1/wtllms/document`, and generation.
+
+Change slices executed: removed `llms_full_txt` from form/install SQL/model/API data; deleted `Llmsfull` view/template; removed dashboard card, menu, head discovery link, public URL entry, txt stub builder, schema descriptor mentions, and language strings; changed installer postflight to drop old columns and remove installed `llmsfull` payload/root stub file.
+
+Verification hooks: source search allows only installer cleanup references; PHP syntax lint passed; installed DB columns/history/menu cleaned; obsolete installed files removed after scoped elevated deletion.
+
+Rollback: DB backups are in `.webtolk/tmp/db-backups/joomla-local-hds5i-wtllms-documents-before-llms-full-cleanup-20260710-083119.sql` and `.webtolk/tmp/db-backups/joomla-local-content-history-menu-before-llms-full-cleanup-20260710-083230.sql`.
+
+Fallback: shell fallback used because `apply_patch` failed on Windows sandbox split writable roots and installed cleanup required DB/filesystem tools.

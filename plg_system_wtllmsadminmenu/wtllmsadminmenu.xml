@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="plugin" group="system" method="upgrade">
+    <name>PLG_SYSTEM_WTLLMSADMINMENU</name>
+    <author>AI Content Tools</author>
+    <creationDate>21.06.2026</creationDate>
+    <copyright>Copyright (c) 2026. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <version>1.0.0</version>
+    <description>PLG_SYSTEM_WTLLMSADMINMENU_XML_DESCRIPTION</description>
+    <namespace path="src">Webtolk\Plugin\System\WtllmsAdminMenu</namespace>
+    <install>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file>
+        </sql>
+    </install>
+    <files>
+        <folder>language</folder>
+        <folder>services</folder>
+        <folder>sql</folder>
+        <folder plugin="wtllmsadminmenu">src</folder>
+    </files>
+</extension>

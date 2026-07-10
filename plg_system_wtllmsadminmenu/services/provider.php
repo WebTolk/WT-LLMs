@@ -1,0 +1,28 @@
+<?php
+
+defined('_JEXEC') or die;
+
+use Joomla\CMS\Extension\PluginInterface;
+use Joomla\CMS\Factory;
+use Joomla\CMS\Plugin\PluginHelper;
+use Joomla\DI\Container;
+use Joomla\DI\ServiceProviderInterface;
+use Joomla\Event\DispatcherInterface;
+use Webtolk\Plugin\System\WtllmsAdminMenu\Extension\WtllmsAdminMenu;
+
+return new class () implements ServiceProviderInterface {
+    public function register(Container $container): void
+    {
+        $container->set(
+            PluginInterface::class,
+            static function (Container $container): PluginInterface {
+                $plugin = new WtllmsAdminMenu((array) PluginHelper::getPlugin('system', 'wtllmsadminmenu'));
+
+                $plugin->setApplication(Factory::getApplication());
+                $plugin->setDispatcher($container->get(DispatcherInterface::class));
+
+                return $plugin;
+            }
+        );
+    }
+};

@@ -20,22 +20,22 @@
         </sql>
     </uninstall>
     <administration>
-        <menu img="class:file-alt">COM_WTLLMS</menu>
+        <menu view="main" img="class:file-alt">COM_WTLLMS</menu>
         <submenu>
             <menu link="option=com_wtllms&amp;view=main" img="class:home">COM_WTLLMS_MENU_MAIN</menu>
-            <menu link="option=com_wtllms&amp;view=profile" img="class:address">COM_WTLLMS_MENU_LLMS_JSON_PROFILE</menu>
-            <menu link="option=com_wtllms" view="llmstxt" img="class:file-alt">COM_WTLLMS_MENU_LLMS_TXT</menu>
-            <menu link="option=com_wtllms" view="llmsfull" img="class:file-alt">COM_WTLLMS_MENU_LLMS_FULL_TXT</menu>
-            <menu link="option=com_wtllms" view="llmsjson" img="class:code">COM_WTLLMS_MENU_LLMS_JSON</menu>
+            <menu link="option=com_wtllms&amp;view=profile&amp;id=1" img="class:address">COM_WTLLMS_MENU_LLMS_JSON_PROFILE</menu>
+            <menu link="option=com_wtllms&amp;view=llmstxt&amp;id=1" img="class:file-alt">COM_WTLLMS_MENU_LLMS_TXT</menu>
+            <menu link="option=com_wtllms&amp;view=llmsjson&amp;id=1" img="class:code">COM_WTLLMS_MENU_LLMS_JSON</menu>
             <menu link="option=com_wtllms&amp;view=intents" img="class:list">COM_WTLLMS_MENU_LLMS_JSON_INTENTS</menu>
             <menu link="option=com_wtllms&amp;view=pages" img="class:file-alt">COM_WTLLMS_MENU_LLMS_JSON_PAGES</menu>
-            <menu link="option=com_wtllms&amp;view=import" img="class:upload">COM_WTLLMS_MENU_LLMS_JSON_IMPORT</menu>
+            <menu link="option=com_wtllms&amp;view=import&amp;id=1" img="class:upload">COM_WTLLMS_MENU_LLMS_JSON_IMPORT</menu>
         </submenu>
         <files folder="admin">
             <filename>access.xml</filename>
             <filename>config.xml</filename>
             <folder>forms</folder>
             <folder>language</folder>
+            <folder>presets</folder>
             <folder>services</folder>
             <folder>sql</folder>
             <folder>src</folder>

@@ -721,3 +721,54 @@ Not changed:
 - Created public SW JProjects release metadata for WT LLMs on `web-tolk.ru`: project `118` plus version `586` with bilingual SEO text, screenshots, changelog entries, update server wiring, and free-download settings.
 - Embedded the published SW JProjects update server and changelog URLs into `pkg_wtllms.xml` and rebuilt the stable `1.0.0` package.
 - Verified the rebuilt ZIP now contains `<updateservers>` plus `<changelogurl>` and that the published XML feeds return HTTP `200`.
+
+
+## Checkpoint 2026-07-10T08:36:37+04:00 - llms-full stub cleanup
+
+Removed the temporary `llms-full.txt` placeholder from source, new-install SQL, admin UI, generated file list, public discovery links, API schema hints, and installed `joomla.local` DB/filesystem tails.
+
+Behavioural effect: generation now reports and writes active `llms.txt` and `llms.json` only; updates drop `llms_full_txt` and old JSON-tail columns from `#__wtllms_documents` when present; installed content history and admin menu tails were cleaned on `joomla.local` after backups.
+
+Compatibility note: `DocumentModel` was intentionally kept. Its name is now semantically broad, but it is not dead code.
+
+Known limits: package rebuild and browser install/update smoke remain pending.
+
+## 2026-07-10 final cleanup checkpoint
+
+- Removed the old `Document` MVC surface from active source and package: `DocumentModel`, `DocumentTable`, `DocumentController`, `View/Document`, `DocumentEditView`, `document.xml`, and `_document_edit.php` are replaced by the `llmstxt` MVC naming and shared `AiFileEditView` partial.
+- Added `GenerationService` as the single file-generation service used by `MainController`; generation is no longer embedded in the singleton model.
+- Removed `llms_full_txt` / `llmsfull` from source, package, installed payload, discovery links, form, model, SQL, and dashboard output.
+- Renamed storage from `#__wtllms_documents` to `#__wtllms_llmstxt`; install SQL now contains only fields required by the accepted admin form plus Joomla/history system fields: `id`, `asset_id`, `title`, `llms_txt`, `last_generated_at`, `created`, `created_by`, `modified`, `modified_by`, `checked_out`, `checked_out_time`.
+- Removed SQL operations from component installer script; current SQL operations live in SQL files only. Added install-only SQL to the webservices plugin to enable REST routes without reintroducing PHP installer SQL.
+- Rebuilt package `.packages/pkg_wtllms_1.0.0.zip`, SHA256 `3E2444270A4ACFBD9ADE2CD919C65C279F080D9A1F26B4B1E45BF3308CF807EE`.
+
+## 2026-07-10T14:40:09+04:00 - singleton default layout cleanup
+
+- Verified against local Joomla 6.1 docs and core BaseController / HtmlView: Joomla MVC reads iew and layout from input, creates the requested view, and does not classify views as list or edit views.
+- Removed the DisplayController::display() magic that inferred layout=edit and singleton IDs from view names.
+- Converted singleton admin forms (llmstxt, llmsjson, profile, import) to default.php layouts and removed layout=edit from their menu links, preset links, form actions, and redirects.
+- Renamed the shared file form view from AiFileEditView to FileEditView, removed the temporary llmsTxtFileStatus alias, removed inline CSS, and kept status rendering in the shared layout.
+- Synced the changed files to the installed joomla.local component copy after permission-approved file writes.
+
+## 2026-07-10T14:45:05+04:00 - remove shared file edit view
+
+- Removed com_wtllms/admin/src/View/FileEditView.php; the shared view inheritance layer was a leftover abstraction from the old DocumentEditView cleanup and hid screen-specific behavior.
+- Llmstxt\HtmlView now explicitly loads LlmstxtModel, exposes its own form/status fields, and owns its toolbar actions including apply/save/generate/history.
+- Llmsjson\HtmlView now explicitly loads the same model state needed by the shared layout but owns its toolbar separately; it no longer exposes llmstxt.apply/save buttons from a shared base class.
+- Kept _ai_file_edit.php as a rendering partial only. Shared business behavior remains in LlmstxtModel / GenerationService, not in view inheritance.
+
+## 2026-07-10T14:55:09+04:00 - remove shared ai file edit partial
+
+- Removed com_wtllms/admin/tmpl/_ai_file_edit.php; it was a leftover shared partial with unclear AI/file-edit naming and hid the actual screen markup.
+- llmstxt/default.php now owns its form markup, llms.txt view info, root-file status alert, token, and fieldset rendering explicitly.
+- llmsjson/default.php now owns its view info markup directly and no longer renders an empty form.
+- Llmsjson\HtmlView was simplified to toolbar rendering only; it no longer loads the llmstxt form/status just to satisfy the removed partial contract.
+- LlmstxtModel::getRootTextFileStatus() now returns database_bytes and ile_bytes, matching the explicit llmstxt status template.
+
+## 2026-07-10T15:04:36+04:00 - package rebuild after MVC cleanup
+
+Rebuilt the current pkg_wtllms 1.0.0 package after the final MVC/layout cleanup.
+
+- Output: .packages/pkg_wtllms_1.0.0.zip.
+- SHA256: $hash.
+- Size: $(E:\dev\md-site-alternate-version-joomla-plugin\.packages\pkg_wtllms_1.0.0.zip.Length) bytes.
