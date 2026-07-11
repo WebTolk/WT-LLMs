@@ -17,18 +17,43 @@ use Joomla\CMS\Form\Form;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Model\AdminModel;
 use Webtolk\Component\Wtllms\Administrator\Service\ComponentLogService;
+use Webtolk\Component\Wtllms\Administrator\Trait\DebugErrorAwareTrait;
 
+/**
+ * Import model.
+ *
+ * @since  1.0.0
+ */
 class ImportModel extends AdminModel
 {
     use DebugErrorAwareTrait;
 
+    /**
+     * The fields accepted by the REST API.
+     *
+     * @var    array
+     * @since  1.0.0
+     */
     private const API_FIELDS = [
         'raw_json_override',
         'raw_json',
     ];
 
+    /**
+     * The language string prefix.
+     *
+     * @var    string
+     * @since  1.0.0
+     */
     protected $text_prefix = 'COM_WTLLMS_IMPORT';
 
+    /**
+     * Populate State.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     protected function populateState(): void
     {
         $this->setState('import.id', 1);
@@ -37,6 +62,16 @@ class ImportModel extends AdminModel
         parent::populateState();
     }
 
+    /**
+     * Get the form.
+     *
+     * @param   mixed  $data              The submitted data.
+     * @param   mixed  $loadData          Whether to load form data.
+     *
+     * @return  Form|bool  The resulting value.
+     *
+     * @since   1.0.0
+     */
     public function getForm($data = [], $loadData = true): Form|bool
     {
         $form = $this->loadForm('com_wtllms.import', 'import', ['control' => 'jform', 'load_data' => $loadData]);
@@ -44,16 +79,45 @@ class ImportModel extends AdminModel
         return $form ?: false;
     }
 
+    /**
+     * Get the table.
+     *
+     * @param   mixed  $name              The resource name.
+     * @param   mixed  $prefix            The prefix.
+     * @param   mixed  $options           The additional options.
+     *
+     * @return  mixed  The resulting value.
+     *
+     * @since   1.0.0
+     */
     public function getTable($name = 'Profile', $prefix = 'Administrator', $options = [])
     {
         return parent::getTable($name, $prefix, $options);
     }
 
+    /**
+     * Get the item.
+     *
+     * @param   mixed  $pk                The pk.
+     *
+     * @return  mixed  The resulting value.
+     *
+     * @since   1.0.0
+     */
     public function getItem($pk = null): mixed
     {
         return parent::getItem($pk ?: 1);
     }
 
+    /**
+     * Save the submitted data.
+     *
+     * @param   mixed  $data              The submitted data.
+     *
+     * @return  bool  True on success; false otherwise.
+     *
+     * @since   1.0.0
+     */
     public function save($data): bool
     {
         $data['id'] = 1;
@@ -78,6 +142,13 @@ class ImportModel extends AdminModel
         return $result;
     }
 
+    /**
+     * Get the api data.
+     *
+     * @return  array  The resulting data.
+     *
+     * @since   1.0.0
+     */
     public function getApiData(): array
     {
         $item = $this->getItem(1) ?: (object) [];
@@ -90,6 +161,15 @@ class ImportModel extends AdminModel
         ];
     }
 
+    /**
+     * Save the api.
+     *
+     * @param   array  $data              The submitted data.
+     *
+     * @return  array|false  The resulting value.
+     *
+     * @since   1.0.0
+     */
     public function saveApi(array $data): array|false
     {
         $writable = array_intersect_key($data, array_flip(self::API_FIELDS));
@@ -114,6 +194,13 @@ class ImportModel extends AdminModel
         return $this->getApiData();
     }
 
+    /**
+     * Load the form data.
+     *
+     * @return  mixed  The resulting value.
+     *
+     * @since   1.0.0
+     */
     protected function loadFormData(): mixed
     {
         $data = Factory::getApplication()->getUserState('com_wtllms.edit.import.data', []);
@@ -127,6 +214,15 @@ class ImportModel extends AdminModel
         return $data;
     }
 
+    /**
+     * Prepare the table.
+     *
+     * @param   mixed  $table             The table instance.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     protected function prepareTable($table): void
     {
         $date = Factory::getDate();

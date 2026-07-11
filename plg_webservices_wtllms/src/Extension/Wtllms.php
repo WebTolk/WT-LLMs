@@ -17,8 +17,20 @@ use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\Event\SubscriberInterface;
 use Joomla\Router\Route;
 
+/**
+ * Wtllms implementation.
+ *
+ * @since  1.0.0
+ */
 final class Wtllms extends CMSPlugin implements SubscriberInterface
 {
+    /**
+     * Get the subscribed events.
+     *
+     * @return  array  The resulting data.
+     *
+     * @since   1.0.0
+     */
     public static function getSubscribedEvents(): array
     {
         return [
@@ -26,6 +38,15 @@ final class Wtllms extends CMSPlugin implements SubscriberInterface
         ];
     }
 
+    /**
+     * Handle the Before Api Route event.
+     *
+     * @param   BeforeApiRouteEvent  $event             The event.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     public function onBeforeApiRoute(BeforeApiRouteEvent $event): void
     {
         $router = $event->getRouter();

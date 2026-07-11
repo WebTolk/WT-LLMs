@@ -20,6 +20,15 @@ use Joomla\DI\ServiceProviderInterface;
 use Webtolk\Component\Wtllms\Administrator\Extension\WtllmsComponent;
 
 return new class () implements ServiceProviderInterface {
+    /**
+     * Register.
+     *
+     * @param   Container  $container         The dependency injection container.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     public function register(Container $container): void
     {
         $container->registerServiceProvider(new MVCFactory('\\Webtolk\\Component\\Wtllms'));

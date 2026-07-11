@@ -10,14 +10,46 @@ use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Pagination\Pagination;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 
+/**
+ * Html View implementation.
+ *
+ * @since  1.0.0
+ */
 final class HtmlView extends BaseHtmlView
 {
+    /**
+     * The list items.
+     *
+     * @var    array
+     * @since  1.0.0
+     */
     public array $items = [];
 
+    /**
+     * The list pagination.
+     *
+     * @var    Pagination
+     * @since  1.0.0
+     */
     public Pagination $pagination;
 
+    /**
+     * The model state.
+     *
+     * @var    object
+     * @since  1.0.0
+     */
     public object $state;
 
+    /**
+     * Display the view.
+     *
+     * @param   mixed  $tpl               The template file to load.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     public function display($tpl = null): void
     {
         $model = $this->getModel();

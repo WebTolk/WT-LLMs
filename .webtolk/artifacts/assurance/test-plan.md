@@ -1,5 +1,53 @@
 # Test Plan
 
+## 2026-07-11 - Joomla 6 PHPDoc and controller necessity
+
+- Load Joomla 6 core and current Coding Standards DocBlock guidance.
+- Scan every active payload class/member with AST and PHP_CodeSniffer.
+- Add missing class, property, constant, and method blocks without changing signatures.
+- Run repeat missing-comment audit, IDE inspections, full PHP lint, and package guard.
+- Compare FormController/AdminController inference with WT LLMs task names and model mapping.
+- Trace REST routes through API controller to administrator models.
+- Rebuild/update demo-j5, smoke admin add/list tasks, run temporary REST CRUD, and restore collection counts.
+
+## 2026-07-11 - llms.txt administrator menu regression
+
+- Compare llms.txt and Profile view classes for menu-state mutations.
+- Remove the llms.txt-only `hidemainmenu` assignment.
+- Run IDE inspection/build, source search, and PHP lint.
+- Rebuild/update demo-j5 and compare rendered main-menu visibility on both URLs.
+
+## 2026-07-11 - explicit llms.txt authoring contract
+
+- Add explicit manual-content rules to `llmstxt_fields.llms_txt.guidance`.
+- Run PhpStorm inspection/build and PHP lint.
+- Rebuild the same-version package and record its new hash.
+- Update demo-j5 through Joomla administrator.
+- Fetch the unauthenticated public schema and verify the exact returned guidance.
+
+## 2026-07-11 - demo-j5 content fill and regeneration correction
+
+- Remove Generate from llms.txt and llms.json toolbars while retaining dashboard generation.
+- Correct success-message formatting and dashboard file metadata mapping.
+- Compare every public-schema resource field with the real administrator/REST form contract.
+- Crawl the external stand and record its real content sections before creating data.
+- Populate Profile, llms.txt, Import, Intents, and Canonical Pages through authenticated REST.
+- Regenerate through the administrator dashboard.
+- Verify public files, counts, references, URL host normalization, uniqueness, and every canonical URL response.
+- Rebuild the same `1.0.0` package, update demo-j5, and persist package/runtime evidence.
+
+## 2026-07-11 - demo-j5 full lifecycle and CRUD assurance
+
+- Verify exact package SHA256 before touching the public stand.
+- Remove the installed beta package, clean-install `1.0.0`, update with the same ZIP, remove after populated tests, and final-reinstall.
+- Exercise administrator Profile, llms.txt, Import, Intent, and Canonical Page create/read/update/delete capabilities supported by each resource.
+- Exercise authenticated REST singleton GET/PATCH and collection/item POST/GET/PATCH/DELETE.
+- Verify protected/public route authorization, content negotiation, removed routes, and invalid JSON/body handling.
+- Generate through administrator `main.generate`; validate public text and JSON payloads against saved Admin and REST markers.
+- Temporarily enable Markdown alternate, verify query and Accept triggers plus head discovery, then restore disabled state.
+- Remove all test collection rows and finish with clean-install singleton defaults plus regenerated public files.
+- Record browser fallback, findings, residual risks, final stand state, and release recommendation.
+
 ## 2026-07-09 - 1.0.0 stable release packaging
 
 - Align package/component/system-plugin/webservices-plugin manifests and `.webtolk/build/*.json` on `1.0.0`.

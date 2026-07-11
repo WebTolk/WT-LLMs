@@ -1,5 +1,36 @@
 # Release Notes
 
+## 2026-07-11 - pkg_wtllms 1.0.0 Joomla 6 PHPDoc rebuild
+
+- Added Joomla-style documentation for active classes, methods, properties, and constants.
+- Corrected the debug error trait to Joomla's void `setError()` contract.
+- No Intent/Page controller was removed; administrator and REST CRUD contracts remain intact.
+- Package SHA256: `B597EC096F2CA2D66529680E0E533FCAE2E411C5790229D8FD7570C00BEE644E`; size: `119701` bytes.
+- Updated and runtime-verified on demo-j5.
+
+## 2026-07-11 - pkg_wtllms 1.0.0 llms.txt menu rebuild
+
+- Fixed the llms.txt singleton hiding the Joomla administrator main menu.
+- Package SHA256: `57ECF5C14B411AEFE4DE0EF08E986FDB70365C5217A40717EDAB0333FAC6DEAA`; size: `109321` bytes.
+- Browser-updated and verified on demo-j5.
+
+## 2026-07-11 - pkg_wtllms 1.0.0 schema-guidance rebuild
+
+- Clarified the public AI-agent schema for manual llms.txt authoring.
+- Same release version retained; no database or REST route-shape change.
+- Package SHA256: `5FC56F1387C237D753A10BEEB63B1B0A37011158D564300010FD797F8C6C1D86`; size: `109346` bytes.
+- Browser-updated and verified on demo-j5.
+
+## 2026-07-11 - pkg_wtllms 1.0.0 demo-j5 correction rebuild
+
+- Removed Generate from the llms.txt and llms.json toolbars.
+- Corrected generation success URL formatting and dashboard file metadata.
+- Extended the public schema to match the actual component forms and corrected its advertised route.
+- Rebuilt `.packages/pkg_wtllms_1.0.0.zip` without changing the release version.
+- Final SHA256: `29C374AA7FAF5B99EB82EBA88E5C70999101ED90E4EB0F9E0FFC3867D67196D2`; size: `109266` bytes.
+- Installed as an update on demo-j5 and verified administrator generation, public files, schema parity, 9 REST-created intents, 32 REST-created canonical pages, and 32/32 canonical URL responses.
+- No database migration or REST route-shape change is introduced.
+
 ## 2026-07-09 - pkg_wtllms 1.0.0 public release
 
 - Finalized the public `pkg_wtllms 1.0.0` release from the current stable source payload.
@@ -706,3 +737,12 @@ Audit slice closing points 9, 11, and 12.
 ### Package
 - `.packages/pkg_wtllms_1.0.0.zip`
 - SHA256: `D029F6C29B7AF6C23B101557A2A0EFCDF3AE98DA02BB72B6C913A9C305B9F184`
+
+## 2026-07-11T11:47:00+04:00 - package rebuild
+- Rebuilt .packages/pkg_wtllms_1.0.0.zip from the current source without changing the release version.
+- SHA256: $hash; size: $size bytes.
+
+
+## 2026-07-11T11:47:00+04:00 - package rebuild
+- Rebuilt .packages/pkg_wtllms_1.0.0.zip from the current source without changing the release version.
+- SHA256: ED6147775029730EA2350B5A5B4714182687A94ECEDB120B0D38BDE423982760; size: 119686 bytes.

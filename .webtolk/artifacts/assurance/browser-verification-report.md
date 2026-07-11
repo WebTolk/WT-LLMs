@@ -1,5 +1,49 @@
 # Browser Verification Report
 
+## 2026-07-11 - Joomla 6 PHPDoc package and controller smoke
+
+- Installed the rebuilt package through Joomla administrator on demo-j5.
+- Verified concrete admin task dispatch for `intent.add` and `page.add`.
+- Verified Intent/Page list views and their batch action toolbars.
+- Ran authenticated temporary REST CRUD for both entities from the browser context and removed both rows.
+- Final REST counts remain 9 intents and 32 canonical pages.
+
+## 2026-07-11 - llms.txt administrator menu parity
+
+- Updated the rebuilt package on demo-j5 through Joomla administrator.
+- `option=com_wtllms&view=llmstxt&id=1`: main-menu navigation exists, computed display is visible, and Components is present.
+- `option=com_wtllms&view=profile&id=1`: the same three checks pass.
+- Result: llms.txt now behaves like Profile with respect to Joomla administrator menu visibility.
+
+## 2026-07-11 - public llms.txt schema guidance
+
+- Updated `pkg_wtllms 1.0.0` through the demo-j5 Joomla administrator; installation completed successfully.
+- Public endpoint `/api/index.php/v1/wtllms/llmsjson/schema` returns guidance that forbids manual H1/introductory blockquote, explains both are Profile-generated, forbids duplicate generated data, and requires the manual body to start with `##`.
+
+## 2026-07-11 - demo-j5 corrected package and populated regeneration
+
+- Playwright MCP was used because Chrome DevTools MCP was unavailable.
+- Updated `pkg_wtllms 1.0.0` was installed through Joomla administrator.
+- Browser verification confirmed no Generate action in llms.txt or llms.json toolbars.
+- Dashboard generation rendered both real public URLs in the success message.
+- Dashboard cards rendered current date, size, ready state, and preview links for both files.
+- External traversal covered articles, JoomShopping categories/products/workflows, contacts, map examples, and search.
+- After REST population, public llms.json contained 9 intents and 32 pages; all 32 canonical URLs returned HTTP 200.
+- Detailed evidence: `.webtolk/artifacts/assurance/demo-j5-content-fill-regeneration-2026-07-11.md`.
+
+## 2026-07-11 - demo-j5 full lifecycle
+
+- Stand: `https://demo-j5.web-tolk.ru/`, Joomla 6.1.2.
+- Browser tool: Playwright MCP fallback because Chrome DevTools MCP was unavailable.
+- Administrator login, package remove/install/update/remove/reinstall, all component forms, list deletion actions, dashboard generation, and plugin enable/disable were executed in the browser session.
+- REST requests were executed from the same Playwright context with Basic Auth and Joomla JSON:API Accept headers.
+- Administrator CRUD passed for Profile, llms.txt, Import, Intent, and Canonical Page.
+- REST CRUD passed for Profile, llmstxt, Import, Intents, and Pages.
+- Markdown alternate query and Accept triggers passed while the plugin was enabled; the plugin was restored to disabled.
+- Installer-only console noise: SovMart project icon requests timed out; no WT LLMs JavaScript error was observed.
+- Screenshot capture was attempted twice through the browser tool and once through direct Playwright code, but all attempts timed out while waiting for fonts. Accessibility snapshots and exact runtime responses remain the browser evidence.
+- Detailed evidence and final state: `.webtolk/artifacts/assurance/demo-j5-full-cycle-assurance-2026-07-11.md`.
+
 ## 2026-07-09 - stable 1.0.0 release packaging
 
 - No new browser verification was executed for the exact `1.0.0` archive.

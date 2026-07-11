@@ -1,5 +1,42 @@
 # Patch
 
+## pkg-wtllms-1.0.0-joomla6-phpdoc-2026-07-11
+
+- Stage: release.
+- Package: `.packages/pkg_wtllms_1.0.0.zip`.
+- SHA256: `B597EC096F2CA2D66529680E0E533FCAE2E411C5790229D8FD7570C00BEE644E`.
+- Size: `119701` bytes.
+- Scope: Joomla 6 PHPDoc coverage plus correction of the inherited void `setError()` contract.
+- Verification: zero missing DocBlocks, 57-file PHP lint, 49-file IDE inspection, package content guard, Joomla browser update, admin controller smoke, and temporary REST Intent/Page CRUD.
+
+## pkg-wtllms-1.0.0-llmstxt-admin-menu-2026-07-11
+
+- Stage: release.
+- Package: `.packages/pkg_wtllms_1.0.0.zip`.
+- SHA256: `57ECF5C14B411AEFE4DE0EF08E986FDB70365C5217A40717EDAB0333FAC6DEAA`.
+- Size: `109321` bytes.
+- Scope: preserve Joomla administrator main menu on the llms.txt singleton.
+- Verification: IDE inspection/build, PHP lint, package update, and live llms.txt/Profile DOM comparison.
+
+## pkg-wtllms-1.0.0-llmstxt-schema-guidance-2026-07-11
+
+- Stage: release.
+- Package: `.packages/pkg_wtllms_1.0.0.zip`.
+- SHA256: `5FC56F1387C237D753A10BEEB63B1B0A37011158D564300010FD797F8C6C1D86`.
+- Size: `109346` bytes.
+- Scope: explicit public REST schema guidance for manual llms.txt Markdown structure.
+- Verification: IDE inspection/build, PHP lint, Phing build, Joomla browser update, and live public endpoint response.
+
+## pkg-wtllms-1.0.0-demo-j5-generation-schema-correction-2026-07-11
+
+- Stage: release.
+- Package: `.packages/pkg_wtllms_1.0.0.zip`.
+- SHA256: `29C374AA7FAF5B99EB82EBA88E5C70999101ED90E4EB0F9E0FFC3867D67196D2`.
+- Size: `109266` bytes.
+- Scope: toolbar regression removal, success-message formatting, dashboard file metadata, schema/form parity, and postflight schema URL correction.
+- Verification: PhpStorm inspections/build, PHP lint, archive guards, Joomla update, REST population, browser generation, public file validation, and 32/32 canonical URL checks.
+- Runtime state: demo-j5 contains a factual profile, curated llms.txt, 9 intents, and 32 canonical pages generated from the externally inventoried site.
+
 ## pkg-wtllms-1.0.0-public-release-2026-07-09
 
 - Stage: release.
@@ -272,7 +309,7 @@
 - Size: $size bytes.
 - Scope: ship the public 1.0.0 release with selector refinement, shared builder cleanup, the package-level Joomla installer script, and clarified post-install onboarding copy.
 - Template source: catalog joomla-branded-extension-classes, template id installer-script, target script.php.
-- Manual substitutions: joomla_element=pkg_wtllms; language prefix PKG_WTLLMS; minimum compatibility Joomla 5.0.0 and PHP 8.1.0; WT LLMs-specific post-install text; donor nablePlugin() removed.
+- Manual substitutions: joomla_element=pkg_wtllms; language prefix PKG_WTLLMS; minimum compatibility Joomla 5.0.0 and PHP 8.1.0; WT LLMs-specific post-install text; donor EnablePlugin() removed.
 - Version state: package, component, system plugin, webservices plugin, and .webtolk/build/*.json declare the public release version 1.0.0.
 - Verification: php -l script.php; XML parse for package/component/plugin manifests; Phing release build; packaged-manifest/scriptfile guard; forbidden-entry archive guard; git diff --check.
 - Runtime note: Joomla install/update and browser/runtime verification were not rerun for this exact delivery slice.
@@ -320,7 +357,7 @@ SHA256: `DE1A834811E1A0896F07F3B1C66401FEB63C2E32F93290030DC12165536DE861`
 - Size: $size bytes.
 - Scope: ship the public 1.0.0 release with selector refinement, shared builder cleanup, the package-level Joomla installer script, and clarified post-install onboarding copy.
 - Template source: catalog joomla-branded-extension-classes, template id installer-script, target script.php.
-- Manual substitutions: joomla_element=pkg_wtllms; language prefix PKG_WTLLMS; minimum compatibility Joomla 5.0.0 and PHP 8.1.0; WT LLMs-specific post-install text; donor nablePlugin() removed.
+- Manual substitutions: joomla_element=pkg_wtllms; language prefix PKG_WTLLMS; minimum compatibility Joomla 5.0.0 and PHP 8.1.0; WT LLMs-specific post-install text; donor EnablePlugin() removed.
 - Version state: package, component, system plugin, webservices plugin, and .webtolk/build/*.json declare the public release version 1.0.0.
 - Verification: php -l script.php; XML parse for package/component/plugin manifests; Phing release build; packaged-manifest/scriptfile guard; forbidden-entry archive guard; git diff --check.
 - Runtime note: Joomla install/update and browser/runtime verification were not rerun for this exact delivery slice.
@@ -377,7 +414,7 @@ Rebuilt on 2026-06-16 with package, component, and plugin manifest `creationDate
 - Size: $size bytes.
 - Scope: ship the public 1.0.0 release with selector refinement, shared builder cleanup, the package-level Joomla installer script, and clarified post-install onboarding copy.
 - Template source: catalog joomla-branded-extension-classes, template id installer-script, target script.php.
-- Manual substitutions: joomla_element=pkg_wtllms; language prefix PKG_WTLLMS; minimum compatibility Joomla 5.0.0 and PHP 8.1.0; WT LLMs-specific post-install text; donor nablePlugin() removed.
+- Manual substitutions: joomla_element=pkg_wtllms; language prefix PKG_WTLLMS; minimum compatibility Joomla 5.0.0 and PHP 8.1.0; WT LLMs-specific post-install text; donor EnablePlugin() removed.
 - Version state: package, component, system plugin, webservices plugin, and .webtolk/build/*.json declare the public release version 1.0.0.
 - Verification: php -l script.php; XML parse for package/component/plugin manifests; Phing release build; packaged-manifest/scriptfile guard; forbidden-entry archive guard; git diff --check.
 - Runtime note: Joomla install/update and browser/runtime verification were not rerun for this exact delivery slice.
@@ -437,7 +474,7 @@ SHA256: `973871838100A8629A5DF42196817803A0A62D0A39BEA8C8D25264D7D4C97037`
 - Size: $size bytes.
 - Scope: ship the public 1.0.0 release with selector refinement, shared builder cleanup, the package-level Joomla installer script, and clarified post-install onboarding copy.
 - Template source: catalog joomla-branded-extension-classes, template id installer-script, target script.php.
-- Manual substitutions: joomla_element=pkg_wtllms; language prefix PKG_WTLLMS; minimum compatibility Joomla 5.0.0 and PHP 8.1.0; WT LLMs-specific post-install text; donor nablePlugin() removed.
+- Manual substitutions: joomla_element=pkg_wtllms; language prefix PKG_WTLLMS; minimum compatibility Joomla 5.0.0 and PHP 8.1.0; WT LLMs-specific post-install text; donor EnablePlugin() removed.
 - Version state: package, component, system plugin, webservices plugin, and .webtolk/build/*.json declare the public release version 1.0.0.
 - Verification: php -l script.php; XML parse for package/component/plugin manifests; Phing release build; packaged-manifest/scriptfile guard; forbidden-entry archive guard; git diff --check.
 - Runtime note: Joomla install/update and browser/runtime verification were not rerun for this exact delivery slice.
@@ -498,7 +535,7 @@ SHA256: `BAEF4CF448492C1E5BD672F2FF1E72986CDCAB1F44229A1A7BAF0C81BD86037B`
 - Size: $size bytes.
 - Scope: ship the public 1.0.0 release with selector refinement, shared builder cleanup, the package-level Joomla installer script, and clarified post-install onboarding copy.
 - Template source: catalog joomla-branded-extension-classes, template id installer-script, target script.php.
-- Manual substitutions: joomla_element=pkg_wtllms; language prefix PKG_WTLLMS; minimum compatibility Joomla 5.0.0 and PHP 8.1.0; WT LLMs-specific post-install text; donor nablePlugin() removed.
+- Manual substitutions: joomla_element=pkg_wtllms; language prefix PKG_WTLLMS; minimum compatibility Joomla 5.0.0 and PHP 8.1.0; WT LLMs-specific post-install text; donor EnablePlugin() removed.
 - Version state: package, component, system plugin, webservices plugin, and .webtolk/build/*.json declare the public release version 1.0.0.
 - Verification: php -l script.php; XML parse for package/component/plugin manifests; Phing release build; packaged-manifest/scriptfile guard; forbidden-entry archive guard; git diff --check.
 - Runtime note: Joomla install/update and browser/runtime verification were not rerun for this exact delivery slice.
@@ -558,7 +595,7 @@ SHA256: `BFC11A1DF023DCFD009D1E3A067BB9F8F617C2EBEE1519ED26533C50CE6FAABF`
 - Size: $size bytes.
 - Scope: ship the public 1.0.0 release with selector refinement, shared builder cleanup, the package-level Joomla installer script, and clarified post-install onboarding copy.
 - Template source: catalog joomla-branded-extension-classes, template id installer-script, target script.php.
-- Manual substitutions: joomla_element=pkg_wtllms; language prefix PKG_WTLLMS; minimum compatibility Joomla 5.0.0 and PHP 8.1.0; WT LLMs-specific post-install text; donor nablePlugin() removed.
+- Manual substitutions: joomla_element=pkg_wtllms; language prefix PKG_WTLLMS; minimum compatibility Joomla 5.0.0 and PHP 8.1.0; WT LLMs-specific post-install text; donor EnablePlugin() removed.
 - Version state: package, component, system plugin, webservices plugin, and .webtolk/build/*.json declare the public release version 1.0.0.
 - Verification: php -l script.php; XML parse for package/component/plugin manifests; Phing release build; packaged-manifest/scriptfile guard; forbidden-entry archive guard; git diff --check.
 - Runtime note: Joomla install/update and browser/runtime verification were not rerun for this exact delivery slice.
@@ -617,7 +654,7 @@ SHA256: `5441209AEA1B80A985CF361DC9CB928EA409BC392AA33DDAD93CF9A24D1AD9CD`
 - Size: $size bytes.
 - Scope: ship the public 1.0.0 release with selector refinement, shared builder cleanup, the package-level Joomla installer script, and clarified post-install onboarding copy.
 - Template source: catalog joomla-branded-extension-classes, template id installer-script, target script.php.
-- Manual substitutions: joomla_element=pkg_wtllms; language prefix PKG_WTLLMS; minimum compatibility Joomla 5.0.0 and PHP 8.1.0; WT LLMs-specific post-install text; donor nablePlugin() removed.
+- Manual substitutions: joomla_element=pkg_wtllms; language prefix PKG_WTLLMS; minimum compatibility Joomla 5.0.0 and PHP 8.1.0; WT LLMs-specific post-install text; donor EnablePlugin() removed.
 - Version state: package, component, system plugin, webservices plugin, and .webtolk/build/*.json declare the public release version 1.0.0.
 - Verification: php -l script.php; XML parse for package/component/plugin manifests; Phing release build; packaged-manifest/scriptfile guard; forbidden-entry archive guard; git diff --check.
 - Runtime note: Joomla install/update and browser/runtime verification were not rerun for this exact delivery slice.
@@ -681,7 +718,7 @@ SHA256: `8EB14A85C606CBF5CA8C3AE188284BD1F3CC8F98071C8DCDF06945447576A4B6`
 - Size: $size bytes.
 - Scope: ship the public 1.0.0 release with selector refinement, shared builder cleanup, the package-level Joomla installer script, and clarified post-install onboarding copy.
 - Template source: catalog joomla-branded-extension-classes, template id installer-script, target script.php.
-- Manual substitutions: joomla_element=pkg_wtllms; language prefix PKG_WTLLMS; minimum compatibility Joomla 5.0.0 and PHP 8.1.0; WT LLMs-specific post-install text; donor nablePlugin() removed.
+- Manual substitutions: joomla_element=pkg_wtllms; language prefix PKG_WTLLMS; minimum compatibility Joomla 5.0.0 and PHP 8.1.0; WT LLMs-specific post-install text; donor EnablePlugin() removed.
 - Version state: package, component, system plugin, webservices plugin, and .webtolk/build/*.json declare the public release version 1.0.0.
 - Verification: php -l script.php; XML parse for package/component/plugin manifests; Phing release build; packaged-manifest/scriptfile guard; forbidden-entry archive guard; git diff --check.
 - Runtime note: Joomla install/update and browser/runtime verification were not rerun for this exact delivery slice.
@@ -739,7 +776,7 @@ SHA256: `29811ADD8F4B268A5DFCAF379BE052EB0E318F848C0EF1A24B0E9D5541370A19`
 - Size: $size bytes.
 - Scope: ship the public 1.0.0 release with selector refinement, shared builder cleanup, the package-level Joomla installer script, and clarified post-install onboarding copy.
 - Template source: catalog joomla-branded-extension-classes, template id installer-script, target script.php.
-- Manual substitutions: joomla_element=pkg_wtllms; language prefix PKG_WTLLMS; minimum compatibility Joomla 5.0.0 and PHP 8.1.0; WT LLMs-specific post-install text; donor nablePlugin() removed.
+- Manual substitutions: joomla_element=pkg_wtllms; language prefix PKG_WTLLMS; minimum compatibility Joomla 5.0.0 and PHP 8.1.0; WT LLMs-specific post-install text; donor EnablePlugin() removed.
 - Version state: package, component, system plugin, webservices plugin, and .webtolk/build/*.json declare the public release version 1.0.0.
 - Verification: php -l script.php; XML parse for package/component/plugin manifests; Phing release build; packaged-manifest/scriptfile guard; forbidden-entry archive guard; git diff --check.
 - Runtime note: Joomla install/update and browser/runtime verification were not rerun for this exact delivery slice.
@@ -795,7 +832,7 @@ SHA256: `D7112867336A6904547E5222D6C4ADB3216AFE019A974666D06DF7A8BAF91B2E`
 - Size: $size bytes.
 - Scope: ship the public 1.0.0 release with selector refinement, shared builder cleanup, the package-level Joomla installer script, and clarified post-install onboarding copy.
 - Template source: catalog joomla-branded-extension-classes, template id installer-script, target script.php.
-- Manual substitutions: joomla_element=pkg_wtllms; language prefix PKG_WTLLMS; minimum compatibility Joomla 5.0.0 and PHP 8.1.0; WT LLMs-specific post-install text; donor nablePlugin() removed.
+- Manual substitutions: joomla_element=pkg_wtllms; language prefix PKG_WTLLMS; minimum compatibility Joomla 5.0.0 and PHP 8.1.0; WT LLMs-specific post-install text; donor EnablePlugin() removed.
 - Version state: package, component, system plugin, webservices plugin, and .webtolk/build/*.json declare the public release version 1.0.0.
 - Verification: php -l script.php; XML parse for package/component/plugin manifests; Phing release build; packaged-manifest/scriptfile guard; forbidden-entry archive guard; git diff --check.
 - Runtime note: Joomla install/update and browser/runtime verification were not rerun for this exact delivery slice.
@@ -860,7 +897,7 @@ SHA256: `69BC12BB73670012B63B4233B2FE37F2E10375A918BEA4C907BF42EED3FA47DF`
 - Size: $size bytes.
 - Scope: ship the public 1.0.0 release with selector refinement, shared builder cleanup, the package-level Joomla installer script, and clarified post-install onboarding copy.
 - Template source: catalog joomla-branded-extension-classes, template id installer-script, target script.php.
-- Manual substitutions: joomla_element=pkg_wtllms; language prefix PKG_WTLLMS; minimum compatibility Joomla 5.0.0 and PHP 8.1.0; WT LLMs-specific post-install text; donor nablePlugin() removed.
+- Manual substitutions: joomla_element=pkg_wtllms; language prefix PKG_WTLLMS; minimum compatibility Joomla 5.0.0 and PHP 8.1.0; WT LLMs-specific post-install text; donor EnablePlugin() removed.
 - Version state: package, component, system plugin, webservices plugin, and .webtolk/build/*.json declare the public release version 1.0.0.
 - Verification: php -l script.php; XML parse for package/component/plugin manifests; Phing release build; packaged-manifest/scriptfile guard; forbidden-entry archive guard; git diff --check.
 - Runtime note: Joomla install/update and browser/runtime verification were not rerun for this exact delivery slice.
@@ -1023,3 +1060,9 @@ SHA256: `D029F6C29B7AF6C23B101557A2A0EFCDF3AE98DA02BB72B6C913A9C305B9F184`
 - External SW JProjects project save, screenshot upload, and version save passed.
 - Published update and changelog XML feeds returned HTTP `200`.
 - Rebuilt ZIP contains the expected `updateservers` and `changelogurl` nodes.
+
+## 2026-07-11T11:47:00+04:00 - package rebuild
+- Package: .packages/pkg_wtllms_1.0.0.zip.
+- SHA256: ED6147775029730EA2350B5A5B4714182687A94ECEDB120B0D38BDE423982760.
+- Size: 119686 bytes.
+- Build command: php E:\.agents\tools\phing-packager\phing-latest.phar -f phing.xml '3. Package release'.

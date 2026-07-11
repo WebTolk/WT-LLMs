@@ -19,13 +19,31 @@ use Joomla\CMS\MVC\Model\AdminModel;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Database\ParameterType;
 use Webtolk\Component\Wtllms\Administrator\Service\ComponentLogService;
+use Webtolk\Component\Wtllms\Administrator\Trait\DebugErrorAwareTrait;
 
+/**
+ * Profile model.
+ *
+ * @since  1.0.0
+ */
 class ProfileModel extends AdminModel
 {
     use DebugErrorAwareTrait;
 
+    /**
+     * The fixed profile singleton identifier.
+     *
+     * @var    integer
+     * @since  1.0.0
+     */
     private const PROFILE_SINGLETON_ID = 1;
 
+    /**
+     * The fields accepted by the REST API.
+     *
+     * @var    array
+     * @since  1.0.0
+     */
     private const API_FIELDS = [
         'language',
         'site',
@@ -51,8 +69,21 @@ class ProfileModel extends AdminModel
         'extensions_json',
     ];
 
+    /**
+     * The language string prefix.
+     *
+     * @var    string
+     * @since  1.0.0
+     */
     protected $text_prefix = 'COM_WTLLMS_PROFILE';
 
+    /**
+     * Populate State.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     protected function populateState(): void
     {
         $this->setState('profile.id', 1);
@@ -61,6 +92,16 @@ class ProfileModel extends AdminModel
         parent::populateState();
     }
 
+    /**
+     * Get the form.
+     *
+     * @param   mixed  $data              The submitted data.
+     * @param   mixed  $loadData          Whether to load form data.
+     *
+     * @return  Form|bool  The resulting value.
+     *
+     * @since   1.0.0
+     */
     public function getForm($data = [], $loadData = true): Form|bool
     {
         $form = $this->loadForm('com_wtllms.profile', 'profile', ['control' => 'jform', 'load_data' => $loadData]);
@@ -68,6 +109,15 @@ class ProfileModel extends AdminModel
         return $form ?: false;
     }
 
+    /**
+     * Get the item.
+     *
+     * @param   mixed  $pk                The pk.
+     *
+     * @return  mixed  The resulting value.
+     *
+     * @since   1.0.0
+     */
     public function getItem($pk = null): mixed
     {
         $id = (int) ($pk ?? self::PROFILE_SINGLETON_ID);
@@ -84,6 +134,13 @@ class ProfileModel extends AdminModel
         return $item;
     }
 
+    /**
+     * Get the api data.
+     *
+     * @return  array  The resulting data.
+     *
+     * @since   1.0.0
+     */
     public function getApiData(): array
     {
         $item = $this->getItem(self::PROFILE_SINGLETON_ID);
@@ -116,6 +173,15 @@ class ProfileModel extends AdminModel
         ];
     }
 
+    /**
+     * Save the api.
+     *
+     * @param   array  $data              The submitted data.
+     *
+     * @return  bool  True on success; false otherwise.
+     *
+     * @since   1.0.0
+     */
     public function saveApi(array $data): bool
     {
         $writable = array_intersect_key($data, array_flip(self::API_FIELDS));
@@ -135,6 +201,15 @@ class ProfileModel extends AdminModel
         return $this->save($payload);
     }
 
+    /**
+     * Save the submitted data.
+     *
+     * @param   mixed  $data              The submitted data.
+     *
+     * @return  bool  True on success; false otherwise.
+     *
+     * @since   1.0.0
+     */
     public function save($data): bool
     {
         $app = Factory::getApplication();
@@ -186,6 +261,13 @@ class ProfileModel extends AdminModel
         return $result;
     }
 
+    /**
+     * Load the form data.
+     *
+     * @return  mixed  The resulting value.
+     *
+     * @since   1.0.0
+     */
     protected function loadFormData(): mixed
     {
         $data = Factory::getApplication()->getUserState('com_wtllms.edit.profile.data', []);
@@ -199,6 +281,15 @@ class ProfileModel extends AdminModel
         return $data;
     }
 
+    /**
+     * Prepare the table.
+     *
+     * @param   mixed  $table             The table instance.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     protected function prepareTable($table): void
     {
         $date = Factory::getDate();
@@ -216,6 +307,16 @@ class ProfileModel extends AdminModel
         $table->modified_by = $user->id;
     }
 
+    /**
+     * Decode the json field.
+     *
+     * @param   mixed  $json              The JSON value.
+     * @param   array  $default           The default.
+     *
+     * @return  array  The resulting data.
+     *
+     * @since   1.0.0
+     */
     private function decodeJsonField(mixed $json, array $default): array
     {
         if (is_array($json)) {
@@ -237,6 +338,13 @@ class ProfileModel extends AdminModel
         return is_array($decoded) ? $decoded : $default;
     }
 
+    /**
+     * Get the api storage data.
+     *
+     * @return  array  The resulting data.
+     *
+     * @since   1.0.0
+     */
     private function getApiStorageData(): array
     {
         $item = $this->getItem(self::PROFILE_SINGLETON_ID);
@@ -275,6 +383,16 @@ class ProfileModel extends AdminModel
         ];
     }
 
+    /**
+     * Normalize the api value.
+     *
+     * @param   string  $field             The field name.
+     * @param   mixed   $value             The value to process.
+     *
+     * @return  mixed  The resulting value.
+     *
+     * @since   1.0.0
+     */
     private function normalizeApiValue(string $field, mixed $value): mixed
     {
         return match ($field) {
@@ -290,6 +408,15 @@ class ProfileModel extends AdminModel
         };
     }
 
+    /**
+     * Split the mixed list.
+     *
+     * @param   string  $value             The value to process.
+     *
+     * @return  array  The resulting data.
+     *
+     * @since   1.0.0
+     */
     private function splitMixedList(string $value): array
     {
         $parts = preg_split('/[\r\n,]+/', $value) ?: [];
@@ -298,6 +425,15 @@ class ProfileModel extends AdminModel
         return array_values(array_filter($parts, static fn($item) => $item !== ''));
     }
 
+    /**
+     * Decode the json object.
+     *
+     * @param   mixed  $json              The JSON value.
+     *
+     * @return  array  The resulting data.
+     *
+     * @since   1.0.0
+     */
     private function decodeJsonObject(mixed $json): array
     {
         if (is_array($json)) {
@@ -319,6 +455,13 @@ class ProfileModel extends AdminModel
         return is_array($decoded) ? $decoded : [];
     }
 
+    /**
+     * Get the profile item defaults.
+     *
+     * @return  array  The resulting data.
+     *
+     * @since   1.0.0
+     */
     private function getProfileItemDefaults(): array
     {
         $app = Factory::getApplication();
@@ -350,6 +493,15 @@ class ProfileModel extends AdminModel
         ];
     }
 
+    /**
+     * Normalize the profile payload.
+     *
+     * @param   array  $payload           The API payload.
+     *
+     * @return  array  The resulting data.
+     *
+     * @since   1.0.0
+     */
     private function normalizeProfilePayload(array $payload): array
     {
         return [
@@ -379,6 +531,15 @@ class ProfileModel extends AdminModel
         ];
     }
 
+    /**
+     * Normalize the profile offices storage value.
+     *
+     * @param   mixed  $value             The value to process.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function normalizeProfileOfficesStorageValue(mixed $value): string
     {
         if (is_array($value)) {
@@ -388,6 +549,15 @@ class ProfileModel extends AdminModel
         return $this->normalizeJsonValue((string) $value, '[]');
     }
 
+    /**
+     * Normalize the extensions storage value.
+     *
+     * @param   mixed  $value             The value to process.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function normalizeExtensionsStorageValue(mixed $value): string
     {
         if (is_array($value)) {
@@ -397,6 +567,16 @@ class ProfileModel extends AdminModel
         return $this->normalizeJsonValue((string) $value, '{}');
     }
 
+    /**
+     * Normalize the json value.
+     *
+     * @param   string  $value             The value to process.
+     * @param   string  $fallback          The fallback.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function normalizeJsonValue(string $value, string $fallback): string
     {
         $value = trim($value);
@@ -414,6 +594,16 @@ class ProfileModel extends AdminModel
         return is_array($decoded) ? json_encode($decoded, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?: $fallback : $fallback;
     }
 
+    /**
+     * Set the saved profile id.
+     *
+     * @param   integer  $targetId          The record identifier.
+     * @param   integer  $actualId          The record identifier.
+     *
+     * @return  bool  True on success; false otherwise.
+     *
+     * @since   1.0.0
+     */
     private function setSavedProfileId(int $targetId, int $actualId): bool
     {
         if ($actualId <= 0) {
@@ -442,6 +632,13 @@ class ProfileModel extends AdminModel
         return $db->getAffectedRows() > 0;
     }
 
+    /**
+     * Ensure Profile Singleton Id.
+     *
+     * @return  ?integer  The resulting value.
+     *
+     * @since   1.0.0
+     */
     private function ensureProfileSingletonId(): ?int
     {
         $db = $this->getDatabase();

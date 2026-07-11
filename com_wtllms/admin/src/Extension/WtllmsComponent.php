@@ -16,15 +16,42 @@ use Joomla\CMS\Extension\BootableExtensionInterface;
 use Joomla\CMS\Extension\MVCComponent;
 use Psr\Container\ContainerInterface;
 
+/**
+ * Wtllms component extension.
+ *
+ * @since  1.0.0
+ */
 final class WtllmsComponent extends MVCComponent implements BootableExtensionInterface
 {
+    /**
+     * The container.
+     *
+     * @var    ?ContainerInterface
+     * @since  1.0.0
+     */
     private ?ContainerInterface $container = null;
 
+    /**
+     * Boot.
+     *
+     * @param   ContainerInterface  $container         The dependency injection container.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     public function boot(ContainerInterface $container): void
     {
         $this->container = $container;
     }
 
+    /**
+     * Get the container.
+     *
+     * @return  ContainerInterface  The resulting value.
+     *
+     * @since   1.0.0
+     */
     public function getContainer(): ContainerInterface
     {
         if ($this->container === null) {

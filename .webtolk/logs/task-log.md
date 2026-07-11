@@ -1,5 +1,39 @@
 # Task Log
 
+## 2026-07-11T10:03:52+04:00
+
+- Task: add Joomla 6 PHPDoc to active class members and determine whether Intent/Page controllers are necessary with REST considered.
+- Result: 372 blocks added, zero missing on repeat audit, controllers retained, package updated, admin/REST assurance passed.
+- Package SHA256: `B597EC096F2CA2D66529680E0E533FCAE2E411C5790229D8FD7570C00BEE644E`.
+
+## 2026-07-11T09:44:46+04:00
+
+- Task: make llms.txt preserve the Joomla administrator menu like Profile.
+- Status: completed, packaged, updated, and browser-verified.
+- Package SHA256: `57ECF5C14B411AEFE4DE0EF08E986FDB70365C5217A40717EDAB0333FAC6DEAA`.
+
+## 2026-07-11T09:42:15+04:00
+
+- Task: add explicit generated-prefix/manual-heading rules to the public llms.txt REST schema.
+- Status: completed, packaged, installed, and live-verified.
+- Package SHA256: `5FC56F1387C237D753A10BEEB63B1B0A37011158D564300010FD797F8C6C1D86`.
+
+## 2026-07-11T09:31:53+04:00
+
+- Task: correct demo-j5 generation UI/message/file status/schema, inventory the external site, populate WT LLMs through REST, and regenerate.
+- Status: completed; package updated on stand and all requested runtime checks passed.
+- Result: 9 intents, 32 canonical pages, valid public files, 32/32 canonical URLs HTTP 200.
+- Package: `pkg_wtllms_1.0.0.zip`, SHA256 `29C374AA7FAF5B99EB82EBA88E5C70999101ED90E4EB0F9E0FFC3867D67196D2`.
+- Residual: generated files surviving uninstall remains an explicit owner-policy decision.
+
+## 2026-07-11T09:05:05+04:00
+
+- Task: full demo-j5 package lifecycle, administrator CRUD, REST CRUD, generation, and Markdown assurance.
+- Files: assurance artifacts, platform readiness, orchestration handoff, project context, and required logs.
+- Tools: PhpStorm MCP, Serena policy check, Playwright MCP browser fallback, controlled shell fallback.
+- Status: core test scope passed; release recommendation conditional with two medium and two low findings.
+- Risks: generated files remain public after uninstall; dashboard file state is incorrect; postflight schema URL is stale.
+
 ## 2026-07-09T12:16:48+04:00 - Product-question closure by plugin-parameter clarification
 - Agent/role: Codex orchestration.
 - Task/scope: record the owner clarification that the remaining root/home Markdown scope choice is not an open product backlog item because it is already controlled by the plugin extraction parameter.
@@ -1191,9 +1225,9 @@ Use `templates/logs/task-log.template.md` for each appended entry.
 ## 2026-07-09T17:32:19+04:00 - documentation screenshots for public 1.0.0 admin UI
 - Task/scope: capture Russian and English documentation screenshots for the WT LLMs component and plugin admin UI, keep 16:9 / 1920x1080, split longer views into multiple screenshots, and save the result in project agent artifacts.
 - Files changed/analyzed: live Joomla administrator routes com_wtllms view=main/profile/pages and com_plugins view=plugin extension_id=396; .webtolk/tmp/capture-doc-screenshots.py; .webtolk/tmp/capture-addon-settings-screenshots.js; .webtolk/tmp/doc-screenshot-capture-summary.json; .webtolk/artifacts/assurance/screenshots/2026-07-09-public-release/**; implementation/assurance/orchestration/log artifacts.
-- Tools: PhpStorm indexed search for artifact/context navigation; Playwright MCP for live admin login/context probing; shell fallback for exact file edits and PNG header inspection because pply_patch/iew_image are not reliable in the current Windows sandbox wrapper; Node + Chrome CDP helper for final screenshot pixel capture after Playwright screenshot timeouts.
+- Tools: PhpStorm indexed search for artifact/context navigation; Playwright MCP for live admin login/context probing; shell fallback for exact file edits and PNG header inspection because apply_patch/view_image are not reliable in the current Windows sandbox wrapper; Node + Chrome CDP helper for final screenshot pixel capture after Playwright screenshot timeouts.
 - Verification: canonical screenshot set saved for
-u-RU and n-GB; all canonical PNG headers are 1920x1080; profile/pages lower sections were captured separately; plugin edit screen fit in a single viewport.
+u-RU and en-GB; all canonical PNG headers are 1920x1080; profile/pages lower sections were captured separately; plugin edit screen fit in a single viewport.
 - Risks: screenshot folder may still contain a few older intermediate PNGs from the earlier failed naming scheme because direct deletion returned access denied; the folder README marks the canonical documentation set.
 
 ## 2026-07-09T17:58:00+04:00 - Public Release Publication Metadata
@@ -1289,3 +1323,42 @@ Completed requested cleanup implementation and verification. Active source/packa
 - Follow-up: review/stage the changed source and flow artifacts; no runtime blocker remains on the local stand.
 - Flow artifact note: `project-context.yaml` was normalized through PhpStorm MCP so the historical `notes` text is valid YAML and the current package/context fields parse cleanly.
 - VCS note: owner requested commit and push after this checkpoint; stage and handoff artifacts were updated before staging.
+
+## 2026-07-11T08:35:37+04:00 - Flow Recovery After Full Local Lifecycle Commit
+- Task: reload `.webtolk`, load Joomla platform knowledge from `E:/.agents`, reconcile current git/package state, fill required recovery/orchestration artifacts, and report the resume point.
+- Files: `.webtolk/artifacts/investigation/status-recovery-2026-07-11.md`; `.webtolk/artifacts/orchestration/stage-decision.md`; `.webtolk/artifacts/orchestration/next-skill-handoff.md`; `.webtolk/artifacts/artifact-index.md`; `.webtolk/artifacts/architecture/platform-readiness.md`; `.webtolk/context/project-context.yaml`; `.webtolk/logs/*`.
+- Tools: Serena project activation/manual; PhpStorm MCP project file discovery and artifact reads; local Joomla platform docs; shell fallback for external docs, git status/log, package hash, and artifact inventory.
+- Status: completed for status recovery. Current HEAD is `8904376 Verify WT LLMs full local lifecycle`; working tree is clean; current package SHA256 is `1885C0540919227632F64308F074ADE6F3DAB0804A5BB90C8293E5E751929E96`.
+- Follow-up: start the next owner request from `intake-scope`; if release/publication is reopened, use the runtime-verified package hash above as the local assurance baseline.
+
+## 2026-07-11T10:52:00+04:00
+
+- Task: investigate how the Markdown alternate for the home page is created and what URL it receives.
+- Files analyzed: `plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php`, `plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml`, project flow/platform documents.
+- Status: completed as read-only investigation.
+- Result: source-level home Markdown URL is `https://demo-j5.web-tolk.ru/?markdown=1`; `.md` suffix is used only when the current path is not `/`.
+- Runtime note: live `demo-j5` currently returns HTML for `/?markdown=1` and does not advertise the Markdown alternate in the home head, consistent with the plugin being disabled after prior assurance.
+
+## 2026-07-11T11:14:00+04:00
+
+- Task: make WT LLMs instructions on demo-j5 Russian via REST API.
+- Files/artifacts: `.webtolk/artifacts/assurance/demo-j5-russian-instructions-rest-2026-07-11.md`; temporary REST JSON request bodies under `.webtolk/tmp/`.
+- Status: completed.
+- Result: Profile AI rules, restrictions, fallback behavior, audience/geography, and manual `llms_txt` were patched through REST API; public files were regenerated through the administrator dashboard because generation is not an active REST endpoint.
+- Verification: REST GET confirms saved Russian fields; dashboard reports successful generation; public file metadata shows `2026-07-11 07:12:26` UTC, `llms.txt` 4404 bytes and `llms.json` 23492 bytes.
+
+## 2026-07-11T11:24:00+04:00
+
+- Task: move `DebugErrorAwareTrait` into `com_wtllms/admin/src/Trait` and fix namespaces.
+- Status: completed in source.
+- Verification: PHP lint passed for the moved trait and all 7 affected models; grep guard confirms explicit imports and no old trait file in `Model`.
+
+## 2026-07-11T11:34:00+04:00
+- Applied PSR-12 PHPDoc alias cleanup: boolean -> bool in changed PHP files; schema descriptor strings intentionally unchanged.
+
+## 2026-07-11T11:47:00+04:00
+- Rebuilt .packages/pkg_wtllms_1.0.0.zip and prepared current source for commit/push.
+
+
+## 2026-07-11T11:47:00+04:00
+- Rebuilt .packages/pkg_wtllms_1.0.0.zip and prepared current source for commit/push.

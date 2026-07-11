@@ -12,8 +12,20 @@ namespace Webtolk\Component\Wtllms\Administrator\Service;
 
 defined('_JEXEC') or die;
 
+/**
+ * Schema Descriptor service.
+ *
+ * @since  1.0.0
+ */
 final class SchemaDescriptorService
 {
+    /**
+     * Get the llms json agent schema.
+     *
+     * @return  array  The resulting data.
+     *
+     * @since   1.0.0
+     */
     public function getLlmsJsonAgentSchema(): array
     {
         return [
@@ -116,6 +128,14 @@ final class SchemaDescriptorService
                     'guidance' => 'Use official social network, directory, marketplace, or organization-profile URLs. One URL per line or comma-separated.',
                     'example' => 'https://example.com/company-profile',
                 ],
+                'use_schema_org' => [
+                    'type' => 'integer boolean',
+                    'required' => false,
+                    'output_path' => 'profile.same_as',
+                    'why_fill' => 'Selects whether Joomla Schema.org integration is reserved as the identity source instead of manual same_as values.',
+                    'accepted_values' => [0, 1],
+                    'guidance' => 'Use 0 for manual same_as values. The current component keeps this as a reserved switch and does not import Schema.org data automatically.',
+                ],
                 'is_location_bound' => [
                     'type' => 'integer boolean',
                     'required' => false,
@@ -217,6 +237,15 @@ final class SchemaDescriptorService
                     'output_path' => 'extensions',
                     'why_fill' => 'Allows project-specific extension blocks without changing the base schema.',
                     'guidance' => 'Must be a valid JSON object. Leave empty unless an integration explicitly needs it.',
+                ],
+            ],
+            'llmstxt_fields' => [
+                'llms_txt' => [
+                    'type' => 'Markdown string',
+                    'required' => false,
+                    'output_path' => '/llms.txt body after the generated profile sections',
+                    'why_fill' => 'Adds manually curated discovery content to the generated llms.txt file.',
+                    'guidance' => 'Provide concise factual Markdown. Do not add a level-one heading or an introductory blockquote: both are generated automatically from the Profile. Do not duplicate the generated Profile sections or the structured Intents and Canonical Pages data. Start manual content directly with a level-two heading (##).',
                 ],
             ],
             'import_fields' => [

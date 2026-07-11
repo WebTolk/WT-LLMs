@@ -17,8 +17,20 @@ use Joomla\CMS\Menu\MenuItem;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
 
+/**
+ * Public Url service.
+ *
+ * @since  1.0.0
+ */
 final class PublicUrlService
 {
+    /**
+     * Build the generated files urls.
+     *
+     * @return  array  The resulting data.
+     *
+     * @since   1.0.0
+     */
     public function buildGeneratedFilesUrls(): array
     {
         return [
@@ -27,11 +39,29 @@ final class PublicUrlService
         ];
     }
 
+    /**
+     * Build the root file url.
+     *
+     * @param   string  $filename          The file name.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     public function buildRootFileUrl(string $filename): string
     {
         return rtrim(Uri::root(), '/') . '/' . ltrim($filename, '/');
     }
 
+    /**
+     * Build the menu item url.
+     *
+     * @param   integer  $itemId            The record identifier.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     public function buildMenuItemUrl(int $itemId): string
     {
         if ($itemId <= 0) {
@@ -54,6 +84,15 @@ final class PublicUrlService
         return Route::link('site', $link, false, Route::TLS_IGNORE, true);
     }
 
+    /**
+     * Normalize the site url.
+     *
+     * @param   string  $url               The URL to process.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     public function normalizeSiteUrl(string $url): string
     {
         $url = trim($url);

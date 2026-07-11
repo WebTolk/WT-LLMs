@@ -1,5 +1,48 @@
 # Next Skill Handoff
 
+## 2026-07-11T10:03:52+04:00 - Joomla 6 PHPDoc closure
+
+- Active payload class/member PHPDoc coverage is complete; repeat missing audit is zero.
+- Intent/Page admin controllers remain by design; REST stays in the separate API controller and uses shared administrator models.
+- Current package SHA256: `B597EC096F2CA2D66529680E0E533FCAE2E411C5790229D8FD7570C00BEE644E`.
+- Demo-j5 final data: 9 intents and 32 pages after temporary CRUD cleanup.
+- Next skill: `intake-scope` for new work.
+
+## 2026-07-11T09:44:46+04:00 - llms.txt menu closure
+
+- llms.txt no longer sets `hidemainmenu`; demo-j5 shows the same visible Joomla main menu as Profile.
+- Current package SHA256: `57ECF5C14B411AEFE4DE0EF08E986FDB70365C5217A40717EDAB0333FAC6DEAA`.
+- Next skill: `intake-scope` for new work.
+
+## 2026-07-11T09:42:15+04:00 - schema-guidance closure
+
+- Public llms.txt guidance now forbids H1/introductory quote duplication and requires manual Markdown to start with `##`.
+- Live endpoint verification passed on demo-j5.
+- Current package SHA256: `5FC56F1387C237D753A10BEEB63B1B0A37011158D564300010FD797F8C6C1D86`.
+- Next skill: `intake-scope` for new work.
+
+## 2026-07-11T09:31:53+04:00 - Release To Intake Handoff
+
+- Completed: removed stray Generate toolbars, corrected success URLs and dashboard metadata, aligned public schema with real forms, corrected postflight route copy, inventoried demo-j5, populated it by REST, and regenerated.
+- Current package: `.packages/pkg_wtllms_1.0.0.zip`, SHA256 `29C374AA7FAF5B99EB82EBA88E5C70999101ED90E4EB0F9E0FFC3867D67196D2`.
+- Current stand data: factual Profile/llms.txt, Import disabled, 9 intents, 32 canonical pages.
+- Runtime evidence: public files HTTP 200, llms.json valid, every canonical URL HTTP 200, no duplicate keys/URLs or broken intent references.
+- Required next skill: `intake-scope` for unrelated work.
+- Conditional next skill: `implementation` if the owner decides that uninstall must delete generated `llms.txt`, `llms.json`, and legacy `llms-full.txt`.
+
+## 2026-07-11T09:05:05+04:00 - Assurance To Implementation Handoff
+
+- Stage: `assurance` complete with conditional release recommendation.
+- Evidence: `.webtolk/artifacts/assurance/demo-j5-full-cycle-assurance-2026-07-11.md`.
+- Package/stand: exact `pkg_wtllms 1.0.0` SHA256 `1885C0540919227632F64308F074ADE6F3DAB0804A5BB90C8293E5E751929E96` is installed on demo-j5.
+- Open implementation findings:
+  - align dashboard file-info keys between `LlmstxtModel` and `Main/HtmlView`;
+  - format generation success with the returned public URLs;
+  - replace dotted schema route in package EN/RU postflight text;
+  - implement the owner-selected generated-file uninstall policy, including legacy `llms-full.txt`.
+- Final stand state is clean-install defaults with empty Intent/Page collections, regenerated public files without QA markers, and Markdown system plugin disabled.
+- Allowed next skill: `implementation`; return to `code-assurance` after fixes.
+
 ## 2026-07-09T13:17:22+04:00 - After stable 1.0.0 local release build
 
 - Completed in this slice:
@@ -930,3 +973,15 @@ Known tooling note: packager creates a valid ZIP but returns a Windows cleanup w
 - Important REST note: Joomla API on this stand requires `Accept: application/vnd.api+json` or `*/*`; `Accept: application/json` returns 406.
 - Open decision only if owner wants stricter cleanup: whether package uninstall should delete generated public root files `/llms.txt` and `/llms.json`. Current lifecycle is clean for extension rows, schema, content types, menus, installed directories, and package manifests.
 - VCS handoff: owner requested commit and push after this assurance checkpoint; commit/push verification should use this section plus package hash `1885C0540919227632F64308F074ADE6F3DAB0804A5BB90C8293E5E751929E96`.
+
+## 2026-07-11T08:35:37+04:00 - Current Resume Point
+
+- Current stage: `orchestration / status-recovery complete`.
+- Current HEAD: `8904376 Verify WT LLMs full local lifecycle`.
+- Working tree: clean.
+- Current package: `.packages/pkg_wtllms_1.0.0.zip`, SHA256 `1885C0540919227632F64308F074ADE6F3DAB0804A5BB90C8293E5E751929E96`.
+- Last completed evidence: `.webtolk/artifacts/assurance/full-local-cycle-assurance-2026-07-10.md`.
+- Verified surfaces in that assurance: browser clean install, same-ZIP update, package uninstall, final reinstall, administrator CRUD, REST CRUD, administrator generation, public `/llms.txt`, valid `/llms.json`, and Markdown alternate generation.
+- Next skill: `intake-scope` for a new owner request.
+- If release/publication is reopened: start from the runtime-verified package hash above, then verify the intended public update/changelog feed behavior before changing publication metadata.
+- If cleanup is reopened: decide whether generated public root files `/llms.txt` and `/llms.json` should be removed on package uninstall.

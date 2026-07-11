@@ -1,5 +1,42 @@
 # Stage Decision
 
+## 2026-07-11T10:03:52+04:00 - Joomla 6 PHPDoc release closure
+
+- Current stage: `release`.
+- Decision: PHPDoc coverage, controller necessity analysis, package delivery, admin smoke, and REST CRUD assurance passed.
+- Controller decision: retain Intent/Page item and collection controllers.
+- Next stage: `intake-ready`.
+
+## 2026-07-11T09:44:46+04:00 - llms.txt menu release closure
+
+- Current stage: `release`.
+- Decision: the llms.txt administrator-menu regression is fixed, packaged, installed, and browser-verified against Profile.
+- Next stage: `intake-ready`.
+
+## 2026-07-11T09:42:15+04:00 - llms.txt schema-guidance release closure
+
+- Current stage: `release`.
+- Decision: requested public-schema clarification is implemented, packaged, installed, and verified on demo-j5.
+- Next stage: `intake-ready`.
+
+## 2026-07-11T09:31:53+04:00 - Release closure after demo-j5 correction
+
+- Current stage: `release`.
+- Decision: implementation and assurance gates passed for the requested toolbar, generation-message, dashboard-file-info, public-schema, external inventory, REST population, and regeneration scope.
+- Package truth: `.packages/pkg_wtllms_1.0.0.zip`, SHA256 `29C374AA7FAF5B99EB82EBA88E5C70999101ED90E4EB0F9E0FFC3867D67196D2`, installed on demo-j5.
+- Runtime truth: 9 intents, 32 canonical pages, valid public llms.txt/llms.json, and 32/32 canonical URLs HTTP 200.
+- Residual: generated-root-file uninstall policy remains outside this correction and requires an owner decision before implementation.
+- Next stage: `intake-ready` for new work, or `implementation` only if the owner selects an uninstall cleanup policy.
+
+## 2026-07-11T09:05:05+04:00 - Demo J5 Full Cycle
+
+- Current stage: `assurance`.
+- Decision: core runtime acceptance passed, but release gate is conditional because two medium and two low findings remain open.
+- Required assurance artifacts are populated and linked from the artifact index.
+- Tool policy: PhpStorm MCP and Serena were attempted first; Serena had no PHP language server. Chrome DevTools MCP was unavailable, so Playwright MCP served as browser fallback. Shell was limited to external platform docs, Git/hash/time checks, and logged telemetry.
+- Next skill: `implementation` for dashboard/status, success-message, and schema-route text fixes.
+- Owner decision required before implementation: whether uninstall removes generated `/llms.txt`, `/llms.json`, and legacy `/llms-full.txt`, or preserves them with an explicit warning.
+
 ## 2026-07-09T13:17:22+04:00 - stable 1.0.0 release packaging completed locally
 
 - Current stage: `release-delivery`.
@@ -977,3 +1014,14 @@ Decision: ready for owner review. The active package and installed local stand a
 - Installer-script SQL rule: confirmed; package and component installer scripts have no SQL operations. SQL is in install/update/uninstall SQL files.
 - Residual risk: generated root files remain after uninstall by current behavior; they are not package-installed files. Decide separately if owner wants uninstall to delete generated public AI files.
 - Next stage: VCS delivery by owner request, then owner review tomorrow. If release publication is reopened, use the `1885C0540919227632F64308F074ADE6F3DAB0804A5BB90C8293E5E751929E96` package hash as the local runtime-verified artifact.
+
+## 2026-07-11T08:35:37+04:00 - flow recovery after full local lifecycle commit
+
+- Current stage: `orchestration / status-recovery complete`.
+- Decision: no implementation or assurance blocker is open in the current flow state. Resume from `intake-scope` for the next owner request.
+- Platform gate: Joomla platform contract and required local Joomla toolkit sources were reloaded from `E:/.agents`.
+- Tool policy result: Serena and PhpStorm MCP were checked/used first; shell was used as controlled fallback for external shared docs, git/hash evidence, and exact filesystem inventory, with telemetry recorded.
+- Git evidence: `main` is clean at `8904376 Verify WT LLMs full local lifecycle`, matching `origin/main`.
+- Package evidence: `.packages/pkg_wtllms_1.0.0.zip` SHA256 `1885C0540919227632F64308F074ADE6F3DAB0804A5BB90C8293E5E751929E96`.
+- Assurance evidence: `.webtolk/artifacts/assurance/full-local-cycle-assurance-2026-07-10.md` records browser install/update/uninstall/reinstall, admin CRUD, REST CRUD, generation, public AI files, Markdown alternate generation, static guards, and PHP lint.
+- Residual decision: generated root `/llms.txt` and `/llms.json` remain after uninstall by current behavior; decide separately if uninstall must delete generated site artifacts.

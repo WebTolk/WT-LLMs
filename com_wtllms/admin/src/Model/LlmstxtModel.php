@@ -12,16 +12,41 @@ use Joomla\CMS\Versioning\VersionableModelTrait;
 use Webtolk\Component\Wtllms\Administrator\Service\ComponentLogService;
 use Webtolk\Component\Wtllms\Administrator\Service\PublicUrlService;
 use Webtolk\Component\Wtllms\Administrator\Service\TxtBuilderService;
+use Webtolk\Component\Wtllms\Administrator\Trait\DebugErrorAwareTrait;
 
+/**
+ * Llmstxt model.
+ *
+ * @since  1.0.0
+ */
 class LlmstxtModel extends AdminModel
 {
     use DebugErrorAwareTrait;
     use VersionableModelTrait;
 
+    /**
+     * The content type alias.
+     *
+     * @var    string
+     * @since  1.0.0
+     */
     public $typeAlias = 'com_wtllms.llmstxt';
 
+    /**
+     * The language string prefix.
+     *
+     * @var    string
+     * @since  1.0.0
+     */
     protected $text_prefix = 'COM_WTLLMS_LLMSTXT';
 
+    /**
+     * Populate State.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     protected function populateState(): void
     {
         parent::populateState();
@@ -29,6 +54,16 @@ class LlmstxtModel extends AdminModel
         $this->setState('llmstxt.id', $id > 0 ? $id : 1);
     }
 
+    /**
+     * Get the form.
+     *
+     * @param   mixed  $data              The submitted data.
+     * @param   mixed  $loadData          Whether to load form data.
+     *
+     * @return  Form|bool  The resulting value.
+     *
+     * @since   1.0.0
+     */
     public function getForm($data = [], $loadData = true): Form|bool
     {
         $form = $this->loadForm('com_wtllms.llmstxt', 'llmstxt', ['control' => 'jform', 'load_data' => $loadData]);
@@ -36,6 +71,15 @@ class LlmstxtModel extends AdminModel
         return $form ?: false;
     }
 
+    /**
+     * Save the submitted data.
+     *
+     * @param   mixed  $data              The submitted data.
+     *
+     * @return  bool  True on success; false otherwise.
+     *
+     * @since   1.0.0
+     */
     public function save($data): bool
     {
         $data['id']    = (int) ($data['id'] ?? 1) ?: 1;
@@ -57,6 +101,13 @@ class LlmstxtModel extends AdminModel
         return $saved;
     }
 
+    /**
+     * Get the api data.
+     *
+     * @return  object  The resulting object.
+     *
+     * @since   1.0.0
+     */
     public function getApiData(): object
     {
         $item = $this->getItem(1);
@@ -71,6 +122,15 @@ class LlmstxtModel extends AdminModel
         return (object) $data;
     }
 
+    /**
+     * Save the api.
+     *
+     * @param   array  $data              The submitted data.
+     *
+     * @return  object  The resulting object.
+     *
+     * @since   1.0.0
+     */
     public function saveApi(array $data): object
     {
         $payload = ['id' => 1, 'title' => Text::_('COM_WTLLMS_MENU_LLMS_TXT')];
@@ -86,11 +146,29 @@ class LlmstxtModel extends AdminModel
         return $this->getApiData();
     }
 
+    /**
+     * Get the llms txt file status.
+     *
+     * @param   ?object  $item              The item.
+     *
+     * @return  array  The resulting data.
+     *
+     * @since   1.0.0
+     */
     public function getLlmsTxtFileStatus(?object $item = null): array
     {
         return $this->getRootTextFileStatus('llms.txt', (new TxtBuilderService($this->getDatabase()))->buildLlmsTxt($item ?? (object) []));
     }
 
+    /**
+     * Get the dashboard files.
+     *
+     * @param   ?object  $item              The item.
+     *
+     * @return  array  The resulting data.
+     *
+     * @since   1.0.0
+     */
     public function getDashboardFiles(?object $item = null): array
     {
         $llmstxt = $item ?? $this->getItem($this->getState('llmstxt.id', 1));
@@ -103,6 +181,13 @@ class LlmstxtModel extends AdminModel
         ];
     }
 
+    /**
+     * Load the form data.
+     *
+     * @return  mixed  The resulting value.
+     *
+     * @since   1.0.0
+     */
     protected function loadFormData(): mixed
     {
         $data = Factory::getApplication()->getUserState('com_wtllms.edit.llmstxt.data', []);
@@ -116,6 +201,15 @@ class LlmstxtModel extends AdminModel
         return $data;
     }
 
+    /**
+     * Prepare the table.
+     *
+     * @param   mixed  $table             The table instance.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     protected function prepareTable($table): void
     {
         $date = Factory::getDate()->toSql();
@@ -132,6 +226,16 @@ class LlmstxtModel extends AdminModel
         $table->modified_by = $user->id;
     }
 
+    /**
+     * Get the root text file status.
+     *
+     * @param   string  $fileName          The file name.
+     * @param   string  $expectedContent   The expected content.
+     *
+     * @return  array  The resulting data.
+     *
+     * @since   1.0.0
+     */
     private function getRootTextFileStatus(string $fileName, string $expectedContent): array
     {
         $path = JPATH_ROOT . '/' . $fileName;
@@ -187,6 +291,17 @@ class LlmstxtModel extends AdminModel
         ];
     }
 
+    /**
+     * Get the dashboard file info.
+     *
+     * @param   string  $fileName          The file name.
+     * @param   string  $url               The URL to process.
+     * @param   string  $fallbackGeneratedAt The fallback generated at.
+     *
+     * @return  array  The resulting data.
+     *
+     * @since   1.0.0
+     */
     private function getDashboardFileInfo(string $fileName, string $url, string $fallbackGeneratedAt = ''): array
     {
         $path = JPATH_ROOT . '/' . $fileName;
@@ -206,6 +321,15 @@ class LlmstxtModel extends AdminModel
         ];
     }
 
+    /**
+     * Get the api storage data.
+     *
+     * @param   object  $item              The item.
+     *
+     * @return  array  The resulting data.
+     *
+     * @since   1.0.0
+     */
     private function getApiStorageData(object $item): array
     {
         return [

@@ -16,10 +16,29 @@ use Joomla\CMS\Table\Table;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Event\DispatcherInterface;
 
+/**
+ * Profile table.
+ *
+ * @since  1.0.0
+ */
 final class ProfileTable extends Table
 {
+    /**
+     * Whether null values are supported.
+     *
+     * @var    bool
+     * @since  1.0.0
+     */
     protected $_supportNullValue = true;
 
+    /**
+     * Initialise the object.
+     *
+     * @param   DatabaseInterface     $db                The database driver.
+     * @param   ?DispatcherInterface  $dispatcher        The event dispatcher.
+     *
+     * @since   1.0.0
+     */
     public function __construct(DatabaseInterface $db, ?DispatcherInterface $dispatcher = null)
     {
         parent::__construct('#__wtllms_profiles', 'id', $db, $dispatcher);

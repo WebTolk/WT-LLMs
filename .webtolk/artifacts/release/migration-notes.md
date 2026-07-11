@@ -1,5 +1,32 @@
 # Migration Notes
 
+## 2026-07-11 - Joomla 6 PHPDoc rebuild
+
+- No database or REST route migration is required.
+- Administrator Intent/Page controller names and tasks are unchanged.
+- `DebugErrorAwareTrait::setError()` now declares the void behavior already provided by supported Joomla core versions.
+- Existing component data is preserved.
+
+## 2026-07-11 - llms.txt administrator menu
+
+- No database migration is required.
+- Updating the package removes the llms.txt-only `hidemainmenu` behavior; stored component data is unchanged.
+
+## 2026-07-11 - llms.txt schema guidance
+
+- No database migration is required.
+- The public schema contract is stricter for AI agents filling `llms_txt`: omit H1 and the introductory quote, avoid generated-data duplication, and begin manual content with `##`.
+- Existing stored content is not rewritten automatically.
+
+## 2026-07-11 - pkg_wtllms 1.0.0 correction rebuild
+
+- No database schema migration is required.
+- Install through the normal Joomla package update path using `.packages/pkg_wtllms_1.0.0.zip`.
+- Corrected archive SHA256 is `29C374AA7FAF5B99EB82EBA88E5C70999101ED90E4EB0F9E0FFC3867D67196D2`.
+- Existing Profile, llms.txt, Import, Intent, and Canonical Page data are preserved by update.
+- The public schema route is `/api/index.php/v1/wtllms/llmsjson/schema`; the old dotted route remains removed.
+- Generation remains an administrator dashboard action; REST is used for data population, not file generation.
+
 ## 2026-07-09 - pkg_wtllms 1.0.0 stable release
 
 - No database schema migration is required.

@@ -1,5 +1,45 @@
 # Changed Files
 
+## 2026-07-11 Joomla 6 PHPDoc Coverage
+
+- Active PHP class files under `com_wtllms/admin/src` and `com_wtllms/api/src`.
+- Component/plugin `services/provider.php` files.
+- `com_wtllms/script.php` and package-root `script.php`.
+- Active class files under `plg_system_wtmdsitealternateversion/src` and `plg_webservices_wtllms/src`.
+- `com_wtllms/admin/src/Model/DebugErrorAwareTrait.php` void-contract correction.
+- `.webtolk/tmp/add-joomla-docblocks.php` repeatable AST audit/codemod helper.
+- `.webtolk/artifacts/investigation/intent-page-controller-necessity-2026-07-11.md`.
+- `.webtolk/artifacts/assurance/joomla6-phpdoc-controller-assurance-2026-07-11.md`.
+- `.packages/pkg_wtllms_1.0.0.zip` and required flow artifacts/logs.
+
+## 2026-07-11 llms.txt Administrator Menu Visibility
+
+- `com_wtllms/admin/src/View/Llmstxt/HtmlView.php`
+- `.packages/pkg_wtllms_1.0.0.zip`
+- Required flow summary, assurance, release, orchestration, context, cursor, evolve, and log artifacts.
+
+## 2026-07-11 REST Schema llms.txt Authoring Guidance
+
+- `com_wtllms/admin/src/Service/SchemaDescriptorService.php`
+- `.packages/pkg_wtllms_1.0.0.zip`
+- Required implementation, assurance, release, orchestration, context, cursor, evolve, and log artifacts.
+
+## 2026-07-11 Demo J5 Generation And Schema Correction
+
+- `com_wtllms/admin/src/View/Llmstxt/HtmlView.php`
+- `com_wtllms/admin/src/View/Llmsjson/HtmlView.php`
+- `com_wtllms/admin/src/Controller/MainController.php`
+- `com_wtllms/admin/src/View/Main/HtmlView.php`
+- `com_wtllms/admin/src/Service/SchemaDescriptorService.php`
+- `com_wtllms/admin/language/en-GB/com_wtllms.ini`
+- `com_wtllms/admin/language/ru-RU/com_wtllms.ini`
+- `language/en-GB/pkg_wtllms.sys.ini`
+- `language/ru-RU/pkg_wtllms.sys.ini`
+- `.packages/pkg_wtllms_1.0.0.zip`
+- `.webtolk/artifacts/investigation/demo-j5-external-site-inventory-2026-07-11.md`
+- `.webtolk/artifacts/assurance/demo-j5-content-fill-regeneration-2026-07-11.md`
+- Required implementation, assurance, release, orchestration, evolve, context, cursor, and log artifacts.
+
 ## 2026-07-09T13:17:22+04:00 - stable 1.0.0 release packaging
 
 - `pkg_wtllms.xml`
@@ -1871,9 +1911,9 @@ Primary changed areas:
 - com_wtllms/admin/src/View/FileEditView.php - added neutral shared file edit view; replaces AiFileEditView.php.
 - com_wtllms/admin/src/View/Llmstxt/HtmlView.php, com_wtllms/admin/src/View/Llmsjson/HtmlView.php - now extend FileEditView and use the active 	itleKey property.
 - com_wtllms/admin/tmpl/llmstxt/default.php, llmsjson/default.php, profile/default.php, import/default.php - singleton forms now use Joomla's default layout.
-- Deleted/removed from active source: singleton dit.php layouts and com_wtllms/admin/src/View/AiFileEditView.php.
+- Deleted/removed from active source: singleton edit.php layouts and com_wtllms/admin/src/View/AiFileEditView.php.
 - com_wtllms/wtllms.xml, com_wtllms/admin/presets/wtllms.xml, singleton controllers/templates - removed unnecessary layout=edit links for singleton forms.
-- Installed joomla.local payload was synchronized for the same component files and old installed singleton dit.php / AiFileEditView.php files were removed.
+- Installed joomla.local payload was synchronized for the same component files and old installed singleton edit.php / AiFileEditView.php files were removed.
 
 ## 2026-07-10T14:45:05+04:00 - remove shared file edit view
 
@@ -1898,3 +1938,29 @@ Primary changed areas:
 - New local stand verification helpers: `E:/OSPanel/home/joomla.local/public/tmp/wtllms-verify-state.php`, `E:/OSPanel/home/joomla.local/public/tmp/wtllms-verify-crud.php`.
 - Rebuilt package artifact: `.packages/pkg_wtllms_1.0.0.zip`, SHA256 `1885C0540919227632F64308F074ADE6F3DAB0804A5BB90C8293E5E751929E96`.
 - Flow updates: task log, agent log, verification log, change summary, test plan, test cases, browser verification report, review findings, stage decision, next handoff, artifact index, project context, cursor, and tool telemetry.
+
+## 2026-07-11T11:24:00+04:00 - DebugErrorAwareTrait namespace move
+
+- Moved: `com_wtllms/admin/src/Model/DebugErrorAwareTrait.php` -> `com_wtllms/admin/src/Trait/DebugErrorAwareTrait.php`.
+- Updated namespace: `Webtolk\Component\Wtllms\Administrator\Trait`.
+- Updated imports in: `ProfileModel`, `ImportModel`, `LlmstxtModel`, `IntentModel`, `IntentsModel`, `PageModel`, `PagesModel`.
+
+## 2026-07-11T11:34:00+04:00 - PSR-12 boolean type aliases
+
+- script.php - PHPDoc type alias boolean changed to bool.
+- plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php - PHPDoc type alias boolean changed to bool.
+- com_wtllms/admin/src/Controller/PagesController.php - PHPDoc type alias boolean changed to bool.
+- com_wtllms/admin/src/Controller/LlmstxtController.php - PHPDoc type alias boolean changed to bool.
+- com_wtllms/admin/src/Controller/IntentsController.php - PHPDoc type alias boolean changed to bool.
+- com_wtllms/admin/src/Table/ProfileTable.php - PHPDoc type alias boolean changed to bool.
+- com_wtllms/admin/src/Table/PageTable.php - PHPDoc type alias boolean changed to bool.
+- com_wtllms/admin/src/Table/LlmstxtTable.php - PHPDoc type alias boolean changed to bool.
+- com_wtllms/admin/src/Table/IntentTable.php - PHPDoc type alias boolean changed to bool.
+- com_wtllms/admin/src/View/Main/HtmlView.php - PHPDoc type alias boolean changed to bool.
+- com_wtllms/admin/src/Service/BuilderSupportService.php - PHPDoc type alias boolean changed to bool.
+- com_wtllms/admin/src/Service/ComponentLogService.php - PHPDoc type alias boolean changed to bool.
+- com_wtllms/admin/src/Model/ImportModel.php - PHPDoc type alias boolean changed to bool.
+- com_wtllms/admin/src/Model/IntentModel.php - PHPDoc type alias boolean changed to bool.
+- com_wtllms/admin/src/Model/LlmstxtModel.php - PHPDoc type alias boolean changed to bool.
+- com_wtllms/admin/src/Model/ProfileModel.php - PHPDoc type alias boolean changed to bool.
+- com_wtllms/admin/src/Model/PageModel.php - PHPDoc type alias boolean changed to bool.

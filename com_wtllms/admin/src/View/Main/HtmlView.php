@@ -20,14 +20,46 @@ use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 use Webtolk\Component\Wtllms\Administrator\Model\LlmstxtModel;
 
+/**
+ * Html View implementation.
+ *
+ * @since  1.0.0
+ */
 final class HtmlView extends BaseHtmlView
 {
+    /**
+     * The current item.
+     *
+     * @var    object
+     * @since  1.0.0
+     */
     public object $item;
 
+    /**
+     * The generated file cards.
+     *
+     * @var    array
+     * @since  1.0.0
+     */
     public array $files = [];
 
+    /**
+     * Whether the current user can generate files.
+     *
+     * @var    bool
+     * @since  1.0.0
+     */
     public bool $canGenerate = false;
 
+    /**
+     * Display the view.
+     *
+     * @param   mixed  $tpl               The template file to load.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     public function display($tpl = null): void
     {
         /** @var LlmstxtModel $model */
@@ -43,6 +75,15 @@ final class HtmlView extends BaseHtmlView
         parent::display($tpl);
     }
 
+    /**
+     * Prepare the file cards.
+     *
+     * @param   array  $files             The files.
+     *
+     * @return  array  The resulting data.
+     *
+     * @since   1.0.0
+     */
     private function prepareFileCards(array $files): array
     {
         $titles = [
@@ -51,11 +92,12 @@ final class HtmlView extends BaseHtmlView
         ];
 
         foreach ($files as $key => $file) {
-            $status = (string) ($file['status'] ?? 'missing');
-            $generatedAt = trim((string) ($file['generated_at'] ?? ''));
-            $sizeBytes = $file['size_bytes'] ?? null;
+            $state = (string) ($file['state'] ?? 'missing');
+            $status = $state === 'ok' ? 'ready' : $state;
+            $generatedAt = trim((string) ($file['modified'] ?? ''));
+            $sizeBytes = array_key_exists('size', $file) ? $file['size'] : null;
 
-            $files[$key]['title'] = $titles[$key] ?? (string) ($file['filename'] ?? '');
+            $files[$key]['title'] = $titles[$key] ?? (string) ($file['file'] ?? '');
             $files[$key]['status'] = $status;
             $files[$key]['note_label'] = '';
 
@@ -76,6 +118,15 @@ final class HtmlView extends BaseHtmlView
         return $files;
     }
 
+    /**
+     * Format Bytes.
+     *
+     * @param   integer  $bytes             The bytes.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function formatBytes(int $bytes): string
     {
         if ($bytes < 1024) {

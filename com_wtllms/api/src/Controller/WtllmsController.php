@@ -14,10 +14,31 @@ use Webtolk\Component\Wtllms\Administrator\Model\PagesModel;
 use Webtolk\Component\Wtllms\Administrator\Model\ProfileModel;
 use Webtolk\Component\Wtllms\Administrator\Service\SchemaDescriptorService;
 
+/**
+ * Wtllms controller.
+ *
+ * @since  1.0.0
+ */
 final class WtllmsController extends AbstractApiController
 {
+    /**
+     * The default view.
+     *
+     * @var    string
+     * @since  1.0.0
+     */
     protected $default_view = 'wtllms';
 
+    /**
+     * Display Profile.
+     *
+     * @param   mixed  $cachable          The cachable.
+     * @param   mixed  $urlparams         The urlparams.
+     *
+     * @return  static  The resulting value.
+     *
+     * @since   1.0.0
+     */
     public function displayProfile($cachable = false, $urlparams = []): static
     {
         $this->assertAccess('core.manage');
@@ -29,6 +50,13 @@ final class WtllmsController extends AbstractApiController
         return $this;
     }
 
+    /**
+     * Edit Profile.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     public function editProfile(): void
     {
         $this->assertAccess('core.edit', 'JLIB_APPLICATION_ERROR_EDIT_NOT_PERMITTED');
@@ -43,6 +71,16 @@ final class WtllmsController extends AbstractApiController
         $this->sendJson(['data' => $model->getApiData()]);
     }
 
+    /**
+     * Display Llmstxt.
+     *
+     * @param   mixed  $cachable          The cachable.
+     * @param   mixed  $urlparams         The urlparams.
+     *
+     * @return  static  The resulting value.
+     *
+     * @since   1.0.0
+     */
     public function displayLlmstxt($cachable = false, $urlparams = []): static
     {
         $this->assertAccess('core.manage');
@@ -60,6 +98,13 @@ final class WtllmsController extends AbstractApiController
         return $this;
     }
 
+    /**
+     * Edit Llmstxt.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     public function editLlmstxt(): void
     {
         $this->assertAccess('core.edit', 'JLIB_APPLICATION_ERROR_EDIT_NOT_PERMITTED');
@@ -76,6 +121,16 @@ final class WtllmsController extends AbstractApiController
         $this->sendJson(['data' => $item]);
     }
 
+    /**
+     * Display Import.
+     *
+     * @param   mixed  $cachable          The cachable.
+     * @param   mixed  $urlparams         The urlparams.
+     *
+     * @return  static  The resulting value.
+     *
+     * @since   1.0.0
+     */
     public function displayImport($cachable = false, $urlparams = []): static
     {
         $this->assertAccess('core.manage');
@@ -87,6 +142,13 @@ final class WtllmsController extends AbstractApiController
         return $this;
     }
 
+    /**
+     * Edit Import.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     public function editImport(): void
     {
         $this->assertAccess('core.edit', 'JLIB_APPLICATION_ERROR_EDIT_NOT_PERMITTED');
@@ -102,6 +164,16 @@ final class WtllmsController extends AbstractApiController
         $this->sendJson(['data' => $item]);
     }
 
+    /**
+     * Display Intents.
+     *
+     * @param   mixed  $cachable          The cachable.
+     * @param   mixed  $urlparams         The urlparams.
+     *
+     * @return  static  The resulting value.
+     *
+     * @since   1.0.0
+     */
     public function displayIntents($cachable = false, $urlparams = []): static
     {
         $this->assertAccess('core.manage');
@@ -113,6 +185,16 @@ final class WtllmsController extends AbstractApiController
         return $this;
     }
 
+    /**
+     * Display Intent.
+     *
+     * @param   mixed  $cachable          The cachable.
+     * @param   mixed  $urlparams         The urlparams.
+     *
+     * @return  static  The resulting value.
+     *
+     * @since   1.0.0
+     */
     public function displayIntent($cachable = false, $urlparams = []): static
     {
         $this->assertAccess('core.manage');
@@ -130,6 +212,13 @@ final class WtllmsController extends AbstractApiController
         return $this;
     }
 
+    /**
+     * Add Intent.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     public function addIntent(): void
     {
         $this->assertAccess('core.create', 'JLIB_APPLICATION_ERROR_CREATE_RECORD_NOT_PERMITTED');
@@ -147,6 +236,13 @@ final class WtllmsController extends AbstractApiController
         $this->sendJson(['data' => $item], 201);
     }
 
+    /**
+     * Edit Intent.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     public function editIntent(): void
     {
         $this->assertAccess('core.edit', 'JLIB_APPLICATION_ERROR_EDIT_NOT_PERMITTED');
@@ -165,6 +261,13 @@ final class WtllmsController extends AbstractApiController
         $this->sendJson(['data' => $item]);
     }
 
+    /**
+     * Delete the intent.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     public function deleteIntent(): void
     {
         $this->assertAccess('core.delete', 'JLIB_APPLICATION_ERROR_DELETE_NOT_PERMITTED');
@@ -180,6 +283,16 @@ final class WtllmsController extends AbstractApiController
         $this->sendJson(['success' => true, 'data' => ['id' => $id]]);
     }
 
+    /**
+     * Display Pages.
+     *
+     * @param   mixed  $cachable          The cachable.
+     * @param   mixed  $urlparams         The urlparams.
+     *
+     * @return  static  The resulting value.
+     *
+     * @since   1.0.0
+     */
     public function displayPages($cachable = false, $urlparams = []): static
     {
         $this->assertAccess('core.manage');
@@ -191,6 +304,16 @@ final class WtllmsController extends AbstractApiController
         return $this;
     }
 
+    /**
+     * Display Page.
+     *
+     * @param   mixed  $cachable          The cachable.
+     * @param   mixed  $urlparams         The urlparams.
+     *
+     * @return  static  The resulting value.
+     *
+     * @since   1.0.0
+     */
     public function displayPage($cachable = false, $urlparams = []): static
     {
         $this->assertAccess('core.manage');
@@ -208,6 +331,13 @@ final class WtllmsController extends AbstractApiController
         return $this;
     }
 
+    /**
+     * Add Page.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     public function addPage(): void
     {
         $this->assertAccess('core.create', 'JLIB_APPLICATION_ERROR_CREATE_RECORD_NOT_PERMITTED');
@@ -225,6 +355,13 @@ final class WtllmsController extends AbstractApiController
         $this->sendJson(['data' => $item], 201);
     }
 
+    /**
+     * Edit Page.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     public function editPage(): void
     {
         $this->assertAccess('core.edit', 'JLIB_APPLICATION_ERROR_EDIT_NOT_PERMITTED');
@@ -243,6 +380,13 @@ final class WtllmsController extends AbstractApiController
         $this->sendJson(['data' => $item]);
     }
 
+    /**
+     * Delete the page.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     public function deletePage(): void
     {
         $this->assertAccess('core.delete', 'JLIB_APPLICATION_ERROR_DELETE_NOT_PERMITTED');
@@ -258,6 +402,16 @@ final class WtllmsController extends AbstractApiController
         $this->sendJson(['success' => true, 'data' => ['id' => $id]]);
     }
 
+    /**
+     * Display Schema.
+     *
+     * @param   mixed  $cachable          The cachable.
+     * @param   mixed  $urlparams         The urlparams.
+     *
+     * @return  static  The resulting value.
+     *
+     * @since   1.0.0
+     */
     public function displaySchema($cachable = false, $urlparams = []): static
     {
         $this->sendJson((new SchemaDescriptorService())->getLlmsJsonAgentSchema());

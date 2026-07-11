@@ -1,5 +1,21 @@
 # Platform Readiness
 
+## 2026-07-11 Joomla 6 PHPDoc And Controller Review
+
+- Joomla Coding Standards DocBlock guidance loaded from local platform knowledge and Context7.
+- Joomla 6.1 FormController/AdminController source inspected for task dispatch, view inference, and model selection.
+- Intent/Page administrator controllers are confirmed necessary; REST separation is confirmed through the API route/controller/model chain.
+- Detailed decision: `.webtolk/artifacts/investigation/intent-page-controller-necessity-2026-07-11.md`.
+
+## 2026-07-11T09:05:05+04:00 - Demo J5 Assurance Reload
+
+- Stage: `assurance`.
+- Loaded Joomla platform contract plus required architecture, extension-structure, and REST API knowledge.
+- Applied checks: install/update/uninstall safety, package child-extension state, webservices routing and registration, API authentication/response shape, ACL on protected writes, shared admin model behavior, and plugin state restoration.
+- Runtime platform: Joomla 6.1.2 on `https://demo-j5.web-tolk.ru/`.
+- Evidence: `.webtolk/artifacts/assurance/demo-j5-full-cycle-assurance-2026-07-11.md`.
+- Result: core lifecycle and CRUD paths pass; release gate remains conditional due dashboard metadata mismatch and generated-file uninstall behavior.
+
 ## 2026-07-09T13:17:22+04:00 - stable 1.0.0 release packaging
 - Reloaded the already active Joomla platform conclusions for the package/component/system-plugin/webservices-plugin payload.
 - Reconfirmed that no new Joomla platform rule is introduced by this stable release because it formalizes the existing beta4 source payload.
@@ -225,3 +241,10 @@ None.
 - Global source template usage is compliant with the project file-template policy: catalog `joomla-branded-extension-classes`, template id `installer-script`, target root `script.php`.
 - Adaptation decisions are aligned with local Joomla/package rules: package-level compatibility check stays in a Joomla installer service-provider script, the compatibility floor is `Joomla 5.0.0` plus `PHP 8.1.0`, and package-level plugin auto-enable is intentionally omitted.
 - The omission of package-level plugin auto-enable matches the project context rule that the Markdown alternate system plugin stays disabled by default and that webservices auto-enable remains component-install-only.
+
+## 2026-07-11 Status Recovery Reload
+- Reloaded `E:/.agents/platforms/joomla/platform.json`.
+- Reloaded required local Joomla knowledge: `E:/.agents/docs/joomla-toolkit/README.md` and `E:/.agents/docs/joomla-toolkit/joomla-architecture-rules.md`.
+- Reloaded conditional extension-structure knowledge: `E:/.agents/docs/joomla-toolkit/joomla-extension-structures.md`.
+- Applied platform knowledge only to status recovery and flow routing. No implementation, package rebuild, Joomla install/update, browser runtime check, database change, or remote stand mutation was performed in this reload.
+- No platform blocker was found for resuming from `intake-scope`.

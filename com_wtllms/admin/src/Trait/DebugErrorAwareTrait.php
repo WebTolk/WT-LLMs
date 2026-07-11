@@ -8,22 +8,34 @@
  * @license     GNU General Public License version 2 or later
  */
 
-namespace Webtolk\Component\Wtllms\Administrator\Model;
+namespace Webtolk\Component\Wtllms\Administrator\Trait;
 
 defined('_JEXEC') or die;
 
 use Joomla\CMS\Factory;
 
+/**
+ * Debug Error Aware Trait trait.
+ *
+ * @since  1.0.0
+ */
 trait DebugErrorAwareTrait
 {
-    public function setError($error)
+    /**
+     * Set the error.
+     *
+     * @param   mixed  $error             The error value.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
+    public function setError($error): void
     {
-        $result = parent::setError($error);
+        parent::setError($error);
 
         if (defined('JDEBUG') && JDEBUG) {
             Factory::getApplication()->enqueueMessage((string) $error, 'warning');
         }
-
-        return $result;
     }
 }

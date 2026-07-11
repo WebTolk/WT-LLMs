@@ -1,5 +1,63 @@
 # Artifact Index
 
+## 2026-07-11 Joomla 6 PHPDoc And Controller Assurance
+
+- `.webtolk/artifacts/investigation/intent-page-controller-necessity-2026-07-11.md`
+- `.webtolk/artifacts/assurance/joomla6-phpdoc-controller-assurance-2026-07-11.md`
+- `.webtolk/tmp/add-joomla-docblocks.php`
+- Required implementation, assurance, architecture, release, orchestration, evolve, context, cursor, and log artifacts.
+
+## 2026-07-11 llms.txt Administrator Menu Fix
+
+- Source: `com_wtllms/admin/src/View/Llmstxt/HtmlView.php`.
+- Package: `.packages/pkg_wtllms_1.0.0.zip`, SHA256 `57ECF5C14B411AEFE4DE0EF08E986FDB70365C5217A40717EDAB0333FAC6DEAA`.
+- Evidence: test cases, browser report, release patch, orchestration handoff, context/cursor, and logs.
+
+## 2026-07-11 llms.txt Public Schema Guidance
+
+- Source: `com_wtllms/admin/src/Service/SchemaDescriptorService.php`.
+- Package: `.packages/pkg_wtllms_1.0.0.zip`, SHA256 `5FC56F1387C237D753A10BEEB63B1B0A37011158D564300010FD797F8C6C1D86`.
+- Evidence: assurance test cases/browser report, release patch/notes, orchestration handoff, context/cursor, and logs.
+
+## 2026-07-11 Demo J5 Content Fill And Regeneration
+
+- `.webtolk/artifacts/investigation/demo-j5-external-site-inventory-2026-07-11.md`
+- `.webtolk/artifacts/assurance/demo-j5-content-fill-regeneration-2026-07-11.md`
+- `.webtolk/artifacts/implementation/change-summary.md`
+- `.webtolk/artifacts/implementation/changed-files.md`
+- `.webtolk/artifacts/assurance/review-findings.md`
+- `.webtolk/artifacts/assurance/test-plan.md`
+- `.webtolk/artifacts/assurance/test-cases.md`
+- `.webtolk/artifacts/assurance/browser-verification-report.md`
+- `.webtolk/artifacts/release/release-notes.md`
+- `.webtolk/artifacts/release/migration-notes.md`
+- `.webtolk/artifacts/release/patch.md`
+- `.webtolk/artifacts/evolve/evolution-report.md`
+- `.webtolk/artifacts/orchestration/stage-decision.md`
+- `.webtolk/artifacts/orchestration/next-skill-handoff.md`
+- `.webtolk/context/project-context.yaml`
+- `.webtolk/evolutions/cursor.json`
+- `.webtolk/logs/task-log.md`
+- `.webtolk/logs/agent-log.md`
+- `.webtolk/logs/verification-log.md`
+- `.webtolk/logs/tool-telemetry.ndjson`
+
+## 2026-07-11 Demo J5 Full Cycle Assurance
+
+- `.webtolk/artifacts/assurance/demo-j5-full-cycle-assurance-2026-07-11.md`
+- `.webtolk/artifacts/assurance/review-findings.md`
+- `.webtolk/artifacts/assurance/test-plan.md`
+- `.webtolk/artifacts/assurance/test-cases.md`
+- `.webtolk/artifacts/assurance/browser-verification-report.md`
+- `.webtolk/artifacts/architecture/platform-readiness.md`
+- `.webtolk/artifacts/orchestration/stage-decision.md`
+- `.webtolk/artifacts/orchestration/next-skill-handoff.md`
+- `.webtolk/context/project-context.yaml`
+- `.webtolk/logs/task-log.md`
+- `.webtolk/logs/agent-log.md`
+- `.webtolk/logs/verification-log.md`
+- `.webtolk/logs/tool-telemetry.ndjson`
+
 ## 2026-07-09 Stable Release Packaging And Flow Synchronization
 
 This index records the active development-flow artifacts after formalizing the current beta4 payload as the stable `1.0.0` release, rebuilding the local package, and synchronizing the project flow surfaces on `2026-07-09`.
@@ -84,3 +142,19 @@ This index records the active development-flow artifacts after formalizing the c
 - Current runtime-verified package: `.packages/pkg_wtllms_1.0.0.zip`, SHA256 `1885C0540919227632F64308F074ADE6F3DAB0804A5BB90C8293E5E751929E96`, size `109344` bytes.
 - Verified surfaces: browser install/update/uninstall/reinstall, administrator CRUD, REST CRUD, admin generation, public AI files, Markdown alternate generation, static guards, and PHP lint.
 - Current resume point: `.webtolk/artifacts/orchestration/next-skill-handoff.md` section `2026-07-10T19:55:51+04:00 - Current Resume Point`.
+
+## 2026-07-11 status recovery
+
+- New investigation artifact: `.webtolk/artifacts/investigation/status-recovery-2026-07-11.md`.
+- Updated orchestration artifacts: `.webtolk/artifacts/orchestration/stage-decision.md`; `.webtolk/artifacts/orchestration/next-skill-handoff.md`.
+- Updated platform evidence: `.webtolk/artifacts/architecture/platform-readiness.md`.
+- Updated logs: `.webtolk/logs/task-log.md`; `.webtolk/logs/agent-log.md`; `.webtolk/logs/verification-log.md`; `.webtolk/logs/tool-telemetry.ndjson`.
+- Current HEAD: `8904376 Verify WT LLMs full local lifecycle`.
+- Current working tree: clean.
+- Current runtime-verified package remains `.packages/pkg_wtllms_1.0.0.zip`, SHA256 `1885C0540919227632F64308F074ADE6F3DAB0804A5BB90C8293E5E751929E96`.
+- Current resume point: fresh `intake-scope` for the next owner request.
+## 2026-07-11T11:14:00+04:00 - demo-j5 Russian Instructions REST Update
+
+- Assurance: `.webtolk/artifacts/assurance/demo-j5-russian-instructions-rest-2026-07-11.md`
+- Scope: REST update of Profile and llms.txt instruction fields to Russian; administrator dashboard regeneration because generation is not exposed by REST.
+- Status: completed.

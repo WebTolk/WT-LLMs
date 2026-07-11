@@ -12,14 +12,36 @@ use Joomla\Database\DatabaseInterface;
 use RuntimeException;
 use Webtolk\Component\Wtllms\Administrator\Table\LlmstxtTable;
 
+/**
+ * Generation service.
+ *
+ * @since  1.0.0
+ */
 final class GenerationService
 {
+    /**
+     * Initialise the object.
+     *
+     * @param   DatabaseInterface     $db                The database driver.
+     * @param   ?ComponentLogService  $logger            The logger.
+     *
+     * @since   1.0.0
+     */
     public function __construct(
         private readonly DatabaseInterface $db,
         private readonly ?ComponentLogService $logger = null
     ) {
     }
 
+    /**
+     * Generate.
+     *
+     * @param   integer  $id                The record identifier.
+     *
+     * @return  array  The resulting data.
+     *
+     * @since   1.0.0
+     */
     public function generate(int $id = 1): array
     {
         $table = new LlmstxtTable($this->db, Factory::getApplication()->getDispatcher());
@@ -56,6 +78,16 @@ final class GenerationService
         return $publicUrls;
     }
 
+    /**
+     * Write Text File.
+     *
+     * @param   string  $path              The target path.
+     * @param   string  $content           The content.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     private function writeTextFile(string $path, string $content): void
     {
         if (file_put_contents($path, $content) === false) {

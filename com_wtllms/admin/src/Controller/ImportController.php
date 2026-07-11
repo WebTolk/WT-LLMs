@@ -15,19 +15,59 @@ defined('_JEXEC') or die;
 use Joomla\CMS\MVC\Controller\FormController;
 use Joomla\CMS\Router\Route;
 
+/**
+ * Import controller.
+ *
+ * @since  1.0.0
+ */
 final class ImportController extends FormController
 {
+    /**
+     * The language string prefix.
+     *
+     * @var    string
+     * @since  1.0.0
+     */
     protected $text_prefix = 'COM_WTLLMS_IMPORT';
 
+    /**
+     * The view item.
+     *
+     * @var    string
+     * @since  1.0.0
+     */
     protected $view_item = 'import';
 
+    /**
+     * The view list.
+     *
+     * @var    string
+     * @since  1.0.0
+     */
     protected $view_list = 'import';
 
+    /**
+     * Get the redirect url to item.
+     *
+     * @param   mixed  $recordId          The record id.
+     * @param   mixed  $urlVar            The url var.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     protected function getRedirectUrlToItem($recordId = null, $urlVar = 'id'): string
     {
         return Route::_('index.php?option=com_wtllms&view=import&id=1', false);
     }
 
+    /**
+     * Get the redirect url to list.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     protected function getRedirectUrlToList(): string
     {
         return Route::_('index.php?option=com_wtllms&view=import&id=1', false);

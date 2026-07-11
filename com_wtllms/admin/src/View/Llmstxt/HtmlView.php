@@ -17,20 +17,51 @@ use Joomla\CMS\Form\Form;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
-use Throwable;
 use Webtolk\Component\Wtllms\Administrator\Model\LlmstxtModel;
 
+/**
+ * Html View implementation.
+ *
+ * @since  1.0.0
+ */
 final class HtmlView extends BaseHtmlView
 {
+    /**
+     * The form instance.
+     *
+     * @var    ?Form
+     * @since  1.0.0
+     */
     public ?Form $form = null;
 
+    /**
+     * The current item.
+     *
+     * @var    ?object
+     * @since  1.0.0
+     */
     public ?object $item = null;
 
+    /**
+     * The generated file status.
+     *
+     * @var    ?array
+     * @since  1.0.0
+     */
     public ?array $fileStatus = null;
 
 
 
 
+    /**
+     * Display the view.
+     *
+     * @param   mixed  $tpl               The template file to load.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     public function display($tpl = null): void
     {
         /** @var LlmstxtModel $model */
@@ -46,24 +77,20 @@ final class HtmlView extends BaseHtmlView
         parent::display($tpl);
     }
 
+    /**
+     * Add Toolbar.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     private function addToolbar(): void
     {
-        Factory::getApplication()->getInput()->set('hidemainmenu', true);
         ToolbarHelper::title(Text::_('COM_WTLLMS_MANAGER_LLMS_TXT_EDIT'), 'file-alt');
 
         if (Factory::getApplication()->getIdentity()->authorise('core.edit', 'com_wtllms')) {
             ToolbarHelper::apply('llmstxt.apply');
             ToolbarHelper::save('llmstxt.save');
-        }
-
-        try {
-            $this->getDocument()->getToolbar()
-                ->linkButton('generate')
-                ->text('COM_WTLLMS_TOOLBAR_GENERATE')
-                ->icon('icon-refresh')
-                ->url('index.php?option=com_wtllms&task=main.generate&' . Factory::getApplication()->getFormToken() . '=1');
-        } catch (Throwable) {
-            ToolbarHelper::custom('main.generate', 'refresh', '', 'COM_WTLLMS_TOOLBAR_GENERATE', false);
         }
 
         if (!empty($this->item->id)) {

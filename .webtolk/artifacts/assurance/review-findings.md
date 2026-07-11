@@ -1,5 +1,40 @@
 # Review Findings
 
+## 2026-07-11T10:03:52+04:00 - Joomla 6 PHPDoc and controller review
+
+- Resolved: 372 missing class/member DocBlocks; repeat audit reports zero missing blocks.
+- Resolved: local `setError()` override incorrectly advertised/returned a value while Joomla 5.4/6.1 parent contract is void.
+- Decision: retain Intent/Page item and collection controllers. Named task dispatch and singular-model mapping make them necessary for administrator CRUD.
+- REST remains independent through `WtllmsController`; full temporary Intent/Page REST CRUD passed after package update.
+- Residual style backlog: the full shared PSR-12/Joomla ruleset still reports unrelated EOL/multiline, PSR1 side-effect, and legacy installer-name findings. Missing-DocBlock count remains zero.
+
+## 2026-07-11T09:44:46+04:00 - llms.txt menu regression closure
+
+Resolved: `view=llmstxt&id=1` no longer sets Joomla's `hidemainmenu` input. Browser comparison with `view=profile&id=1` confirms the main administrator menu exists and is visible on both screens.
+
+## 2026-07-11T09:42:15+04:00 - llms.txt guidance closure
+
+Resolved: the public REST schema now explicitly states that the manual llms.txt field must not contain an H1 or introductory blockquote, must not duplicate generated profile/structured data, and must start with `##`. No new finding was introduced.
+
+## 2026-07-11T09:31:53+04:00 - demo-j5 correction closure
+
+Resolved:
+- dashboard false-missing state: view/model keys are aligned and live size/date/status are shown;
+- literal generation placeholders: success message now contains both returned public URLs;
+- stale package schema URL: postflight copy now uses the active `/llmsjson/schema` route;
+- incomplete public schema: exact field comparison is 20/20 Profile, 1/1 llms.txt, 2/2 Import, 7/7 Intents, and 11/11 Canonical Pages.
+
+No new CRUD, generation, schema-parity, canonical-link, or browser regression was found. The only carried residual is the owner-policy question of whether package uninstall should remove already generated root files.
+
+## 2026-07-11T09:05:05+04:00 - demo-j5 full cycle findings
+
+1. **Medium:** the main dashboard reports both generated files as missing even when `/llms.txt` and `/llms.json` exist and return 200. `LlmstxtModel::getDashboardFileInfo()` and `Main/HtmlView::prepareFileCards()` use incompatible array keys.
+2. **Medium:** package uninstall leaves `/llms.txt`, `/llms.json`, and legacy `/llms-full.txt` publicly available. On demo-j5 this preserved populated QA data until the final reinstall and regeneration.
+3. **Low:** generation success renders literal `%s` placeholders because `MainController::generate()` uses `Text::_()` and ignores the generated URL result.
+4. **Low:** package postflight text advertises removed route `/api/index.php/v1/wtllms/llms.json/schema`; active public route is `/api/index.php/v1/wtllms/llmsjson/schema`.
+
+No critical CRUD, generation-write, authentication, or package-lifecycle failure was found. Release recommendation is conditional; route/text and dashboard fixes should return to `implementation`, and generated-file uninstall policy requires an owner decision.
+
 ## 2026-07-09 - 1.0.0 stable release packaging
 
 Findings:
@@ -656,12 +691,12 @@ Residual note:
 No source-level blocker remains in the menu correction after local Joomla documentation review.
 
 Resolved findings:
-- Lost iew in component menu links was caused by using separate iew attributes together with link in manifest submenu entries; Joomla core ignores separate iew when link exists. Submenu links now include iew inside link.
+- Lost view in component menu links was caused by using separate view attributes together with link in manifest submenu entries; Joomla core ignores separate view when link exists. Submenu links now include view inside link.
 - Deep submenu nesting should not be implemented by installer SQL. Component installer script is SQL-free again; nesting is done at render preprocessing by a dedicated administrator-only system plugin.
-- Root component menu now declares iew="main" through manifest-supported root menu attributes.
+- Root component menu now declares view="main" through manifest-supported root menu attributes.
 
 Residual verification gap:
-- Local runtime reinstall/browser confirmation is blocked by Joomla stand cache permission errors in dministrator/cache/language; static lint/XML/package/source guards passed.
+- Local runtime reinstall/browser confirmation is blocked by Joomla stand cache permission errors in administrator/cache/language; static lint/XML/package/source guards passed.
 
 ## 2026-07-10T19:55:51+04:00 - assurance review findings update
 - No current lifecycle blocker remains on `joomla.local`: install/update/uninstall/final reinstall pass through the browser administrator workflow.

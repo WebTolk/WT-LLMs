@@ -1,5 +1,82 @@
 # Test Cases
 
+## 2026-07-11T10:03:52+04:00 - Joomla 6 PHPDoc and controllers
+
+| Check | Result | Evidence |
+|---|---|---|
+| Missing DocBlocks | Passed | 372 inserted; repeat AST and PHPCS missing-comment checks return 0. |
+| PHP syntax | Passed | 57/57 active PHP files lint clean. |
+| IDE inspections | Passed | 49 payload class/provider files checked; corrected sole `setError()` mismatch. |
+| Package content | Passed | ZIP contains documented `IntentController.php`; package size increased consistently with PHPDoc payload. |
+| Admin Intent task | Passed | `intent.add` resolves to edit form with standard save/cancel toolbar. |
+| Admin Page task | Passed | `page.add` resolves to edit form with standard save/cancel toolbar. |
+| Admin list tasks | Passed | Intent/Page lists expose standard batch CRUD toolbars. |
+| REST Intent CRUD | Passed | 201/200/200/200, then 404 after delete. |
+| REST Page CRUD | Passed | 201/200/200/200, then 404 after delete. |
+| Cleanup | Passed | Temporary IDs 10 and 33 removed; final counts 9 intents and 32 pages. |
+
+## 2026-07-11T09:44:46+04:00 - llms.txt administrator menu
+
+| Check | Result | Evidence |
+|---|---|---|
+| Root cause | Passed | llms.txt alone forced `hidemainmenu=true`; Profile did not. |
+| Static checks | Passed | PhpStorm inspection/build and PHP lint passed; llms.txt no longer contains `hidemainmenu`. |
+| Package update | Passed | Joomla administrator reported successful update. |
+| llms.txt menu | Passed | Main-menu navigation exists, is visible, and contains Components. |
+| Profile parity | Passed | The same main-menu checks return identical positive results on Profile. |
+
+## 2026-07-11T09:42:15+04:00 - public llms.txt guidance
+
+| Check | Result | Evidence |
+|---|---|---|
+| Source schema guidance | Passed | Explicit H1/blockquote prohibition and `##` start requirement are present in `SchemaDescriptorService`. |
+| PHP/IDE checks | Passed | PHP lint, PhpStorm inspection, and targeted build passed. |
+| Package update | Passed | Joomla administrator reports successful component installation/update. |
+| Public endpoint | Passed | `/api/index.php/v1/wtllms/llmsjson/schema` returns the exact new guidance. |
+
+## 2026-07-11T09:31:53+04:00 - demo-j5 corrected generation and populated output
+
+| Check | Result | Evidence |
+|---|---|---|
+| Corrected package | Passed | `pkg_wtllms_1.0.0.zip`, 109266 bytes, SHA256 `29C374AA7FAF5B99EB82EBA88E5C70999101ED90E4EB0F9E0FFC3867D67196D2`. |
+| llms.txt toolbar | Passed | Save/Save & Close/Versions/Cache present; Generate absent. |
+| llms.json toolbar | Passed | Generate absent. |
+| Generation message | Passed | Both absolute public URLs rendered instead of literal placeholders. |
+| Dashboard metadata | Passed | Date, 3.2 KB / 22 KB sizes, ready state, and previews shown. |
+| Public schema parity | Passed | Profile 20/20, llmstxt 1/1, Import 2/2, Intents 7/7, Pages 11/11. |
+| REST content fill | Passed | 3 singleton PATCH requests, 9 Intent POSTs, and 32 Page POSTs succeeded. |
+| Public generation | Passed | llms.txt and valid llms.json HTTP 200; JSON contains 9 intents and 32 pages. |
+| Canonical URL check | Passed | 32/32 HTTP 200; no duplicates, wrong hosts, or broken intent references. |
+
+## 2026-07-11T09:05:05+04:00 - demo-j5 full package and CRUD cycle
+
+| Check | Result | Evidence |
+|---|---|---|
+| Package identity | Passed | `.packages/pkg_wtllms_1.0.0.zip`, SHA256 `1885C0540919227632F64308F074ADE6F3DAB0804A5BB90C8293E5E751929E96`. |
+| Remove prior beta4 | Passed | Package row removed through Joomla Extension Manager. |
+| Clean install 1.0.0 | Passed | Joomla installer success; component/package/plugins version `1.0.0`. |
+| Same-ZIP update | Passed | Update postflight rendered and installer completed successfully. |
+| Admin Profile/llms.txt/Import | Passed | Save, read-back, and update success messages verified. |
+| Admin Intent CRUD | Passed | Created/updated `id=1`; list read passed; delete reported one row. |
+| Admin Page CRUD | Passed | Created/updated `id=1` with Intent relation; delete reported one row. |
+| REST singleton CRUD | Passed | GET/PATCH Profile, llmstxt, Import returned 200 and persisted markers. |
+| REST Intent CRUD | Passed | POST 201; GET/PATCH/DELETE 200; GET after delete 404. |
+| REST Page CRUD | Passed | POST 201; GET/PATCH/DELETE 200; GET after delete 404. |
+| REST auth | Passed | Unauthenticated protected Profile returned 401. |
+| Public schema | Passed | Unauthenticated `/llmsjson/schema` returned 200. |
+| Removed routes | Passed | `/llms.json/schema` and `/schema` returned 404. |
+| Content negotiation | Passed with platform note | `application/vnd.api+json` passed; `application/json` returned expected stand-specific 406. |
+| Invalid body validation | Passed | Malformed/non-object payloads and page without manual URL returned 400. |
+| Admin generation | Passed with UI findings | Public files were written; success text retained `%s` and dashboard cards falsely reported missing. |
+| Public llms.txt | Passed | 200 `text/plain`; populated-phase REST markers present. |
+| Public llms.json | Passed | 200 valid JSON; Admin and REST Intents/Pages plus absolute URLs verified. |
+| Markdown query trigger | Passed | `/?markdown=1` returned 200 `text/markdown`. |
+| Markdown Accept trigger | Passed | 200 and byte-identical to query-trigger response. |
+| Markdown discovery/body | Passed | Head links present while enabled; no visible `.wt-llms-page-links`; link removed after disable. |
+| Populated uninstall | Passed with residual | Extension/API removed; three generated root files remained public. |
+| Final reinstall | Passed | WT LLMs `1.0.0` installed; webservices/admin-menu enabled; Markdown plugin disabled. |
+| Final data cleanup | Passed | Intent/Page lists empty; singleton defaults restored by reinstall; regenerated public files contain no QA markers. |
+
 ## 2026-07-09T13:17:22+04:00 - stable 1.0.0 release packaging
 
 | Check | Result | Evidence |
@@ -692,3 +769,14 @@ Skipped: browser/package smoke, PHPStan, PHP-CS-Fixer.
 - PASS: admin `main.generate` updated `/llms.txt` and `/llms.json`; JSON parsed; `/llms-full.txt` returned 404.
 - PASS: Markdown alternate query, Accept header, and advertised `/ru.md` returned `text/markdown` with frontmatter; plugin was restored disabled.
 - PASS: active-source old-marker grep, `git diff --check`, PhpStorm inspections, and PHP lint for 60 files.
+
+## 2026-07-11T11:24:00+04:00 - DebugErrorAwareTrait namespace move
+
+- PASS: `php -l com_wtllms/admin/src/Trait/DebugErrorAwareTrait.php`.
+- PASS: `php -l` for `ProfileModel`, `ImportModel`, `LlmstxtModel`, `IntentModel`, `IntentsModel`, `PageModel`, and `PagesModel`.
+- PASS: grep guard confirms no `DebugErrorAwareTrait.php` remains under `com_wtllms/admin/src/Model` and every model imports `Webtolk\Component\Wtllms\Administrator\Trait\DebugErrorAwareTrait`.
+
+## 2026-07-11T11:34:00+04:00 - PSR-12 boolean type aliases
+- Static search: g -n '\bboolean\b' com_wtllms plg_system_wtmdsitealternateversion plg_webservices_wtllms script.php; expected remaining hits only in SchemaDescriptorService public schema strings.
+- Syntax: php -l over changed PHP files.
+- Whitespace: git diff --check.

@@ -1,5 +1,39 @@
 # Agent Log
 
+## 2026-07-11T10:03:52+04:00 - Codex
+
+- Role: Joomla platform investigation, implementation, assurance, and release.
+- Actions: loaded current DocBlock guidance, ran AST/PHPCS audit, generated and inspected missing blocks, corrected void error contract, traced admin and REST controllers, rebuilt/installed package, and ran admin/REST smoke.
+- Status: complete.
+
+## 2026-07-11T09:44:46+04:00 - Codex
+
+- Role: investigation, implementation, assurance, release.
+- Action: compared llms.txt/Profile views, removed the llms.txt-only menu suppression, ran checks, rebuilt/updated demo-j5, and compared live navigation DOM.
+- Status: complete.
+
+## 2026-07-11T09:42:15+04:00 - Codex
+
+- Role: implementation, assurance, release.
+- Action: clarified `llmstxt_fields.llms_txt.guidance`, ran IDE/PHP checks, rebuilt the package, updated demo-j5 through Playwright, and verified the public schema response.
+- Status: complete.
+
+## 2026-07-11T09:31:53+04:00 - Codex
+
+- Role: investigation, implementation, assurance, and release closure.
+- Platform knowledge: Joomla contract, toolkit architecture/extension structure, REST documentation, and project flow were loaded before implementation.
+- Tools: PhpStorm MCP for project code and edits; Serena policy check attempted but PHP language server was unavailable; Playwright MCP browser fallback because DevTools MCP was unavailable; shell fallback for lint/build/hash/archive/diff evidence.
+- Actions: implemented five correction areas, rebuilt/updated the package, inventoried external routes, populated all component data through REST, regenerated from the dashboard, and synchronized required artifacts.
+- Status: complete for requested scope.
+
+## 2026-07-11T09:05:05+04:00
+
+- Role: code-assurance / browser-runtime verifier.
+- Scope: demo-j5 lifecycle, Admin and REST CRUD, generation, Markdown alternate, final cleanup, source-backed finding diagnosis.
+- Files analyzed: package manifest, MainController, GenerationService, LlmstxtModel, Main HtmlView/template, package/component language files, webservices routes, flow artifacts.
+- Status: completed. Core behavior passed; findings persisted with severity and source cause.
+- Follow-up: `implementation` owns three deterministic code/text fixes; owner must select generated-file uninstall policy.
+
 ## 2026-07-09T12:16:48+04:00 - Codex
 - Role: orchestration.
 - Scope: remove the remaining product-question ambiguity from the active flow state after the owner clarified that extraction scope is already controlled by plugin parameters.
@@ -1163,3 +1197,43 @@ Implemented the approved cleanup plan. Used Joomla platform knowledge and local 
 - Ran source/package guards, PhpStorm inspections, `git diff --check`, and PHP lint for 60 active PHP files.
 - Normalized `.webtolk/context/project-context.yaml` through PhpStorm MCP after IDE inspection exposed historical YAML ambiguity in the `notes` block; context and cursor now report no IDE errors.
 - Prepared VCS delivery by owner request: final stage/handoff artifacts point to the verified `1885C0540919227632F64308F074ADE6F3DAB0804A5BB90C8293E5E751929E96` package and local assurance report.
+
+## 2026-07-11T08:35:37+04:00 - Codex
+- Role: orchestration/status recovery.
+- Scope: reload project-local `.webtolk`, load Joomla platform knowledge, verify current git/package state, and fill required recovery artifacts before answering the owner.
+- Actions: loaded shared `E:/.agents/AGENTS.md`, `.webtolk` config/rules/context/MCP registry, flow-orchestrator contract, Joomla platform contract and toolkit docs; checked current artifact inventory, current logs, git state, and package SHA256.
+- Tool policy: Serena was activated and PhpStorm MCP was used for project file discovery/reads; shell was used as controlled fallback for external docs, git/hash evidence, and filesystem metadata.
+- Status: complete. Current flow stage is `orchestration / status-recovery complete`; next skill is `intake-scope`.
+- Residual decision: generated `/llms.txt` and `/llms.json` remain after uninstall by current behavior; decide separately if uninstall should remove generated public AI files.
+
+## 2026-07-11T10:52:00+04:00 - Codex
+
+- Role: read-only Joomla plugin investigation.
+- Scope: answer how the home page Markdown alternate is generated and what URL shape it receives.
+- Actions: loaded project `.webtolk` flow, shared Joomla platform contract and toolkit docs, used PhpStorm symbol lookup for the system plugin class, attempted Serena symbol overview, then used targeted shell fallback for exact source lines, manifest parameters, memory context, and external `demo-j5` HTTP probes.
+- Status: complete. Code path points to `/?markdown=1` for the home route; live stand currently returns HTML because Markdown handling is not active.
+
+## 2026-07-11T11:14:00+04:00 - Codex
+
+- Role: REST data update and runtime verification.
+- Scope: convert all WT LLMs instruction fields on `demo-j5` to Russian.
+- Actions: read public schema, fetched Profile/llmstxt/intents/pages through REST, patched Profile and llms.txt through REST, confirmed removed REST generation routes return 404, regenerated through the administrator main dashboard, and verified public file metadata/content.
+- Status: complete.
+- Tooling note: `curl.exe` body fetches intermittently hit Windows Schannel `SEC_E_NO_CREDENTIALS`; successful REST, dashboard, HEAD, and body fetch evidence were used.
+
+## 2026-07-11T11:24:00+04:00 - Codex
+
+- Role: implementation/static assurance.
+- Scope: source organization change for `DebugErrorAwareTrait`.
+- Actions: checked PHP namespace viability for `Trait`, moved the trait file, changed its namespace, added explicit imports to consuming models, and ran targeted PHP lint/grep guards.
+- Status: complete.
+
+## 2026-07-11T11:34:00+04:00
+- Used shell fallback for scoped mechanical PHPDoc replacement and .webtolk artifact updates after user requested PSR-12 boolean alias cleanup.
+
+## 2026-07-11T11:47:00+04:00
+- Ran Phing package release target, verified archive trait path, fixed one NUL byte in verification-log before commit, and updated package metadata artifacts.
+
+
+## 2026-07-11T11:47:00+04:00
+- Ran Phing package release target, verified archive trait path, fixed binary/control-byte issues in flow artifacts before commit, and updated package metadata artifacts.

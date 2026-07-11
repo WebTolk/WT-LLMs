@@ -11,8 +11,20 @@ use Joomla\CMS\Router\Route;
 use Joomla\Database\DatabaseInterface;
 use Webtolk\Component\Wtllms\Administrator\Service\GenerationService;
 
+/**
+ * Main controller.
+ *
+ * @since  1.0.0
+ */
 final class MainController extends BaseController
 {
+    /**
+     * Generate.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     public function generate(): void
     {
         $tokenMethod = Factory::getApplication()->getInput()->getMethod() === 'POST' ? 'post' : 'get';
@@ -21,12 +33,23 @@ final class MainController extends BaseController
         $this->checkAccess();
 
         $service = new GenerationService(Factory::getContainer()->get(DatabaseInterface::class));
-        $service->generate(1);
+        $publicUrls = $service->generate(1);
 
-        $this->setMessage(Text::_('COM_WTLLMS_GENERATE_SUCCESS'));
+        $this->setMessage(Text::sprintf(
+            'COM_WTLLMS_GENERATE_SUCCESS',
+            $publicUrls['llms_txt'],
+            $publicUrls['llms_json']
+        ));
         $this->setRedirect(Route::_('index.php?option=com_wtllms&view=main', false));
     }
 
+    /**
+     * Check the access.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     private function checkAccess(): void
     {
         if (!Factory::getApplication()->getIdentity()->authorise('wtllms.generate', 'com_wtllms')) {

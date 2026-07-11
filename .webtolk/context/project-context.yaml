@@ -29,8 +29,8 @@ platform:
       - E:/.agents/docs/joomla-toolkit/joomla6-rest-api-core-full.md
       - E:/.agents/docs/Joomla-core/5.x/5.4.5/
       - E:/.agents/docs/Joomla-core/6.x/6.1.0/
-    loaded_at: 2026-07-10T08:02:20+04:00
-    loaded_for_stage: orchestration/status-recovery
+    loaded_at: 2026-07-11T09:31:53+04:00
+    loaded_for_stage: release/demo-j5-content-fill-regeneration
     evidence_artifact: .webtolk/artifacts/architecture/platform-readiness.md
   checks:
     required:
@@ -78,12 +78,26 @@ deployment:
   verified_package_sha256: 39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97
   verified_at: 2026-07-04T14:55:00+04:00
   latest_rebuilt_package: .packages/pkg_wtllms_1.0.0.zip
-  latest_rebuilt_package_sha256: 1885C0540919227632F64308F074ADE6F3DAB0804A5BB90C8293E5E751929E96
-  latest_rebuilt_at: 2026-07-10T19:43:00+04:00
+  latest_rebuilt_package_sha256: ED6147775029730EA2350B5A5B4714182687A94ECEDB120B0D38BDE423982760
+  latest_rebuilt_at: 2026-07-11T10:03:52+04:00
   latest_canonical_package: .packages/pkg_wtllms_1.0.0.zip
-  latest_canonical_package_sha256: 1885C0540919227632F64308F074ADE6F3DAB0804A5BB90C8293E5E751929E96
+  latest_canonical_package_sha256: ED6147775029730EA2350B5A5B4714182687A94ECEDB120B0D38BDE423982760
   local_package_available: true
-  local_package_note: Current locally runtime-verified package is `.packages/pkg_wtllms_1.0.0.zip`, rebuilt on 2026-07-10 at 19:43 +04:00, SHA256 `1885C0540919227632F64308F074ADE6F3DAB0804A5BB90C8293E5E751929E96`, size `109344` bytes. Browser verification on `joomla.local` covered clean install, same-package update, package uninstall, final reinstall, administrator CRUD, REST CRUD, admin generation, public `/llms.txt` and `/llms.json`, and Markdown alternate generation.
+  local_package_note: Current rebuilt package is .packages/pkg_wtllms_1.0.0.zip, SHA256 ED6147775029730EA2350B5A5B4714182687A94ECEDB120B0D38BDE423982760, size 119686 bytes. It includes Joomla-style PHPDoc cleanup, PSR-12 bool PHPDoc aliases, DebugErrorAwareTrait under Administrator\\Trait, schema/menu fixes, and the demo-j5 REST/admin generation assurance state from 2026-07-11.
+  demo_j5_content_fill:
+    verified_at: 2026-07-11T09:31:53+04:00
+    site_url: https://demo-j5.web-tolk.ru/
+    package_sha256: 29C374AA7FAF5B99EB82EBA88E5C70999101ED90E4EB0F9E0FFC3867D67196D2
+    profile_populated: true
+    llmstxt_populated: true
+    import_enabled: false
+    intents: 9
+    canonical_pages: 32
+    canonical_urls_http_200: 32
+    public_llms_txt: passed
+    public_llms_json: passed
+    schema_form_parity: passed
+    residual: Generated root files surviving package uninstall remains an owner-policy decision.
   demo_j5_markdown_investigation:
     verified_at: 2026-07-07T21:16:04+04:00
     latest_commit: 6653ac8
@@ -91,6 +105,20 @@ deployment:
     joomshopping_root_status: markdown keeps JoomShopping category shell but misses surrounding module output such as `WT Joomshopping Swiper.js carousel`
     joomshopping_category_status: `joomshopping/zhenskaya-odezhda.md` contains nested subcategory `Аксессуары`, category products, prices, and `Купить` links
     open_decision: resolved by owner clarification; root/home markdown scope is already controlled by the plugin extraction parameter (whole page vs component only)
+  demo_j5_full_cycle_assurance:
+    verified_at: 2026-07-11T09:05:05+04:00
+    site_url: https://demo-j5.web-tolk.ru/
+    joomla_version: 6.1.2
+    package: .packages/pkg_wtllms_1.0.0.zip
+    package_sha256: 1885C0540919227632F64308F074ADE6F3DAB0804A5BB90C8293E5E751929E96
+    lifecycle: clean-install-update-populated-uninstall-final-reinstall-passed
+    admin_crud: passed
+    rest_crud: passed
+    generation: passed_with_dashboard_findings
+    markdown_alternate: passed_and_plugin_restored_disabled
+    final_data_state: clean-install singleton defaults, empty intents/pages, public files regenerated without QA markers
+    release_recommendation: conditional
+    evidence_artifact: .webtolk/artifacts/assurance/demo-j5-full-cycle-assurance-2026-07-11.md
   admin_credentials:
     username: codex
     password: codexcodexcodex
@@ -293,3 +321,5 @@ public_release_publication:
   update_server_url: https://web-tolk.ru/component/swjprojects/jupdate?element=wtllms
   changelog_url: https://web-tolk.ru/jchangelog?element=wtllms
   screenshots_bundle: .webtolk/artifacts/assurance/screenshots/2026-07-09-public-release
+
+  - As of 2026-07-11T11:47:00+04:00, rebuilt .packages/pkg_wtllms_1.0.0.zip SHA256 ED6147775029730EA2350B5A5B4714182687A94ECEDB120B0D38BDE423982760, size 119686 bytes; archive contains com_wtllms/admin/src/Trait/DebugErrorAwareTrait.php and no old com_wtllms/admin/src/Model/DebugErrorAwareTrait.php entry.

@@ -9,11 +9,23 @@ use Joomla\CMS\Form\Form;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Model\AdminModel;
 use Webtolk\Component\Wtllms\Administrator\Service\ComponentLogService;
+use Webtolk\Component\Wtllms\Administrator\Trait\DebugErrorAwareTrait;
 
+/**
+ * Intent model.
+ *
+ * @since  1.0.0
+ */
 class IntentModel extends AdminModel
 {
     use DebugErrorAwareTrait;
 
+    /**
+     * The fields accepted by the REST API.
+     *
+     * @var    array
+     * @since  1.0.0
+     */
     private const API_FIELDS = [
         'intent_key',
         'title',
@@ -25,8 +37,24 @@ class IntentModel extends AdminModel
         'ordering',
     ];
 
+    /**
+     * The language string prefix.
+     *
+     * @var    string
+     * @since  1.0.0
+     */
     protected $text_prefix = 'COM_WTLLMS_INTENT';
 
+    /**
+     * Get the form.
+     *
+     * @param   mixed  $data              The submitted data.
+     * @param   mixed  $loadData          Whether to load form data.
+     *
+     * @return  Form|bool  The resulting value.
+     *
+     * @since   1.0.0
+     */
     public function getForm($data = [], $loadData = true): Form|bool
     {
         $form = $this->loadForm('com_wtllms.intent', 'intent', ['control' => 'jform', 'load_data' => $loadData]);
@@ -34,6 +62,15 @@ class IntentModel extends AdminModel
         return $form ?: false;
     }
 
+    /**
+     * Save the submitted data.
+     *
+     * @param   mixed  $data              The submitted data.
+     *
+     * @return  bool  True on success; false otherwise.
+     *
+     * @since   1.0.0
+     */
     public function save($data): bool
     {
         $result = parent::save($data);
@@ -45,6 +82,15 @@ class IntentModel extends AdminModel
         return $result;
     }
 
+    /**
+     * Get the api data.
+     *
+     * @param   integer  $id                The record identifier.
+     *
+     * @return  array|false  The resulting value.
+     *
+     * @since   1.0.0
+     */
     public function getApiData(int $id): array|false
     {
         $item = parent::getItem($id);
@@ -68,6 +114,16 @@ class IntentModel extends AdminModel
         ];
     }
 
+    /**
+     * Save the api.
+     *
+     * @param   array    $data              The submitted data.
+     * @param   integer  $id                The record identifier.
+     *
+     * @return  integer|false  The resulting value.
+     *
+     * @since   1.0.0
+     */
     public function saveApi(array $data, int $id = 0): int|false
     {
         $payload = $id > 0 ? $this->getApiStorageData($id) : ['priority' => 'medium', 'state' => 1, 'ordering' => 0];
@@ -99,6 +155,15 @@ class IntentModel extends AdminModel
         return (int) $this->getState($this->getName() . '.id');
     }
 
+    /**
+     * Delete the api.
+     *
+     * @param   integer  $id                The record identifier.
+     *
+     * @return  bool  True on success; false otherwise.
+     *
+     * @since   1.0.0
+     */
     public function deleteApi(int $id): bool
     {
         if ($this->getApiData($id) === false) {
@@ -115,6 +180,13 @@ class IntentModel extends AdminModel
         return $result;
     }
 
+    /**
+     * Load the form data.
+     *
+     * @return  mixed  The resulting value.
+     *
+     * @since   1.0.0
+     */
     protected function loadFormData(): mixed
     {
         $data = Factory::getApplication()->getUserState('com_wtllms.edit.intent.data', []);
@@ -128,6 +200,15 @@ class IntentModel extends AdminModel
         return $data;
     }
 
+    /**
+     * Prepare the table.
+     *
+     * @param   mixed  $table             The table instance.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     protected function prepareTable($table): void
     {
         $date = Factory::getDate();
@@ -145,6 +226,15 @@ class IntentModel extends AdminModel
         $table->modified_by = $user->id;
     }
 
+    /**
+     * Get the api storage data.
+     *
+     * @param   integer  $id                The record identifier.
+     *
+     * @return  array|false  The resulting value.
+     *
+     * @since   1.0.0
+     */
     private function getApiStorageData(int $id): array|false
     {
         $item = parent::getItem($id);
@@ -168,6 +258,16 @@ class IntentModel extends AdminModel
         ];
     }
 
+    /**
+     * Normalize the api value.
+     *
+     * @param   string  $field             The field name.
+     * @param   mixed   $value             The value to process.
+     *
+     * @return  mixed  The resulting value.
+     *
+     * @since   1.0.0
+     */
     private function normalizeApiValue(string $field, mixed $value): mixed
     {
         return match ($field) {
@@ -177,6 +277,15 @@ class IntentModel extends AdminModel
         };
     }
 
+    /**
+     * Split the lines.
+     *
+     * @param   string  $value             The value to process.
+     *
+     * @return  array  The resulting data.
+     *
+     * @since   1.0.0
+     */
     private function splitLines(string $value): array
     {
         $parts = preg_split('/\r\n|\r|\n/', $value) ?: [];

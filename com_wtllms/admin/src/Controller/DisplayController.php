@@ -15,11 +15,31 @@ defined('_JEXEC') or die;
 use Joomla\CMS\MVC\Controller\BaseController;
 use Joomla\CMS\MVC\View\ViewInterface;
 
+/**
+ * Display controller.
+ *
+ * @since  1.0.0
+ */
 final class DisplayController extends BaseController
 {
+    /**
+     * The default view.
+     *
+     * @var    string
+     * @since  1.0.0
+     */
     protected $default_view = 'main';
 
 
+    /**
+     * Prepare the view model.
+     *
+     * @param   ViewInterface  $view              The view.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     protected function prepareViewModel(ViewInterface $view): void
     {
         $viewName = $view->getName();

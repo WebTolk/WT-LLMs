@@ -16,10 +16,23 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
-use Throwable;
 
+/**
+ * Html View implementation.
+ *
+ * @since  1.0.0
+ */
 final class HtmlView extends BaseHtmlView
 {
+    /**
+     * Display the view.
+     *
+     * @param   mixed  $tpl               The template file to load.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     public function display($tpl = null): void
     {
         $this->addToolbar();
@@ -27,19 +40,17 @@ final class HtmlView extends BaseHtmlView
         parent::display($tpl);
     }
 
+    /**
+     * Add Toolbar.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     private function addToolbar(): void
     {
         Factory::getApplication()->getInput()->set('hidemainmenu', true);
         ToolbarHelper::title(Text::_('COM_WTLLMS_MANAGER_LLMS_JSON_EDIT'), 'code');
 
-        try {
-            $this->getDocument()->getToolbar()
-                ->linkButton('generate')
-                ->text('COM_WTLLMS_TOOLBAR_GENERATE')
-                ->icon('icon-refresh')
-                ->url('index.php?option=com_wtllms&task=main.generate&' . Factory::getApplication()->getFormToken() . '=1');
-        } catch (Throwable) {
-            ToolbarHelper::custom('main.generate', 'refresh', '', 'COM_WTLLMS_TOOLBAR_GENERATE', false);
-        }
     }
 }

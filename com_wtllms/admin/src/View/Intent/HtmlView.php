@@ -10,12 +10,38 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 
+/**
+ * Html View implementation.
+ *
+ * @since  1.0.0
+ */
 final class HtmlView extends BaseHtmlView
 {
+    /**
+     * The current item.
+     *
+     * @var    object
+     * @since  1.0.0
+     */
     public object $item;
 
+    /**
+     * The form instance.
+     *
+     * @var    Form
+     * @since  1.0.0
+     */
     public Form $form;
 
+    /**
+     * Display the view.
+     *
+     * @param   mixed  $tpl               The template file to load.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     public function display($tpl = null): void
     {
         $model = $this->getModel();

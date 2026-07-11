@@ -1,8 +1,28 @@
 {
-  "last_patch_id": "pkg-wtllms-1.0.0-full-local-cycle-assurance-2026-07-10",
-  "last_evolution_id": "pkg-wtllms-1.0.0-full-local-cycle-assurance-2026-07-10",
-  "updated_at": "2026-07-10T19:55:51+04:00",
+  "last_patch_id": "pkg-wtllms-1.0.0-joomla6-phpdoc-2026-07-11",
+  "last_evolution_id": "pkg-wtllms-1.0.0-joomla6-phpdoc-2026-07-11",
+  "updated_at": "2026-07-11T10:03:52+04:00",
   "applied_updates": [
+    {
+      "id": "pkg-wtllms-1.0.0-joomla6-phpdoc-2026-07-11",
+      "stage": "release",
+      "summary": "Added 372 missing Joomla-style DocBlocks across active classes, properties, constants, methods, installers, and service providers; corrected DebugErrorAwareTrait::setError() to Joomla's void contract; retained required Intent/Page admin controllers after core and REST analysis; rebuilt pkg_wtllms 1.0.0 as SHA256 B597EC096F2CA2D66529680E0E533FCAE2E411C5790229D8FD7570C00BEE644E; updated demo-j5; and passed admin task plus REST CRUD assurance."
+    },
+    {
+      "id": "pkg-wtllms-1.0.0-llmstxt-admin-menu-2026-07-11",
+      "stage": "release",
+      "summary": "Removed the llms.txt view's forced hidemainmenu assignment so the Joomla administrator menu remains visible like Profile, rebuilt pkg_wtllms 1.0.0 as SHA256 57ECF5C14B411AEFE4DE0EF08E986FDB70365C5217A40717EDAB0333FAC6DEAA, updated demo-j5, and verified live navigation parity."
+    },
+    {
+      "id": "pkg-wtllms-1.0.0-llmstxt-schema-guidance-2026-07-11",
+      "stage": "release",
+      "summary": "Clarified public llmstxt_fields.llms_txt guidance: manual content must omit the generated H1 and introductory blockquote, avoid duplicating generated Profile/Intents/Canonical Pages data, and start with ##; rebuilt pkg_wtllms 1.0.0 as SHA256 5FC56F1387C237D753A10BEEB63B1B0A37011158D564300010FD797F8C6C1D86, updated demo-j5, and verified the live public schema response."
+    },
+    {
+      "id": "pkg-wtllms-1.0.0-demo-j5-schema-dashboard-content-fill-2026-07-11",
+      "stage": "release",
+      "summary": "Removed Generate from singleton file toolbars, corrected generation URL formatting and dashboard file metadata, aligned the public schema with all real form fields, corrected the advertised schema route, rebuilt pkg_wtllms 1.0.0 as SHA256 29C374AA7FAF5B99EB82EBA88E5C70999101ED90E4EB0F9E0FFC3867D67196D2, updated demo-j5, populated it through REST with 9 intents and 32 canonical pages, regenerated public files, and verified all 32 canonical URLs return HTTP 200."
+    },
     {
       "id": "pkg-wtllms-1.0.0-full-local-cycle-assurance-2026-07-10",
       "stage": "assurance",

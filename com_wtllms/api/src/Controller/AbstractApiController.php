@@ -12,8 +12,23 @@ use JsonException;
 use RuntimeException;
 use Throwable;
 
+/**
+ * Abstract Api controller.
+ *
+ * @since  1.0.0
+ */
 abstract class AbstractApiController extends BaseController
 {
+    /**
+     * Assert Access.
+     *
+     * @param   string  $action            The action.
+     * @param   string  $message           The log message.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     protected function assertAccess(string $action, string $message = 'JERROR_ALERTNOAUTHOR'): void
     {
         if (!$this->app->getIdentity()->authorise($action, 'com_wtllms')) {
@@ -21,6 +36,17 @@ abstract class AbstractApiController extends BaseController
         }
     }
 
+    /**
+     * Get the administrator model.
+     *
+     * @param   string  $name              The resource name.
+     * @param   string  $expectedClass     The expected class.
+     * @param   array   $config            The configuration options.
+     *
+     * @return  object  The resulting object.
+     *
+     * @since   1.0.0
+     */
     protected function getAdministratorModel(string $name, string $expectedClass, array $config = ['ignore_request' => true]): object
     {
         $model = $this->app->bootComponent('com_wtllms')->getMVCFactory()->createModel($name, 'Administrator', $config);
@@ -32,6 +58,13 @@ abstract class AbstractApiController extends BaseController
         return $model;
     }
 
+    /**
+     * Get the json input.
+     *
+     * @return  array  The resulting data.
+     *
+     * @since   1.0.0
+     */
     protected function getJsonInput(): array
     {
         $raw = $this->input->json->getRaw();
@@ -57,6 +90,13 @@ abstract class AbstractApiController extends BaseController
         return $decoded;
     }
 
+    /**
+     * Require Id.
+     *
+     * @return  integer  The resulting identifier.
+     *
+     * @since   1.0.0
+     */
     protected function requireId(): int
     {
         $id = $this->input->getInt('id');
@@ -68,6 +108,16 @@ abstract class AbstractApiController extends BaseController
         return $id;
     }
 
+    /**
+     * Send Json.
+     *
+     * @param   array    $data              The submitted data.
+     * @param   integer  $status            The status.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     protected function sendJson(array $data, int $status = 200): void
     {
         $body = json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
@@ -83,11 +133,31 @@ abstract class AbstractApiController extends BaseController
         $this->app->close();
     }
 
+    /**
+     * Fail Json.
+     *
+     * @param   string   $message           The log message.
+     * @param   integer  $status            The status.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     protected function failJson(string $message, int $status = 400): void
     {
         $this->sendJson(['error' => $message], $status);
     }
 
+    /**
+     * Get the model error.
+     *
+     * @param   object  $model             The model.
+     * @param   string  $fallback          The fallback.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     protected function getModelError(object $model, string $fallback = 'JERROR_AN_ERROR_HAS_OCCURRED'): string
     {
         if (method_exists($model, 'getError')) {

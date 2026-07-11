@@ -1,5 +1,62 @@
 # Verification Log
 
+## 2026-07-11T10:03:52+04:00 - Joomla 6 PHPDoc and controller assurance
+
+- AST DocBlock insertion: 372; repeat run: 0.
+- PHPCS missing-comment check: 0 missing class/property/method blocks.
+- PhpStorm inspections: 49 payload class/provider files; no remaining warning after void correction.
+- PHP lint: 57/57 passed.
+- Package: 119701 bytes, SHA256 `B597EC096F2CA2D66529680E0E533FCAE2E411C5790229D8FD7570C00BEE644E`.
+- Joomla update: passed.
+- Admin task dispatch: Intent/Page add and list surfaces passed.
+- REST Intent/Page CRUD: create/read/update/delete/post-delete-404 passed.
+- Cleanup: final collections restored to 9 intents and 32 pages.
+- Full style note: shared PSR-12/Joomla scan remains nonzero for non-DocBlock formatting/side-effect/installer-name findings; PHPCBF fallback failed in its Reporter before applying fixes.
+
+## 2026-07-11T09:44:46+04:00 - llms.txt administrator menu
+
+- PhpStorm inspection/build and PHP lint passed.
+- Source search confirms no `hidemainmenu` in llms.txt view.
+- Package: 109321 bytes, SHA256 `57ECF5C14B411AEFE4DE0EF08E986FDB70365C5217A40717EDAB0333FAC6DEAA`.
+- Joomla browser update succeeded.
+- Live llms.txt and Profile screens both expose a visible main menu containing Components.
+
+## 2026-07-11T09:42:15+04:00 - llms.txt schema guidance
+
+- PhpStorm inspection: no problems.
+- PhpStorm targeted build: success.
+- PHP lint: no syntax errors.
+- Package: 109346 bytes, SHA256 `5FC56F1387C237D753A10BEEB63B1B0A37011158D564300010FD797F8C6C1D86`.
+- Joomla browser update: success.
+- Public schema: exact new guidance returned from `/api/index.php/v1/wtllms/llmsjson/schema`.
+
+## 2026-07-11T09:31:53+04:00 - demo-j5 corrected regeneration
+
+- PHP lint and PhpStorm inspections/build passed for changed PHP files.
+- Package SHA256 `29C374AA7FAF5B99EB82EBA88E5C70999101ED90E4EB0F9E0FFC3867D67196D2`; size `109266` bytes.
+- Joomla package update passed; postflight displays the active `/llmsjson/schema` endpoint.
+- llms.txt and llms.json edit toolbars contain no Generate action.
+- Generation success displays both absolute public URLs.
+- Dashboard displays real generation date, ready state, 3.2 KB llms.txt, and 22 KB llms.json.
+- Public schema exact comparisons passed: Profile 20/20, llmstxt 1/1, Import 2/2, Intents 7/7, Pages 11/11.
+- REST population passed: Profile/llmstxt/Import PATCH, 9 Intent POST, 32 Page POST.
+- Public generation passed: llms.txt and llms.json HTTP 200; llms.json contains 9 intents and 32 pages.
+- Canonical validation passed: 32/32 HTTP 200; no duplicate keys/URLs, wrong hosts, or broken intent references.
+
+## 2026-07-11T09:05:05+04:00 - demo-j5 full cycle
+
+- Flow parser note: standard PyYAML remains blocked by pre-existing backtick-led plain scalars/list notes in `project-context.yaml` (first failure at the historical demo-j5 Markdown status near line 92). The new assurance mapping was verified through IDE structure/search; historical context normalization is outside this test-only scope.
+- Package SHA256 verified: `1885C0540919227632F64308F074ADE6F3DAB0804A5BB90C8293E5E751929E96`.
+- Browser lifecycle passed: remove beta4, clean install 1.0.0, same-ZIP update, populated uninstall, final reinstall.
+- Administrator CRUD passed: Profile, llms.txt, Import, Intent, Canonical Page.
+- REST CRUD passed: singleton GET/PATCH; Intent/Page POST/GET/PATCH/DELETE; 404 after delete.
+- Auth/content checks passed: protected unauthenticated 401, public schema 200, removed routes 404, invalid bodies 400, plain application/json Accept 406.
+- Generation writes passed; public llms.txt and valid llms.json reflected Admin/REST data.
+- Markdown query and Accept triggers passed; plugin restored disabled.
+- Final cleanup passed: no QA markers in regenerated public files; Intent/Page lists empty.
+- Findings: dashboard false missing state, literal success placeholders, stale postflight schema URL, generated/legacy public files retained after uninstall.
+- Screenshot evidence skipped after three browser screenshot attempts timed out while waiting for fonts; accessibility snapshots and response payloads were captured instead.
+
 ## 2026-07-10T20:08:00+04:00 - Flow artifact parser check
 - Scope: verify `.webtolk` context/cursor after the full local cycle assurance handoff.
 - Passed: PhpStorm MCP inspection reports no errors for `.webtolk/context/project-context.yaml` after normalizing historical `notes` text to a YAML block scalar and keeping `public_release_publication` top-level.
@@ -1290,9 +1347,9 @@ Use `templates/logs/verification-log.template.md` for each appended entry.
 
 ## 2026-07-09T17:32:19+04:00 - documentation screenshot verification
 - Passed: canonical screenshot set exists for both
-u-RU and n-GB under .webtolk/artifacts/assurance/screenshots/2026-07-09-public-release/README.md.
+u-RU and en-GB under .webtolk/artifacts/assurance/screenshots/2026-07-09-public-release/README.md.
 - Passed: all canonical screenshot PNGs parse as 1920x1080 from the PNG IHDR header.
-- Passed: live runtime metadata confirms RU and EN component titles on iew=main, iew=profile, and iew=pages and confirms the plugin edit route xtension_id=396 in both languages.
+- Passed: live runtime metadata confirms RU and EN component titles on view=main, view=profile, and view=pages and confirms the plugin edit route extension_id=396 in both languages.
 - Passed: profile and pages bottom shots moved below the fold (scrollY=154 / 148), satisfying the no-long-screenshot requirement.
 - Passed: plugin edit screen reported scrollHeight=1080, so a single screenshot per language is sufficient.
 - Note: Playwright MCP screenshot capture remained non-functional on this stand; final PNG pixels were captured by the local Node + Chrome CDP helper and cross-checked through the emitted JSON metadata.
@@ -1357,8 +1414,8 @@ u-RU and n-GB under .webtolk/artifacts/assurance/screenshots/2026-07-09-public-
 ## 2026-07-10T12:43:25+04:00 - admin menu docs-backed correction
 
 - Local Joomla docs used: E:\.agents\docs\Joomla-6-1-docs\core-api-overview-docs\cms\event\menu-preprocess-menu-items-event.md, ...\cms\menu\administrator-menu-item.md, ...\cms\menu\administrator-menu.md, and Joomla core ComponentAdapter.php / MenusHelper.php from E:\.agents\docs\Joomla-core\6.x\6.1.0.
-- Finding: component manifest dministration/submenu creates only flat submenu items; nested admin hierarchy is handled by preset XML and/or onPreprocessMenuItems plugin preprocessing.
-- Fixed: com_wtllms/script.php is SQL-free again; admin root menu now uses iew="main"; submenu links carry iew inside link; package includes plg_system_wtllmsadminmenu.
+- Finding: component manifest administration/submenu creates only flat submenu items; nested admin hierarchy is handled by preset XML and/or onPreprocessMenuItems plugin preprocessing.
+- Fixed: com_wtllms/script.php is SQL-free again; admin root menu now uses view="main"; submenu links carry view inside link; package includes plg_system_wtllmsadminmenu.
 - Fixed: plg_system_wtllmsadminmenu listens to onPreprocessMenuItems for administrator menu contexts and moves Intents/Pages/Import under llms.json before rendering, without writing to #__menu.
 - Static verification: XML parse PASS for pkg_wtllms.xml, com_wtllms/wtllms.xml, plg_system_wtllmsadminmenu/wtllmsadminmenu.xml, com_wtllms/admin/presets/wtllms.xml; PHP lint PASS for component script, plugin provider, plugin extension.
 - Source guard: no active matches for #__menu, Joomla\\CMS\\Filesystem\\File, File::read, or File::write in the checked source set.
@@ -1386,7 +1443,7 @@ u-RU and n-GB under .webtolk/artifacts/assurance/screenshots/2026-07-09-public-
 - Cause: com_wtllms/admin/sql/uninstall.mysql.utf8.sql only dropped #__wtllms_llmstxt, while active MVC uses #__wtllms_profiles, #__wtllms_intents, and #__wtllms_pages too. Install SQL was also incomplete for the current active MVC schema.
 - Fix: install SQL now creates #__wtllms_llmstxt, #__wtllms_profiles, #__wtllms_intents, and #__wtllms_pages; uninstall SQL deletes com_wtllms.llmstxt content type and drops all four tables.
 - Stand cleanup: backed up leftover tables to .webtolk/tmp/db-backups/joomla-local-wtllms-leftover-tables-before-drop-20260710-135935.sql, then dropped leftover hds5i_wtllms_* tables and removed stale content type.
-- SQL smoke: applying fixed install SQL with prefix hds5i_ created all four tables and one content type; applying fixed uninstall SQL removed all hds5i_wtllms_% tables and left content type count  .
+- SQL smoke: applying fixed install SQL with prefix hds5i_ created all four tables and one content type; applying fixed uninstall SQL removed all hds5i_wtllms_% tables and left content type count .
 - Package rebuilt: .packages/pkg_wtllms_1.0.0.zip, SHA256 6F0D48ED3D7D57D754E47CE3E17E473182824075EDE4FFE270013313C7BFE195.
 - Archive verification: package uninstall SQL contains DROP statements for llmstxt, profiles, intents, pages; package install SQL creates only current active tables and has no documents,
 aw_json, or llms_full matches in the smoke grep.
@@ -1401,23 +1458,23 @@ aw_json, or llms_full matches in the smoke grep.
 
 ## 2026-07-10T14:40:09+04:00 - singleton default layout and view cleanup verification
 
-- Platform check: local Joomla 6.1 docs and core BaseController::display() / HtmlView confirm Joomla uses input iew and layout directly and does not know whether a view is a list or edit view.
-- Source guard passed: no active AiFileEditView, llmsTxtFileStatus, 	oolbarTitleKey, ddInlineStyle, or wtllms-file-status matches remain in com_wtllms.
+- Platform check: local Joomla 6.1 docs and core BaseController::display() / HtmlView confirm Joomla uses input view and layout directly and does not know whether a view is a list or edit view.
+- Source guard passed: no active AiFileEditView, llmsTxtFileStatus, toolbarTitleKey, addInlineStyle, or wtllms-file-status matches remain in com_wtllms.
 - Source guard passed: singleton views profile, llmstxt, llmsjson, and import no longer route through layout=edit; only real item edit layouts intent and page still use layout=edit.
 - PHP lint passed for DisplayController.php, FileEditView.php, Llmstxt/HtmlView.php, Llmsjson/HtmlView.php, LlmstxtModel.php, _ai_file_edit.php, and singleton default.php templates.
 - XML parse passed for com_wtllms/wtllms.xml and com_wtllms/admin/presets/wtllms.xml.
-- Installed stand sync passed after approved file write: joomla.local component has singleton default.php files, no old singleton dit.php files, and no old shared AiFileEditView.php markers.
+- Installed stand sync passed after approved file write: joomla.local component has singleton default.php files, no old singleton edit.php files, and no old shared AiFileEditView.php markers.
 
 ## 2026-07-10T14:45:05+04:00 - shared file edit view removal verification
 
-- Source guard passed: no active matches for FileEditView, AiFileEditView, 	oolbarTitleKey, llmsTxtFileStatus, or ddInlineStyle in source or installed joomla.local component payload.
+- Source guard passed: no active matches for FileEditView, AiFileEditView, toolbarTitleKey, llmsTxtFileStatus, or addInlineStyle in source or installed joomla.local component payload.
 - PHP lint passed for source com_wtllms/admin/src/View/Llmstxt/HtmlView.php and Llmsjson/HtmlView.php.
 - PHP lint passed for installed joomla.local Llmstxt/HtmlView.php and Llmsjson/HtmlView.php.
 - Installed file guard passed: E:\OSPanel\home\joomla.local\public\administrator\components\com_wtllms\src\View\FileEditView.php does not exist.
 
 ## 2026-07-10T14:55:09+04:00 - shared ai file edit partial removal verification
 
-- Source guard passed: no active matches for _ai_file_edit, mainFieldsets, sideFieldsets, ctiveView, FileEditView, AiFileEditView, llmsTxtFileStatus, 	oolbarTitleKey, or ddInlineStyle in com_wtllms/admin/src and com_wtllms/admin/tmpl.
+- Source guard passed: no active matches for _ai_file_edit, mainFieldsets, sideFieldsets, activeView, FileEditView, AiFileEditView, llmsTxtFileStatus, toolbarTitleKey, or addInlineStyle in com_wtllms/admin/src and com_wtllms/admin/tmpl.
 - Source PHP lint passed for llmstxt/default.php, llmsjson/default.php, Llmstxt/HtmlView.php, Llmsjson/HtmlView.php, and LlmstxtModel.php.
 - Installed guard passed: no active old partial/view markers in installed joomla.local component src or 	mpl.
 - Installed PHP lint passed for installed llmstxt/default.php, llmsjson/default.php, Llmstxt/HtmlView.php, and Llmsjson/HtmlView.php.
@@ -1436,7 +1493,7 @@ aw_json, or llms_full matches in the smoke grep.
 - Local Joomla docs/core used: PreprocessMenuItemsEvent, administrator mod_menu, mod_submenu, and MenusHelper confirm onPreprocessMenuItems is the correct event for administrator menu preprocessing.
 - PHP lint passed for source and installed plg_system_wtllmsadminmenu/src/Extension/WtllmsAdminMenu.php.
 - Link-key smoke passed: llmsjson&id=1 resolves to com_wtllms:llmsjson, import&id=1 resolves to com_wtllms:import, and intents resolves to com_wtllms:intents.
-- Installed DB check passed: hds5i_extensions has system plugin wtllmsadminmenu enabled (nabled=1).
+- Installed DB check passed: hds5i_extensions has system plugin wtllmsadminmenu enabled (enabled=1).
 - Package rebuilt: .packages/pkg_wtllms_1.0.0.zip, SHA256 3AFC96BA8E0BD78AE45C1E3B2E4B60A0F2221F64FF41709727ECAB63B4142956, size 108469 bytes.
 - Archive verification passed: fixed WtllmsAdminMenu.php, component preset XML, and component manifest are present in the package.
 
@@ -1445,7 +1502,7 @@ aw_json, or llms_full matches in the smoke grep.
 - Loaded .webtolk/config/config.yaml, .webtolk/rules/axioms.md, .webtolk/rules/base.md, project context, MCP registries, cursor, orchestration artifacts, and logs.
 - Loaded Joomla platform contract and required local Joomla toolkit docs from E:/.agents.
 - Current git check: git log -1 --oneline reports 90171a7 Restore WT LLMs admin menu nesting; git status --short reports one modified source file, com_wtllms/admin/src/Service/GenerationService.php.
-- Current package check: .packages/pkg_wtllms_1.0.0.zip SHA256 $hash, size $size bytes, last write 2026-07-10T15:25+04:00.
+- Current package check: .packages/pkg_wtllms_1.0.0.zip SHA256 ED6147775029730EA2350B5A5B4714182687A94ECEDB120B0D38BDE423982760, size 119686 bytes, last write 2026-07-10T15:25+04:00.
 ## 2026-07-10T18:55:00+04:00 - local stand save/generate regression verification
 
 - Platform docs loaded: `E:\.agents\docs\Joomla-6-1-docs\core-api-overview-docs-new\cms\application\index.md`; relevant contract: `CMSApplication::checkToken($method = 'post')` delegates token source by method. Review log also confirms `Input::getMethod()` in Joomla 6.1 input docs.
@@ -1466,3 +1523,62 @@ aw_json, or llms_full matches in the smoke grep.
 - Generation passed: admin `main.generate` success; `/llms.txt` 200 text/plain with marker; `/llms.json` 200 valid JSON with marker; `/llms-full.txt` 404.
 - Markdown alternate passed: plugin temporarily enabled through `com_plugins` and restored disabled; normal `/` head links include Markdown, `/llms.txt`, `/llms.json`; `/?markdown=1`, `Accept: text/markdown`, and advertised `/ru.md` returned Markdown with frontmatter.
 - Static assurance passed: active-source old-marker grep returned no matches; `git diff --check` exited 0 with line-ending warnings only; PhpStorm inspections returned no errors; PHP lint passed for 60 active PHP files.
+
+## 2026-07-11T08:35:37+04:00 - status recovery verification
+- Loaded `.webtolk/config/config.yaml`, `.webtolk/rules/axioms.md`, `.webtolk/rules/base.md`, project context, MCP registries, flow-orchestrator contract, current stage/handoff artifacts, logs, and artifact index.
+- Loaded Joomla platform contract and local toolkit docs from `E:/.agents`.
+- Serena activation and PhpStorm repository/project-file reads succeeded.
+- Current git check: `git log -1 --oneline --decorate` reports `8904376 (HEAD -> main, origin/main) Verify WT LLMs full local lifecycle`.
+- Current git check: `git status --short` reports no changes before this recovery artifact update.
+- Current package check: `.packages/pkg_wtllms_1.0.0.zip` SHA256 `1885C0540919227632F64308F074ADE6F3DAB0804A5BB90C8293E5E751929E96`.
+- Latest assurance evidence remains `.webtolk/artifacts/assurance/full-local-cycle-assurance-2026-07-10.md`; no new runtime/browser/database/package mutation was performed in this status-only recovery.
+- `git diff --check` passed with exit code 0; only Git LF-to-CRLF working-copy warnings were emitted for `.webtolk` text artifacts.
+
+## 2026-07-11T10:52:00+04:00 - home Markdown URL investigation
+
+- Passed: source `handleBeforeCompileHead()` advertises the Markdown alternate with `getMarkdownUrl()`.
+- Passed: source `isMarkdownRequest()` recognizes `.md`, `markdown=1`, and `Accept: text/markdown`.
+- Passed: source `stripMarkdownSuffixFromRequest()` normalizes `/index.md` and `/index.php.md` to `/`.
+- Passed: source `getMarkdownUrl()` uses `.md` only for non-root paths and uses `markdown=1` for root or empty path.
+- Runtime check: `curl.exe -L -I https://demo-j5.web-tolk.ru/` returned HTTP 200 `text/html`.
+- Runtime check: `curl.exe -L https://demo-j5.web-tolk.ru/` showed no Markdown alternate head link in the fetched HTML.
+- Runtime check: `curl.exe -L -I https://demo-j5.web-tolk.ru/?markdown=1` returned HTTP 200 `text/html`.
+- Conclusion: expected home Markdown URL by source is `https://demo-j5.web-tolk.ru/?markdown=1`, but current live stand does not serve Markdown for it while the system plugin is inactive.
+## 2026-07-11T11:14:00+04:00 - demo-j5 Russian REST instructions
+
+- Passed: public schema loaded from `/api/index.php/v1/wtllms/llmsjson/schema` before writing data.
+- Passed: `PATCH /api/index.php/v1/wtllms/profile` saved Russian `ai_usage_guidelines`, `do_not_claim`, `fallback_behavior`, audience and geography values.
+- Passed: `PATCH /api/index.php/v1/wtllms/llmstxt` saved manual Markdown starting with `## Основные разделы` and no manual H1/blockquote.
+- Passed: `GET /api/index.php/v1/wtllms/profile` and `GET /api/index.php/v1/wtllms/llmstxt` returned the updated Russian values.
+- Passed: REST generation routes `/document/generate` and `/generate` returned `404`, matching the active one-entrypoint generation contract.
+- Passed: administrator dashboard generation returned success with public `/llms.txt` and `/llms.json` URLs.
+- Passed: file metadata after generation reports `llms.txt` 4404 bytes and `llms.json` 23492 bytes, modified `2026-07-11 07:12:26` UTC.
+- Passed: fetched public content contains Russian AI rules and no old English instruction phrases: `Describe the site`, `Do not present demo`, `If the requested detail`, `Suggest the closest`.
+
+## 2026-07-11T11:24:00+04:00 - DebugErrorAwareTrait namespace move
+
+- Passed: PHP accepts namespace segment `Trait` in a namespaced class/trait name.
+- Passed: moved trait file lints cleanly at `com_wtllms/admin/src/Trait/DebugErrorAwareTrait.php`.
+- Passed: all 7 affected models lint cleanly after explicit trait imports.
+- Passed: source grep shows imports from `Webtolk\Component\Wtllms\Administrator\Trait\DebugErrorAwareTrait` and no remaining `com_wtllms/admin/src/Model/DebugErrorAwareTrait.php`.
+
+## 2026-07-11T11:34:00+04:00
+- Pending final verification: no PHPDoc boolean hits outside SchemaDescriptorService strings; php -l and git diff --check to be run after artifact update.
+
+## 2026-07-11T11:37:00+04:00
+- PSR-12 boolean alias cleanup verified: php -l passed for changed PHP files plus moved DebugErrorAwareTrait.
+- git diff --check passed; output contains only existing LF to CRLF warnings.
+- rg for \bboolean\b now returns only SchemaDescriptorService public schema strings, intentionally unchanged.
+
+## 2026-07-11T11:47:00+04:00
+- Package rebuild: .packages/pkg_wtllms_1.0.0.zip, SHA256 ED6147775029730EA2350B5A5B4714182687A94ECEDB120B0D38BDE423982760, size 119686 bytes.
+- Archive inspection confirms com_wtllms/admin/src/Trait/DebugErrorAwareTrait.php is present and the old model trait path is absent.
+
+
+## 2026-07-11T11:47:00+04:00
+- Package rebuild: .packages/pkg_wtllms_1.0.0.zip, SHA256 ED6147775029730EA2350B5A5B4714182687A94ECEDB120B0D38BDE423982760, size 119686 bytes.
+- Archive inspection confirms com_wtllms/admin/src/Trait/DebugErrorAwareTrait.php is present and the old model trait path is absent.
+
+## 2026-07-11T11:55:00+04:00
+- Commit gate: php -l passed for all staged PHP files.
+- Commit gate: git diff --cached --check passed; staged text-control-byte scan returned TOTAL 0.

@@ -1,5 +1,34 @@
 # Change Summary
 
+## 2026-07-11T10:03:52+04:00 - Joomla 6 PHPDoc coverage
+
+- Added Joomla 6-style DocBlocks for active classes, properties, constants, and methods across component, API, plugins, installers, and service providers.
+- Added 372 missing blocks; repeat AST and PHPCS missing-comment checks report zero omissions.
+- Corrected `DebugErrorAwareTrait::setError()` to the actual Joomla 5.4/6.1 void contract.
+- Retained all Intent/Page administrator controllers after Joomla core and REST-boundary analysis.
+- Rebuilt, installed, and runtime-verified the package on demo-j5.
+
+## 2026-07-11T09:44:46+04:00 - llms.txt administrator menu visibility
+
+- Removed the llms.txt view's forced `hidemainmenu=true` assignment.
+- The llms.txt singleton now preserves the Joomla administrator main menu in the same way as the Profile singleton.
+- Rebuilt and browser-updated the package on demo-j5.
+
+## 2026-07-11T09:42:15+04:00 - explicit llms.txt REST schema guidance
+
+- Extended `llmstxt_fields.llms_txt.guidance` to prohibit a manual H1 and introductory blockquote because both are generated from Profile.
+- The schema now requires manual content to start directly with a level-two Markdown heading (`##`) and not duplicate generated Profile sections, Intents, or Canonical Pages.
+- Rebuilt and browser-updated `pkg_wtllms 1.0.0` on demo-j5; the public schema endpoint returns the new contract.
+
+## 2026-07-11T09:31:53+04:00 - demo-j5 generation, dashboard, and schema correction
+
+- Removed Generate toolbar actions from llms.txt and llms.json edit views; generation remains on the main dashboard only.
+- Formatted generation success with the returned public llms.txt and llms.json URLs.
+- Aligned dashboard file cards with the model's actual status payload so state, date, size, filename, and preview are visible.
+- Extended the public AI-agent schema to cover all real Profile, llms.txt, Import, Intent, and Canonical Page form fields.
+- Corrected the package postflight schema URL to the active `/llmsjson/schema` route.
+- Rebuilt and installed `pkg_wtllms 1.0.0`, populated the external demo site through REST, and regenerated valid public files containing 9 intents and 32 canonical pages.
+
 ## 2026-07-09T13:17:22+04:00 - stable 1.0.0 release packaging
 
 Formalized the existing beta4 payload as `pkg_wtllms 1.0.0` and aligned release/build metadata with the current codebase.
@@ -744,7 +773,7 @@ Known limits: package rebuild and browser install/update smoke remain pending.
 
 ## 2026-07-10T14:40:09+04:00 - singleton default layout cleanup
 
-- Verified against local Joomla 6.1 docs and core BaseController / HtmlView: Joomla MVC reads iew and layout from input, creates the requested view, and does not classify views as list or edit views.
+- Verified against local Joomla 6.1 docs and core BaseController / HtmlView: Joomla MVC reads view and layout from input, creates the requested view, and does not classify views as list or edit views.
 - Removed the DisplayController::display() magic that inferred layout=edit and singleton IDs from view names.
 - Converted singleton admin forms (llmstxt, llmsjson, profile, import) to default.php layouts and removed layout=edit from their menu links, preset links, form actions, and redirects.
 - Renamed the shared file form view from AiFileEditView to FileEditView, removed the temporary llmsTxtFileStatus alias, removed inline CSS, and kept status rendering in the shared layout.
@@ -763,7 +792,7 @@ Known limits: package rebuild and browser install/update smoke remain pending.
 - llmstxt/default.php now owns its form markup, llms.txt view info, root-file status alert, token, and fieldset rendering explicitly.
 - llmsjson/default.php now owns its view info markup directly and no longer renders an empty form.
 - Llmsjson\HtmlView was simplified to toolbar rendering only; it no longer loads the llmstxt form/status just to satisfy the removed partial contract.
-- LlmstxtModel::getRootTextFileStatus() now returns database_bytes and ile_bytes, matching the explicit llmstxt status template.
+- LlmstxtModel::getRootTextFileStatus() now returns database_bytes and file_bytes, matching the explicit llmstxt status template.
 
 ## 2026-07-10T15:04:36+04:00 - package rebuild after MVC cleanup
 
@@ -804,3 +833,15 @@ Rebuilt the current pkg_wtllms 1.0.0 package after the final MVC/layout cleanup.
 - Confirmed administrator CRUD and REST CRUD for current active views/routes, including singleton `profile`, `llmstxt`, `import`, and list CRUD for `intents` and `pages`.
 - Confirmed active file generation writes `/llms.txt` and `/llms.json` only; `/llms-full.txt` remains absent.
 - Confirmed Markdown alternate generation still works when the system plugin is temporarily enabled and the plugin is restored to disabled afterwards.
+
+## 2026-07-11T11:24:00+04:00 - DebugErrorAwareTrait namespace move
+
+Moved `DebugErrorAwareTrait` out of the `Model` namespace into a dedicated `Trait` namespace and added explicit imports to every model that uses it. Behavior is unchanged; this is a source organization and namespace correction.
+
+## 2026-07-11T11:34:00+04:00 - PSR-12 boolean type aliases
+- Replaced PHPDoc type alias boolean with bool in code files found by rg.
+- Left SchemaDescriptorService string schema values integer boolean unchanged because they are public data descriptors, not PHPDoc/PHP types.
+
+## 2026-07-11T11:47:00+04:00 - package rebuild
+- Rebuilt .packages/pkg_wtllms_1.0.0.zip with SHA256 ED6147775029730EA2350B5A5B4714182687A94ECEDB120B0D38BDE423982760, size 119686 bytes.
+- Archive guard passed: contains com_wtllms/admin/src/Trait/DebugErrorAwareTrait.php; old model trait path is absent.

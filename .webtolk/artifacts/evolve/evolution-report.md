@@ -1,5 +1,30 @@
 # Evolution Report
 
+## 2026-07-11 - Joomla PHPDoc and thin-controller retention
+
+- Stable documentation rule: class constants follow Joomla core property-style blocks with summary, `@var`, and `@since`.
+- Stable audit rule: PHPDoc completion requires AST coverage for constants and promoted-constructor parameters in addition to PHPCS missing-comment sniffs.
+- Stable architecture rule: a thin or property-only Joomla controller is not dead code when the task dispatcher requires its concrete name.
+- Stable REST rule: API independence must be traced at route/controller/model boundaries; independent REST routing does not make administrator task controllers removable.
+
+## 2026-07-11 - Singleton administrator menu state
+
+- Stable UI rule: WT LLMs singleton forms must not set `hidemainmenu`; they should preserve Joomla navigation consistently with Profile.
+- Stable regression check: compare the rendered administrator navigation DOM between sibling singleton views, not only toolbar/source state.
+
+## 2026-07-11 - Generated-prefix authoring contracts
+
+- Stable schema rule: when a builder automatically prepends structural Markdown, the writable-field schema must name the generated blocks and explicitly state the first allowed manual heading level.
+- Stable wording rule: avoiding duplication is not enough; schema guidance must separately prohibit generated H1/quote content and provide the required `##` starting form.
+
+## 2026-07-11 - Generation UI and schema contract alignment
+
+- Stable UI rule: the main dashboard is the sole administrator generation entrypoint; singleton file views must not reintroduce Generate toolbars.
+- Stable controller rule: translated messages with substitution placeholders must use `Text::sprintf()` and the service result must not be discarded.
+- Stable view-model rule: dashboard status arrays are contracts; model and view key names must be verified together and covered by rendered runtime checks.
+- Stable schema rule: the public AI-agent schema must be mechanically compared with every writable form/API field before release.
+- Stable content-fill rule: populate a live stand only from externally observed facts, then validate every generated canonical URL and intent reference.
+
 ## 2026-07-07 - Beta4 packaging and release-hash separation
 
 - Stable packaging rule: package-root Joomla repositories need explicit scratch-file excludes when local screenshots, helper scripts, or temporary notes accumulate at the repository root.

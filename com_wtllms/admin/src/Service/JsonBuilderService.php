@@ -20,8 +20,23 @@ use Joomla\Database\DatabaseInterface;
 use Joomla\Event\Event;
 use RuntimeException;
 
+/**
+ * Json Builder service.
+ *
+ * @since  1.0.0
+ */
 final class JsonBuilderService
 {
+    /**
+     * Initialise the object.
+     *
+     * @param   DatabaseInterface       $db                The database driver.
+     * @param   ComponentLogService     $logger            The logger.
+     * @param   ?PublicUrlService       $publicUrlService  The public url service.
+     * @param   ?BuilderSupportService  $builderSupport    The builder support.
+     *
+     * @since   1.0.0
+     */
     public function __construct(
         private readonly DatabaseInterface $db,
         private readonly ComponentLogService $logger,
@@ -30,6 +45,15 @@ final class JsonBuilderService
     ) {
     }
 
+    /**
+     * Build the document.
+     *
+     * @param   ?object  $llmstxt           The llmstxt.
+     *
+     * @return  array  The resulting data.
+     *
+     * @since   1.0.0
+     */
     public function buildDocument(?object $llmstxt = null): array
     {
         $profile = $this->getBuilderSupport()->loadProfile();
@@ -72,6 +96,15 @@ final class JsonBuilderService
         return $json;
     }
 
+    /**
+     * Encode.
+     *
+     * @param   array  $json              The JSON value.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     public function encode(array $json): string
     {
         $encoded = json_encode($json, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
@@ -83,6 +116,15 @@ final class JsonBuilderService
         return $encoded . "\n";
     }
 
+    /**
+     * Build the profile.
+     *
+     * @param   object  $profile           The profile record.
+     *
+     * @return  array  The resulting data.
+     *
+     * @since   1.0.0
+     */
     private function buildProfile(object $profile): array
     {
         $data = [];
@@ -97,6 +139,15 @@ final class JsonBuilderService
         return $data;
     }
 
+    /**
+     * Build the geo.
+     *
+     * @param   object  $profile           The profile record.
+     *
+     * @return  array  The resulting data.
+     *
+     * @since   1.0.0
+     */
     private function buildGeo(object $profile): array
     {
         $data = [];
@@ -114,6 +165,15 @@ final class JsonBuilderService
         return $data;
     }
 
+    /**
+     * Build the contacts.
+     *
+     * @param   object  $profile           The profile record.
+     *
+     * @return  array  The resulting data.
+     *
+     * @since   1.0.0
+     */
     private function buildContacts(object $profile): array
     {
         $data = [];
@@ -144,11 +204,25 @@ final class JsonBuilderService
         return $data;
     }
 
+    /**
+     * Build the ai files.
+     *
+     * @return  array  The resulting data.
+     *
+     * @since   1.0.0
+     */
     private function buildAiFiles(): array
     {
         return $this->getPublicUrlService()->buildGeneratedFilesUrls();
     }
 
+    /**
+     * Load the intents.
+     *
+     * @return  array  The resulting data.
+     *
+     * @since   1.0.0
+     */
     private function loadIntents(): array
     {
         $query = $this->db->getQuery(true)
@@ -177,6 +251,13 @@ final class JsonBuilderService
         return $intents;
     }
 
+    /**
+     * Load the pages.
+     *
+     * @return  array  The resulting data.
+     *
+     * @since   1.0.0
+     */
     private function loadPages(): array
     {
         $intentMap = $this->loadIntentKeyMap();
@@ -222,6 +303,15 @@ final class JsonBuilderService
         return $pages;
     }
 
+    /**
+     * Build the page url.
+     *
+     * @param   object  $row               The row.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function buildPageUrl(object $row): string
     {
         $helper = $this->getBuilderSupport();
@@ -233,6 +323,13 @@ final class JsonBuilderService
         return $helper->normalizeLinkUrl((string) ($row->url ?? ''));
     }
 
+    /**
+     * Load the intent key map.
+     *
+     * @return  array  The resulting data.
+     *
+     * @since   1.0.0
+     */
     private function loadIntentKeyMap(): array
     {
         $query = $this->db->getQuery(true)
@@ -250,6 +347,17 @@ final class JsonBuilderService
         return $map;
     }
 
+    /**
+     * Trigger Before Generate.
+     *
+     * @param   array    $json              The JSON value.
+     * @param   ?object  $llmstxt           The llmstxt.
+     * @param   object   $profile           The profile record.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     private function triggerBeforeGenerate(array &$json, ?object $llmstxt, object $profile): void
     {
         PluginHelper::importPlugin('wtllms');
@@ -274,6 +382,15 @@ final class JsonBuilderService
         }
     }
 
+    /**
+     * Decode the json object.
+     *
+     * @param   string  $json              The JSON value.
+     *
+     * @return  array  The resulting data.
+     *
+     * @since   1.0.0
+     */
     private function decodeJsonObject(string $json): array
     {
         $json = trim($json);
@@ -291,6 +408,16 @@ final class JsonBuilderService
         return $decoded;
     }
 
+    /**
+     * Apply Multiline Rule Fields.
+     *
+     * @param   array   $json              The JSON value.
+     * @param   object  $profile           The profile record.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     private function applyMultilineRuleFields(array &$json, object $profile): void
     {
         $helper = $this->getBuilderSupport();
@@ -300,16 +427,39 @@ final class JsonBuilderService
         }
     }
 
+    /**
+     * Get the public url service.
+     *
+     * @return  PublicUrlService  The resulting value.
+     *
+     * @since   1.0.0
+     */
     private function getPublicUrlService(): PublicUrlService
     {
         return $this->publicUrlService ??= new PublicUrlService();
     }
 
+    /**
+     * Get the builder support.
+     *
+     * @return  BuilderSupportService  The resulting value.
+     *
+     * @since   1.0.0
+     */
     private function getBuilderSupport(): BuilderSupportService
     {
         return $this->builderSupport ??= new BuilderSupportService($this->db, $this->getPublicUrlService());
     }
 
+    /**
+     * Normalize the language.
+     *
+     * @param   string  $language          The language tag.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function normalizeLanguage(string $language): string
     {
         $language = trim($language);
@@ -317,6 +467,17 @@ final class JsonBuilderService
         return $language === '*' ? '' : $language;
     }
 
+    /**
+     * Set the if not empty.
+     *
+     * @param   array   $target            The target data.
+     * @param   string  $key               The key.
+     * @param   mixed   $value             The value to process.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     private function setIfNotEmpty(array &$target, string $key, mixed $value): void
     {
         if ($value === '' || $value === [] || $value === null) {

@@ -22,40 +22,121 @@ use Joomla\DI\Container;
 use Joomla\DI\ServiceProviderInterface;
 
 return new class () implements ServiceProviderInterface {
+    /**
+     * Register.
+     *
+     * @param   Container  $container         The dependency injection container.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     public function register(Container $container): void
     {
         $container->set(
             InstallerScriptInterface::class,
             new class ($container->get(AdministratorApplication::class)) implements InstallerScriptInterface {
+                /**
+                 * The app.
+                 *
+                 * @var    AdministratorApplication
+                 * @since  1.0.0
+                 */
                 private AdministratorApplication $app;
+                /**
+                 * The minimum joomla.
+                 *
+                 * @var    string
+                 * @since  1.0.0
+                 */
                 private string $minimumJoomla = '5.0.0';
+                /**
+                 * The minimum php.
+                 *
+                 * @var    string
+                 * @since  1.0.0
+                 */
                 private string $minimumPhp = '8.1.0';
 
+                /**
+                 * Initialise the object.
+                 *
+                 * @param   AdministratorApplication  $app               The application instance.
+                 *
+                 * @since   1.0.0
+                 */
                 public function __construct(AdministratorApplication $app)
                 {
                     $this->app = $app;
                 }
 
+                /**
+                 * Install.
+                 *
+                 * @param   InstallerAdapter  $adapter           The adapter.
+                 *
+                 * @return  bool  True on success; false otherwise.
+                 *
+                 * @since   1.0.0
+                 */
                 public function install(InstallerAdapter $adapter): bool
                 {
                     return true;
                 }
 
+                /**
+                 * Uninstall.
+                 *
+                 * @param   InstallerAdapter  $adapter           The adapter.
+                 *
+                 * @return  bool  True on success; false otherwise.
+                 *
+                 * @since   1.0.0
+                 */
                 public function uninstall(InstallerAdapter $adapter): bool
                 {
                     return true;
                 }
 
+                /**
+                 * Update.
+                 *
+                 * @param   InstallerAdapter  $adapter           The adapter.
+                 *
+                 * @return  bool  True on success; false otherwise.
+                 *
+                 * @since   1.0.0
+                 */
                 public function update(InstallerAdapter $adapter): bool
                 {
                     return true;
                 }
 
+                /**
+                 * Preflight.
+                 *
+                 * @param   string            $type              The type.
+                 * @param   InstallerAdapter  $adapter           The adapter.
+                 *
+                 * @return  bool  True on success; false otherwise.
+                 *
+                 * @since   1.0.0
+                 */
                 public function preflight(string $type, InstallerAdapter $adapter): bool
                 {
                     return $this->checkCompatible();
                 }
 
+                /**
+                 * Postflight.
+                 *
+                 * @param   string            $type              The type.
+                 * @param   InstallerAdapter  $adapter           The adapter.
+                 *
+                 * @return  bool  True on success; false otherwise.
+                 *
+                 * @since   1.0.0
+                 */
                 public function postflight(string $type, InstallerAdapter $adapter): bool
                 {
                     if ($type === 'uninstall') {
@@ -98,6 +179,13 @@ return new class () implements ServiceProviderInterface {
                     return true;
                 }
 
+                /**
+                 * Cleanup Installed Artifacts.
+                 *
+                 * @return  void
+                 *
+                 * @since   1.0.0
+                 */
                 private function cleanupInstalledArtifacts(): void
                 {
                     $paths = [
@@ -114,6 +202,15 @@ return new class () implements ServiceProviderInterface {
                     }
                 }
 
+                /**
+                 * Delete the directory.
+                 *
+                 * @param   string  $path              The target path.
+                 *
+                 * @return  void
+                 *
+                 * @since   1.0.0
+                 */
                 private function deleteDirectory(string $path): void
                 {
                     if (!is_dir($path)) {
@@ -144,6 +241,15 @@ return new class () implements ServiceProviderInterface {
                     @rmdir($realPath);
                 }
 
+                /**
+                 * Is Known Install Path.
+                 *
+                 * @param   string  $realPath          The real path.
+                 *
+                 * @return  bool  True on success; false otherwise.
+                 *
+                 * @since   1.0.0
+                 */
                 private function isKnownInstallPath(string $realPath): bool
                 {
                     $roots = [
@@ -159,6 +265,14 @@ return new class () implements ServiceProviderInterface {
 
                     return false;
                 }
+
+                /**
+                 * Check the compatible.
+                 *
+                 * @return  bool  True on success; false otherwise.
+                 *
+                 * @since   1.0.0
+                 */
                 private function checkCompatible(): bool
                 {
                     if (!(new Version())->isCompatible($this->minimumJoomla)) {

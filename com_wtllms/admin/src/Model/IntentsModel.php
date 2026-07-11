@@ -13,11 +13,24 @@ namespace Webtolk\Component\Wtllms\Administrator\Model;
 defined('_JEXEC') or die;
 
 use Joomla\CMS\MVC\Model\ListModel;
+use Webtolk\Component\Wtllms\Administrator\Trait\DebugErrorAwareTrait;
 
+/**
+ * Intents model.
+ *
+ * @since  1.0.0
+ */
 class IntentsModel extends ListModel
 {
     use DebugErrorAwareTrait;
 
+    /**
+     * Initialise the object.
+     *
+     * @param   mixed  $config            The configuration options.
+     *
+     * @since   1.0.0
+     */
     public function __construct($config = [])
     {
         $config['filter_fields'] = $config['filter_fields'] ?? [
@@ -33,11 +46,28 @@ class IntentsModel extends ListModel
         parent::__construct($config);
     }
 
+    /**
+     * Populate State.
+     *
+     * @param   mixed  $ordering          The ordering column.
+     * @param   mixed  $direction         The sort direction.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     protected function populateState($ordering = 'ordering', $direction = 'asc'): void
     {
         parent::populateState($ordering, $direction);
     }
 
+    /**
+     * Get the list query.
+     *
+     * @return  mixed  The resulting value.
+     *
+     * @since   1.0.0
+     */
     protected function getListQuery()
     {
         $db = $this->getDatabase();
@@ -52,6 +82,13 @@ class IntentsModel extends ListModel
         return $query;
     }
 
+    /**
+     * Get the api items.
+     *
+     * @return  array  The resulting data.
+     *
+     * @since   1.0.0
+     */
     public function getApiItems(): array
     {
         $this->setState('list.start', 0);

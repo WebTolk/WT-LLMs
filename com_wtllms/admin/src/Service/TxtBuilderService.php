@@ -17,8 +17,22 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\Database\DatabaseInterface;
 
+/**
+ * Txt Builder service.
+ *
+ * @since  1.0.0
+ */
 final class TxtBuilderService
 {
+    /**
+     * Initialise the object.
+     *
+     * @param   DatabaseInterface       $db                The database driver.
+     * @param   ?PublicUrlService       $publicUrlService  The public url service.
+     * @param   ?BuilderSupportService  $builderSupport    The builder support.
+     *
+     * @since   1.0.0
+     */
     public function __construct(
         private readonly DatabaseInterface $db,
         private ?PublicUrlService $publicUrlService = null,
@@ -26,11 +40,30 @@ final class TxtBuilderService
     ) {
     }
 
+    /**
+     * Build the llms txt.
+     *
+     * @param   object  $llmstxt           The llmstxt.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     public function buildLlmsTxt(object $llmstxt): string
     {
         return $this->buildDocument((string) ($llmstxt->llms_txt ?? ''), 'llms.txt');
     }
 
+    /**
+     * Build the document.
+     *
+     * @param   string  $manualContent     The manually supplied Markdown.
+     * @param   string  $currentFile       The current file.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function buildDocument(string $manualContent, string $currentFile): string
     {
         $this->loadGenerationLanguage();
@@ -72,6 +105,15 @@ final class TxtBuilderService
         return implode("\n\n", array_filter($sections, static fn($section) => trim($section) !== '')) . "\n";
     }
 
+    /**
+     * Build the profile markdown.
+     *
+     * @param   object  $profile           The profile record.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function buildProfileMarkdown(object $profile): string
     {
         $sections = [];
@@ -129,6 +171,15 @@ final class TxtBuilderService
         return implode("\n\n", $sections);
     }
 
+    /**
+     * Build the ai files markdown.
+     *
+     * @param   string  $currentFile       The current file.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function buildAiFilesMarkdown(string $currentFile): string
     {
         $files = [
@@ -145,6 +196,13 @@ final class TxtBuilderService
         return implode("\n", $rows);
     }
 
+    /**
+     * Load the generation language.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     private function loadGenerationLanguage(): void
     {
         $languageTag = trim((string) ComponentHelper::getParams('com_wtllms')->get('generation_language', 'site'));
@@ -156,6 +214,15 @@ final class TxtBuilderService
         Factory::getApplication()->getLanguage()->load('com_wtllms', JPATH_ADMINISTRATOR, $languageTag, true, true);
     }
 
+    /**
+     * Render the quote.
+     *
+     * @param   string  $value             The value to process.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function renderQuote(string $value): string
     {
         $lines = $this->getBuilderSupport()->splitLines($value, true);
@@ -163,6 +230,17 @@ final class TxtBuilderService
         return implode("\n", array_map(static fn($line) => '> ' . $line, $lines));
     }
 
+    /**
+     * Append the row.
+     *
+     * @param   array   $rows              The rows to process.
+     * @param   string  $labelKey          The language label key.
+     * @param   string  $value             The value to process.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     private function appendRow(array &$rows, string $labelKey, string $value): void
     {
         if ($value !== '') {
@@ -170,6 +248,17 @@ final class TxtBuilderService
         }
     }
 
+    /**
+     * Append the list rows.
+     *
+     * @param   array   $rows              The rows to process.
+     * @param   string  $labelKey          The language label key.
+     * @param   array   $values            The values to process.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     private function appendListRows(array &$rows, string $labelKey, array $values): void
     {
         if ($values === []) {
@@ -183,6 +272,17 @@ final class TxtBuilderService
         }
     }
 
+    /**
+     * Append the multiline rule.
+     *
+     * @param   array   $rows              The rows to process.
+     * @param   string  $labelKey          The language label key.
+     * @param   string  $value             The value to process.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     private function appendMultilineRule(array &$rows, string $labelKey, string $value): void
     {
         $values = $this->getBuilderSupport()->splitLines($value, true);
@@ -200,6 +300,16 @@ final class TxtBuilderService
         $this->appendListRows($rows, $labelKey, $values);
     }
 
+    /**
+     * Append the office rows.
+     *
+     * @param   array  $rows              The rows to process.
+     * @param   array  $office            The office.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     private function appendOfficeRows(array &$rows, array $office): void
     {
         $helper = $this->getBuilderSupport();
@@ -230,16 +340,39 @@ final class TxtBuilderService
         array_push($rows, ...$details);
     }
 
+    /**
+     * Join List.
+     *
+     * @param   array  $values            The values to process.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function joinList(array $values): string
     {
         return implode(', ', $values);
     }
 
+    /**
+     * Get the public url service.
+     *
+     * @return  PublicUrlService  The resulting value.
+     *
+     * @since   1.0.0
+     */
     private function getPublicUrlService(): PublicUrlService
     {
         return $this->publicUrlService ??= new PublicUrlService();
     }
 
+    /**
+     * Get the builder support.
+     *
+     * @return  BuilderSupportService  The resulting value.
+     *
+     * @since   1.0.0
+     */
     private function getBuilderSupport(): BuilderSupportService
     {
         return $this->builderSupport ??= new BuilderSupportService($this->db, $this->getPublicUrlService());

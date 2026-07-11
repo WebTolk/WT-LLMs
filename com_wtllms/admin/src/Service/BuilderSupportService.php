@@ -18,14 +18,34 @@ use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Registry\Registry;
 
+/**
+ * Builder Support service.
+ *
+ * @since  1.0.0
+ */
 final class BuilderSupportService
 {
+    /**
+     * Initialise the object.
+     *
+     * @param   DatabaseInterface  $db                The database driver.
+     * @param   ?PublicUrlService  $publicUrlService  The public url service.
+     *
+     * @since   1.0.0
+     */
     public function __construct(
         private readonly DatabaseInterface $db,
         private ?PublicUrlService $publicUrlService = null
     ) {
     }
 
+    /**
+     * Load the profile.
+     *
+     * @return  object  The resulting object.
+     *
+     * @since   1.0.0
+     */
     public function loadProfile(): object
     {
         $query = $this->db->getQuery(true)
@@ -36,6 +56,15 @@ final class BuilderSupportService
         return $this->db->setQuery($query)->loadObject() ?: (object) ['id' => 1];
     }
 
+    /**
+     * Build the contacts primary url.
+     *
+     * @param   object  $profile           The profile record.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     public function buildContactsPrimaryUrl(object $profile): string
     {
         if ((int) ($profile->contacts_use_menu_item ?? 0) === 1) {
@@ -45,16 +74,44 @@ final class BuilderSupportService
         return $this->normalizeLinkUrl((string) ($profile->contacts_primary_url ?? ''));
     }
 
+    /**
+     * Build the menu item url.
+     *
+     * @param   integer  $itemId            The record identifier.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     public function buildMenuItemUrl(int $itemId): string
     {
         return $this->getPublicUrlService()->buildMenuItemUrl($itemId);
     }
 
+    /**
+     * Normalize the link url.
+     *
+     * @param   string  $url               The URL to process.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     public function normalizeLinkUrl(string $url): string
     {
         return $this->getPublicUrlService()->normalizeSiteUrl($url);
     }
 
+    /**
+     * Render the plain.
+     *
+     * @param   string  $value             The value to process.
+     * @param   string  $context           The operation context.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     public function renderPlain(string $value, string $context): string
     {
         $value = trim($value);
@@ -73,6 +130,16 @@ final class BuilderSupportService
         return trim(preg_replace('/\s+/u', ' ', strip_tags((string) $item->text)) ?? '');
     }
 
+    /**
+     * Split the csv.
+     *
+     * @param   string   $value             The value to process.
+     * @param   bool  $decodeJsonList    The decode json list.
+     *
+     * @return  array  The resulting data.
+     *
+     * @since   1.0.0
+     */
     public function splitCsv(string $value, bool $decodeJsonList = false): array
     {
         if ($decodeJsonList) {
@@ -86,6 +153,16 @@ final class BuilderSupportService
         return array_values(array_filter(array_map('trim', explode(',', $value)), static fn($item) => $item !== ''));
     }
 
+    /**
+     * Split the lines.
+     *
+     * @param   string   $value             The value to process.
+     * @param   bool  $decodeJsonList    The decode json list.
+     *
+     * @return  array  The resulting data.
+     *
+     * @since   1.0.0
+     */
     public function splitLines(string $value, bool $decodeJsonList = false): array
     {
         if ($decodeJsonList) {
@@ -99,6 +176,16 @@ final class BuilderSupportService
         return array_values(array_filter(array_map('trim', preg_split('/\R/u', $value) ?: []), static fn($item) => $item !== ''));
     }
 
+    /**
+     * Split the mixed list.
+     *
+     * @param   string   $value             The value to process.
+     * @param   bool  $decodeJsonList    The decode json list.
+     *
+     * @return  array  The resulting data.
+     *
+     * @since   1.0.0
+     */
     public function splitMixedList(string $value, bool $decodeJsonList = false): array
     {
         if ($decodeJsonList) {
@@ -112,6 +199,15 @@ final class BuilderSupportService
         return array_values(array_filter(array_map('trim', preg_split('/[\r\n,]+/u', $value) ?: []), static fn($item) => $item !== ''));
     }
 
+    /**
+     * Normalize the rows.
+     *
+     * @param   mixed  $rows              The rows to process.
+     *
+     * @return  array  The resulting data.
+     *
+     * @since   1.0.0
+     */
     public function normalizeRows(mixed $rows): array
     {
         if ($rows instanceof Registry) {
@@ -127,6 +223,15 @@ final class BuilderSupportService
         return is_array($rows) ? array_values($rows) : [];
     }
 
+    /**
+     * Decode the string list.
+     *
+     * @param   string  $value             The value to process.
+     *
+     * @return  ?array  The resulting value.
+     *
+     * @since   1.0.0
+     */
     private function decodeStringList(string $value): ?array
     {
         $value = trim($value);
@@ -144,6 +249,13 @@ final class BuilderSupportService
         return array_values(array_filter(array_map(static fn($item) => trim((string) $item), $decoded), static fn($item) => $item !== ''));
     }
 
+    /**
+     * Get the public url service.
+     *
+     * @return  PublicUrlService  The resulting value.
+     *
+     * @since   1.0.0
+     */
     private function getPublicUrlService(): PublicUrlService
     {
         return $this->publicUrlService ??= new PublicUrlService();

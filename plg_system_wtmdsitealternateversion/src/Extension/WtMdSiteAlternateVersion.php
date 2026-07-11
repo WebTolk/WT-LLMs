@@ -32,19 +32,68 @@ use Joomla\CMS\Uri\Uri;
 use Joomla\Event\SubscriberInterface;
 use Throwable;
 
+/**
+ * Wt Md Site Alternate Version implementation.
+ *
+ * @since  1.0.0
+ */
 final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInterface
 {
+    /**
+     * The c a c h e  g r o u p value.
+     *
+     * @var    string
+     * @since  1.0.0
+     */
     private const CACHE_GROUP = 'plg_system_wtmdsitealternateversion_markdown';
+    /**
+     * The p r o t e c t e d  a t t r i b u t e value.
+     *
+     * @var    string
+     * @since  1.0.0
+     */
     private const PROTECTED_ATTRIBUTE = 'data-wtmd-protected';
 
+    /**
+     * The autoload language.
+     *
+     * @var    bool
+     * @since  1.0.0
+     */
     protected $autoloadLanguage = true;
 
+    /**
+     * The markdown request.
+     *
+     * @var    bool
+     * @since  1.0.0
+     */
     private bool $markdownRequest = false;
 
+    /**
+     * The suffix request.
+     *
+     * @var    bool
+     * @since  1.0.0
+     */
     private bool $suffixRequest = false;
 
+    /**
+     * The component buffer.
+     *
+     * @var    string
+     * @since  1.0.0
+     */
     private string $componentBuffer = '';
 
+    /**
+     * Initialise the object.
+     *
+     * @param   array                            $config            The configuration options.
+     * @param   CacheControllerFactoryInterface  $cacheControllerFactory The cache controller factory.
+     *
+     * @since   1.0.0
+     */
     public function __construct(
         array $config,
         private readonly CacheControllerFactoryInterface $cacheControllerFactory
@@ -52,6 +101,13 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         parent::__construct($config);
     }
 
+    /**
+     * Get the subscribed events.
+     *
+     * @return  array  The resulting data.
+     *
+     * @since   1.0.0
+     */
     public static function getSubscribedEvents(): array
     {
         return [
@@ -65,6 +121,15 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         ];
     }
 
+    /**
+     * Handle After Initialise.
+     *
+     * @param   AfterInitialiseEvent  $event             The event.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     public function handleAfterInitialise(AfterInitialiseEvent $event): void
     {
         $app = $event->getApplication();
@@ -80,6 +145,15 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         }
     }
 
+    /**
+     * Handle Before Render.
+     *
+     * @param   BeforeRenderEvent  $event             The event.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     public function handleBeforeRender(BeforeRenderEvent $event): void
     {
         $app = $event->getApplication();
@@ -103,6 +177,15 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         }
     }
 
+    /**
+     * Handle Before Compile Head.
+     *
+     * @param   BeforeCompileHeadEvent  $event             The event.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     public function handleBeforeCompileHead(BeforeCompileHeadEvent $event): void
     {
         $app = $event->getApplication();
@@ -126,6 +209,15 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         $document->addHeadLink('/llms.json', 'alternate', 'rel', ['type' => 'application/json', 'title' => 'llms.json']);
     }
 
+    /**
+     * Handle After Render.
+     *
+     * @param   AfterRenderEvent  $event             The event.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     public function handleAfterRender(AfterRenderEvent $event): void
     {
         $app = $event->getApplication();
@@ -169,6 +261,15 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         $app->setBody($markdown);
     }
 
+    /**
+     * Clear Markdown Cache.
+     *
+     * @param   AfterSaveEvent|AfterDeleteEvent|AfterChangeStateEvent  $event             The event.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     public function clearMarkdownCache(
         AfterSaveEvent|AfterDeleteEvent|AfterChangeStateEvent $event
     ): void {
@@ -186,6 +287,15 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         }
     }
 
+    /**
+     * Should Run For Application.
+     *
+     * @param   object  $app               The application instance.
+     *
+     * @return  bool  True on success; false otherwise.
+     *
+     * @since   1.0.0
+     */
     private function shouldRunForApplication(object $app): bool
     {
         return $this->paramBool('enabled_markdown', true)
@@ -193,6 +303,13 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
             && $app->isClient('site');
     }
 
+    /**
+     * Is Markdown Request.
+     *
+     * @return  bool  True on success; false otherwise.
+     *
+     * @since   1.0.0
+     */
     private function isMarkdownRequest(): bool
     {
         if ($this->markdownRequest) {
@@ -224,6 +341,13 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         return false;
     }
 
+    /**
+     * Strip Markdown Suffix From Request.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     private function stripMarkdownSuffixFromRequest(): void
     {
         $uri  = Uri::getInstance();
@@ -245,6 +369,15 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         $this->getApplication()->getInput()->server->set('REQUEST_URI', $requestUri);
     }
 
+    /**
+     * Get the source html.
+     *
+     * @param   string  $fullHtml          The full html.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function getSourceHtml(string $fullHtml): string
     {
         $method = (string) $this->params->get('extraction_method', 'component');
@@ -306,6 +439,15 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         ];
     }
 
+    /**
+     * Extract Date.
+     *
+     * @param   string  $html              The html.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function extractDate(string $html): string
     {
         $dom = $this->loadHtml($html);
@@ -329,6 +471,16 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         return date(DATE_ATOM);
     }
 
+    /**
+     * Html To Markdown.
+     *
+     * @param   string  $html              The html.
+     * @param   string  $baseUrl           The base url.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function htmlToMarkdown(string $html, string $baseUrl): string
     {
         $dom = $this->loadHtml($html);
@@ -348,6 +500,13 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         return $this->normalizeMarkdown($this->childrenToMarkdown($root));
     }
 
+    /**
+     * Render the breadcrumbs.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function renderBreadcrumbs(): string
     {
         $app = $this->getApplication();
@@ -460,6 +619,15 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         ];
     }
 
+    /**
+     * Route Breadcrumb Link.
+     *
+     * @param   string  $link              The link.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function routeBreadcrumbLink(string $link): string
     {
         try {
@@ -469,11 +637,29 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         }
     }
 
+    /**
+     * Decode the breadcrumb name.
+     *
+     * @param   string  $name              The resource name.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function decodeBreadcrumbName(string $name): string
     {
         return $this->normalizeInline(html_entity_decode(stripslashes($name), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
     }
 
+    /**
+     * Load the html.
+     *
+     * @param   string  $html              The html.
+     *
+     * @return  ?DOMDocument  The resulting value.
+     *
+     * @since   1.0.0
+     */
     private function loadHtml(string $html): ?DOMDocument
     {
         $previous = libxml_use_internal_errors(true);
@@ -489,6 +675,15 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         return $loaded ? $dom : null;
     }
 
+    /**
+     * Remove Noise.
+     *
+     * @param   DOMDocument  $dom               The dom.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     private function removeNoise(DOMDocument $dom): void
     {
         $xpath = new DOMXPath($dom);
@@ -507,6 +702,15 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         $this->removeXPathNodes($xpath, $query);
     }
 
+    /**
+     * Remove Configured Selectors.
+     *
+     * @param   DOMDocument  $dom               The dom.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     private function removeConfiguredSelectors(DOMDocument $dom): void
     {
         $selectors = trim((string) $this->params->get('strip_selectors', ''));
@@ -522,6 +726,15 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         }
     }
 
+    /**
+     * Mark Protected Nodes.
+     *
+     * @param   DOMDocument  $dom               The dom.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     private function markProtectedNodes(DOMDocument $dom): void
     {
         $body = $dom->getElementsByTagName('body')->item(0);
@@ -563,6 +776,17 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         }
     }
 
+    /**
+     * Remove X Path Nodes.
+     *
+     * @param   DOMXPath  $xpath             The xpath.
+     * @param   string    $query             The query.
+     * @param   bool   $respectProtected  The respect protected.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     private function removeXPathNodes(DOMXPath $xpath, string $query, bool $respectProtected = false): void
     {
         $nodes = $xpath->query($query);
@@ -586,11 +810,29 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         }
     }
 
+    /**
+     * Is Protected From Removal.
+     *
+     * @param   DOMNode  $node              The node.
+     *
+     * @return  bool  True on success; false otherwise.
+     *
+     * @since   1.0.0
+     */
     private function isProtectedFromRemoval(DOMNode $node): bool
     {
         return $this->isInsideProtectedSubtree($node) || $this->containsProtectedDescendant($node);
     }
 
+    /**
+     * Is Inside Protected Subtree.
+     *
+     * @param   DOMNode  $node              The node.
+     *
+     * @return  bool  True on success; false otherwise.
+     *
+     * @since   1.0.0
+     */
     private function isInsideProtectedSubtree(DOMNode $node): bool
     {
         $current = $node;
@@ -606,6 +848,15 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         return false;
     }
 
+    /**
+     * Contains Protected Descendant.
+     *
+     * @param   DOMNode  $node              The node.
+     *
+     * @return  bool  True on success; false otherwise.
+     *
+     * @since   1.0.0
+     */
     private function containsProtectedDescendant(DOMNode $node): bool
     {
         foreach ($node->childNodes as $child) {
@@ -621,6 +872,16 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         return false;
     }
 
+    /**
+     * Absolutize Urls.
+     *
+     * @param   DOMDocument  $dom               The dom.
+     * @param   string       $baseUrl           The base url.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     private function absolutizeUrls(DOMDocument $dom, string $baseUrl): void
     {
         $xpath = new DOMXPath($dom);
@@ -643,6 +904,15 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         }
     }
 
+    /**
+     * Children To Markdown.
+     *
+     * @param   DOMNode  $node              The node.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function childrenToMarkdown(DOMNode $node): string
     {
         $markdown = '';
@@ -654,6 +924,15 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         return $markdown;
     }
 
+    /**
+     * Node To Markdown.
+     *
+     * @param   DOMNode  $node              The node.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function nodeToMarkdown(DOMNode $node): string
     {
         if ($node->nodeType === XML_TEXT_NODE) {
@@ -712,6 +991,16 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         };
     }
 
+    /**
+     * Link Markdown.
+     *
+     * @param   DOMElement  $node              The node.
+     * @param   string      $content           The content.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function linkMarkdown(DOMElement $node, string $content): string
     {
         $href = trim($node->getAttribute('href'));
@@ -725,6 +1014,15 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         return '[' . $this->escapeMarkdownText($text) . '](' . $href . ')';
     }
 
+    /**
+     * Image Markdown.
+     *
+     * @param   DOMElement  $node              The node.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function imageMarkdown(DOMElement $node): string
     {
         $src = trim($node->getAttribute('src'));
@@ -736,6 +1034,16 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         return '![' . $this->escapeMarkdownText(trim($node->getAttribute('alt'))) . '](' . $src . ')';
     }
 
+    /**
+     * List Markdown.
+     *
+     * @param   DOMElement  $node              The node.
+     * @param   bool     $ordered           The ordered.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function listMarkdown(DOMElement $node, bool $ordered): string
     {
         $lines = [];
@@ -755,6 +1063,15 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         return implode("\n", $lines);
     }
 
+    /**
+     * Table Markdown.
+     *
+     * @param   DOMElement  $table             The table instance.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function tableMarkdown(DOMElement $table): string
     {
         $rows = [];
@@ -789,6 +1106,18 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         return trim($markdown);
     }
 
+    /**
+     * Build the markdown document.
+     *
+     * @param   array   $metadata          The metadata.
+     * @param   string  $breadcrumbs       The breadcrumbs.
+     * @param   string  $content           The content.
+     * @param   array   $jsonLd            The json ld.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function buildMarkdownDocument(array $metadata, string $breadcrumbs, string $content, array $jsonLd): string
     {
         $frontmatter = [
@@ -855,6 +1184,16 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         return array_values(array_filter($items, 'is_string'));
     }
 
+    /**
+     * Select First Html.
+     *
+     * @param   string  $html              The html.
+     * @param   string  $selectors         The selectors.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function selectFirstHtml(string $html, string $selectors): string
     {
         $dom = $this->loadHtml($html);
@@ -876,6 +1215,15 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         return '';
     }
 
+    /**
+     * Body Inner Html.
+     *
+     * @param   string  $html              The html.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function bodyInnerHtml(string $html): string
     {
         $dom = $this->loadHtml($html);
@@ -928,6 +1276,15 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         return $paths;
     }
 
+    /**
+     * Selector Token To X Path.
+     *
+     * @param   string  $token             The token.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function selectorTokenToXPath(string $token): string
     {
         if (!preg_match('/^([a-zA-Z][a-zA-Z0-9_-]*)?((?:[#.][a-zA-Z0-9_-]+)*)$/', $token, $matches)) {
@@ -952,6 +1309,15 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         return $tag . ($conditions !== [] ? '[' . implode(' and ', $conditions) . ']' : '');
     }
 
+    /**
+     * Xpath Literal.
+     *
+     * @param   string  $value             The value to process.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function xpathLiteral(string $value): string
     {
         if (!str_contains($value, "'")) {
@@ -967,6 +1333,13 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         return 'concat(' . implode(', "\'", ', $parts) . ')';
     }
 
+    /**
+     * Get the canonical url.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function getCanonicalUrl(): string
     {
         $uri  = clone Uri::getInstance();
@@ -989,6 +1362,13 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         return $uri->toString(['scheme', 'host', 'port', 'path', 'query']);
     }
 
+    /**
+     * Get the markdown url.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function getMarkdownUrl(): string
     {
         $app = $this->getApplication();
@@ -1010,6 +1390,15 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         return $uri->toString(['scheme', 'host', 'port', 'path', 'query']);
     }
 
+    /**
+     * Get the cache key.
+     *
+     * @param   string  $canonicalUrl      The canonical url.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function getCacheKey(string $canonicalUrl): string
     {
         $language = method_exists($this->getApplication(), 'getLanguage')
@@ -1026,6 +1415,15 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
             ]));
     }
 
+    /**
+     * Can Use Cache.
+     *
+     * @param   object  $app               The application instance.
+     *
+     * @return  bool  True on success; false otherwise.
+     *
+     * @since   1.0.0
+     */
     private function canUseCache(object $app): bool
     {
         if (!$this->paramBool('enable_cache', true)) {
@@ -1039,6 +1437,15 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         return (bool) $app->getIdentity()->guest;
     }
 
+    /**
+     * Read Cache.
+     *
+     * @param   string  $cacheKey          The cache key.
+     *
+     * @return  mixed  The resulting value.
+     *
+     * @since   1.0.0
+     */
     private function readCache(string $cacheKey): mixed
     {
         try {
@@ -1054,6 +1461,16 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         }
     }
 
+    /**
+     * Write Cache.
+     *
+     * @param   string  $cacheKey          The cache key.
+     * @param   string  $markdown          The markdown.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     private function writeCache(string $cacheKey, string $markdown): void
     {
         try {
@@ -1067,6 +1484,16 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         }
     }
 
+    /**
+     * Set the markdown headers.
+     *
+     * @param   string  $canonicalUrl      The canonical url.
+     * @param   string  $markdown          The markdown.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
     private function setMarkdownHeaders(string $canonicalUrl, string $markdown): void
     {
         $app = $this->getApplication();
@@ -1078,6 +1505,15 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         $app->setHeader('Link', '<' . $canonicalUrl . '>; rel="canonical"', true);
     }
 
+    /**
+     * Estimate Tokens.
+     *
+     * @param   string  $markdown          The markdown.
+     *
+     * @return  integer  The resulting identifier.
+     *
+     * @since   1.0.0
+     */
     private function estimateTokens(string $markdown): int
     {
         $divisor = max(1, (int) $this->params->get('token_divisor', 4));
@@ -1086,6 +1522,16 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         return max(1, (int)ceil(mb_strlen($text) / $divisor));
     }
 
+    /**
+     * Absolute Url.
+     *
+     * @param   string  $url               The URL to process.
+     * @param   string  $baseUrl           The base url.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function absoluteUrl(string $url, string $baseUrl): string
     {
         $url = trim($url);
@@ -1119,26 +1565,72 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         return $root . ($basePath !== '' ? $basePath : '') . '/' . $url;
     }
 
+    /**
+     * Yaml Value.
+     *
+     * @param   string  $value             The value to process.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function yamlValue(string $value): string
     {
         return '"' . str_replace(['\\', '"', "\r", "\n"], ['\\\\', '\"', ' ', ' '], $value) . '"';
     }
 
+    /**
+     * Prefix Lines.
+     *
+     * @param   string  $text              The text.
+     * @param   string  $prefix            The prefix.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function prefixLines(string $text, string $prefix): string
     {
         return implode("\n", array_map(static fn($line) => $prefix . $line, preg_split('/\R/', $text) ?: []));
     }
 
+    /**
+     * Escape Markdown Text.
+     *
+     * @param   string  $text              The text.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function escapeMarkdownText(string $text): string
     {
         return str_replace(['[', ']'], ['\[', '\]'], $text);
     }
 
+    /**
+     * Normalize the inline.
+     *
+     * @param   string  $text              The text.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function normalizeInline(string $text): string
     {
         return trim(preg_replace('/[ \t]+/u', ' ', str_replace("\n", ' ', $text)) ?? $text);
     }
 
+    /**
+     * Normalize the markdown.
+     *
+     * @param   string  $markdown          The markdown.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
     private function normalizeMarkdown(string $markdown): string
     {
         $markdown = str_replace(["\r\n", "\r"], "\n", $markdown);
@@ -1149,6 +1641,16 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         return trim($markdown);
     }
 
+    /**
+     * Param Bool.
+     *
+     * @param   string   $name              The resource name.
+     * @param   bool  $default           The default.
+     *
+     * @return  bool  True on success; false otherwise.
+     *
+     * @since   1.0.0
+     */
     private function paramBool(string $name, bool $default): bool
     {
         return (bool) (int) $this->params->get($name, $default ? 1 : 0);

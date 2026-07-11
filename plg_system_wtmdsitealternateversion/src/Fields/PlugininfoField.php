@@ -19,8 +19,19 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Field\NoteField;
 use Joomla\CMS\Language\Text;
 
+/**
+ * Plugininfo form field.
+ *
+ * @since  1.0.0
+ */
 class PlugininfoField extends NoteField
 {
+    /**
+     * The type.
+     *
+     * @var    string
+     * @since  1.0.0
+     */
     protected $type = 'Plugininfo';
 
     /**
