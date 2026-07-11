@@ -1964,3 +1964,85 @@ Primary changed areas:
 - com_wtllms/admin/src/Model/LlmstxtModel.php - PHPDoc type alias boolean changed to bool.
 - com_wtllms/admin/src/Model/ProfileModel.php - PHPDoc type alias boolean changed to bool.
 - com_wtllms/admin/src/Model/PageModel.php - PHPDoc type alias boolean changed to bool.
+
+## 2026-07-11T14:42:49+04:00 - WebTolk upload evidence
+- .webtolk/artifacts/release/webtolk-upload-version-586-2026-07-11.md - added live upload evidence for SW JProjects version 586.
+- .webtolk/context/project-context.yaml - updated SW JProjects version state to unpublished.
+
+## 2026-07-11T15:27:49+04:00 - plugin installer auto-enable scripts
+
+- `plg_system_wtmdsitealternateversion/script.php` - added plugin-level Joomla installer script; initial install enables the Markdown alternate system plugin.
+- `plg_system_wtllmsadminmenu/script.php` - added plugin-level Joomla installer script; initial install enables the administrator menu system plugin.
+- `plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml` - added `<scriptfile>script.php</scriptfile>`.
+- `plg_system_wtllmsadminmenu/wtllmsadminmenu.xml` - added `<scriptfile>script.php</scriptfile>`.
+- `.packages/pkg_wtllms_1.0.0.zip` - rebuilt current package, SHA256 `B29760DA146531A7DB4F372FCD199C181B63B326E69688A185FB5A6539AD75E1`, size `121971` bytes.
+
+## 2026-07-11T15:37:05+04:00 - WebTolk version 586 package replacement
+
+- `.webtolk/artifacts/release/webtolk-upload-version-586-2026-07-11.md` - appended upload and download-hash evidence for the installer-script rebuild.
+- `.webtolk/context/project-context.yaml` - synchronized SW JProjects uploaded package hash/size state.
+- Release, verification, task, agent, and telemetry logs updated.
+
+## 2026-07-11T16:14:40+04:00 - JED Checker cleanup and manifest compliance
+
+- pkg_wtllms.xml - added WebTolk author email/site and removed child plugin folder method="upgrade" attributes.
+- com_wtllms/wtllms.xml, plg_system_wtllmsadminmenu/wtllmsadminmenu.xml, plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml, plg_webservices_wtllms/wtllms.xml - added WebTolk author email/site.
+- com_wtllms/admin/language/en-GB/com_wtllms.ini, com_wtllms/admin/language/ru-RU/com_wtllms.ini - added missing status/error language keys and normalized LF EOL.
+- plg_system_wtmdsitealternateversion/language/en-GB/plg_system_wtmdsitealternateversion.ini, plg_system_wtmdsitealternateversion/language/ru-RU/plg_system_wtmdsitealternateversion.ini - added PLG_SYSTEM_WTMDSITEALTERNATEVERSION_HOME_LABEL and normalized LF EOL.
+- plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php - switched breadcrumb home fallback to plugin-owned language key and corrected @return int PHPDoc alias.
+- Multiple PHP source/template/provider files - added JED-detectable GPL headers without changing runtime logic.
+- com_wtllms/api/src/Controller/WtllmsController.php - added GPL header and reused an ACL action constant for core.manage checks.
+- .packages/pkg_wtllms_1.0.0.zip - rebuilt, SHA256 598EC58E92CD22598829E7F91D55F567F076239886E06E53445E3C95D5ED3761, size 126250 bytes.
+- .webtolk/artifacts/assurance/jed-checker-joomla-local-2026-07-11.md - appended final browser JD Checker evidence.
+
+## 2026-07-11T16:25:02+04:00 - malformed DocBlock text cleanup
+
+- Fixed malformed generated DocBlock text in plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php:
+  - The c a c h e  g r o u p value. -> Cache group used for generated Markdown responses.
+  - The p r o t e c t e d  a t t r i b u t e value. -> DOM attribute used to mark nodes protected from cleanup.
+- Search guard for spaced-letter DocBlock artifacts returned no matches across active package PHP payload.
+- php -l plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php passed.
+- PhpStorm errors-only inspection for the changed file passed.
+
+## 2026-07-11 - REST generate endpoint add-back
+
+- plg_webservices_wtllms/src/Extension/Wtllms.php - added manual Joomla webservices route POST v1/wtllms/generate -> wtllms.generateFiles.
+- com_wtllms/api/src/Controller/WtllmsController.php - added generateFiles() API task using GenerationService, wtllms.generate ACL, and response payload with public URLs plus llmstxt metadata.
+- com_wtllms/admin/src/Service/SchemaDescriptorService.php - added generate workflow step, source endpoint, and quality-rule guidance.
+- README.md - documented protected POST /api/index.php/v1/wtllms/generate and corrected public schema endpoint spelling to /llmsjson/schema.
+
+## 2026-07-11 - REST schema field parity and toolbar options
+
+- com_wtllms/admin/src/Service/SchemaDescriptorService.php - documented REST-accepted profile.language, profile.site, intent.ordering, and page.ordering in the public AI-agent schema.
+- com_wtllms/admin/src/View/Main/HtmlView.php - restored component Options toolbar button.
+- com_wtllms/admin/src/View/Llmstxt/HtmlView.php - restored component Options toolbar button.
+- com_wtllms/admin/src/View/Llmsjson/HtmlView.php - restored component Options toolbar button.
+- com_wtllms/admin/src/View/Profile/HtmlView.php - restored component Options toolbar button.
+- com_wtllms/admin/src/View/Import/HtmlView.php - restored component Options toolbar button.
+- com_wtllms/admin/src/View/Intent/HtmlView.php - restored component Options toolbar button.
+- com_wtllms/admin/src/View/Intents/HtmlView.php - restored component Options toolbar button.
+- com_wtllms/admin/src/View/Page/HtmlView.php - restored component Options toolbar button.
+- com_wtllms/admin/src/View/Pages/HtmlView.php - restored component Options toolbar button.
+- .packages/pkg_wtllms_1.0.0.zip - rebuilt, SHA256 598EC58E92CD22598829E7F91D55F567F076239886E06E53445E3C95D5ED3761, size 126250 bytes.
+- .webtolk/artifacts/assurance/rest-schema-toolbar-options-2026-07-11.md - added verification evidence.
+
+### Follow-up 2026-07-11T18:11:06+04:00
+
+- com_wtllms/admin/src/Service/SchemaDescriptorService.php - added public schema authentication block and refined llms.txt guidance for structured Intent/Page summary use.
+- .packages/pkg_wtllms_1.0.0.zip - rebuilt, SHA256 598EC58E92CD22598829E7F91D55F567F076239886E06E53445E3C95D5ED3761, size 126250 bytes.
+- .webtolk/artifacts/assurance/rest-schema-toolbar-options-2026-07-11.md - appended runtime public schema evidence.
+
+## 2026-07-11T18:58:00+04:00 - Dashboard AI-agent prompt
+
+- com_wtllms/admin/src/View/Main/HtmlView.php - prepares localized prompt from media/com_wtllms/prompts, replaces site URL shortcodes, registers copy JS through Joomla WebAssetManager.
+- com_wtllms/admin/tmpl/main/default.php - renders dashboard <details>, hint, <pre>, and two copy buttons.
+- com_wtllms/admin/language/en-GB/com_wtllms.ini - adds English UI labels for the prompt block.
+- com_wtllms/admin/language/ru-RU/com_wtllms.ini - adds Russian UI labels and {{OWNER_INSTRUCTIONS}} hint.
+- com_wtllms/wtllms.xml - installs component media assets.
+- com_wtllms/media/joomla.asset.json - declares component media asset metadata.
+- com_wtllms/media/js/admin-dashboard-prompt.js - implements copy-to-clipboard behavior.
+- com_wtllms/media/prompts/get-started-prompt-for-ai.ru-RU.txt - Russian prompt payload copied from .webtolk/tmp/get-started-prompt-for-ai-ru.md.
+- com_wtllms/media/prompts/get-started-prompt-for-ai.en-GB.txt - English prompt payload.
+
+## 2026-07-11T21:40:28+04:00 - Dashboard AI Prompt Details Overflow
+- com_wtllms/admin/tmpl/main/default.php: moved large-prompt scrolling responsibility to the details element with a max-height constraint and changed the pre block to wrap text instead of owning the scroll container.

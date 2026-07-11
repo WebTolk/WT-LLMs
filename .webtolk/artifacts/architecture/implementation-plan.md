@@ -171,3 +171,7 @@ Verification hooks: source search allows only installer cleanup references; PHP 
 Rollback: DB backups are in `.webtolk/tmp/db-backups/joomla-local-hds5i-wtllms-documents-before-llms-full-cleanup-20260710-083119.sql` and `.webtolk/tmp/db-backups/joomla-local-content-history-menu-before-llms-full-cleanup-20260710-083230.sql`.
 
 Fallback: shell fallback used because `apply_patch` failed on Windows sandbox split writable roots and installed cleanup required DB/filesystem tools.
+
+### 2026-07-11 REST generation endpoint add-back
+
+Owner request supersedes the 2026-07-01 single-generation-entrypoint decision: add authenticated POST /api/index.php/v1/wtllms/generate, keep dashboard generation, and make both paths call GenerationService.

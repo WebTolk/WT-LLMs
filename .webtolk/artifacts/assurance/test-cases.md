@@ -777,6 +777,97 @@ Skipped: browser/package smoke, PHPStan, PHP-CS-Fixer.
 - PASS: grep guard confirms no `DebugErrorAwareTrait.php` remains under `com_wtllms/admin/src/Model` and every model imports `Webtolk\Component\Wtllms\Administrator\Trait\DebugErrorAwareTrait`.
 
 ## 2026-07-11T11:34:00+04:00 - PSR-12 boolean type aliases
-- Static search: g -n '\bboolean\b' com_wtllms plg_system_wtmdsitealternateversion plg_webservices_wtllms script.php; expected remaining hits only in SchemaDescriptorService public schema strings.
+- Static search:
+g -n '\bboolean\b' com_wtllms plg_system_wtmdsitealternateversion plg_webservices_wtllms script.php; expected remaining hits only in SchemaDescriptorService public schema strings.
 - Syntax: php -l over changed PHP files.
 - Whitespace: git diff --check.
+
+## 2026-07-11T15:27:49+04:00 - system plugin installer auto-enable assurance
+
+| Check | Result | Evidence |
+|---|---|---|
+| Joomla knowledge loaded | Passed | Loaded `E:/.agents/platforms/joomla/platform.json`, local Joomla toolkit docs, Joomla 6.1.0 core, and Context7 Joomla coding standards reference. |
+| PHP syntax: md-version plugin installer | Passed | `php -l plg_system_wtmdsitealternateversion/script.php`. |
+| PHP syntax: admin-menu plugin installer | Passed | `php -l plg_system_wtllmsadminmenu/script.php`. |
+| Plugin manifest XML parse | Passed | Both system plugin XML manifests parsed successfully after adding `<scriptfile>script.php</scriptfile>`. |
+| Install-only guard | Passed | Packaged scripts call `enablePlugin()` from `install()` only; `update()` returns true without changing `#__extensions.enabled`. |
+| Package rebuild | Passed | `.packages/pkg_wtllms_1.0.0.zip`, SHA256 `B29760DA146531A7DB4F372FCD199C181B63B326E69688A185FB5A6539AD75E1`, size `121971` bytes. |
+| Archive guard | Passed | ZIP contains both plugin `script.php` files and both plugin manifests with `<scriptfile>script.php</scriptfile>`. |
+
+Not executed: live Joomla browser install/update for this exact rebuild. Static/package assurance confirms the installer contract; runtime stand verification can be run as a separate full cycle if required.
+
+## 2026-07-11T15:49:20+04:00 - JED Checker on joomla.local
+
+| Check | Result | Evidence |
+|---|---|---|
+| Browser admin login | Passed | Logged in to `http://joomla.local/administrator/` as `codex`. |
+| JED Checker component | Passed | Opened `option=com_jedchecker`; Latest Actions showed JED Checker installed on the stand. |
+| Package upload | Passed | Uploaded `.packages/pkg_wtllms_1.0.0.zip`; JED Checker reported successful unzip. |
+| JED Checker run | Completed with findings | Report saved to `.webtolk/artifacts/assurance/jed-checker-joomla-local-2026-07-11.md`. |
+| Package identity | Passed | SHA256 `B29760DA146531A7DB4F372FCD199C181B63B326E69688A185FB5A6539AD75E1`, size `121971` bytes. |
+
+Summary: manifest XML findings `5`; update-server informational entry `1`; PHP GPL header findings `27 missing / 35 found`; JAMSS warning `1`; language-file findings `11`. `_JEXEC`, deprecated framework, `error_reporting(0)`, and base64 checks passed.
+
+## 2026-07-11T16:14:40+04:00 - JED Checker final re-run
+
+- php -l passed for 29 touched PHP files, including plugin installer scripts and API/controller/template files.
+- php -l plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php passed after breadcrumb-language fallback change.
+- XML parse passed for the five active manifests.
+- LF EOL checks passed for JED-reported language files.
+- PhpStorm inspections: pkg_wtllms.xml, plugin manifests, component language file, and errors-only changed plugin class check passed; remaining non-error weak warnings are pre-existing style/environment warnings.
+- Archive guard passed for missing child method="upgrade", new plugin home label keys, and absence of direct MOD_BREADCRUMBS_HOME / JHOME use in packaged plugin code.
+- Browser JD Checker final result: all sections pass except one documented JAMSS false-positive notice on ssertAccess(self::ACTION_MANAGE).
+
+## 2026-07-11T16:25:02+04:00 - malformed DocBlock text cleanup
+
+- Fixed malformed generated DocBlock text in plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php:
+  - The c a c h e  g r o u p value. -> Cache group used for generated Markdown responses.
+  - The p r o t e c t e d  a t t r i b u t e value. -> DOM attribute used to mark nodes protected from cleanup.
+- Search guard for spaced-letter DocBlock artifacts returned no matches across active package PHP payload.
+- php -l plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php passed.
+- PhpStorm errors-only inspection for the changed file passed.
+
+## 2026-07-11T16:28:19+04:00 - package rebuild after DocBlock text cleanup
+
+- Rebuilt .packages/pkg_wtllms_1.0.0.zip with the latest DocBlock text cleanup included.
+- SHA256: $hash.
+- Size: $size bytes.
+- Build command: php E:\.agents\tools\phing-packager\phing-latest.phar -f phing.xml "3. Package release".
+- Archive guard passed: package child plugin folders do not contain method="upgrade"; WebTolk manifest email is present; malformed spaced-letter DocBlock text is absent; corrected protected-attribute DocBlock text and RU home language key are present.
+
+| REST generate endpoint 2026-07-11 | Passed | Authenticated POST /api/index.php/v1/wtllms/generate on joomla.local returned success=true, public llms_txt/llms_json URLs, last_generated_at=2026-07-11 13:53:12, and file metadata; unauthenticated POST returned HTTP 401; public /llms.json parsed with generated_at=2026-07-11T13:53:12+00:00. |
+
+## 2026-07-11 - REST schema field parity and toolbar options
+
+| Check | Result | Evidence |
+|---|---|---|
+| PHP syntax | Passed | php -l passed for SchemaDescriptorService.php and 9 touched administrator view files. |
+| Public schema service data | Passed | Direct service check returned profile.language=yes, profile.site=yes, intent.ordering=yes, page.ordering=yes. |
+| Toolbar options source guard | Passed | ToolbarHelper::preferences('com_wtllms') appears in Main, Llmstxt, Llmsjson, Profile, Import, Intent, Intents, Page, and Pages views. |
+| Whitespace | Passed | git diff --check returned no errors; only LF/CRLF warnings. |
+| Package build | Passed | .packages/pkg_wtllms_1.0.0.zip, SHA256 598EC58E92CD22598829E7F91D55F567F076239886E06E53445E3C95D5ED3761, size 126250 bytes. |
+| Package guards | Passed | ZIP contains the new schema descriptors and 9 packaged Options toolbar calls. |
+
+### Follow-up 2026-07-11T18:11:06+04:00
+
+| Check | Result | Evidence |
+|---|---|---|
+| Schema authentication block | Passed | Public joomla.local schema returns required=true, type=joomla_user_api_token, header=X-Joomla-Token, separate credentials flag, and required permissions. |
+| llms.txt guidance refinement | Passed | Public joomla.local schema contains the exact instruction against mechanical Intents/Canonical Pages dumps and asks for concise summary plus curated links. |
+| Package/runtime | Passed | Rebuilt package SHA256 598EC58E92CD22598829E7F91D55F567F076239886E06E53445E3C95D5ED3761, size 126250 bytes; Joomla CLI install on joomla.local succeeded. |
+
+## 2026-07-11T18:58:00+04:00 - Dashboard AI-agent prompt
+
+- PASS: PHP lint for changed dashboard PHP files.
+- PASS: manifest XML and asset JSON parse.
+- PASS: ZIP contains media JS and both localized prompt payloads.
+- PASS: browser installer update on joomla.local.
+- PASS: dashboard details/hint/pre/copy buttons render.
+- PASS: site shortcodes are replaced; {{OWNER_INSTRUCTIONS}} remains visible.
+- PASS: copy button changes label to Скопировано.
+- PASS: dashboard generation and public /llms.txt + /llms.json checks.
+
+## 2026-07-11T21:40:28+04:00 - Dashboard AI Prompt Details Overflow
+- TC-DASH-PROMPT-OVERFLOW-001: verify dashboard template renders details with bounded max-height and internal overflow; source check passed.
+- TC-DASH-PROMPT-OVERFLOW-002: verify pre no longer owns the vertical scroll and wraps long prompt lines; source check passed.
+- TC-DASH-PROMPT-OVERFLOW-003: run PHP lint and IDE build/inspection; passed with unrelated existing warnings noted.

@@ -78,12 +78,12 @@ deployment:
   verified_package_sha256: 39D14352714A109933B0BB203140989650C35CEE965A8153A736B4974DBAEE97
   verified_at: 2026-07-04T14:55:00+04:00
   latest_rebuilt_package: .packages/pkg_wtllms_1.0.0.zip
-  latest_rebuilt_package_sha256: ED6147775029730EA2350B5A5B4714182687A94ECEDB120B0D38BDE423982760
-  latest_rebuilt_at: 2026-07-11T10:03:52+04:00
+  latest_rebuilt_package_sha256: D241F4FDB534F83BD3DE2A7032A9693259FE564AAA665593FBF00681913C80B9
+  latest_rebuilt_at: 2026-07-11T23:05:00+04:00
   latest_canonical_package: .packages/pkg_wtllms_1.0.0.zip
-  latest_canonical_package_sha256: ED6147775029730EA2350B5A5B4714182687A94ECEDB120B0D38BDE423982760
+  latest_canonical_package_sha256: D241F4FDB534F83BD3DE2A7032A9693259FE564AAA665593FBF00681913C80B9
   local_package_available: true
-  local_package_note: Current rebuilt package is .packages/pkg_wtllms_1.0.0.zip, SHA256 ED6147775029730EA2350B5A5B4714182687A94ECEDB120B0D38BDE423982760, size 119686 bytes. It includes Joomla-style PHPDoc cleanup, PSR-12 bool PHPDoc aliases, DebugErrorAwareTrait under Administrator\\Trait, schema/menu fixes, and the demo-j5 REST/admin generation assurance state from 2026-07-11.
+  local_package_note: Current rebuilt package is .packages/pkg_wtllms_1.0.0.zip, SHA256 D241F4FDB534F83BD3DE2A7032A9693259FE564AAA665593FBF00681913C80B9, size 141172 bytes. It includes REST generation, public schema updates, dashboard AI-agent prompt media assets, installer script auto-enable behavior, Joomla-standard docblocks, and the details overflow refinement for the dashboard prompt.
   demo_j5_content_fill:
     verified_at: 2026-07-11T09:31:53+04:00
     site_url: https://demo-j5.web-tolk.ru/
@@ -177,7 +177,7 @@ constraints:
     - Since the audit point 3 cleanup on `2026-06-23`, `json_header`, `json_sections`, `json_footer`, and `buildLegacyLlmsJson()` are removed from the active package; `llms.json` is generated from Profile, Intents, Canonical Pages, `extensions_json`, and plugin events, with full raw replacement available only through the Import view.
     - Since the audit point 4 cleanup on `2026-06-23`, REST endpoints check Joomla ACL by operation: read endpoints require `core.manage`, writes require `core.edit`/`core.create`, deletes require `core.delete`, and file generation requires custom `wtllms.generate`; the public `llms.json/schema` endpoint remains public.
     - Since the audit point 5 cleanup on `2026-06-23`, public `force_update=1` no longer bypasses markdown cache reads or forces markdown regeneration in `plg_system_wtmdsitealternateversion`; cache strategy remains otherwise unchanged.
-    - Since the 2026-07-01 single-generation-entrypoint cleanup, the active WT LLMs REST contract is: public `GET /api/index.php/v1/wtllms/llms.json/schema`; authenticated `GET/PATCH /profile`, `GET/PATCH /document`, `GET/PATCH /import`; authenticated CRUD `/intents` and `/pages`. REST file generation is not part of the active contract; file generation is an administrator main-dashboard action only.
+    - Since the 2026-07-11 owner-requested add-back, the active WT LLMs REST contract is: public `GET /api/index.php/v1/wtllms/llmsjson/schema`; authenticated `GET/PATCH /profile`, `GET/PATCH /llmstxt`, `GET/PATCH /import`; authenticated CRUD `/intents` and `/pages`; authenticated `POST /generate` for root AI-file generation. Dashboard `main.generate` remains available and both generation paths call `GenerationService`.
     - Since `0.1.27`, administrator document generation returns public root-file URLs, not server filesystem paths.
     - Since `0.1.27`, `last_generation_result` is removed from the active document contract and from the new-install schema.
     - Since `0.1.27`, generated menu item URLs use Joomla site routing from administrator context, and manual/internal relative URLs are normalized to public site URLs through the same routing-aware service.
@@ -186,7 +186,7 @@ constraints:
     - Since the 2026-06-29 P3 cleanup, orphaned `COM_WTLLMS_TOOLBAR_GENERATE` language constants are removed from active source, package, and installed administrator language files; generation UI text is owned by the main dashboard constants, while preview still uses `COM_WTLLMS_TOOLBAR_PREVIEW`.
     - Since the 2026-06-29 REST-auth route-defaults cleanup, WT LLMs webservices routes follow Joomla core route-default shape: protected routes set `public => false`, the public schema route sets `public => true` via override merge, and no custom `format` default is registered. Unauthenticated protected REST now returns Joomla API `401` instead of `500`, while public `/llms.json/schema` stays HTTP 200.
     - Since the 2026-06-29 Joomla standards/security hardening rebuild, edit templates no longer duplicate deprecated `behavior.formvalidator` when views already load WebAssetManager `form.validate`; Intents/Pages list and edit toolbars are permission-aware through `ContentHelper::getActions('com_wtllms')`; no confirmed exploitable security vulnerability was found in the audited active payload.
-    - As of the 2026-07-01 single-generation-entrypoint cleanup, administrator `DocumentController::generate()`, API `DocumentController::generate()`, and webservices route `POST /api/index.php/v1/wtllms/document/generate` are removed. `view=main` / `MainController::generate()` is the only active generation entrypoint.
+    - As of the 2026-07-11 REST generate add-back, the removed legacy `POST /api/index.php/v1/wtllms/document/generate` remains unsupported, but the current generation entrypoints are administrator `view=main` / `MainController::generate()` and authenticated `POST /api/index.php/v1/wtllms/generate`.
     - As of the 2026-07-01 audit-fix cleanup, `DocumentModel::generateApiDocument()` is also removed; no dead REST-generation helper remains in active source.
     - Webservices plugin auto-enable is install-only. Package updates must not re-enable `plugin/webservices/wtllms` if an administrator deliberately disabled it.
     - Since `1.0.0-beta3`, `plg_system_wtmdsitealternateversion` adds LLM discovery only through HTML `<head>` links on normal site HTML output: Markdown alternate, `/llms.txt` with `rel="llms-txt"`, `/llms-full.txt` as `alternate` `text/plain`, and `/llms.json` as `alternate` `application/json`, when the plugin is enabled and alternate links are enabled.
@@ -262,7 +262,7 @@ notes: |-
   - Since the audit point 3 cleanup on `2026-06-23`, the old manual `llms.json` fields `json_header`, `json_sections`, and `json_footer` are not part of active form XML or install SQL.
   - Since `0.1.7`, `hidemainmenu` is not set in the edit view, so the Joomla admin menu remains available while editing the singleton document.
   - The `llms.json` administrator view now acts as the generation/preview/history surface for structured data edited in Profile, Intents, and Pages; full custom JSON is intentionally isolated in the Import view with a warning.
-  - Administrator file generation requires both `core.edit` and `wtllms.generate`; REST file generation is not exposed in the active contract.
+  - Administrator dashboard generation remains available; REST file generation is exposed as authenticated `POST /api/index.php/v1/wtllms/generate` and requires `wtllms.generate`.
   - Since the 2026-07-01 single-generation-entrypoint cleanup, document generation writes `llms.txt`, `llms-full.txt`, and `llms.json` together only through the administrator main-dashboard path.
   - Since latest `0.1.9`, `.main-card` is used for `intents` and `pages` list tables only, not around edit-form fieldsets.
   - Since `0.1.10`, `source_type` is removed. Link targets are controlled by `Use Menu Item`, `menu_item_id`, and manual text URL fields. Relative manual URLs are normalized with `Uri::root()` during generated JSON building.
@@ -317,9 +317,16 @@ public_release_publication:
   swjprojects_project_id: 118
   swjprojects_project_state: unpublished
   swjprojects_version_id: 586
-  swjprojects_version_state: published
+  swjprojects_version_state: unpublished
+  swjprojects_version_package_sha256: B29760DA146531A7DB4F372FCD199C181B63B326E69688A185FB5A6539AD75E1
+  swjprojects_version_package_size: 121971
+  swjprojects_version_file_replaced_at: 2026-07-11T15:37:05+04:00
   update_server_url: https://web-tolk.ru/component/swjprojects/jupdate?element=wtllms
   changelog_url: https://web-tolk.ru/jchangelog?element=wtllms
   screenshots_bundle: .webtolk/artifacts/assurance/screenshots/2026-07-09-public-release
 
-  - As of 2026-07-11T11:47:00+04:00, rebuilt .packages/pkg_wtllms_1.0.0.zip SHA256 ED6147775029730EA2350B5A5B4714182687A94ECEDB120B0D38BDE423982760, size 119686 bytes; archive contains com_wtllms/admin/src/Trait/DebugErrorAwareTrait.php and no old com_wtllms/admin/src/Model/DebugErrorAwareTrait.php entry.
+  notes:
+    - As of 2026-07-11T15:27:49+04:00, rebuilt .packages/pkg_wtllms_1.0.0.zip SHA256 B29760DA146531A7DB4F372FCD199C181B63B326E69688A185FB5A6539AD75E1, size 121971 bytes; archive contains plugin installer scripts for plg_system_wtmdsitealternateversion and plg_system_wtllmsadminmenu, both install-only auto-enable via plugin-level script.php.
+    - As of 2026-07-11T15:37:05+04:00, SW JProjects version 586 serves the same package SHA256 B29760DA146531A7DB4F372FCD199C181B63B326E69688A185FB5A6539AD75E1, size 121971 bytes, and remains unpublished.
+
+    - As of 2026-07-11T16:14:40+04:00, local rebuilt .packages/pkg_wtllms_1.0.0.zip SHA256 A201165BECD43B6B1141F852075591349328EBEF6B554CAA95243A273CBC7950, size 125002 bytes; final browser JD Checker on joomla.local passes XML manifest/license/link, GPL header, JEXEC, framework, error_reporting, encoding, and language checks. One JAMSS notice remains documented as a false positive on assertAccess(self::ACTION_MANAGE).

@@ -1237,3 +1237,67 @@ Implemented the approved cleanup plan. Used Joomla platform knowledge and local 
 
 ## 2026-07-11T11:47:00+04:00
 - Ran Phing package release target, verified archive trait path, fixed binary/control-byte issues in flow artifacts before commit, and updated package metadata artifacts.
+
+## 2026-07-11T14:42:49+04:00
+- Logged into web-tolk.ru administrator, saved SW JProjects version 586 with the rebuilt package file and jform[state]=0; cleaned temporary helper files containing one-time form data.
+
+## 2026-07-11T15:27:49+04:00 - installer script implementation
+
+Loaded Serena, project flow config/rules, Joomla platform contract, local Joomla toolkit docs, Joomla core evidence, and Context7 Joomla coding standards reference. Added plugin-scoped installer scripts with DI-based database access and install-only `#__extensions.enabled` update. `apply_patch` could not update existing files under the Windows restricted sandbox, so scoped PowerShell rewrites were used and recorded as shell fallback.
+
+## 2026-07-11T15:37:05+04:00 - WebTolk package replacement
+
+Used the active WebTolk administrator browser session on SW JProjects version 586. Confirmed `jform[state]=0` before upload, selected the current local package through `jform[file_upload]`, submitted `version.apply`, and verified the saved download through browser fetch with SHA256 `B29760DA146531A7DB4F372FCD199C181B63B326E69688A185FB5A6539AD75E1`. PhpStorm MCP was used to open target project artifacts; text updates used scoped shell fallback because this MCP session exposes inspect/open/search but no direct file write operation.
+
+## 2026-07-11T15:49:20+04:00 - JED Checker pass
+
+Used Joomla administrator browser workflow on `joomla.local`: logged in, opened `option=com_jedchecker`, uploaded the current `pkg_wtllms_1.0.0.zip`, triggered `Проверить`, and extracted the result from the rendered admin page. Used PhpStorm indexed search to verify source-level examples for missing language keys, manifest author tags, package folder attributes, and GPL header detection. Wrote the report as a scoped artifact update because PhpStorm MCP has no direct write tool in this session.
+
+## 2026-07-11T16:14:40+04:00 - JED Checker cleanup continuation
+
+- Loaded local Joomla Manual package installation page and confirmed no child method="upgrade" on package constituent entries.
+- Fixed manifest metadata, child folder method attributes, JED GPL headers, language keys/EOL, and plugin-owned breadcrumb home label.
+- Rebuilt package .packages/pkg_wtllms_1.0.0.zip SHA256 598EC58E92CD22598829E7F91D55F567F076239886E06E53445E3C95D5ED3761, size 126250 bytes.
+- Re-ran JD Checker through Joomla administrator browser UI on joomla.local; final language/XML/GPL checks pass, with one documented JAMSS false positive on ACL check.
+
+## 2026-07-11T16:25:02+04:00 - malformed DocBlock text cleanup
+
+- Fixed malformed generated DocBlock text in plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php:
+  - The c a c h e  g r o u p value. -> Cache group used for generated Markdown responses.
+  - The p r o t e c t e d  a t t r i b u t e value. -> DOM attribute used to mark nodes protected from cleanup.
+- Search guard for spaced-letter DocBlock artifacts returned no matches across active package PHP payload.
+- php -l plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php passed.
+- PhpStorm errors-only inspection for the changed file passed.
+
+## 2026-07-11T16:28:19+04:00 - package rebuild after DocBlock text cleanup
+
+- Rebuilt .packages/pkg_wtllms_1.0.0.zip with the latest DocBlock text cleanup included.
+- SHA256: $hash.
+- Size: $size bytes.
+- Build command: php E:\.agents\tools\phing-packager\phing-latest.phar -f phing.xml "3. Package release".
+- Archive guard passed: package child plugin folders do not contain method="upgrade"; WebTolk manifest email is present; malformed spaced-letter DocBlock text is absent; corrected protected-attribute DocBlock text and RU home language key are present.
+
+## 2026-07-11T17:54:00+04:00 - REST generate endpoint add-back
+
+- Loaded Serena instructions and local Joomla REST/platform knowledge before implementation.
+- Implemented protected `POST /api/index.php/v1/wtllms/generate` using the existing webservices route pattern and `GenerationService`.
+- Updated schema/README and `.webtolk` artifacts to replace the old current-state claim that REST generation is absent.
+- Verified source, package, local install, REST auth boundary, schema exposure, and regenerated public files.
+
+- 2026-07-11T18:07:15+04:00 Loaded Joomla/platform context, applied schema and toolbar changes, used shell fallback because apply_patch failed under Windows sandbox and Serena symbols were unavailable.
+
+- 2026-07-11T18:11:06+04:00 Completed follow-up owner requests for schema authentication and llms.txt guidance; used Joomla CLI install fallback for local runtime verification.
+
+## 2026-07-11T18:58:00+04:00 - dashboard AI-agent prompt release cycle
+
+Used PhpStorm MCP for existing project-file reads/edits and inspections. Used shell fallback for new file creation, packaging, ZIP guards, runtime disk checks, and log/artifact appends because PhpStorm MCP does not expose create/append/package/install operations in this session. Browser installer path succeeded on joomla.local; no Joomla CLI fallback was needed for installation.
+
+## 2026-07-11T21:40:28+04:00 - Agent activity
+- Loaded project flow config/rules/context and Joomla project context before editing.
+- Used PhpStorm MCP for template read/edit and inspections; Serena symbol overview was unavailable for this PHP template because active languages were empty.
+- Shell fallback used for platform/context reads, PHP lint, git checks, and artifact/log append.
+
+## 2026-07-11T23:06:34+04:00 - Release delivery activity
+- Loaded .webtolk context and Joomla platform contract before delivery.
+- Rebuilt the release package through the shared phing-packager.
+- Updated project-context.yaml package hash via PhpStorm MCP; shell fallback used for packaging, hash, git and log append.

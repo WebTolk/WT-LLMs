@@ -1362,3 +1362,93 @@ Completed requested cleanup implementation and verification. Active source/packa
 
 ## 2026-07-11T11:47:00+04:00
 - Rebuilt .packages/pkg_wtllms_1.0.0.zip and prepared current source for commit/push.
+
+## 2026-07-11T14:42:49+04:00
+- Replaced the ZIP file in WebTolk SW JProjects version 586 with .packages/pkg_wtllms_1.0.0.zip and left the version unpublished.
+
+## 2026-07-11T15:27:49+04:00 - system plugin installer scripts
+
+Task: Add installer scripts for system plugins and move auto-enable behavior into each plugin installer.
+Files: `plg_system_wtmdsitealternateversion/script.php`, `plg_system_wtllmsadminmenu/script.php`, both plugin XML manifests, `.packages/pkg_wtllms_1.0.0.zip`, flow artifacts.
+Tools: Serena instructions/project activation, local Joomla platform docs, Context7 Joomla coding standards, shell fallback for file/QA/build commands.
+Status: Implemented and packaged. Runtime browser install/update not run for this exact rebuild.
+Risks: Live SW JProjects version 586 still contains the previous uploaded package until this new ZIP is uploaded.
+
+## 2026-07-11T15:37:05+04:00 - upload current package to WebTolk version 586
+
+Task: Replace the file in SW JProjects version 586 with the current rebuilt `pkg_wtllms_1.0.0.zip`.
+Files/artifacts: `.packages/pkg_wtllms_1.0.0.zip`, `.webtolk/artifacts/release/webtolk-upload-version-586-2026-07-11.md`, release/context/log artifacts.
+Tools: Playwright browser admin session for upload/save/download verification; PhpStorm opened project artifacts; shell fallback for artifact text updates.
+Status: Uploaded and verified. Version remains unpublished.
+Risks: None known for upload state; live install/update verification of this exact rebuild remains separate from publication upload.
+
+## 2026-07-11T15:49:20+04:00 - JED Checker browser verification
+
+Task: Check the current WT LLMs package with JED Checker on `joomla.local` through the Joomla administrator UI.
+Files/artifacts: `.packages/pkg_wtllms_1.0.0.zip`, `.webtolk/artifacts/assurance/jed-checker-joomla-local-2026-07-11.md`, assurance/log artifacts.
+Tools: Playwright browser admin workflow, PhpStorm search/open for source/artifact verification, shell fallback for artifact writing.
+Status: Completed with findings; no source changes made.
+Risks: JED Checker JAMSS warning on `assertAccess('core.manage')` appears to be a false positive but was not changed.
+
+## 2026-07-11T16:14:40+04:00 - JED Checker cleanup continuation
+
+- Loaded local Joomla Manual package installation page and confirmed no child method="upgrade" on package constituent entries.
+- Fixed manifest metadata, child folder method attributes, JED GPL headers, language keys/EOL, and plugin-owned breadcrumb home label.
+- Rebuilt package .packages/pkg_wtllms_1.0.0.zip SHA256 598EC58E92CD22598829E7F91D55F567F076239886E06E53445E3C95D5ED3761, size 126250 bytes.
+- Re-ran JD Checker through Joomla administrator browser UI on joomla.local; final language/XML/GPL checks pass, with one documented JAMSS false positive on ACL check.
+
+## 2026-07-11T16:25:02+04:00 - malformed DocBlock text cleanup
+
+- Fixed malformed generated DocBlock text in plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php:
+  - The c a c h e  g r o u p value. -> Cache group used for generated Markdown responses.
+  - The p r o t e c t e d  a t t r i b u t e value. -> DOM attribute used to mark nodes protected from cleanup.
+- Search guard for spaced-letter DocBlock artifacts returned no matches across active package PHP payload.
+- php -l plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php passed.
+- PhpStorm errors-only inspection for the changed file passed.
+
+## 2026-07-11T16:28:19+04:00 - package rebuild after DocBlock text cleanup
+
+- Rebuilt .packages/pkg_wtllms_1.0.0.zip with the latest DocBlock text cleanup included.
+- SHA256: $hash.
+- Size: $size bytes.
+- Build command: php E:\.agents\tools\phing-packager\phing-latest.phar -f phing.xml "3. Package release".
+- Archive guard passed: package child plugin folders do not contain method="upgrade"; WebTolk manifest email is present; malformed spaced-letter DocBlock text is absent; corrected protected-attribute DocBlock text and RU home language key are present.
+
+## 2026-07-11T17:16:00+04:00 - web-tolk.ru WT LLMs production REST fill and generation
+
+- Read and saved existing public `https://web-tolk.ru/llms.txt` before regeneration.
+- Scanned Russian sitemap surface: 626 total URLs, 281 Russian URLs; selected 29 canonical candidates from home, blog, contacts, `/dev`, `/for-clients`, `/shop`, and `/uslugi`.
+- Filled production `com_wtllms` through REST API: profile `WebTolk`, manual Russian `llms_txt` starting at `## Профессиональная деятельность`, 12 intents, 29 canonical pages.
+- Ran administrator dashboard generation for `llms.txt` and `llms.json`; dashboard cards show `11.07.2026 17:15`, sizes `9.3 KB` and `32 KB`.
+- Public verification passed: `/llms.txt` HTTP 200, generated H1/quote from profile present, manual H2 present, old placeholder absent; `/llms.json` HTTP 200 and valid JSON with 12 intents and 29 canonical pages.
+- Evidence: `.webtolk/artifacts/assurance/webtolk-production-rest-fill-generation-2026-07-11.md`, `.webtolk/tmp/webtolk-wtllms-rest-fill-result-2026-07-11.json`, `.webtolk/tmp/webtolk-wtllms-public-check-2026-07-11.json`.
+
+## 2026-07-11T17:54:00+04:00 - REST generate endpoint add-back
+
+- Added authenticated `POST /api/index.php/v1/wtllms/generate` route and API controller task `generateFiles()`.
+- Updated public schema descriptor and README to document the new generation endpoint.
+- Rebuilt `.packages/pkg_wtllms_1.0.0.zip` SHA256 `9727AE0B24CE5E0203CD5FE1F7C6DEC4A8798D4747239CE671A13E2F090E1BD8`, size `125322` bytes.
+- Installed the package on `joomla.local` through Joomla CLI fallback and verified authenticated POST generation, unauthenticated 401, public schema, and regenerated public root files.
+
+- 2026-07-11T18:07:15+04:00 REST schema field parity and toolbar options restored; package rebuilt SHA256 1FF992708D45EFD217FEF951B33CD54B9D58729333A659CDF4C83F66B3C9D9FC, size 126074 bytes.
+
+- 2026-07-11T18:11:06+04:00 Added public schema authentication block and refined llms.txt agent guidance; rebuilt and installed package SHA256 598EC58E92CD22598829E7F91D55F567F076239886E06E53445E3C95D5ED3761, size 126250 bytes.
+
+## 2026-07-11T18:58:00+04:00 - dashboard AI-agent prompt release cycle
+
+- Added localized dashboard prompt details/pre/copy UI and prompt payloads in component media.
+- Rebuilt .packages/pkg_wtllms_1.0.0.zip SHA256 0FDF3A757C20A05800701A07EAFB4B0A7CDACC3FC5B90761A26673D477E305AB, size 141119 bytes.
+- Browser-installed package on joomla.local, verified dashboard prompt, copy behavior, generation, and public AI files.
+
+## 2026-07-11T21:40:28+04:00 - Dashboard AI prompt details overflow
+- Task: constrain the large AI-agent prompt block on the WT LLMs dashboard so the opened details element fits within the Bootstrap row.
+- Files: com_wtllms/admin/tmpl/main/default.php.
+- Status: implemented source-level UI adjustment; package rebuild/install not requested in this microtask.
+- Risks: live stand will need package reinstall or source sync before browser DOM reflects this exact tweak.
+
+## 2026-07-11T23:06:34+04:00 - Package rebuild, commit and push requested
+- Task: rebuild pkg_wtllms package and deliver current repository state by git commit/push.
+- Package: .packages/pkg_wtllms_1.0.0.zip.
+- SHA256: D241F4FDB534F83BD3DE2A7032A9693259FE564AAA665593FBF00681913C80B9.
+- Size: 141172 bytes.
+- Status: package rebuilt; commit/push in progress.

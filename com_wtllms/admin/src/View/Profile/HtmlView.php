@@ -12,6 +12,7 @@ namespace Webtolk\Component\Wtllms\Administrator\View\Profile;
 
 defined('_JEXEC') or die;
 
+use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
 use Joomla\CMS\Helper\ContentHelper;
 use Joomla\CMS\Language\Text;
@@ -57,6 +58,10 @@ final class HtmlView extends BaseHtmlView
         $this->form = $model->getForm();
 
         ToolbarHelper::title(Text::_('COM_WTLLMS_MANAGER_PROFILE_EDIT'), 'address');
+
+        if (Factory::getApplication()->getIdentity()->authorise('core.admin', 'com_wtllms')) {
+            ToolbarHelper::preferences('com_wtllms');
+        }
 
         if (ContentHelper::getActions('com_wtllms')->get('core.edit')) {
             ToolbarHelper::apply('profile.apply');

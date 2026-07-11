@@ -252,3 +252,7 @@
 - When SW JProjects generates working public XML feed URLs that still require `debug=1`, carry the exact working URLs into the package manifest instead of assuming the shorter public route is already live.
 - For bilingual public WebTolk releases, publication completeness includes three SEO layers in SW JProjects: project page, versions page, and documentation page, plus matching RU/EN screenshot slots.
 - SW JProjects version major/minor/patch widgets should be re-read after save before trusting the generated feed; the first persisted `0.0.0` save on version `586` required an explicit correction to `1.0.0`.
+
+## 2026-07-11T18:58:00+04:00 - Dashboard AI-agent prompt
+
+Reusable findings: the shared phing packager excludes *.md, so large Markdown-syntax prompt payloads intended for installation should use a package-compatible extension such as .txt unless the packager contract is changed. Direct WebAssetManager registration for this dashboard script needs the full media URI media/com_wtllms/js/admin-dashboard-prompt.js; extension-relative com_wtllms/js/... did not render a script tag in the administrator document.

@@ -1,3 +1,11 @@
+
+## 2026-07-11T17:54:00+04:00 - REST generate endpoint add-back
+
+- Reloaded local Joomla REST API knowledge from E:/.agents/docs/joomla-toolkit/joomla6-rest-api-core-full.md.
+- Applied Joomla webservices pattern: custom service action is a manual Route, not createCRUDRoutes().
+- New route POST /api/index.php/v1/wtllms/generate is protected (public => false) and dispatches to API controller task wtllms.generateFiles.
+- API task reuses administrator GenerationService and checks component ACL action wtllms.generate.
+- Runtime verification on joomla.local: authenticated POST returned success=true; unauthenticated POST returned Joomla API 401; public schema exposes the generate workflow step.
 # Platform Readiness
 
 ## 2026-07-11 Joomla 6 PHPDoc And Controller Review

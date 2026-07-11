@@ -2,6 +2,8 @@
 <extension type="component" method="upgrade">
     <name>COM_WTLLMS</name>
     <author>AI Content Tools</author>
+    <authorEmail>info@web-tolk.ru</authorEmail>
+    <authorUrl>https://web-tolk.ru</authorUrl>
     <creationDate>21.06.2026</creationDate>
     <copyright>Copyright (c) 2026. All rights reserved.</copyright>
     <license>GNU General Public License version 2 or later</license>
@@ -51,4 +53,9 @@
             <folder>src</folder>
         </files>
     </api>
+    <media destination="com_wtllms" folder="media">
+        <filename>joomla.asset.json</filename>
+        <folder>js</folder>
+        <folder>prompts</folder>
+    </media>
 </extension>

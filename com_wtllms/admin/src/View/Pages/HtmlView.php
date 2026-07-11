@@ -1,9 +1,17 @@
 <?php
 
+/**
+ * @package     Joomla.Administrator
+ * @subpackage  com_wtllms
+ *
+ * @copyright   Copyright (c) 2026. All rights reserved.
+ * @license     GNU General Public License version 2 or later
+ */
 namespace Webtolk\Component\Wtllms\Administrator\View\Pages;
 
 defined('_JEXEC') or die;
 
+use Joomla\CMS\Factory;
 use Joomla\CMS\Helper\ContentHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
@@ -59,6 +67,10 @@ final class HtmlView extends BaseHtmlView
         $canDo = ContentHelper::getActions('com_wtllms');
 
         ToolbarHelper::title(Text::_('COM_WTLLMS_MANAGER_PAGES'), 'file-alt');
+
+        if (Factory::getApplication()->getIdentity()->authorise('core.admin', 'com_wtllms')) {
+            ToolbarHelper::preferences('com_wtllms');
+        }
 
         if ($canDo->get('core.create')) {
             ToolbarHelper::addNew('page.add');

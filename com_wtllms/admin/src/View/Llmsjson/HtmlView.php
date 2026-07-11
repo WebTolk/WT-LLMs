@@ -52,5 +52,8 @@ final class HtmlView extends BaseHtmlView
         Factory::getApplication()->getInput()->set('hidemainmenu', true);
         ToolbarHelper::title(Text::_('COM_WTLLMS_MANAGER_LLMS_JSON_EDIT'), 'code');
 
+        if (Factory::getApplication()->getIdentity()->authorise('core.admin', 'com_wtllms')) {
+            ToolbarHelper::preferences('com_wtllms');
+        }
     }
 }

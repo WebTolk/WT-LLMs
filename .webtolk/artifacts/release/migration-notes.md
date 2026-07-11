@@ -328,3 +328,24 @@ The root installer script performs package-level compatibility checks and shows 
 - The package manifest now carries the published changelog URL `https://web-tolk.ru/jchangelog?element=wtllms&debug=1`.
 - On `2026-07-09`, the equivalent non-debug public URLs still returned `404`, so the exact working `debug=1` URLs were intentionally preserved in the manifest instead of guessed alternates.
 - This slice changes release distribution metadata only; it does not change WT LLMs schema, runtime routes, or generated file formats.
+
+## 2026-07-11 REST generate endpoint add-back
+
+- API consumers may now call authenticated POST /api/index.php/v1/wtllms/generate after writing profile, llmstxt, import state, intents, and canonical pages.
+- The route requires normal Joomla API authentication and the component permission wtllms.generate.
+- No database schema migration is required.
+
+## 2026-07-11 REST Schema Field Parity And Toolbar Options
+
+No database migration is required. The public schema now describes fields already accepted by REST and already present in storage/generation ordering. The toolbar change restores a standard Joomla component Options action for administrators with core.admin permission.
+
+### Follow-up 2026-07-11T18:11:06+04:00
+
+No database migration is required for the authentication and guidance schema additions. Existing REST credentials and ACL rules are unchanged; the public schema now documents them for agents.
+
+## 2026-07-11T18:58:00+04:00 - Dashboard AI-agent prompt
+
+No database migration. New installed media files are added under media/com_wtllms/js and media/com_wtllms/prompts. Existing component data and generated root files are not structurally migrated.
+
+## 2026-07-11T23:06:34+04:00 - Migration Notes
+No database migration was added for this rebuild. Existing version remains 1.0.0; install/update should use the normal Joomla extension installer path.

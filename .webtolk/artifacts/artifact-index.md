@@ -158,3 +158,18 @@ This index records the active development-flow artifacts after formalizing the c
 - Assurance: `.webtolk/artifacts/assurance/demo-j5-russian-instructions-rest-2026-07-11.md`
 - Scope: REST update of Profile and llms.txt instruction fields to Russian; administrator dashboard regeneration because generation is not exposed by REST.
 - Status: completed.
+
+## 2026-07-11T16:14:40+04:00 - JED Checker cleanup
+
+- Assurance: ssurance/jed-checker-joomla-local-2026-07-11.md appended final browser JD Checker evidence.
+- Implementation: implementation/change-summary.md and implementation/changed-files.md record manifest metadata, child method="upgrade" cleanup, GPL headers, language fixes, and breadcrumb home label changes.
+- Release: .packages/pkg_wtllms_1.0.0.zip, SHA256 $hash, size $size bytes.
+- Final JD Checker: XML, GPL, JEXEC, framework, error_reporting, encoding, and language checks pass; JAMSS has one documented ACL false positive.
+
+## 2026-07-11 REST generate endpoint add-back
+
+- Assurance: `.webtolk/artifacts/assurance/rest-generate-endpoint-2026-07-11.md`
+- Source contract: `POST /api/index.php/v1/wtllms/generate`
+- Package evidence: `.packages/pkg_wtllms_1.0.0.zip` SHA256 `9727AE0B24CE5E0203CD5FE1F7C6DEC4A8798D4747239CE671A13E2F090E1BD8`
+
+- .webtolk/artifacts/assurance/rest-schema-toolbar-options-2026-07-11.md - verification evidence for public schema field parity and restored component Options toolbar buttons.

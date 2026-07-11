@@ -746,3 +746,67 @@ Audit slice closing points 9, 11, and 12.
 ## 2026-07-11T11:47:00+04:00 - package rebuild
 - Rebuilt .packages/pkg_wtllms_1.0.0.zip from the current source without changing the release version.
 - SHA256: ED6147775029730EA2350B5A5B4714182687A94ECEDB120B0D38BDE423982760; size: 119686 bytes.
+
+## 2026-07-11T14:42:49+04:00 - WebTolk version file replacement
+- Replaced the package file in SW JProjects version 586 for WT LLMs.
+- Left the version unpublished: state value 0, label Не опубликовано.
+- Uploaded package SHA256: ED6147775029730EA2350B5A5B4714182687A94ECEDB120B0D38BDE423982760; size: 119686 bytes.
+
+## 2026-07-11T15:27:49+04:00 - pkg_wtllms 1.0.0 system-plugin installer rebuild
+
+- Added plugin-level installer scripts for the Markdown alternate system plugin and the WT LLMs administrator menu system plugin.
+- Both plugins auto-enable only on initial plugin install.
+- Package updates preserve an administrator-disabled plugin state.
+- Rebuilt `.packages/pkg_wtllms_1.0.0.zip` without changing the release version.
+- SHA256: `B29760DA146531A7DB4F372FCD199C181B63B326E69688A185FB5A6539AD75E1`; size: `121971` bytes.
+- This local rebuild has not been uploaded to SW JProjects version 586 yet.
+
+## 2026-07-11T15:37:05+04:00 - WebTolk version file replacement after installer rebuild
+
+- Replaced the package file in SW JProjects version 586 with the current local `.packages/pkg_wtllms_1.0.0.zip`.
+- Left the version unpublished: state value `0`, label `Не опубликовано`.
+- Uploaded/download-verified SHA256: `B29760DA146531A7DB4F372FCD199C181B63B326E69688A185FB5A6539AD75E1`; size: `121971` bytes.
+
+## 2026-07-11T16:14:40+04:00 - JED Checker cleanup rebuild
+
+- Rebuilt .packages/pkg_wtllms_1.0.0.zip after JED Checker cleanup.
+- SHA256: $hash.
+- Size: $size bytes.
+- Final local JD Checker browser run passes manifest, GPL header, language, _JEXEC, framework, error-reporting, and encoding checks.
+- Remaining JAMSS item is documented as a false positive on an explicit API ACL check line.
+
+## 2026-07-11T16:28:19+04:00 - package rebuild after DocBlock text cleanup
+
+- Rebuilt .packages/pkg_wtllms_1.0.0.zip with the latest DocBlock text cleanup included.
+- SHA256: $hash.
+- Size: $size bytes.
+- Build command: php E:\.agents\tools\phing-packager\phing-latest.phar -f phing.xml "3. Package release".
+- Archive guard passed: package child plugin folders do not contain method="upgrade"; WebTolk manifest email is present; malformed spaced-letter DocBlock text is absent; corrected protected-attribute DocBlock text and RU home language key are present.
+
+## 2026-07-11 REST generate endpoint add-back
+
+- Added protected POST /api/index.php/v1/wtllms/generate for generating /llms.txt and /llms.json through REST API.
+- The endpoint reuses the same GenerationService as the administrator dashboard and returns public URLs plus generated-file metadata.
+- Updated the public AI-agent schema descriptor to include the generate workflow step.
+
+## 2026-07-11 REST Schema Field Parity And Toolbar Options
+
+- Public AI-agent schema now documents REST-accepted profile.language, profile.site, intent.ordering, and page.ordering.
+- WT LLMs administrator toolbars again expose Joomla component Options where the current user has core.admin for com_wtllms.
+- Rebuilt .packages/pkg_wtllms_1.0.0.zip, SHA256 598EC58E92CD22598829E7F91D55F567F076239886E06E53445E3C95D5ED3761, size 126250 bytes.
+
+### Follow-up 2026-07-11T18:11:06+04:00
+
+- Public AI-agent schema now includes REST authentication metadata for Joomla user API token usage through X-Joomla-Token and required WT LLMs permissions.
+- llms.txt guidance now tells agents not to mechanically dump all structured Intents and Canonical Pages data, but to write a concise summary with curated important canonical links.
+- Rebuilt .packages/pkg_wtllms_1.0.0.zip, SHA256 598EC58E92CD22598829E7F91D55F567F076239886E06E53445E3C95D5ED3761, size 126250 bytes.
+
+## 2026-07-11T18:58:00+04:00 - Dashboard AI-agent prompt rebuild
+
+Rebuilt pkg_wtllms 1.0.0 with the dashboard AI-agent setup prompt. Package: .packages/pkg_wtllms_1.0.0.zip, SHA256 0FDF3A757C20A05800701A07EAFB4B0A7CDACC3FC5B90761A26673D477E305AB, size 141119 bytes.
+
+## 2026-07-11T23:06:34+04:00 - Local Rebuild
+- Rebuilt .packages/pkg_wtllms_1.0.0.zip from the current repository state.
+- SHA256: D241F4FDB534F83BD3DE2A7032A9693259FE564AAA665593FBF00681913C80B9.
+- Size: 141172 bytes.
+- Version line remains 1.0.0; this is a same-version rebuild.

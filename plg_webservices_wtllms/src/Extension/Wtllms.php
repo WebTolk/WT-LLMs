@@ -70,6 +70,7 @@ final class Wtllms extends CMSPlugin implements SubscriberInterface
             new Route(['POST'], 'v1/wtllms/pages', 'wtllms.addPage', [], $defaults),
             new Route(['PATCH'], 'v1/wtllms/pages/:id', 'wtllms.editPage', ['id' => '(\d+)'], $defaults),
             new Route(['DELETE'], 'v1/wtllms/pages/:id', 'wtllms.deletePage', ['id' => '(\d+)'], $defaults),
+            new Route(['POST'], 'v1/wtllms/generate', 'wtllms.generateFiles', [], $defaults),
             new Route(['GET'], 'v1/wtllms/llmsjson/schema', 'wtllms.displaySchema', [], $publicDefaults),
         ]);
     }

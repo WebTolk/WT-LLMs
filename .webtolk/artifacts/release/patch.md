@@ -1066,3 +1066,71 @@ SHA256: `D029F6C29B7AF6C23B101557A2A0EFCDF3AE98DA02BB72B6C913A9C305B9F184`
 - SHA256: ED6147775029730EA2350B5A5B4714182687A94ECEDB120B0D38BDE423982760.
 - Size: 119686 bytes.
 - Build command: php E:\.agents\tools\phing-packager\phing-latest.phar -f phing.xml '3. Package release'.
+
+## 2026-07-11T14:42:49+04:00 - WebTolk version file replacement
+- Target: web-tolk.ru SW JProjects project 118, version 586.
+- Action: replaced version file with .packages/pkg_wtllms_1.0.0.zip.
+- Publication state after save: unpublished.
+- SHA256: ED6147775029730EA2350B5A5B4714182687A94ECEDB120B0D38BDE423982760.
+- Size: 119686 bytes.
+
+## 2026-07-11T15:27:49+04:00 - installer auto-enable patch
+
+Changed:
+- Added install-only auto-enable installer scripts to `plg_system_wtmdsitealternateversion` and `plg_system_wtllmsadminmenu`.
+- Added plugin manifest `scriptfile` declarations for both system plugins.
+- Rebuilt package `.packages/pkg_wtllms_1.0.0.zip` SHA256 `B29760DA146531A7DB4F372FCD199C181B63B326E69688A185FB5A6539AD75E1`, size `121971` bytes.
+
+Compatibility:
+- No database schema change.
+- No REST route or generated AI-file contract change.
+- Updates intentionally do not re-enable disabled system plugins.
+
+## 2026-07-11T15:37:05+04:00 - WebTolk upload patch evidence
+
+Delivered:
+- SW JProjects version `586` now serves `.packages/pkg_wtllms_1.0.0.zip` SHA256 `B29760DA146531A7DB4F372FCD199C181B63B326E69688A185FB5A6539AD75E1`, size `121971` bytes.
+- Version state remains unpublished.
+
+## pkg-wtllms-1.0.0-jed-checker-cleanup-2026-07-11
+
+- Stage: release.
+- Package: .packages/pkg_wtllms_1.0.0.zip.
+- SHA256: $hash.
+- Size: $size bytes.
+- Scope: JED Checker cleanup after local joomla.local administrator scan: manifest metadata, package child-folder method cleanup, GPL headers, language keys/EOL, and plugin-owned breadcrumb home label.
+- Joomla Manual check: local Manual package example uses method="upgrade" on the package root only; child constituent entries use type/id/group without method.
+- Verification: PHP lint for touched PHP files, XML parse for five manifests, PhpStorm inspections/errors-only checks, archive content guards, and final browser JD Checker run.
+- Final JED Checker: XML manifests, XML links, XML license, GPL headers, _JEXEC, framework, error_reporting, encoding, and language files pass. One JAMSS false-positive notice remains on $this->assertAccess(self::ACTION_MANAGE);.
+
+## 2026-07-11T16:28:19+04:00 - package rebuild after DocBlock text cleanup
+
+- Rebuilt .packages/pkg_wtllms_1.0.0.zip with the latest DocBlock text cleanup included.
+- SHA256: $hash.
+- Size: $size bytes.
+- Build command: php E:\.agents\tools\phing-packager\phing-latest.phar -f phing.xml "3. Package release".
+- Archive guard passed: package child plugin folders do not contain method="upgrade"; WebTolk manifest email is present; malformed spaced-letter DocBlock text is absent; corrected protected-attribute DocBlock text and RU home language key are present.
+
+## pkg-wtllms-1.0.0-rest-schema-field-parity-toolbar-options-2026-07-11
+
+- Scope: public schema parity for existing REST fields and restoration of the component Options toolbar button across WT LLMs admin views.
+- Code change: SchemaDescriptorService documents profile.language, profile.site, intent.ordering, and page.ordering.
+- UI change: all active administrator views add ToolbarHelper::preferences('com_wtllms') behind core.admin.
+- Verification: PHP lint, direct schema service check, git diff --check, package rebuild, and ZIP guards passed.
+- Package: .packages/pkg_wtllms_1.0.0.zip, SHA256 598EC58E92CD22598829E7F91D55F567F076239886E06E53445E3C95D5ED3761, size 126250 bytes.
+
+### Follow-up 2026-07-11T18:11:06+04:00
+
+- Added schema authentication block for Joomla user API token REST usage.
+- Refined llms.txt authoring guidance for concise summaries and curated canonical links instead of mechanical structured-data dumps.
+- Rebuilt .packages/pkg_wtllms_1.0.0.zip, SHA256 598EC58E92CD22598829E7F91D55F567F076239886E06E53445E3C95D5ED3761, size 126250 bytes, and verified the public schema on joomla.local.
+
+## 2026-07-11T18:58:00+04:00 - Dashboard AI-agent prompt
+
+Patch id: pkg-wtllms-1.0.0-dashboard-ai-agent-prompt-2026-07-11. Adds dashboard prompt UI, localized prompt payloads, copy JS media asset, and package/runtime verification evidence.
+
+## 2026-07-11T23:06:34+04:00 - Package Delivery Patch
+- Package: .packages/pkg_wtllms_1.0.0.zip.
+- SHA256: D241F4FDB534F83BD3DE2A7032A9693259FE564AAA665593FBF00681913C80B9.
+- Size: 141172 bytes.
+- Built by shared phing-packager target: 3. Package release.

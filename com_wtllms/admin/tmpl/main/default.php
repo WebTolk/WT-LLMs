@@ -78,6 +78,41 @@ use Joomla\CMS\Router\Route;
                 <?php endforeach; ?>
             </div>
         </div>
+        <?php if ($this->agentPrompt !== '') : ?>
+            <div class="col-12">
+                <details class="border p-3 overflow-auto" style="max-height: min(70vh, 38rem);">
+                    <summary class="fw-semibold">
+                        <?php echo Text::_('COM_WTLLMS_MAIN_AGENT_PROMPT_SUMMARY'); ?>
+                    </summary>
+                    <p class="small text-muted mt-3 mb-3">
+                        <?php echo Text::_('COM_WTLLMS_MAIN_AGENT_PROMPT_HINT'); ?>
+                    </p>
+                    <div class="d-flex justify-content-end mb-2">
+                        <button type="button"
+                                class="btn btn-sm btn-outline-primary"
+                                data-wtllms-copy-prompt
+                                data-copy-target="wtllms-agent-prompt"
+                                data-copy-done-label="<?php echo $this->escape(Text::_('COM_WTLLMS_MAIN_AGENT_PROMPT_COPIED')); ?>"
+                                data-copy-failed-label="<?php echo $this->escape(Text::_('COM_WTLLMS_MAIN_AGENT_PROMPT_COPY_FAILED')); ?>">
+                            <span class="icon-copy me-1" aria-hidden="true"></span>
+                            <span data-copy-label><?php echo Text::_('COM_WTLLMS_MAIN_AGENT_PROMPT_COPY'); ?></span>
+                        </button>
+                    </div>
+                    <pre id="wtllms-agent-prompt" class="border bg-body-tertiary p-3 mb-2 text-break" style="white-space: pre-wrap;"><?php echo $this->escape($this->agentPrompt); ?></pre>
+                    <div class="d-flex justify-content-end">
+                        <button type="button"
+                                class="btn btn-sm btn-outline-primary"
+                                data-wtllms-copy-prompt
+                                data-copy-target="wtllms-agent-prompt"
+                                data-copy-done-label="<?php echo $this->escape(Text::_('COM_WTLLMS_MAIN_AGENT_PROMPT_COPIED')); ?>"
+                                data-copy-failed-label="<?php echo $this->escape(Text::_('COM_WTLLMS_MAIN_AGENT_PROMPT_COPY_FAILED')); ?>">
+                            <span class="icon-copy me-1" aria-hidden="true"></span>
+                            <span data-copy-label><?php echo Text::_('COM_WTLLMS_MAIN_AGENT_PROMPT_COPY'); ?></span>
+                        </button>
+                    </div>
+                </details>
+            </div>
+        <?php endif; ?>
     </div>
     <p class="small text-muted mt-4 mb-0">
         <?php echo Text::_('COM_WTLLMS_MAIN_NOTE'); ?>

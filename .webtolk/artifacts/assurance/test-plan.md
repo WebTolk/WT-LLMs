@@ -293,3 +293,13 @@ Checks required for this cleanup slice:
 - Verify generation: admin main dashboard generation, public `/llms.txt`, public valid `/llms.json`, absent `/llms-full.txt`.
 - Verify Markdown alternate: temporary plugin enable, head links, query/Accept/suffix Markdown output, restore disabled state.
 - Verify static assurance: source old-marker guard, `git diff --check`, PhpStorm inspections, PHP lint all active PHP files.
+
+## 2026-07-11T18:58:00+04:00 - Dashboard AI-agent prompt
+
+Scope: static PHP/XML/JSON checks, package ZIP guards, browser installer update on joomla.local, dashboard DOM verification, copy-button behavior, dashboard generation smoke, and public AI-file checks.
+
+## 2026-07-11T21:40:28+04:00 - Dashboard AI Prompt Details Overflow
+- Static template check: PHP lint.
+- IDE check: PhpStorm inspection/build on the dashboard template.
+- Repository check: git diff --check for whitespace/control-character issues.
+- Browser/runtime check: deferred unless a package reinstall/sync is requested for joomla.local.

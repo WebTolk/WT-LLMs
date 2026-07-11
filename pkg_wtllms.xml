@@ -5,6 +5,8 @@
     <version>1.0.0</version>
     <creationDate>21.06.2026</creationDate>
     <author>AI Content Tools</author>
+    <authorEmail>info@web-tolk.ru</authorEmail>
+    <authorUrl>https://web-tolk.ru</authorUrl>
     <copyright>Copyright (c) 2026. All rights reserved.</copyright>
     <license>GNU General Public License version 2 or later</license>
     <description>PKG_WTLLMS_XML_DESCRIPTION</description>
@@ -17,9 +19,9 @@
     </languages>
     <files>
         <folder type="component" id="com_wtllms">com_wtllms</folder>
-        <folder type="plugin" id="wtmdsitealternateversion" group="system" method="upgrade">plg_system_wtmdsitealternateversion</folder>
-        <folder type="plugin" id="wtllmsadminmenu" group="system" method="upgrade">plg_system_wtllmsadminmenu</folder>
-        <folder type="plugin" id="wtllms" group="webservices" method="upgrade">plg_webservices_wtllms</folder>
+        <folder type="plugin" id="wtmdsitealternateversion" group="system">plg_system_wtmdsitealternateversion</folder>
+        <folder type="plugin" id="wtllmsadminmenu" group="system">plg_system_wtllmsadminmenu</folder>
+        <folder type="plugin" id="wtllms" group="webservices">plg_webservices_wtllms</folder>
     </files>
     <updateservers>
         <server type="extension" priority="1" name="WT LLMs">

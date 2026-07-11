@@ -38,7 +38,18 @@ final class SchemaDescriptorService
                 'Automation scripts that write WT LLMs profile, intents, and canonical pages through REST API.',
                 'Site owners who need to understand why each field exists before exposing it to AI systems.',
             ],
-            'workflow' => [
+            'authentication' => [
+                'required' => true,
+                'type' => 'joomla_user_api_token',
+                'header' => 'X-Joomla-Token',
+                'credentials_must_be_supplied_separately' => true,
+                'required_permissions' => [
+                    'core.manage',
+                    'core.create',
+                    'core.edit',
+                    'wtllms.generate',
+                ],
+            ],            'workflow' => [
                 [
                     'step' => 'profile',
                     'endpoint' => '/api/index.php/v1/wtllms/profile',
@@ -69,6 +80,12 @@ final class SchemaDescriptorService
                     'method' => 'GET, POST, PATCH, DELETE',
                     'why' => 'Marks the most important site URLs and connects them to intent IDs.',
                 ],
+                [
+                    'step' => 'generate',
+                    'endpoint' => '/api/index.php/v1/wtllms/generate',
+                    'method' => 'POST',
+                    'why' => 'Writes the generated llms.txt and llms.json root files after profile, manual llms.txt, import state, intents, and canonical pages are saved.',
+                ],
             ],
             'generation_rules' => [
                 'Optional sections are omitted when all fields inside them are empty.',
@@ -78,7 +95,7 @@ final class SchemaDescriptorService
                 'Page intent_ids are stored as database numeric IDs but generated as stable intent_key values.',
                 'The Import surface replaces the generated document completely when raw_json_override is enabled and valid JSON is supplied.',
                 'Office contact values may contain Joomla content-plugin placeholders; generated JSON strips HTML tags.',
-                'File generation is performed from the administrator main dashboard so there is one operational generation entrypoint.',
+                'File generation can be performed from the administrator main dashboard or through authenticated POST /api/index.php/v1/wtllms/generate; both paths call the same GenerationService.',
             ],
             'source_endpoints' => [
                 'profile' => '/api/index.php/v1/wtllms/profile',
@@ -86,8 +103,25 @@ final class SchemaDescriptorService
                 'import' => '/api/index.php/v1/wtllms/import',
                 'intents' => '/api/index.php/v1/wtllms/intents',
                 'pages' => '/api/index.php/v1/wtllms/pages',
+                'generate' => '/api/index.php/v1/wtllms/generate',
             ],
             'profile_fields' => [
+                'language' => [
+                    'type' => 'string',
+                    'required' => false,
+                    'output_path' => 'language',
+                    'why_fill' => 'Sets the language tag for the generated llms.json document.',
+                    'guidance' => 'Use * to omit the language from generated JSON and keep the site-global language. Use a Joomla language tag such as ru-RU or en-GB when the generated knowledge belongs to a specific language version.',
+                    'example' => 'ru-RU',
+                ],
+                'site' => [
+                    'type' => 'absolute URL',
+                    'required' => false,
+                    'output_path' => 'site',
+                    'why_fill' => 'Sets the canonical public site address used as the document-level site URL.',
+                    'guidance' => 'Use the public base URL of the site language/version being described, without inventing a different host.',
+                    'example' => 'https://example.com',
+                ],
                 'profile_name' => [
                     'type' => 'string',
                     'required' => false,
@@ -245,7 +279,7 @@ final class SchemaDescriptorService
                     'required' => false,
                     'output_path' => '/llms.txt body after the generated profile sections',
                     'why_fill' => 'Adds manually curated discovery content to the generated llms.txt file.',
-                    'guidance' => 'Provide concise factual Markdown. Do not add a level-one heading or an introductory blockquote: both are generated automatically from the Profile. Do not duplicate the generated Profile sections or the structured Intents and Canonical Pages data. Start manual content directly with a level-two heading (##).',
+                    'guidance' => 'Provide concise factual Markdown. Do not add a level-one heading or an introductory blockquote: both are generated automatically from the Profile. Do not duplicate the generated Profile sections. Do not mechanically dump or duplicate all structured Intents and Canonical Pages data. Write a concise human-readable summary and include a curated selection of the most important canonical page links. Start manual content directly with a level-two heading (##).',
                 ],
             ],
             'import_fields' => [
@@ -314,6 +348,14 @@ final class SchemaDescriptorService
                     'output_path' => 'publish filter',
                     'why_fill' => 'Only published intents are included in generated llms.json.',
                     'accepted_values' => [1, 0, -2],
+                ],
+                'ordering' => [
+                    'type' => 'integer',
+                    'required' => false,
+                    'output_path' => 'generation order',
+                    'why_fill' => 'Controls the semantic order of published intents in generated llms.json.',
+                    'guidance' => 'Use lower numbers for earlier, more important intent groups. Intents with the same ordering are sorted by title.',
+                    'example' => 10,
                 ],
             ],
             'canonical_page_fields' => [
@@ -395,6 +437,14 @@ final class SchemaDescriptorService
                     'why_fill' => 'Only published pages are included in generated llms.json.',
                     'accepted_values' => [1, 0, -2],
                 ],
+                'ordering' => [
+                    'type' => 'integer',
+                    'required' => false,
+                    'output_path' => 'generation order',
+                    'why_fill' => 'Controls the semantic order of published canonical pages in generated llms.json.',
+                    'guidance' => 'Use lower numbers for earlier, more important pages. Pages with the same ordering are sorted by title.',
+                    'example' => 10,
+                ],
             ],
             'generated_document_shape' => [
                 'schema_version' => 'string',
@@ -419,7 +469,7 @@ final class SchemaDescriptorService
                 'Use canonical_pages for URLs that should be recommended to users.',
                 'Use intents to express user needs, not keyword stuffing.',
                 'Leave unknown fields empty instead of filling guesses.',
-                'Generate or preview /llms.json after writing data and validate that the output is valid JSON.',
+                'Generate /llms.json through POST /api/index.php/v1/wtllms/generate or the administrator dashboard after writing data, then validate that the output is valid JSON.',
             ],
         ];
     }

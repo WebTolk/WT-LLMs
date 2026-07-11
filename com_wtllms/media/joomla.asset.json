@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+  "name": "com_wtllms",
+  "version": "1.0.0",
+  "description": "WT LLMs administrator media assets.",
+  "license": "GPL-2.0-or-later",
+  "assets": [
+    {
+      "name": "com_wtllms.admin-dashboard-prompt",
+      "type": "script",
+      "uri": "com_wtllms/js/admin-dashboard-prompt.js",
+      "attributes": {
+        "defer": true
+      }
+    }
+  ]
+}

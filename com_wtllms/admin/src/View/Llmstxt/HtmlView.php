@@ -50,9 +50,6 @@ final class HtmlView extends BaseHtmlView
      */
     public ?array $fileStatus = null;
 
-
-
-
     /**
      * Display the view.
      *
@@ -87,6 +84,10 @@ final class HtmlView extends BaseHtmlView
     private function addToolbar(): void
     {
         ToolbarHelper::title(Text::_('COM_WTLLMS_MANAGER_LLMS_TXT_EDIT'), 'file-alt');
+
+        if (Factory::getApplication()->getIdentity()->authorise('core.admin', 'com_wtllms')) {
+            ToolbarHelper::preferences('com_wtllms');
+        }
 
         if (Factory::getApplication()->getIdentity()->authorise('core.edit', 'com_wtllms')) {
             ToolbarHelper::apply('llmstxt.apply');

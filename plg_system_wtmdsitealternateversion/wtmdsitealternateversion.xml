@@ -2,12 +2,15 @@
 <extension type="plugin" group="system" method="upgrade">
     <name>PLG_SYSTEM_WTMDSITEALTERNATEVERSION</name>
     <author>AI Content Tools</author>
+    <authorEmail>info@web-tolk.ru</authorEmail>
+    <authorUrl>https://web-tolk.ru</authorUrl>
     <creationDate>21.06.2026</creationDate>
     <copyright>Copyright (c) 2026. All rights reserved.</copyright>
     <license>GNU General Public License version 2 or later</license>
     <version>1.0.0</version>
     <description>PLG_SYSTEM_WTMDSITEALTERNATEVERSION_XML_DESCRIPTION</description>
     <namespace path="src">Webtolk\Plugin\System\WtMdSiteAlternateVersion</namespace>
+    <scriptfile>script.php</scriptfile>
     <files>
         <folder>language</folder>
         <folder>services</folder>

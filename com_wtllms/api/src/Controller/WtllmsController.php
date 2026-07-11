@@ -1,10 +1,19 @@
 <?php
 
+/**
+ * @package     Joomla.Administrator
+ * @subpackage  com_wtllms
+ *
+ * @copyright   Copyright (c) 2026. All rights reserved.
+ * @license     GNU General Public License version 2 or later
+ */
 namespace Webtolk\Component\Wtllms\Api\Controller;
 
 defined('_JEXEC') or die;
 
+use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
+use Joomla\Database\DatabaseInterface;
 use Webtolk\Component\Wtllms\Administrator\Model\LlmstxtModel;
 use Webtolk\Component\Wtllms\Administrator\Model\ImportModel;
 use Webtolk\Component\Wtllms\Administrator\Model\IntentModel;
@@ -12,6 +21,7 @@ use Webtolk\Component\Wtllms\Administrator\Model\IntentsModel;
 use Webtolk\Component\Wtllms\Administrator\Model\PageModel;
 use Webtolk\Component\Wtllms\Administrator\Model\PagesModel;
 use Webtolk\Component\Wtllms\Administrator\Model\ProfileModel;
+use Webtolk\Component\Wtllms\Administrator\Service\GenerationService;
 use Webtolk\Component\Wtllms\Administrator\Service\SchemaDescriptorService;
 
 /**
@@ -21,6 +31,22 @@ use Webtolk\Component\Wtllms\Administrator\Service\SchemaDescriptorService;
  */
 final class WtllmsController extends AbstractApiController
 {
+    /**
+     * The component manage action.
+     *
+     * @var    string
+     * @since  1.0.0
+     */
+    private const ACTION_MANAGE = 'core.manage';
+
+    /**
+     * The component generate action.
+     *
+     * @var    string
+     * @since  1.0.0
+     */
+    private const ACTION_GENERATE = 'wtllms.generate';
+
     /**
      * The default view.
      *
@@ -41,7 +67,7 @@ final class WtllmsController extends AbstractApiController
      */
     public function displayProfile($cachable = false, $urlparams = []): static
     {
-        $this->assertAccess('core.manage');
+        $this->assertAccess(self::ACTION_MANAGE);
 
         /** @var ProfileModel $model */
         $model = $this->getAdministratorModel('Profile', ProfileModel::class);
@@ -83,7 +109,7 @@ final class WtllmsController extends AbstractApiController
      */
     public function displayLlmstxt($cachable = false, $urlparams = []): static
     {
-        $this->assertAccess('core.manage');
+        $this->assertAccess(self::ACTION_MANAGE);
 
         /** @var LlmstxtModel $model */
         $model = $this->getAdministratorModel('Llmstxt', LlmstxtModel::class);
@@ -133,7 +159,7 @@ final class WtllmsController extends AbstractApiController
      */
     public function displayImport($cachable = false, $urlparams = []): static
     {
-        $this->assertAccess('core.manage');
+        $this->assertAccess(self::ACTION_MANAGE);
 
         /** @var ImportModel $model */
         $model = $this->getAdministratorModel('Import', ImportModel::class);
@@ -176,7 +202,7 @@ final class WtllmsController extends AbstractApiController
      */
     public function displayIntents($cachable = false, $urlparams = []): static
     {
-        $this->assertAccess('core.manage');
+        $this->assertAccess(self::ACTION_MANAGE);
 
         /** @var IntentsModel $model */
         $model = $this->getAdministratorModel('Intents', IntentsModel::class);
@@ -197,7 +223,7 @@ final class WtllmsController extends AbstractApiController
      */
     public function displayIntent($cachable = false, $urlparams = []): static
     {
-        $this->assertAccess('core.manage');
+        $this->assertAccess(self::ACTION_MANAGE);
 
         /** @var IntentModel $model */
         $model = $this->getAdministratorModel('Intent', IntentModel::class);
@@ -295,7 +321,7 @@ final class WtllmsController extends AbstractApiController
      */
     public function displayPages($cachable = false, $urlparams = []): static
     {
-        $this->assertAccess('core.manage');
+        $this->assertAccess(self::ACTION_MANAGE);
 
         /** @var PagesModel $model */
         $model = $this->getAdministratorModel('Pages', PagesModel::class);
@@ -316,7 +342,7 @@ final class WtllmsController extends AbstractApiController
      */
     public function displayPage($cachable = false, $urlparams = []): static
     {
-        $this->assertAccess('core.manage');
+        $this->assertAccess(self::ACTION_MANAGE);
 
         /** @var PageModel $model */
         $model = $this->getAdministratorModel('Page', PageModel::class);
@@ -400,6 +426,32 @@ final class WtllmsController extends AbstractApiController
         }
 
         $this->sendJson(['success' => true, 'data' => ['id' => $id]]);
+    }
+
+    /**
+     * Generate root AI files.
+     *
+     * @return  void
+     *
+     * @since   1.0.0
+     */
+    public function generateFiles(): void
+    {
+        $this->assertAccess(self::ACTION_GENERATE);
+
+        $service = new GenerationService(Factory::getContainer()->get(DatabaseInterface::class));
+        $publicUrls = $service->generate(1);
+
+        /** @var LlmstxtModel $model */
+        $model = $this->getAdministratorModel('Llmstxt', LlmstxtModel::class);
+
+        $this->sendJson([
+            'success' => true,
+            'data' => [
+                'urls' => $publicUrls,
+                'llmstxt' => $model->getApiData(),
+            ],
+        ]);
     }
 
     /**

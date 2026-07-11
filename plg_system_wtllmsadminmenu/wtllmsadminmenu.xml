@@ -2,12 +2,15 @@
 <extension type="plugin" group="system" method="upgrade">
     <name>PLG_SYSTEM_WTLLMSADMINMENU</name>
     <author>AI Content Tools</author>
+    <authorEmail>info@web-tolk.ru</authorEmail>
+    <authorUrl>https://web-tolk.ru</authorUrl>
     <creationDate>21.06.2026</creationDate>
     <copyright>Copyright (c) 2026. All rights reserved.</copyright>
     <license>GNU General Public License version 2 or later</license>
     <version>1.0.0</version>
     <description>PLG_SYSTEM_WTLLMSADMINMENU_XML_DESCRIPTION</description>
     <namespace path="src">Webtolk\Plugin\System\WtllmsAdminMenu</namespace>
+    <scriptfile>script.php</scriptfile>
     <install>
         <sql>
             <file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file>

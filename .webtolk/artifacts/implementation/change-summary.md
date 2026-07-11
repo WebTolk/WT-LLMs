@@ -845,3 +845,56 @@ Moved `DebugErrorAwareTrait` out of the `Model` namespace into a dedicated `Trai
 ## 2026-07-11T11:47:00+04:00 - package rebuild
 - Rebuilt .packages/pkg_wtllms_1.0.0.zip with SHA256 ED6147775029730EA2350B5A5B4714182687A94ECEDB120B0D38BDE423982760, size 119686 bytes.
 - Archive guard passed: contains com_wtllms/admin/src/Trait/DebugErrorAwareTrait.php; old model trait path is absent.
+
+## 2026-07-11T15:27:49+04:00 - system plugin installer scripts
+
+Added install-only auto-enable installer scripts to both system plugins:
+
+- `plg_system_wtmdsitealternateversion` now enables itself from its own plugin `install()` hook.
+- `plg_system_wtllmsadminmenu` now enables itself from its own plugin `install()` hook.
+- Both plugin `update()` hooks intentionally do not change enabled state, preserving administrator-disabled plugins during package updates.
+- The package-level installer remains free of this system-plugin enable logic.
+
+## 2026-07-11T16:14:40+04:00 - JED Checker cleanup and package manifest compliance
+
+- Checked the local official Joomla Manual package-installation page; child package entries do not use method="upgrade", so pkg_wtllms.xml now keeps method="upgrade" only on the root <extension> element.
+- Added WebTolk standard manifest email and site metadata to the package, component, system-plugin, and webservices-plugin manifests.
+- Added JED-detectable GPL headers to the PHP files previously reported without GPL license headers.
+- Added missing WT LLMs language constants and normalized language INI EOL to LF.
+- Replaced direct core language fallback keys in the Markdown breadcrumb home label with plugin-owned EN/RU keys.
+- Kept the remaining JAMSS item as a documented false positive on the explicit API ACL check.
+- Rebuilt .packages/pkg_wtllms_1.0.0.zip SHA256 598EC58E92CD22598829E7F91D55F567F076239886E06E53445E3C95D5ED3761, size 126250 bytes.
+
+## 2026-07-11T16:25:02+04:00 - malformed DocBlock text cleanup
+
+- Fixed malformed generated DocBlock text in plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php:
+  - The c a c h e  g r o u p value. -> Cache group used for generated Markdown responses.
+  - The p r o t e c t e d  a t t r i b u t e value. -> DOM attribute used to mark nodes protected from cleanup.
+- Search guard for spaced-letter DocBlock artifacts returned no matches across active package PHP payload.
+- php -l plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php passed.
+- PhpStorm errors-only inspection for the changed file passed.
+
+## 2026-07-11 - REST generate endpoint add-back
+
+- Added protected POST /api/index.php/v1/wtllms/generate as an owner-requested REST method for root AI-file generation.
+- The endpoint calls the same administrator GenerationService as dashboard generation and returns public file URLs plus current llmstxt file metadata.
+- Updated the public llms.json schema workflow and README to document the new generate endpoint and corrected the schema URL to /llmsjson/schema.
+
+## 2026-07-11 - REST schema field parity and toolbar options
+
+- Added missing public schema descriptors for the existing REST payload fields profile.language, profile.site, intent.ordering, and page.ordering.
+- Restored the standard Joomla component Options toolbar button in all active WT LLMs administrator views, guarded by core.admin on com_wtllms.
+- Rebuilt .packages/pkg_wtllms_1.0.0.zip with SHA256 598EC58E92CD22598829E7F91D55F567F076239886E06E53445E3C95D5ED3761, size 126250 bytes.
+
+### Follow-up 2026-07-11T18:11:06+04:00
+
+- Added authentication to the public AI-agent schema: Joomla user API token via X-Joomla-Token, credentials supplied separately, and required permissions core.manage, core.create, core.edit, wtllms.generate.
+- Refined llmstxt_fields.llms_txt.guidance to avoid mechanically dumping all structured Intents and Canonical Pages data; agents should write a concise human-readable summary and curated important canonical links.
+- Rebuilt and installed .packages/pkg_wtllms_1.0.0.zip on joomla.local; public schema verification passed.
+
+## 2026-07-11T18:58:00+04:00 - Dashboard AI-agent prompt
+
+Added a localized collapsible AI-agent setup prompt to the WT LLMs dashboard. Prompt bodies are installed under media/com_wtllms/prompts as .txt files with Markdown syntax because the shared packager excludes *.md. The dashboard replaces site-derived shortcodes and keeps {{OWNER_INSTRUCTIONS}} visible with a localized hint.
+
+## 2026-07-11T21:40:28+04:00 - Dashboard AI Prompt Details Overflow
+Opened AI-agent prompt details no longer expands into a huge page section. The details element is capped at min(70vh, 38rem) and scrolls internally; the pre keeps Markdown text readable with pre-wrap line wrapping.

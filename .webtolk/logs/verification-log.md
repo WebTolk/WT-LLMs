@@ -1582,3 +1582,113 @@ aw_json, or llms_full matches in the smoke grep.
 ## 2026-07-11T11:55:00+04:00
 - Commit gate: php -l passed for all staged PHP files.
 - Commit gate: git diff --cached --check passed; staged text-control-byte scan returned TOTAL 0.
+
+## 2026-07-11T14:42:49+04:00
+- WebTolk upload verification passed: version 586 state is Не опубликовано, file status is Файл найден, authenticated admin download SHA256 is ED6147775029730EA2350B5A5B4714182687A94ECEDB120B0D38BDE423982760 and size is 119686 bytes.
+
+## 2026-07-11T15:27:49+04:00 - system plugin installer scripts
+
+- PASS: `php -l plg_system_wtmdsitealternateversion/script.php`.
+- PASS: `php -l plg_system_wtllmsadminmenu/script.php`.
+- PASS: XML parse for both plugin manifests.
+- PASS: BOM guard for both new PHP scripts and both edited XML manifests.
+- PASS: `php E:\.agents\tools\phing-packager\phing-latest.phar -f phing.xml "3. Package release"` created `.packages/pkg_wtllms_1.0.0.zip`.
+- PASS: archive contains both plugin `script.php` files and both `<scriptfile>script.php</scriptfile>` declarations.
+- Package: SHA256 `B29760DA146531A7DB4F372FCD199C181B63B326E69688A185FB5A6539AD75E1`, size `121971` bytes.
+
+## 2026-07-11T15:37:05+04:00 - WebTolk version 586 upload verification
+
+- PASS: browser form opened `option=com_swjprojects&view=version&layout=edit&id=586`.
+- PASS: before upload, version state was `0` / `Не опубликовано`.
+- PASS: selected local package `.packages/pkg_wtllms_1.0.0.zip` in `jform[file_upload]`.
+- PASS: Joomla administrator returned `Версия сохранена` after `version.apply`.
+- PASS: after save, version state remained `0` / `Не опубликовано` and file status remained `Файл найден`.
+- PASS: authenticated download endpoint returned `HTTP 200`, `application/zip`, size `121971` bytes, SHA256 `B29760DA146531A7DB4F372FCD199C181B63B326E69688A185FB5A6539AD75E1`.
+
+## 2026-07-11T15:49:20+04:00 - JED Checker results
+
+- PASS: `joomla.local` administrator login through browser.
+- PASS: `option=com_jedchecker` opened through administrator UI.
+- PASS: current package uploaded and unzipped by JED Checker.
+- COMPLETED WITH FINDINGS: JED Checker report saved to `.webtolk/artifacts/assurance/jed-checker-joomla-local-2026-07-11.md`.
+- Findings summary: manifest XML `5`, update server `1`, PHP GPL headers `27 missing / 35 found`, JAMSS warning `1`, language files `11`.
+- Passed checks: XML license tag, XML links, `_JEXEC`, deprecated framework, `error_reporting(0)`, and base64/encoded-code rule except the single JAMSS warning.
+
+## 2026-07-11T16:14:40+04:00 - JED Checker final re-run
+
+- php -l passed for 29 touched PHP files, including plugin installer scripts and API/controller/template files.
+- php -l plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php passed after breadcrumb-language fallback change.
+- XML parse passed for the five active manifests.
+- LF EOL checks passed for JED-reported language files.
+- PhpStorm inspections: pkg_wtllms.xml, plugin manifests, component language file, and errors-only changed plugin class check passed; remaining non-error weak warnings are pre-existing style/environment warnings.
+- Archive guard passed for missing child method="upgrade", new plugin home label keys, and absence of direct MOD_BREADCRUMBS_HOME / JHOME use in packaged plugin code.
+- Browser JD Checker final result: all sections pass except one documented JAMSS false-positive notice on ssertAccess(self::ACTION_MANAGE).
+
+## 2026-07-11T16:25:02+04:00 - malformed DocBlock text cleanup
+
+- Fixed malformed generated DocBlock text in plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php:
+  - The c a c h e  g r o u p value. -> Cache group used for generated Markdown responses.
+  - The p r o t e c t e d  a t t r i b u t e value. -> DOM attribute used to mark nodes protected from cleanup.
+- Search guard for spaced-letter DocBlock artifacts returned no matches across active package PHP payload.
+- php -l plg_system_wtmdsitealternateversion/src/Extension/WtMdSiteAlternateVersion.php passed.
+- PhpStorm errors-only inspection for the changed file passed.
+
+## 2026-07-11T16:28:19+04:00 - package rebuild after DocBlock text cleanup
+
+- Rebuilt .packages/pkg_wtllms_1.0.0.zip with the latest DocBlock text cleanup included.
+- SHA256: $hash.
+- Size: $size bytes.
+- Build command: php E:\.agents\tools\phing-packager\phing-latest.phar -f phing.xml "3. Package release".
+- Archive guard passed: package child plugin folders do not contain method="upgrade"; WebTolk manifest email is present; malformed spaced-letter DocBlock text is absent; corrected protected-attribute DocBlock text and RU home language key are present.
+
+## 2026-07-11T17:16:00+04:00 - web-tolk.ru WT LLMs production REST fill and public generation verification
+
+- REST fill passed with Node fetch after Schannel failures in PowerShell/curl script execution.
+- API result: profile_name `WebTolk`, `llms_txt` starts with `## Профессиональная деятельность`, 12 intents, 29 pages.
+- Dashboard generation passed via Playwright MCP browser; file cards show `llms.txt` and `llms.json` generated `11.07.2026 17:15`, sizes `9.3 KB` and `32 KB`.
+- Public `/llms.txt` passed: HTTP 200, generated `# WebTolk` and profile quote, manual H2 present, old placeholder absent, length 6509 bytes.
+- Public `/llms.json` passed: HTTP 200, valid JSON, schema_version `1.0`, generated_at `2026-07-11T13:15:31+00:00`, profile.name `WebTolk`, 12 intents, 29 canonical_pages, Russian guidelines present.
+
+## 2026-07-11T17:54:00+04:00 - REST generate endpoint add-back verification
+
+- PHP lint passed for `WtllmsController.php`, `plg_webservices_wtllms/src/Extension/Wtllms.php`, and `SchemaDescriptorService.php`.
+- `git diff --check` passed without whitespace errors; only existing CRLF normalization warnings were emitted.
+- Package build passed: `.packages/pkg_wtllms_1.0.0.zip`, SHA256 `9727AE0B24CE5E0203CD5FE1F7C6DEC4A8798D4747239CE671A13E2F090E1BD8`, size `125322` bytes.
+- ZIP guards confirmed packaged `POST v1/wtllms/generate`, `generateFiles()`, and schema generate endpoint.
+- Joomla local install passed through CLI fallback.
+- Authenticated `POST http://joomla.local/api/index.php/v1/wtllms/generate` returned `success=true`, public URLs, `last_generated_at=2026-07-11 13:53:12`, and file metadata.
+- Unauthenticated `POST http://joomla.local/api/index.php/v1/wtllms/generate` returned HTTP 401 JSON API error.
+- Public `/llms.txt` and `/llms.json` returned HTTP 200 after generation; `/llms.json` parsed with `generated_at=2026-07-11T13:53:12+00:00`.
+
+- 2026-07-11T18:07:15+04:00 PASS php -l for schema/views; PASS direct schema service field check; PASS git diff --check; PASS package build and ZIP guards for schema/options toolbar.
+
+- 2026-07-11T18:11:06+04:00 PASS public joomla.local schema authentication/guidance/field checks; PASS installed toolbar options guard; PASS package rebuild SHA256 598EC58E92CD22598829E7F91D55F567F076239886E06E53445E3C95D5ED3761.
+
+## 2026-07-11T18:58:00+04:00 - dashboard AI-agent prompt release cycle
+
+- PASS: php lint for changed dashboard PHP files.
+- PASS: component XML and media asset JSON parse.
+- PASS: PhpStorm build action returned success with limited diagnostics.
+- PASS: package ZIP guards for media JS and localized prompt .txt payloads.
+- PASS: browser installer update on joomla.local.
+- PASS: dashboard details prompt DOM, shortcode replacement, owner placeholder hint, loaded JS, and copy-button label change.
+- PASS: dashboard generation smoke and public /llms.txt + /llms.json HTTP 200; /llms.json valid JSON generated_at 2026-07-11T14:56:40+00:00.
+
+## 2026-07-11T21:40:28+04:00 - Verification
+- php -l com_wtllms/admin/tmpl/main/default.php: passed.
+- PhpStorm inspection: existing duplicated-code warning and template-closing warning observed; no task-specific syntax failure.
+- PhpStorm build for com_wtllms/admin/tmpl/main/default.php: success with limited build diagnostics.
+- git diff --check: passed; LF to CRLF warnings only.
+
+## 2026-07-11T23:06:34+04:00 - Package rebuild verification
+- phing release package build: passed.
+- Package path: .packages/pkg_wtllms_1.0.0.zip.
+- SHA256: D241F4FDB534F83BD3DE2A7032A9693259FE564AAA665593FBF00681913C80B9.
+- Size: 141172 bytes.
+- Archive listing includes component media prompt files and plugin installer scripts.
+
+## 2026-07-11T23:07:15+04:00 - Pre-commit verification
+- php -l changed/new PHP files: passed for 38 files.
+- Manifest XML parse: pkg_wtllms.xml, com_wtllms/wtllms.xml, plg_system_wtllmsadminmenu/wtllmsadminmenu.xml, plg_system_wtmdsitealternateversion/wtmdsitealternateversion.xml, plg_webservices_wtllms/wtllms.xml passed.
+- com_wtllms/media/joomla.asset.json parse: passed.
+- PhpStorm build_project: success with limited build diagnostics.

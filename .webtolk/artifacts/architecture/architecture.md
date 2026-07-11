@@ -11,7 +11,7 @@
   - authenticated `GET/PATCH /api/index.php/v1/wtllms/import`;
   - authenticated CRUD `/api/index.php/v1/wtllms/intents`;
   - authenticated CRUD `/api/index.php/v1/wtllms/pages`.
-- REST generation is intentionally absent. File generation is only the administrator dashboard task `main.generate`.
+- Authenticated `POST /api/index.php/v1/wtllms/generate` is available by owner request and calls the same `GenerationService` as the administrator dashboard task `main.generate`.
 - ACL remains component-level: REST tasks authorise `core.manage`, `core.create`, `core.edit`, and `core.delete` against `com_wtllms`.
 - Business logic remains in administrator models and services; the API controller is transport only.
 

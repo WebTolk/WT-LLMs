@@ -1,8 +1,28 @@
 {
-  "last_patch_id": "pkg-wtllms-1.0.0-joomla6-phpdoc-2026-07-11",
-  "last_evolution_id": "pkg-wtllms-1.0.0-joomla6-phpdoc-2026-07-11",
-  "updated_at": "2026-07-11T10:03:52+04:00",
+  "last_patch_id": "pkg-wtllms-1.0.0-rest-schema-auth-guidance-toolbar-options-2026-07-11",
+  "last_evolution_id": "pkg-wtllms-1.0.0-rest-schema-auth-guidance-toolbar-options-2026-07-11",
+  "updated_at": "2026-07-11T18:58:00+04:00",
   "applied_updates": [
+    {
+      "id": "pkg-wtllms-1.0.0-dashboard-ai-agent-prompt-2026-07-11",
+      "stage": "release",
+      "summary": "Added localized dashboard AI-agent setup prompt stored under media/com_wtllms/prompts as release-compatible .txt payload files, added copy controls backed by media/com_wtllms/js/admin-dashboard-prompt.js, rebuilt .packages/pkg_wtllms_1.0.0.zip SHA256 0FDF3A757C20A05800701A07EAFB4B0A7CDACC3FC5B90761A26673D477E305AB size 141119 bytes, browser-installed it on joomla.local, verified prompt shortcodes, copy behavior, generation, and public AI files."
+    },
+    {
+      "id": "pkg-wtllms-1.0.0-rest-schema-auth-guidance-toolbar-options-2026-07-11",
+      "stage": "release",
+      "summary": "Added public schema authentication metadata, refined llms.txt agent guidance, retained schema field parity and toolbar Options restoration, rebuilt pkg_wtllms_1.0.0.zip SHA256 598EC58E92CD22598829E7F91D55F567F076239886E06E53445E3C95D5ED3761 size 126250 bytes, installed on joomla.local, and verified public schema plus installed toolbar guards."
+    },
+    {
+      "id": "pkg-wtllms-1.0.0-rest-schema-field-parity-toolbar-options-2026-07-11",
+      "stage": "release",
+      "summary": "Documented REST-accepted profile.language, profile.site, intent.ordering, and page.ordering in the public AI-agent schema; restored Joomla component Options toolbar buttons across all active WT LLMs admin views behind core.admin; rebuilt .packages/pkg_wtllms_1.0.0.zip SHA256 1FF992708D45EFD217FEF951B33CD54B9D58729333A659CDF4C83F66B3C9D9FC, size 126074 bytes; verified PHP lint, direct schema service fields, git diff --check, and ZIP guards."
+    },
+    {
+      "id": "pkg-wtllms-1.0.0-jed-checker-cleanup-2026-07-11",
+      "stage": "release",
+      "summary": "Cleaned JED Checker findings after local joomla.local browser scan: confirmed Joomla Manual child package entries do not need method=upgrade, added WebTolk manifest email/site metadata, removed child folder method attributes, added GPL headers and missing language keys, normalized language EOL, replaced core breadcrumb language fallbacks with plugin-owned keys, rebuilt .packages/pkg_wtllms_1.0.0.zip SHA256 A201165BECD43B6B1141F852075591349328EBEF6B554CAA95243A273CBC7950, and final JD Checker passes all sections except one documented JAMSS false-positive notice on API ACL check."
+    },
     {
       "id": "pkg-wtllms-1.0.0-joomla6-phpdoc-2026-07-11",
       "stage": "release",

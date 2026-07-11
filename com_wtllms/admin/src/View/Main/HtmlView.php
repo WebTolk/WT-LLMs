@@ -18,6 +18,7 @@ use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
+use Joomla\CMS\Uri\Uri;
 use Webtolk\Component\Wtllms\Administrator\Model\LlmstxtModel;
 
 /**
@@ -52,6 +53,14 @@ final class HtmlView extends BaseHtmlView
     public bool $canGenerate = false;
 
     /**
+     * The localized AI-agent setup prompt.
+     *
+     * @var    string
+     * @since  1.0.0
+     */
+    public string $agentPrompt = '';
+
+    /**
      * Display the view.
      *
      * @param   mixed  $tpl               The template file to load.
@@ -67,12 +76,100 @@ final class HtmlView extends BaseHtmlView
 
         $this->item = $model->getItem() ?: (object) ['id' => 1, 'last_generated_at' => ''];
         $this->files = $this->prepareFileCards($model->getDashboardFiles($this->item));
+        $this->agentPrompt = $this->prepareAgentPrompt();
         $this->canGenerate = ContentHelper::getActions('com_wtllms')->get('core.edit')
             && Factory::getApplication()->getIdentity()->authorise('wtllms.generate', 'com_wtllms');
 
         ToolbarHelper::title(Text::_('COM_WTLLMS_MANAGER_MAIN'), 'home');
 
+        if (Factory::getApplication()->getIdentity()->authorise('core.admin', 'com_wtllms')) {
+            ToolbarHelper::preferences('com_wtllms');
+        }
+
+        if ($this->agentPrompt !== '') {
+            $this->getDocument()->getWebAssetManager()->registerAndUseScript(
+                'com_wtllms.admin-dashboard-prompt.runtime',
+                'media/com_wtllms/js/admin-dashboard-prompt.js',
+                ['version' => 'auto'],
+                ['defer' => true]
+            );
+        }
+
         parent::display($tpl);
+    }
+
+    /**
+     * Prepare the localized AI-agent setup prompt.
+     *
+     * @return  string  The resulting prompt.
+     *
+     * @since   1.0.0
+     */
+    private function prepareAgentPrompt(): string
+    {
+        $path = $this->getAgentPromptPath();
+
+        if ($path === '' || !is_readable($path)) {
+            return '';
+        }
+
+        $prompt = file_get_contents($path);
+
+        if ($prompt === false) {
+            return '';
+        }
+
+        return strtr($prompt, $this->getAgentPromptShortcodes());
+    }
+
+    /**
+     * Get the localized AI-agent setup prompt path.
+     *
+     * @return  string  The readable prompt path.
+     *
+     * @since   1.0.0
+     */
+    private function getAgentPromptPath(): string
+    {
+        $languageTag = Factory::getApplication()->getLanguage()->getTag();
+        $candidates = [];
+
+        if (str_starts_with(strtolower($languageTag), 'ru')) {
+            $candidates[] = 'ru-RU';
+        }
+
+        $candidates[] = $languageTag;
+        $candidates[] = 'en-GB';
+        $candidates[] = 'ru-RU';
+
+        foreach (array_unique($candidates) as $candidate) {
+            $path = JPATH_ROOT . '/media/com_wtllms/prompts/get-started-prompt-for-ai.' . $candidate . '.txt';
+
+            if (is_readable($path)) {
+                return $path;
+            }
+        }
+
+        return '';
+    }
+
+    /**
+     * Get site-derived prompt shortcode replacements.
+     *
+     * @return  array  The shortcode replacement map.
+     *
+     * @since   1.0.0
+     */
+    private function getAgentPromptShortcodes(): array
+    {
+        $siteUrl = rtrim(Uri::root(), '/') . '/';
+
+        return [
+            '{{SITE_URL}}' => $siteUrl,
+            '{{SCHEMA_URL}}' => $siteUrl . 'api/index.php/v1/wtllms/llmsjson/schema',
+            '{{LLMS_TXT_URL}}' => $siteUrl . 'llms.txt',
+            '{{LLMS_JSON_URL}}' => $siteUrl . 'llms.json',
+        ];
     }
 
     /**

@@ -40,14 +40,15 @@ use Throwable;
 final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInterface
 {
     /**
-     * The c a c h e  g r o u p value.
+     * Cache group used for generated Markdown responses.
      *
      * @var    string
      * @since  1.0.0
      */
     private const CACHE_GROUP = 'plg_system_wtmdsitealternateversion_markdown';
+
     /**
-     * The p r o t e c t e d  a t t r i b u t e value.
+     * DOM attribute used to mark nodes protected from cleanup.
      *
      * @var    string
      * @since  1.0.0
@@ -604,14 +605,7 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
             return null;
         }
 
-        $language = $app->getLanguage();
-        $language->load('mod_breadcrumbs', JPATH_SITE . '/modules/mod_breadcrumbs');
-
-        $name = Text::_('MOD_BREADCRUMBS_HOME');
-
-        if ($name === 'MOD_BREADCRUMBS_HOME') {
-            $name = Text::_('JHOME');
-        }
+        $name = Text::_('PLG_SYSTEM_WTMDSITEALTERNATEVERSION_HOME_LABEL');
 
         return [
             'name' => $this->decodeBreadcrumbName($name),
@@ -1510,7 +1504,7 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
      *
      * @param   string  $markdown          The markdown.
      *
-     * @return  integer  The resulting identifier.
+     * @return  int  The resulting identifier.
      *
      * @since   1.0.0
      */

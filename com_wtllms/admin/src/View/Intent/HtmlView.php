@@ -1,9 +1,17 @@
 <?php
 
+/**
+ * @package     Joomla.Administrator
+ * @subpackage  com_wtllms
+ *
+ * @copyright   Copyright (c) 2026. All rights reserved.
+ * @license     GNU General Public License version 2 or later
+ */
 namespace Webtolk\Component\Wtllms\Administrator\View\Intent;
 
 defined('_JEXEC') or die;
 
+use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
 use Joomla\CMS\Helper\ContentHelper;
 use Joomla\CMS\Language\Text;
@@ -51,6 +59,10 @@ final class HtmlView extends BaseHtmlView
         $canSave = (int) ($this->item->id ?? 0) > 0 ? $canDo->get('core.edit') : $canDo->get('core.create');
 
         ToolbarHelper::title(Text::_('COM_WTLLMS_MANAGER_INTENT_EDIT'), 'list');
+
+        if (Factory::getApplication()->getIdentity()->authorise('core.admin', 'com_wtllms')) {
+            ToolbarHelper::preferences('com_wtllms');
+        }
 
         if ($canSave) {
             ToolbarHelper::apply('intent.apply');

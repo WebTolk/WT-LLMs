@@ -24,15 +24,16 @@ WT LLMs - пакет расширений Joomla для подготовки AI-
 
 - Административная панель WT LLMs с главным экраном генерации.
 - Редактирование Profile, Intents, Canonical Pages и Import через стандартные Joomla MVC-формы.
-- Публичная схема для AI-агентов: `GET /api/index.php/v1/wtllms/llms.json/schema`.
+- Публичная схема для AI-агентов: `GET /api/index.php/v1/wtllms/llmsjson/schema`.
 - Защищенный REST API для чтения и изменения данных:
   - `GET/PATCH /api/index.php/v1/wtllms/profile`;
   - `GET/PATCH /api/index.php/v1/wtllms/llmstxt`;
   - `GET/PATCH /api/index.php/v1/wtllms/import`;
   - CRUD `/api/index.php/v1/wtllms/intents`;
-  - CRUD `/api/index.php/v1/wtllms/pages`.
+  - CRUD `/api/index.php/v1/wtllms/pages`;
+  - `POST /api/index.php/v1/wtllms/generate`.
 - Импорт полного пользовательского JSON через Import view с режимом raw override.
-- Генерация файлов только с главного экрана компонента; публичные URL строятся через Joomla routing, включая поддержку menu item и ручных относительных URL.
+- Генерация файлов с главного экрана компонента или через защищенный REST endpoint `POST /api/index.php/v1/wtllms/generate`; публичные URL строятся через Joomla routing, включая поддержку menu item и ручных относительных URL.
 - Markdown-альтернатива страниц через системный плагин с параметром `?markdown=1`.
 - Joomla ACL для защищенных REST-операций и генерации файлов.
 
@@ -65,7 +66,7 @@ WT LLMs - пакет расширений Joomla для подготовки AI-
 Публичный endpoint схемы доступен без авторизации:
 
 ```http
-GET /api/index.php/v1/wtllms/llms.json/schema
+GET /api/index.php/v1/wtllms/llmsjson/schema
 ```
 
 Остальные endpoints защищены механизмами Joomla API и ACL. Неавторизованные запросы к защищенным WT LLMs endpoints должны получать стандартный отказ Joomla API, а не серверную ошибку.

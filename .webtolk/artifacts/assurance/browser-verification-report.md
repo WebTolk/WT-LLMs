@@ -1088,3 +1088,10 @@ Notes:
 - REST browser fetch evidence used Joomla API `Accept: application/vnd.api+json`; `Accept: application/json` was observed to trigger Joomla API 406 on this stand.
 - Markdown browser evidence: normal `/` head links include `text/markdown`, `/llms.txt`, and `/llms.json`; advertised `http://joomla.local/ru.md` returns `text/markdown` with frontmatter.
 - The Markdown system plugin was enabled only for verification through `com_plugins` and restored to disabled through the same admin controller.
+
+## 2026-07-11T18:58:00+04:00 - Dashboard AI-agent prompt
+
+Browser verification on http://joomla.local/administrator/index.php?option=com_wtllms&view=main passed after installing .packages/pkg_wtllms_1.0.0.zip SHA256 0FDF3A757C20A05800701A07EAFB4B0A7CDACC3FC5B90761A26673D477E305AB. DOM evidence: details present, summary Промпт для настройки сайта ИИ-агентом, hint includes {{OWNER_INSTRUCTIONS}}, two copy buttons, prompt length 16531, site/schema/file URLs replaced with http://joomla.local/, raw site/schema placeholders absent, script loaded from /media/com_wtllms/js/admin-dashboard-prompt.js, copy label changed from Скопировать to Скопировано.
+
+## 2026-07-11T21:40:28+04:00 - Dashboard AI Prompt Details Overflow
+Browser verification was not rerun in this microtask because the user requested a source UI adjustment only. Source-level evidence confirms the scroll container is now details, not pre; live browser verification requires reinstalling or syncing the changed package to joomla.local.
