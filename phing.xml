@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<project name="WT LLMs Packaging Bridge" default="1. Info">
-    <property name="config" value=".webtolk/build/package.config.json"/>
-    <property name="targetRoot" value="."/>
-    <import file="../../.agents/tools/phing-packager/build.xml"/>
-</project>

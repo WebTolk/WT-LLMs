@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <extension type="component" method="upgrade">
     <name>COM_WTLLMS</name>
-    <author>AI Content Tools</author>
+    <author>WebTolk</author>
     <authorEmail>info@web-tolk.ru</authorEmail>
     <authorUrl>https://web-tolk.ru</authorUrl>
     <creationDate>21.06.2026</creationDate>

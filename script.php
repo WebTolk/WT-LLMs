@@ -2,7 +2,7 @@
 /**
  * @package       WT LLMs package
  * @version       __DEPLOY_VERSION__
- * @author        AI Content Tools
+ * @author        WebTolk
  * @copyright     Copyright (c) 2026. All rights reserved.
  * @license       GNU/GPL3 http://www.gnu.org/licenses/gpl-3.0.html
  * @link

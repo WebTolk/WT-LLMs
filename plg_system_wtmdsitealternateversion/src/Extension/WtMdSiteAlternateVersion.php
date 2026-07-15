@@ -56,6 +56,14 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
     private const PROTECTED_ATTRIBUTE = 'data-wtmd-protected';
 
     /**
+     * DOM attribute used to preserve the selected extraction root itself.
+     *
+     * @var    string
+     * @since  1.0.0
+     */
+    private const ROOT_ATTRIBUTE = 'data-wtmd-root';
+
+    /**
      * The autoload language.
      *
      * @var    bool
@@ -656,17 +664,52 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
      */
     private function loadHtml(string $html): ?DOMDocument
     {
+        $html     = $this->normalizeHtmlBeforeParsing($html);
         $previous = libxml_use_internal_errors(true);
         $dom      = new DOMDocument('1.0', 'UTF-8');
-        $loaded   = $dom->loadHTML(
-            '<?xml encoding="utf-8" ?><!DOCTYPE html><html lang="en"><body>' . $html . '</body></html>',
-            LIBXML_NONET | LIBXML_COMPACT
-        );
+        $source   = $this->isFullHtmlDocument($html)
+            ? '<?xml encoding="utf-8" ?>' . $html
+            : '<?xml encoding="utf-8" ?><!DOCTYPE html><html lang="en"><body>' . $html . '</body></html>';
+        $loaded   = $dom->loadHTML($source, LIBXML_NONET | LIBXML_COMPACT);
 
         libxml_clear_errors();
         libxml_use_internal_errors($previous);
 
         return $loaded ? $dom : null;
+    }
+
+    /**
+     * Normalize HTML before DOMDocument HTML4 parsing.
+     *
+     * @param   string  $html              The html.
+     *
+     * @return  string  The resulting string.
+     *
+     * @since   1.0.0
+     */
+    private function normalizeHtmlBeforeParsing(string $html): string
+    {
+        $normalized = preg_replace(
+            ['#<\s*address\b#i', '#<\s*/\s*address\s*>#i'],
+            ['<div data-wtmd-original-tag="address"', '</div>'],
+            $html
+        );
+
+        return is_string($normalized) ? $normalized : $html;
+    }
+
+    /**
+     * Check whether the input contains a full HTML document.
+     *
+     * @param   string  $html              The html.
+     *
+     * @return  bool  True on success; false otherwise.
+     *
+     * @since   1.0.0
+     */
+    private function isFullHtmlDocument(string $html): bool
+    {
+        return (bool) preg_match('/<(?:!doctype\s+html|html|head|body)\b/i', $html);
     }
 
     /**
@@ -743,7 +786,7 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
             }
 
             if (count($topLevelElements) === 1) {
-                $topLevelElements[0]->setAttribute(self::PROTECTED_ATTRIBUTE, '1');
+                $topLevelElements[0]->setAttribute(self::ROOT_ATTRIBUTE, '1');
             }
         }
 
@@ -815,6 +858,10 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
      */
     private function isProtectedFromRemoval(DOMNode $node): bool
     {
+        if ($node instanceof DOMElement && $node->hasAttribute(self::ROOT_ATTRIBUTE)) {
+            return true;
+        }
+
         return $this->isInsideProtectedSubtree($node) || $this->containsProtectedDescendant($node);
     }
 
@@ -1530,18 +1577,17 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
     {
         $url = trim($url);
 
-        if (
-            $url === ''
-            || str_starts_with($url, '#')
-            || preg_match('#^(?:[a-z][a-z0-9+.-]*:)?//#i', $url)
-            || preg_match('#^(?:mailto|tel|data):#i', $url)
-        ) {
-            if (str_starts_with($url, '//')) {
-                $scheme = parse_url($baseUrl, PHP_URL_SCHEME) ?: 'https';
+        if ($url === '' || str_starts_with($url, '#')) {
+            return $url;
+        }
 
-                return $scheme . ':' . $url;
-            }
+        if (str_starts_with($url, '//')) {
+            $scheme = parse_url($baseUrl, PHP_URL_SCHEME) ?: 'https';
 
+            return $scheme . ':' . $url;
+        }
+
+        if (preg_match('#^[a-z][a-z0-9+.-]*:#i', $url)) {
             return $url;
         }
 
