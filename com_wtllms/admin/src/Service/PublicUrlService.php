@@ -10,12 +10,14 @@
 
 namespace Webtolk\Component\Wtllms\Administrator\Service;
 
-defined('_JEXEC') or die;
-
 use Joomla\CMS\Factory;
 use Joomla\CMS\Menu\MenuItem;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
+
+// phpcs:disable PSR1.Files.SideEffects
+\defined('_JEXEC') or die;
+// phpcs:enable PSR1.Files.SideEffects
 
 /**
  * Public Url service.
@@ -34,7 +36,7 @@ final class PublicUrlService
     public function buildGeneratedFilesUrls(): array
     {
         return [
-            'llms_txt' => $this->buildRootFileUrl('llms.txt'),
+            'llms_txt'  => $this->buildRootFileUrl('llms.txt'),
             'llms_json' => $this->buildRootFileUrl('llms.json'),
         ];
     }
@@ -74,7 +76,7 @@ final class PublicUrlService
             return '';
         }
 
-        $link = 'index.php?Itemid=' . $item->id;
+        $link     = 'index.php?Itemid=' . $item->id;
         $language = trim((string) ($item->language ?? ''));
 
         if ($language !== '' && $language !== '*') {

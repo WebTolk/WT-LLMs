@@ -7,9 +7,8 @@
  * @copyright   Copyright (c) 2026. All rights reserved.
  * @license     GNU General Public License version 2 or later
  */
-namespace Webtolk\Component\Wtllms\Administrator\Model;
 
-defined('_JEXEC') or die;
+namespace Webtolk\Component\Wtllms\Administrator\Model;
 
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
@@ -20,6 +19,10 @@ use Webtolk\Component\Wtllms\Administrator\Service\ComponentLogService;
 use Webtolk\Component\Wtllms\Administrator\Service\PublicUrlService;
 use Webtolk\Component\Wtllms\Administrator\Service\TxtBuilderService;
 use Webtolk\Component\Wtllms\Administrator\Trait\DebugErrorAwareTrait;
+
+// phpcs:disable PSR1.Files.SideEffects
+\defined('_JEXEC') or die;
+// phpcs:enable PSR1.Files.SideEffects
 
 /**
  * Llmstxt model.
@@ -123,7 +126,7 @@ class LlmstxtModel extends AdminModel
             throw new \RuntimeException(Text::_('COM_WTLLMS_ERROR_LLMSTXT_NOT_FOUND'), 404);
         }
 
-        $data = $this->getApiStorageData($item);
+        $data          = $this->getApiStorageData($item);
         $data['files'] = $this->getDashboardFiles($item);
 
         return (object) $data;
@@ -178,12 +181,12 @@ class LlmstxtModel extends AdminModel
      */
     public function getDashboardFiles(?object $item = null): array
     {
-        $llmstxt = $item ?? $this->getItem($this->getState('llmstxt.id', 1));
+        $llmstxt             = $item ?? $this->getItem($this->getState('llmstxt.id', 1));
         $fallbackGeneratedAt = is_object($llmstxt) ? trim((string) ($llmstxt->last_generated_at ?? '')) : '';
-        $publicUrlService = new PublicUrlService();
+        $publicUrlService    = new PublicUrlService();
 
         return [
-            'llms_txt' => $this->getDashboardFileInfo('llms.txt', $publicUrlService->buildRootFileUrl('llms.txt'), $fallbackGeneratedAt),
+            'llms_txt'  => $this->getDashboardFileInfo('llms.txt', $publicUrlService->buildRootFileUrl('llms.txt'), $fallbackGeneratedAt),
             'llms_json' => $this->getDashboardFileInfo('llms.json', $publicUrlService->buildRootFileUrl('llms.json'), $fallbackGeneratedAt),
         ];
     }
@@ -225,11 +228,11 @@ class LlmstxtModel extends AdminModel
         $table->title = trim((string) ($table->title ?? '')) ?: Text::_('COM_WTLLMS_MENU_LLMS_TXT');
 
         if (empty($table->id)) {
-            $table->created = $table->created ?: $date;
+            $table->created    = $table->created ?: $date;
             $table->created_by = $table->created_by ?: $user->id;
         }
 
-        $table->modified = $date;
+        $table->modified    = $date;
         $table->modified_by = $user->id;
     }
 
@@ -245,21 +248,21 @@ class LlmstxtModel extends AdminModel
      */
     private function getRootTextFileStatus(string $fileName, string $expectedContent): array
     {
-        $path = JPATH_ROOT . '/' . $fileName;
+        $path          = JPATH_ROOT . '/' . $fileName;
         $databaseBytes = strlen($expectedContent);
 
         if (!is_file($path)) {
             return [
-                'file' => $fileName,
-                'path' => $path,
-                'exists' => false,
-                'state' => 'missing',
-                'label' => Text::_('COM_WTLLMS_FILE_STATUS_MISSING'),
-                'mtime' => null,
-                'size' => null,
+                'file'           => $fileName,
+                'path'           => $path,
+                'exists'         => false,
+                'state'          => 'missing',
+                'label'          => Text::_('COM_WTLLMS_FILE_STATUS_MISSING'),
+                'mtime'          => null,
+                'size'           => null,
                 'database_bytes' => $databaseBytes,
-                'file_bytes' => 0,
-                'hash' => null,
+                'file_bytes'     => 0,
+                'hash'           => null,
             ];
         }
 
@@ -267,34 +270,34 @@ class LlmstxtModel extends AdminModel
 
         if ($content === false) {
             return [
-                'file' => $fileName,
-                'path' => $path,
-                'exists' => true,
-                'state' => 'unreadable',
-                'label' => Text::_('COM_WTLLMS_FILE_STATUS_UNREADABLE'),
-                'mtime' => filemtime($path) ?: null,
-                'size' => filesize($path) ?: 0,
+                'file'           => $fileName,
+                'path'           => $path,
+                'exists'         => true,
+                'state'          => 'unreadable',
+                'label'          => Text::_('COM_WTLLMS_FILE_STATUS_UNREADABLE'),
+                'mtime'          => filemtime($path) ?: null,
+                'size'           => filesize($path) ?: 0,
                 'database_bytes' => $databaseBytes,
-                'file_bytes' => filesize($path) ?: 0,
-                'hash' => null,
+                'file_bytes'     => filesize($path) ?: 0,
+                'hash'           => null,
             ];
         }
         $expectedHash = hash('sha256', $expectedContent);
-        $actualHash = hash('sha256', $content);
-        $fileBytes = strlen($content);
-        $isCurrent = hash_equals($expectedHash, $actualHash);
+        $actualHash   = hash('sha256', $content);
+        $fileBytes    = strlen($content);
+        $isCurrent    = hash_equals($expectedHash, $actualHash);
 
         return [
-            'file' => $fileName,
-            'path' => $path,
-            'exists' => true,
-            'state' => $isCurrent ? 'ok' : 'stale',
-            'label' => Text::_($isCurrent ? 'COM_WTLLMS_FILE_STATUS_OK' : 'COM_WTLLMS_FILE_STATUS_STALE'),
-            'mtime' => filemtime($path) ?: null,
-            'size' => filesize($path) ?: 0,
+            'file'           => $fileName,
+            'path'           => $path,
+            'exists'         => true,
+            'state'          => $isCurrent ? 'ok' : 'stale',
+            'label'          => Text::_($isCurrent ? 'COM_WTLLMS_FILE_STATUS_OK' : 'COM_WTLLMS_FILE_STATUS_STALE'),
+            'mtime'          => filemtime($path) ?: null,
+            'size'           => filesize($path) ?: 0,
             'database_bytes' => $databaseBytes,
-            'file_bytes' => $fileBytes,
-            'hash' => $actualHash,
+            'file_bytes'     => $fileBytes,
+            'hash'           => $actualHash,
         ];
     }
 
@@ -311,20 +314,20 @@ class LlmstxtModel extends AdminModel
      */
     private function getDashboardFileInfo(string $fileName, string $url, string $fallbackGeneratedAt = ''): array
     {
-        $path = JPATH_ROOT . '/' . $fileName;
-        $exists = is_file($path);
-        $mtime = $exists ? (filemtime($path) ?: null) : null;
+        $path     = JPATH_ROOT . '/' . $fileName;
+        $exists   = is_file($path);
+        $mtime    = $exists ? (filemtime($path) ?: null) : null;
         $modified = $mtime ? Factory::getDate($mtime)->toSql() : '';
 
         return [
-            'file' => $fileName,
-            'path' => $path,
-            'url' => $url,
-            'exists' => $exists,
-            'size' => $exists ? (filesize($path) ?: 0) : 0,
+            'file'     => $fileName,
+            'path'     => $path,
+            'url'      => $url,
+            'exists'   => $exists,
+            'size'     => $exists ? (filesize($path) ?: 0) : 0,
             'modified' => $modified ?: $fallbackGeneratedAt,
-            'state' => $exists ? 'ok' : 'missing',
-            'label' => Text::_($exists ? 'COM_WTLLMS_FILE_STATUS_OK' : 'COM_WTLLMS_FILE_STATUS_MISSING'),
+            'state'    => $exists ? 'ok' : 'missing',
+            'label'    => Text::_($exists ? 'COM_WTLLMS_FILE_STATUS_OK' : 'COM_WTLLMS_FILE_STATUS_MISSING'),
         ];
     }
 
@@ -340,14 +343,14 @@ class LlmstxtModel extends AdminModel
     private function getApiStorageData(object $item): array
     {
         return [
-            'id' => (int) ($item->id ?? 1),
-            'title' => (string) ($item->title ?? Text::_('COM_WTLLMS_MENU_LLMS_TXT')),
-            'llms_txt' => (string) ($item->llms_txt ?? ''),
+            'id'                => (int) ($item->id ?? 1),
+            'title'             => (string) ($item->title ?? Text::_('COM_WTLLMS_MENU_LLMS_TXT')),
+            'llms_txt'          => (string) ($item->llms_txt ?? ''),
             'last_generated_at' => (string) ($item->last_generated_at ?? ''),
-            'created' => (string) ($item->created ?? ''),
-            'created_by' => (int) ($item->created_by ?? 0),
-            'modified' => (string) ($item->modified ?? ''),
-            'modified_by' => (int) ($item->modified_by ?? 0),
+            'created'           => (string) ($item->created ?? ''),
+            'created_by'        => (int) ($item->created_by ?? 0),
+            'modified'          => (string) ($item->modified ?? ''),
+            'modified_by'       => (int) ($item->modified_by ?? 0),
         ];
     }
 }

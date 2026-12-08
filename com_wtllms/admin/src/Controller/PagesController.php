@@ -7,12 +7,15 @@
  * @copyright   Copyright (c) 2026. All rights reserved.
  * @license     GNU General Public License version 2 or later
  */
-namespace Webtolk\Component\Wtllms\Administrator\Controller;
 
-defined('_JEXEC') or die;
+namespace Webtolk\Component\Wtllms\Administrator\Controller;
 
 use Joomla\CMS\MVC\Controller\AdminController;
 use Joomla\CMS\MVC\Model\BaseDatabaseModel;
+
+// phpcs:disable PSR1.Files.SideEffects
+\defined('_JEXEC') or die;
+// phpcs:enable PSR1.Files.SideEffects
 
 /**
  * Pages controller.

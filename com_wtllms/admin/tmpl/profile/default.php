@@ -7,16 +7,17 @@
  * @copyright   Copyright (c) 2026. All rights reserved.
  * @license     GNU General Public License version 2 or later
  */
-defined('_JEXEC') or die;
 
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 
+\defined('_JEXEC') or die;
+
 HTMLHelper::_('behavior.keepalive');
 
-$fieldsetNames = ['profile', 'geo', 'contacts', 'ai_rules'];
-$fieldsets = $this->form->getFieldsets();
+$fieldsetNames      = ['profile', 'geo', 'contacts', 'ai_rules'];
+$fieldsets          = $this->form->getFieldsets();
 $availableFieldsets = array_values(array_filter(
     $fieldsetNames,
     static fn (string $fieldsetName): bool => isset($fieldsets[$fieldsetName])

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package       WT LLMs package
  * @subpackage    System.wtllmsadminmenu
@@ -12,13 +13,13 @@
 
 declare(strict_types=1);
 
-defined('_JEXEC') or die;
-
 use Joomla\CMS\Installer\InstallerAdapter;
 use Joomla\CMS\Installer\InstallerScriptInterface;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\DI\ServiceProviderInterface;
+
+\defined('_JEXEC') or die;
 
 return new class () implements ServiceProviderInterface {
     /**

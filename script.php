@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package       WT LLMs package
  * @version       __DEPLOY_VERSION__
@@ -11,8 +12,6 @@
 
 declare(strict_types=1);
 
-defined('_JEXEC') or die;
-
 use Joomla\CMS\Application\AdministratorApplication;
 use Joomla\CMS\Installer\InstallerAdapter;
 use Joomla\CMS\Installer\InstallerScriptInterface;
@@ -20,6 +19,8 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Version;
 use Joomla\DI\Container;
 use Joomla\DI\ServiceProviderInterface;
+
+\defined('_JEXEC') or die;
 
 return new class () implements ServiceProviderInterface {
     /**
@@ -147,11 +148,11 @@ return new class () implements ServiceProviderInterface {
 
                     if ($type !== 'uninstall') {
                         $smiles = ['&#9786;', '&#128512;', '&#128521;', '&#128525;', '&#128526;', '&#128522;', '&#128591;'];
-                        $smile = $smiles[array_rand($smiles)];
+                        $smile  = $smiles[array_rand($smiles)];
                     }
 
                     $typeUpper = strtoupper($type);
-                    $html = '
+                    $html      = '
                     <div class="row m-0">
                         <div class="col-12 col-md-8 p-0 pe-2">
                             <h2>' . $smile . ' ' . Text::_("PKG_WTLLMS_AFTER_" . $typeUpper) . ' <br/>' . Text::_("PKG_WTLLMS") . '</h2>

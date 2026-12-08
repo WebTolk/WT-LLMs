@@ -10,14 +10,16 @@
 
 namespace Webtolk\Component\Wtllms\Administrator\View\Profile;
 
-defined('_JEXEC') or die;
-
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
 use Joomla\CMS\Helper\ContentHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
+
+// phpcs:disable PSR1.Files.SideEffects
+\defined('_JEXEC') or die;
+// phpcs:enable PSR1.Files.SideEffects
 
 /**
  * Html View implementation.
@@ -53,7 +55,7 @@ final class HtmlView extends BaseHtmlView
      */
     public function display($tpl = null): void
     {
-        $model = $this->getModel();
+        $model      = $this->getModel();
         $this->item = $model->getItem();
         $this->form = $model->getForm();
 

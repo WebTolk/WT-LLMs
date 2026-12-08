@@ -7,9 +7,8 @@
  * @copyright   Copyright (c) 2026. All rights reserved.
  * @license     GNU General Public License version 2 or later
  */
-namespace Webtolk\Component\Wtllms\Administrator\Service;
 
-defined('_JEXEC') or die;
+namespace Webtolk\Component\Wtllms\Administrator\Service;
 
 use Joomla\CMS\Date\Date;
 use Joomla\CMS\Event\GenericEvent;
@@ -18,6 +17,10 @@ use Joomla\CMS\Language\Text;
 use Joomla\Database\DatabaseInterface;
 use RuntimeException;
 use Webtolk\Component\Wtllms\Administrator\Table\LlmstxtTable;
+
+// phpcs:disable PSR1.Files.SideEffects
+\defined('_JEXEC') or die;
+// phpcs:enable PSR1.Files.SideEffects
 
 /**
  * Generation service.
@@ -57,12 +60,12 @@ final class GenerationService
             throw new RuntimeException(Text::_('COM_WTLLMS_ERROR_LLMSTXT_NOT_FOUND'), 404);
         }
 
-        $logger = $this->logger ?? new ComponentLogService($this->db);
+        $logger           = $this->logger ?? new ComponentLogService();
         $publicUrlService = new PublicUrlService();
-        $txtBuilder = new TxtBuilderService($this->db, $publicUrlService);
-        $jsonBuilder = new JsonBuilderService($this->db, $logger, $publicUrlService);
+        $txtBuilder       = new TxtBuilderService($this->db, $publicUrlService);
+        $jsonBuilder      = new JsonBuilderService($this->db, $logger, $publicUrlService);
 
-        $llmsTxtPath = JPATH_ROOT . '/llms.txt';
+        $llmsTxtPath  = JPATH_ROOT . '/llms.txt';
         $llmsJsonPath = JPATH_ROOT . '/llms.json';
 
         $this->writeTextFile($llmsTxtPath, $txtBuilder->buildLlmsTxt($table));

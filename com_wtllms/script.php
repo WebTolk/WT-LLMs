@@ -7,9 +7,12 @@
  * @copyright   Copyright (c) 2026. All rights reserved.
  * @license     GNU General Public License version 2 or later
  */
+
 namespace Webtolk\Component\Wtllms\Administrator;
 
-defined('_JEXEC') or die;
+// phpcs:disable PSR1.Files.SideEffects
+\defined('_JEXEC') or die;
+// phpcs:enable PSR1.Files.SideEffects
 
 /**
  * Com  Wtllms Installer Script implementation.

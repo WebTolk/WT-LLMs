@@ -10,10 +10,12 @@
 
 namespace Webtolk\Component\Wtllms\Administrator\Controller;
 
-defined('_JEXEC') or die;
-
 use Joomla\CMS\MVC\Controller\BaseController;
 use Joomla\CMS\MVC\View\ViewInterface;
+
+// phpcs:disable PSR1.Files.SideEffects
+\defined('_JEXEC') or die;
+// phpcs:enable PSR1.Files.SideEffects
 
 /**
  * Display controller.

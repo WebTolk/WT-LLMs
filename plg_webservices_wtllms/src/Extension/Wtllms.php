@@ -10,12 +10,14 @@
 
 namespace Webtolk\Plugin\WebServices\Wtllms\Extension;
 
-defined('_JEXEC') or die;
-
 use Joomla\CMS\Event\Application\BeforeApiRouteEvent;
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\Event\SubscriberInterface;
 use Joomla\Router\Route;
+
+// phpcs:disable PSR1.Files.SideEffects
+\defined('_JEXEC') or die;
+// phpcs:enable PSR1.Files.SideEffects
 
 /**
  * Wtllms implementation.
@@ -49,8 +51,8 @@ final class Wtllms extends CMSPlugin implements SubscriberInterface
      */
     public function onBeforeApiRoute(BeforeApiRouteEvent $event): void
     {
-        $router = $event->getRouter();
-        $defaults = ['component' => 'com_wtllms', 'public' => false];
+        $router         = $event->getRouter();
+        $defaults       = ['component' => 'com_wtllms', 'public' => false];
         $publicDefaults = array_merge($defaults, ['public' => true]);
 
         $router->addRoutes([

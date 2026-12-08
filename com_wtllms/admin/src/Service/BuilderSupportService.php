@@ -10,13 +10,15 @@
 
 namespace Webtolk\Component\Wtllms\Administrator\Service;
 
-defined('_JEXEC') or die;
-
 use Joomla\CMS\Event\Content\ContentPrepareEvent;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Registry\Registry;
+
+// phpcs:disable PSR1.Files.SideEffects
+\defined('_JEXEC') or die;
+// phpcs:enable PSR1.Files.SideEffects
 
 /**
  * Builder Support service.
@@ -150,7 +152,7 @@ final class BuilderSupportService
             }
         }
 
-        return array_values(array_filter(array_map('trim', explode(',', $value)), static fn($item) => $item !== ''));
+        return array_values(array_filter(array_map('trim', explode(',', $value)), static fn ($item) => $item !== ''));
     }
 
     /**
@@ -173,7 +175,7 @@ final class BuilderSupportService
             }
         }
 
-        return array_values(array_filter(array_map('trim', preg_split('/\R/u', $value) ?: []), static fn($item) => $item !== ''));
+        return array_values(array_filter(array_map('trim', preg_split('/\R/u', $value) ?: []), static fn ($item) => $item !== ''));
     }
 
     /**
@@ -196,7 +198,7 @@ final class BuilderSupportService
             }
         }
 
-        return array_values(array_filter(array_map('trim', preg_split('/[\r\n,]+/u', $value) ?: []), static fn($item) => $item !== ''));
+        return array_values(array_filter(array_map('trim', preg_split('/[\r\n,]+/u', $value) ?: []), static fn ($item) => $item !== ''));
     }
 
     /**
@@ -246,7 +248,7 @@ final class BuilderSupportService
             return null;
         }
 
-        return array_values(array_filter(array_map(static fn($item) => trim((string) $item), $decoded), static fn($item) => $item !== ''));
+        return array_values(array_filter(array_map(static fn ($item) => trim((string) $item), $decoded), static fn ($item) => $item !== ''));
     }
 
     /**

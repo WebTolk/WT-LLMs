@@ -7,9 +7,8 @@
  * @copyright   Copyright (c) 2026. All rights reserved.
  * @license     GNU General Public License version 2 or later
  */
-namespace Webtolk\Component\Wtllms\Administrator\Model;
 
-defined('_JEXEC') or die;
+namespace Webtolk\Component\Wtllms\Administrator\Model;
 
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
@@ -17,6 +16,10 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Model\AdminModel;
 use Webtolk\Component\Wtllms\Administrator\Service\ComponentLogService;
 use Webtolk\Component\Wtllms\Administrator\Trait\DebugErrorAwareTrait;
+
+// phpcs:disable PSR1.Files.SideEffects
+\defined('_JEXEC') or die;
+// phpcs:enable PSR1.Files.SideEffects
 
 /**
  * Intent model.
@@ -109,15 +112,15 @@ class IntentModel extends AdminModel
         }
 
         return [
-            'id' => (int) $item->id,
-            'intent_key' => (string) ($item->intent_key ?? ''),
-            'title' => (string) ($item->title ?? ''),
-            'category' => (string) ($item->category ?? ''),
+            'id'             => (int) $item->id,
+            'intent_key'     => (string) ($item->intent_key ?? ''),
+            'title'          => (string) ($item->title ?? ''),
+            'category'       => (string) ($item->category ?? ''),
             'user_questions' => $this->splitLines((string) ($item->user_questions ?? '')),
-            'priority' => (string) ($item->priority ?? ''),
-            'notes' => (string) ($item->notes ?? ''),
-            'state' => (int) ($item->state ?? 0),
-            'ordering' => (int) ($item->ordering ?? 0),
+            'priority'       => (string) ($item->priority ?? ''),
+            'notes'          => (string) ($item->notes ?? ''),
+            'state'          => (int) ($item->state ?? 0),
+            'ordering'       => (int) ($item->ordering ?? 0),
         ];
     }
 
@@ -177,7 +180,7 @@ class IntentModel extends AdminModel
             return false;
         }
 
-        $pks = [$id];
+        $pks    = [$id];
         $result = $this->delete($pks);
 
         if ($result) {
@@ -229,7 +232,7 @@ class IntentModel extends AdminModel
             $table->created_by = $user->id;
         }
 
-        $table->modified = $date->toSql();
+        $table->modified    = $date->toSql();
         $table->modified_by = $user->id;
     }
 
@@ -253,15 +256,15 @@ class IntentModel extends AdminModel
         }
 
         return [
-            'id' => (int) $item->id,
-            'intent_key' => (string) ($item->intent_key ?? ''),
-            'title' => (string) ($item->title ?? ''),
-            'category' => (string) ($item->category ?? ''),
+            'id'             => (int) $item->id,
+            'intent_key'     => (string) ($item->intent_key ?? ''),
+            'title'          => (string) ($item->title ?? ''),
+            'category'       => (string) ($item->category ?? ''),
             'user_questions' => (string) ($item->user_questions ?? ''),
-            'priority' => (string) ($item->priority ?? ''),
-            'notes' => (string) ($item->notes ?? ''),
-            'state' => (int) ($item->state ?? 0),
-            'ordering' => (int) ($item->ordering ?? 0),
+            'priority'       => (string) ($item->priority ?? ''),
+            'notes'          => (string) ($item->notes ?? ''),
+            'state'          => (int) ($item->state ?? 0),
+            'ordering'       => (int) ($item->ordering ?? 0),
         ];
     }
 
@@ -278,9 +281,9 @@ class IntentModel extends AdminModel
     private function normalizeApiValue(string $field, mixed $value): mixed
     {
         return match ($field) {
-            'user_questions' => implode("\n", $this->splitLines(is_array($value) ? implode("\n", $value) : (string) $value)),
+            'user_questions'    => implode("\n", $this->splitLines(is_array($value) ? implode("\n", $value) : (string) $value)),
             'state', 'ordering' => (int) $value,
-            default => (string) $value,
+            default             => (string) $value,
         };
     }
 
@@ -296,8 +299,8 @@ class IntentModel extends AdminModel
     private function splitLines(string $value): array
     {
         $parts = preg_split('/\r\n|\r|\n/', $value) ?: [];
-        $parts = array_map(static fn($item) => trim((string) $item), $parts);
+        $parts = array_map(static fn ($item) => trim((string) $item), $parts);
 
-        return array_values(array_filter($parts, static fn($item) => $item !== ''));
+        return array_values(array_filter($parts, static fn ($item) => $item !== ''));
     }
 }

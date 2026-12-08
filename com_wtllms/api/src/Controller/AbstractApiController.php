@@ -7,9 +7,8 @@
  * @copyright   Copyright (c) 2026. All rights reserved.
  * @license     GNU General Public License version 2 or later
  */
-namespace Webtolk\Component\Wtllms\Api\Controller;
 
-defined('_JEXEC') or die;
+namespace Webtolk\Component\Wtllms\Api\Controller;
 
 use Joomla\CMS\Access\Exception\NotAllowed;
 use Joomla\CMS\Language\Text;
@@ -18,6 +17,10 @@ use Joomla\CMS\MVC\Model\BaseDatabaseModel;
 use JsonException;
 use RuntimeException;
 use Throwable;
+
+// phpcs:disable PSR1.Files.SideEffects
+\defined('_JEXEC') or die;
+// phpcs:enable PSR1.Files.SideEffects
 
 /**
  * Abstract Api controller.

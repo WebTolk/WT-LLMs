@@ -1,23 +1,26 @@
 <?php
 
 /**
- * Extension description.
- * @package       Package name is replaced by Phing from package.config.json
- * @subpackage    Replace with Joomla element before copying
- * @author        Author is replaced by Phing from package.config.json
- * @copyright     Copyright is replaced by Phing from package.config.json
+ * Information field for the WT MD Site Alternate Version plugin.
+ *
+ * @package       Joomla.Plugin
+ * @subpackage    plg_system_wtmdsitealternateversion
+ * @author        WebTolk
+ * @copyright     Copyright (c) 2026. All rights reserved.
  * @version       __DEPLOY_VERSION__
  * @license       GNU General Public License version 3 or later.
- * @link          Link is replaced by Phing from package.config.json
+ * @link          https://web-tolk.ru
  */
 
 namespace Webtolk\Plugin\System\WtMdSiteAlternateVersion\Fields;
 
-\defined('_JEXEC') or die;
-
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Field\NoteField;
 use Joomla\CMS\Language\Text;
+
+// phpcs:disable PSR1.Files.SideEffects
+\defined('_JEXEC') or die;
+// phpcs:enable PSR1.Files.SideEffects
 
 /**
  * Plugininfo form field.
@@ -78,7 +81,7 @@ class PlugininfoField extends NoteField
 			</div>
 			<div class="flex-grow-1 ms-3">
 				<span class="badge bg-success text-white">v.' . $wt_plugin_info->version . '</span>
-				' . Text::_('PLG_'.strtoupper($element).'_DESC') . '
+				' . Text::_('PLG_' . strtoupper($element) . '_DESC') . '
 			</div>
 		</div><div>';
     }
@@ -92,7 +95,6 @@ class PlugininfoField extends NoteField
     {
 
         return ' ';
-
     }
 
     /**

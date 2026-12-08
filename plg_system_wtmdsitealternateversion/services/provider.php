@@ -8,8 +8,6 @@
  * @license     GNU General Public License version 2 or later
  */
 
-defined('_JEXEC') or die;
-
 use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Extension\PluginInterface;
 use Joomla\CMS\Factory;
@@ -18,6 +16,8 @@ use Joomla\DI\Container;
 use Joomla\DI\ServiceProviderInterface;
 use Joomla\Event\DispatcherInterface;
 use Webtolk\Plugin\System\WtMdSiteAlternateVersion\Extension\WtMdSiteAlternateVersion;
+
+\defined('_JEXEC') or die;
 
 return new class () implements ServiceProviderInterface {
     /**

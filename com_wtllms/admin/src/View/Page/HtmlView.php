@@ -7,9 +7,8 @@
  * @copyright   Copyright (c) 2026. All rights reserved.
  * @license     GNU General Public License version 2 or later
  */
-namespace Webtolk\Component\Wtllms\Administrator\View\Page;
 
-defined('_JEXEC') or die;
+namespace Webtolk\Component\Wtllms\Administrator\View\Page;
 
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
@@ -17,6 +16,10 @@ use Joomla\CMS\Helper\ContentHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
+
+// phpcs:disable PSR1.Files.SideEffects
+\defined('_JEXEC') or die;
+// phpcs:enable PSR1.Files.SideEffects
 
 /**
  * Html View implementation.
@@ -52,11 +55,11 @@ final class HtmlView extends BaseHtmlView
      */
     public function display($tpl = null): void
     {
-        $model = $this->getModel();
+        $model      = $this->getModel();
         $this->item = $model->getItem();
         $this->form = $model->getForm();
-        $canDo = ContentHelper::getActions('com_wtllms');
-        $canSave = (int) ($this->item->id ?? 0) > 0 ? $canDo->get('core.edit') : $canDo->get('core.create');
+        $canDo      = ContentHelper::getActions('com_wtllms');
+        $canSave    = (int) ($this->item->id ?? 0) > 0 ? $canDo->get('core.edit') : $canDo->get('core.create');
 
         ToolbarHelper::title(Text::_('COM_WTLLMS_MANAGER_PAGE_EDIT'), 'file-alt');
 

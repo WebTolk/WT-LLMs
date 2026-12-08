@@ -7,7 +7,6 @@
  * @copyright   Copyright (c) 2026. All rights reserved.
  * @license     GNU General Public License version 2 or later
  */
-defined('_JEXEC') or die;
 
 use Joomla\CMS\Extension\PluginInterface;
 use Joomla\CMS\Factory;
@@ -16,6 +15,8 @@ use Joomla\DI\Container;
 use Joomla\DI\ServiceProviderInterface;
 use Joomla\Event\DispatcherInterface;
 use Webtolk\Plugin\System\WtllmsAdminMenu\Extension\WtllmsAdminMenu;
+
+\defined('_JEXEC') or die;
 
 return new class () implements ServiceProviderInterface {
     public function register(Container $container): void

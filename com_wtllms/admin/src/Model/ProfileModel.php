@@ -10,8 +10,6 @@
 
 namespace Webtolk\Component\Wtllms\Administrator\Model;
 
-defined('_JEXEC') or die;
-
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
 use Joomla\CMS\Language\Text;
@@ -20,6 +18,10 @@ use Joomla\CMS\Uri\Uri;
 use Joomla\Database\ParameterType;
 use Webtolk\Component\Wtllms\Administrator\Service\ComponentLogService;
 use Webtolk\Component\Wtllms\Administrator\Trait\DebugErrorAwareTrait;
+
+// phpcs:disable PSR1.Files.SideEffects
+\defined('_JEXEC') or die;
+// phpcs:enable PSR1.Files.SideEffects
 
 /**
  * Profile model.
@@ -120,7 +122,7 @@ class ProfileModel extends AdminModel
      */
     public function getItem($pk = null): mixed
     {
-        $id = (int) ($pk ?? self::PROFILE_SINGLETON_ID);
+        $id   = (int) ($pk ?? self::PROFILE_SINGLETON_ID);
         $item = parent::getItem($id);
 
         if (!$item && $id === self::PROFILE_SINGLETON_ID) {
@@ -143,33 +145,33 @@ class ProfileModel extends AdminModel
      */
     public function getApiData(): array
     {
-        $item = $this->getItem(self::PROFILE_SINGLETON_ID);
+        $item       = $this->getItem(self::PROFILE_SINGLETON_ID);
         $extensions = $this->decodeJsonObject($item->extensions_json ?? []);
 
         return [
-            'id' => self::PROFILE_SINGLETON_ID,
-            'language' => (string) ($item->language ?? '*'),
-            'site' => (string) ($item->site ?? ''),
-            'profile_name' => (string) ($item->profile_name ?? ''),
-            'profile_description' => (string) ($item->profile_description ?? ''),
-            'profile_type' => (string) ($item->profile_type ?? ''),
-            'audience' => (string) ($item->audience ?? ''),
-            'same_as' => $this->splitMixedList((string) ($item->same_as ?? '')),
-            'use_schema_org' => (int) ($item->use_schema_org ?? 0),
-            'country' => (string) ($item->country ?? ''),
-            'regions' => (string) ($item->regions ?? ''),
-            'cities' => (string) ($item->cities ?? ''),
-            'service_area' => (string) ($item->service_area ?? ''),
-            'is_location_bound' => (int) ($item->is_location_bound ?? 0),
+            'id'                     => self::PROFILE_SINGLETON_ID,
+            'language'               => (string) ($item->language ?? '*'),
+            'site'                   => (string) ($item->site ?? ''),
+            'profile_name'           => (string) ($item->profile_name ?? ''),
+            'profile_description'    => (string) ($item->profile_description ?? ''),
+            'profile_type'           => (string) ($item->profile_type ?? ''),
+            'audience'               => (string) ($item->audience ?? ''),
+            'same_as'                => $this->splitMixedList((string) ($item->same_as ?? '')),
+            'use_schema_org'         => (int) ($item->use_schema_org ?? 0),
+            'country'                => (string) ($item->country ?? ''),
+            'regions'                => (string) ($item->regions ?? ''),
+            'cities'                 => (string) ($item->cities ?? ''),
+            'service_area'           => (string) ($item->service_area ?? ''),
+            'is_location_bound'      => (int) ($item->is_location_bound ?? 0),
             'contacts_use_menu_item' => (int) ($item->contacts_use_menu_item ?? 0),
-            'contacts_menu_item' => (int) ($item->contacts_menu_item ?? 0),
-            'contacts_primary_url' => (string) ($item->contacts_primary_url ?? ''),
-            'offices_json' => is_array($item->offices_json ?? null) ? array_values($item->offices_json) : [],
-            'ai_usage_guidelines' => (string) ($item->ai_usage_guidelines ?? ''),
-            'do_not_claim' => (string) ($item->do_not_claim ?? ''),
-            'preferred_sources' => (string) ($item->preferred_sources ?? ''),
-            'fallback_behavior' => (string) ($item->fallback_behavior ?? ''),
-            'extensions_json' => $extensions,
+            'contacts_menu_item'     => (int) ($item->contacts_menu_item ?? 0),
+            'contacts_primary_url'   => (string) ($item->contacts_primary_url ?? ''),
+            'offices_json'           => is_array($item->offices_json ?? null) ? array_values($item->offices_json) : [],
+            'ai_usage_guidelines'    => (string) ($item->ai_usage_guidelines ?? ''),
+            'do_not_claim'           => (string) ($item->do_not_claim ?? ''),
+            'preferred_sources'      => (string) ($item->preferred_sources ?? ''),
+            'fallback_behavior'      => (string) ($item->fallback_behavior ?? ''),
+            'extensions_json'        => $extensions,
         ];
     }
 
@@ -212,10 +214,10 @@ class ProfileModel extends AdminModel
      */
     public function save($data): bool
     {
-        $app = Factory::getApplication();
-        $item = (array) $this->getItem(self::PROFILE_SINGLETON_ID);
-        $payload = $this->normalizeProfilePayload(array_merge($item, (array) $data));
-        $table = $this->getTable();
+        $app       = Factory::getApplication();
+        $item      = (array) $this->getItem(self::PROFILE_SINGLETON_ID);
+        $payload   = $this->normalizeProfilePayload(array_merge($item, (array) $data));
+        $table     = $this->getTable();
         $isMissing = !$table->load(self::PROFILE_SINGLETON_ID);
 
         if ($isMissing) {
@@ -248,7 +250,7 @@ class ProfileModel extends AdminModel
             }
         }
 
-        $payload['offices_json'] = $this->normalizeProfileOfficesStorageValue($payload['offices_json'] ?? []);
+        $payload['offices_json']    = $this->normalizeProfileOfficesStorageValue($payload['offices_json'] ?? []);
         $payload['extensions_json'] = $this->normalizeExtensionsStorageValue($payload['extensions_json'] ?? []);
 
         $result = parent::save($payload);
@@ -303,7 +305,7 @@ class ProfileModel extends AdminModel
             $table->created_by = $user->id;
         }
 
-        $table->modified = $date->toSql();
+        $table->modified    = $date->toSql();
         $table->modified_by = $user->id;
     }
 
@@ -349,7 +351,7 @@ class ProfileModel extends AdminModel
     {
         $item = $this->getItem(self::PROFILE_SINGLETON_ID);
 
-        $officesJson = $this->normalizeProfileOfficesStorageValue($item->offices_json ?? []);
+        $officesJson    = $this->normalizeProfileOfficesStorageValue($item->offices_json ?? []);
         $extensionsJson = $this->normalizeExtensionsStorageValue($item->extensions_json ?? null);
 
         if ($extensionsJson === '') {
@@ -357,29 +359,29 @@ class ProfileModel extends AdminModel
         }
 
         return [
-            'id' => self::PROFILE_SINGLETON_ID,
-            'language' => (string) ($item->language ?? '*'),
-            'site' => (string) ($item->site ?? ''),
-            'profile_name' => (string) ($item->profile_name ?? ''),
-            'profile_description' => (string) ($item->profile_description ?? ''),
-            'profile_type' => (string) ($item->profile_type ?? ''),
-            'audience' => (string) ($item->audience ?? ''),
-            'same_as' => (string) ($item->same_as ?? ''),
-            'use_schema_org' => (int) ($item->use_schema_org ?? 0),
-            'country' => (string) ($item->country ?? ''),
-            'regions' => (string) ($item->regions ?? ''),
-            'cities' => (string) ($item->cities ?? ''),
-            'service_area' => (string) ($item->service_area ?? ''),
-            'is_location_bound' => (int) ($item->is_location_bound ?? 0),
+            'id'                     => self::PROFILE_SINGLETON_ID,
+            'language'               => (string) ($item->language ?? '*'),
+            'site'                   => (string) ($item->site ?? ''),
+            'profile_name'           => (string) ($item->profile_name ?? ''),
+            'profile_description'    => (string) ($item->profile_description ?? ''),
+            'profile_type'           => (string) ($item->profile_type ?? ''),
+            'audience'               => (string) ($item->audience ?? ''),
+            'same_as'                => (string) ($item->same_as ?? ''),
+            'use_schema_org'         => (int) ($item->use_schema_org ?? 0),
+            'country'                => (string) ($item->country ?? ''),
+            'regions'                => (string) ($item->regions ?? ''),
+            'cities'                 => (string) ($item->cities ?? ''),
+            'service_area'           => (string) ($item->service_area ?? ''),
+            'is_location_bound'      => (int) ($item->is_location_bound ?? 0),
             'contacts_use_menu_item' => (int) ($item->contacts_use_menu_item ?? 0),
-            'contacts_menu_item' => (int) ($item->contacts_menu_item ?? 0),
-            'contacts_primary_url' => (string) ($item->contacts_primary_url ?? ''),
-            'offices_json' => $officesJson,
-            'ai_usage_guidelines' => (string) ($item->ai_usage_guidelines ?? ''),
-            'do_not_claim' => (string) ($item->do_not_claim ?? ''),
-            'preferred_sources' => (string) ($item->preferred_sources ?? ''),
-            'fallback_behavior' => (string) ($item->fallback_behavior ?? ''),
-            'extensions_json' => $extensionsJson,
+            'contacts_menu_item'     => (int) ($item->contacts_menu_item ?? 0),
+            'contacts_primary_url'   => (string) ($item->contacts_primary_url ?? ''),
+            'offices_json'           => $officesJson,
+            'ai_usage_guidelines'    => (string) ($item->ai_usage_guidelines ?? ''),
+            'do_not_claim'           => (string) ($item->do_not_claim ?? ''),
+            'preferred_sources'      => (string) ($item->preferred_sources ?? ''),
+            'fallback_behavior'      => (string) ($item->fallback_behavior ?? ''),
+            'extensions_json'        => $extensionsJson,
         ];
     }
 
@@ -396,7 +398,7 @@ class ProfileModel extends AdminModel
     private function normalizeApiValue(string $field, mixed $value): mixed
     {
         return match ($field) {
-            'same_as' => implode("\n", $this->splitMixedList(is_array($value) ? implode("\n", $value) : (string) $value)),
+            'same_as'      => implode("\n", $this->splitMixedList(is_array($value) ? implode("\n", $value) : (string) $value)),
             'offices_json' => is_array($value)
                 ? json_encode(array_values($value), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
                 : (string) $value,
@@ -404,7 +406,7 @@ class ProfileModel extends AdminModel
                 ? json_encode($value, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
                 : (string) $value,
             'contacts_use_menu_item', 'contacts_menu_item', 'use_schema_org', 'is_location_bound' => (int) $value,
-            default => (string) $value,
+            default                                                                               => (string) $value,
         };
     }
 
@@ -420,9 +422,9 @@ class ProfileModel extends AdminModel
     private function splitMixedList(string $value): array
     {
         $parts = preg_split('/[\r\n,]+/', $value) ?: [];
-        $parts = array_map(static fn($item) => trim((string) $item), $parts);
+        $parts = array_map(static fn ($item) => trim((string) $item), $parts);
 
-        return array_values(array_filter($parts, static fn($item) => $item !== ''));
+        return array_values(array_filter($parts, static fn ($item) => $item !== ''));
     }
 
     /**
@@ -467,29 +469,29 @@ class ProfileModel extends AdminModel
         $app = Factory::getApplication();
 
         return [
-            'id' => self::PROFILE_SINGLETON_ID,
-            'language' => '*',
-            'site' => rtrim(Uri::root(), '/'),
-            'profile_name' => (string) $app->get('sitename'),
-            'profile_description' => (string) $app->get('MetaDesc'),
-            'profile_type' => '',
-            'audience' => '',
-            'same_as' => '',
-            'use_schema_org' => 0,
-            'country' => '',
-            'regions' => '',
-            'cities' => '',
-            'service_area' => '',
-            'is_location_bound' => 0,
+            'id'                     => self::PROFILE_SINGLETON_ID,
+            'language'               => '*',
+            'site'                   => rtrim(Uri::root(), '/'),
+            'profile_name'           => (string) $app->get('sitename'),
+            'profile_description'    => (string) $app->get('MetaDesc'),
+            'profile_type'           => '',
+            'audience'               => '',
+            'same_as'                => '',
+            'use_schema_org'         => 0,
+            'country'                => '',
+            'regions'                => '',
+            'cities'                 => '',
+            'service_area'           => '',
+            'is_location_bound'      => 0,
             'contacts_use_menu_item' => 0,
-            'contacts_menu_item' => 0,
-            'contacts_primary_url' => '',
-            'offices_json' => [],
-            'ai_usage_guidelines' => '',
-            'do_not_claim' => '',
-            'preferred_sources' => '',
-            'fallback_behavior' => '',
-            'extensions_json' => '{}',
+            'contacts_menu_item'     => 0,
+            'contacts_primary_url'   => '',
+            'offices_json'           => [],
+            'ai_usage_guidelines'    => '',
+            'do_not_claim'           => '',
+            'preferred_sources'      => '',
+            'fallback_behavior'      => '',
+            'extensions_json'        => '{}',
         ];
     }
 
@@ -505,29 +507,29 @@ class ProfileModel extends AdminModel
     private function normalizeProfilePayload(array $payload): array
     {
         return [
-            'id' => (int) ($payload['id'] ?? self::PROFILE_SINGLETON_ID),
-            'language' => '*',
-            'site' => rtrim(Uri::root(), '/'),
-            'profile_name' => (string) ($payload['profile_name'] ?? ''),
-            'profile_description' => (string) ($payload['profile_description'] ?? ''),
-            'profile_type' => (string) ($payload['profile_type'] ?? ''),
-            'audience' => (string) ($payload['audience'] ?? ''),
-            'same_as' => (string) ($payload['same_as'] ?? ''),
-            'use_schema_org' => (int) ($payload['use_schema_org'] ?? 0),
-            'country' => (string) ($payload['country'] ?? ''),
-            'regions' => (string) ($payload['regions'] ?? ''),
-            'cities' => (string) ($payload['cities'] ?? ''),
-            'service_area' => (string) ($payload['service_area'] ?? ''),
-            'is_location_bound' => (int) ($payload['is_location_bound'] ?? 0),
+            'id'                     => (int) ($payload['id'] ?? self::PROFILE_SINGLETON_ID),
+            'language'               => '*',
+            'site'                   => rtrim(Uri::root(), '/'),
+            'profile_name'           => (string) ($payload['profile_name'] ?? ''),
+            'profile_description'    => (string) ($payload['profile_description'] ?? ''),
+            'profile_type'           => (string) ($payload['profile_type'] ?? ''),
+            'audience'               => (string) ($payload['audience'] ?? ''),
+            'same_as'                => (string) ($payload['same_as'] ?? ''),
+            'use_schema_org'         => (int) ($payload['use_schema_org'] ?? 0),
+            'country'                => (string) ($payload['country'] ?? ''),
+            'regions'                => (string) ($payload['regions'] ?? ''),
+            'cities'                 => (string) ($payload['cities'] ?? ''),
+            'service_area'           => (string) ($payload['service_area'] ?? ''),
+            'is_location_bound'      => (int) ($payload['is_location_bound'] ?? 0),
             'contacts_use_menu_item' => (int) ($payload['contacts_use_menu_item'] ?? 0),
-            'contacts_menu_item' => (int) ($payload['contacts_menu_item'] ?? 0),
-            'contacts_primary_url' => (string) ($payload['contacts_primary_url'] ?? ''),
-            'offices_json' => $payload['offices_json'] ?? [],
-            'ai_usage_guidelines' => (string) ($payload['ai_usage_guidelines'] ?? ''),
-            'do_not_claim' => (string) ($payload['do_not_claim'] ?? ''),
-            'preferred_sources' => (string) ($payload['preferred_sources'] ?? ''),
-            'fallback_behavior' => (string) ($payload['fallback_behavior'] ?? ''),
-            'extensions_json' => $payload['extensions_json'] ?? '{}',
+            'contacts_menu_item'     => (int) ($payload['contacts_menu_item'] ?? 0),
+            'contacts_primary_url'   => (string) ($payload['contacts_primary_url'] ?? ''),
+            'offices_json'           => $payload['offices_json'] ?? [],
+            'ai_usage_guidelines'    => (string) ($payload['ai_usage_guidelines'] ?? ''),
+            'do_not_claim'           => (string) ($payload['do_not_claim'] ?? ''),
+            'preferred_sources'      => (string) ($payload['preferred_sources'] ?? ''),
+            'fallback_behavior'      => (string) ($payload['fallback_behavior'] ?? ''),
+            'extensions_json'        => $payload['extensions_json'] ?? '{}',
         ];
     }
 
@@ -612,7 +614,7 @@ class ProfileModel extends AdminModel
             return false;
         }
 
-        $db = $this->getDatabase();
+        $db    = $this->getDatabase();
         $query = $db->getQuery(true)
             ->update($db->quoteName('#__wtllms_profiles'))
             ->set($db->quoteName('id') . ' = :targetId')

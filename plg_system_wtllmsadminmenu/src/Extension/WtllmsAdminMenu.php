@@ -7,14 +7,17 @@
  * @copyright   Copyright (c) 2026. All rights reserved.
  * @license     GNU General Public License version 2 or later
  */
-namespace Webtolk\Plugin\System\WtllmsAdminMenu\Extension;
 
-defined('_JEXEC') or die;
+namespace Webtolk\Plugin\System\WtllmsAdminMenu\Extension;
 
 use Joomla\CMS\Event\Menu\PreprocessMenuItemsEvent;
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\CMS\Tree\NodeInterface;
 use Joomla\Event\SubscriberInterface;
+
+// phpcs:disable PSR1.Files.SideEffects
+\defined('_JEXEC') or die;
+// phpcs:enable PSR1.Files.SideEffects
 
 final class WtllmsAdminMenu extends CMSPlugin implements SubscriberInterface
 {
@@ -49,7 +52,7 @@ final class WtllmsAdminMenu extends CMSPlugin implements SubscriberInterface
             return;
         }
 
-        $items = $event->getItems();
+        $items    = $event->getItems();
         $jsonItem = $this->findItemByKey($items, self::JSON_PARENT_KEY);
 
         if (!$jsonItem instanceof NodeInterface) {
@@ -91,7 +94,7 @@ final class WtllmsAdminMenu extends CMSPlugin implements SubscriberInterface
 
     private function buildMenuKey(string $link): string
     {
-        $link = html_entity_decode(trim($link), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $link  = html_entity_decode(trim($link), ENT_QUOTES | ENT_HTML5, 'UTF-8');
         $query = parse_url($link, PHP_URL_QUERY);
 
         if ($query === null && str_starts_with($link, 'option=')) {
@@ -105,7 +108,7 @@ final class WtllmsAdminMenu extends CMSPlugin implements SubscriberInterface
         parse_str($query, $params);
 
         $option = (string) ($params['option'] ?? '');
-        $view = (string) ($params['view'] ?? '');
+        $view   = (string) ($params['view'] ?? '');
 
         if ($option === '' || $view === '') {
             return '';

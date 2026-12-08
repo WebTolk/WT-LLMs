@@ -7,9 +7,8 @@
  * @copyright   Copyright (c) 2026. All rights reserved.
  * @license     GNU General Public License version 2 or later
  */
-namespace Webtolk\Component\Wtllms\Administrator\Model;
 
-defined('_JEXEC') or die;
+namespace Webtolk\Component\Wtllms\Administrator\Model;
 
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
@@ -17,6 +16,10 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Model\AdminModel;
 use Webtolk\Component\Wtllms\Administrator\Service\ComponentLogService;
 use Webtolk\Component\Wtllms\Administrator\Trait\DebugErrorAwareTrait;
+
+// phpcs:disable PSR1.Files.SideEffects
+\defined('_JEXEC') or die;
+// phpcs:enable PSR1.Files.SideEffects
 
 /**
  * Page model.
@@ -105,7 +108,7 @@ class PageModel extends AdminModel
     public function save($data): bool
     {
         $data['use_menu_item'] = (int) ($data['use_menu_item'] ?? 1);
-        $data['menu_item_id'] = (int) ($data['menu_item_id'] ?? 0);
+        $data['menu_item_id']  = (int) ($data['menu_item_id'] ?? 0);
 
         if (isset($data['intent_ids']) && is_array($data['intent_ids'])) {
             $data['intent_ids'] = json_encode(array_map('intval', array_values($data['intent_ids'])), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
@@ -140,19 +143,19 @@ class PageModel extends AdminModel
         }
 
         return [
-            'id' => (int) $item->id,
-            'page_key' => (string) ($item->page_key ?? ''),
-            'title' => (string) ($item->title ?? ''),
+            'id'            => (int) $item->id,
+            'page_key'      => (string) ($item->page_key ?? ''),
+            'title'         => (string) ($item->title ?? ''),
             'use_menu_item' => (int) ($item->use_menu_item ?? 0),
-            'menu_item_id' => (int) ($item->menu_item_id ?? 0),
-            'url' => (string) ($item->url ?? ''),
-            'summary' => (string) ($item->summary ?? ''),
-            'page_type' => (string) ($item->page_type ?? ''),
-            'intent_ids' => is_array($item->intent_ids ?? null) ? array_map('intval', $item->intent_ids) : [],
-            'priority' => (string) ($item->priority ?? ''),
-            'is_primary' => (int) ($item->is_primary ?? 0),
-            'state' => (int) ($item->state ?? 0),
-            'ordering' => (int) ($item->ordering ?? 0),
+            'menu_item_id'  => (int) ($item->menu_item_id ?? 0),
+            'url'           => (string) ($item->url ?? ''),
+            'summary'       => (string) ($item->summary ?? ''),
+            'page_type'     => (string) ($item->page_type ?? ''),
+            'intent_ids'    => is_array($item->intent_ids ?? null) ? array_map('intval', $item->intent_ids) : [],
+            'priority'      => (string) ($item->priority ?? ''),
+            'is_primary'    => (int) ($item->is_primary ?? 0),
+            'state'         => (int) ($item->state ?? 0),
+            'ordering'      => (int) ($item->ordering ?? 0),
         ];
     }
 
@@ -170,12 +173,12 @@ class PageModel extends AdminModel
     {
         $payload = $id > 0 ? $this->getApiStorageData($id) : [
             'use_menu_item' => 1,
-            'menu_item_id' => 0,
-            'intent_ids' => '[]',
-            'priority' => 'medium',
-            'is_primary' => 0,
-            'state' => 1,
-            'ordering' => 0,
+            'menu_item_id'  => 0,
+            'intent_ids'    => '[]',
+            'priority'      => 'medium',
+            'is_primary'    => 0,
+            'state'         => 1,
+            'ordering'      => 0,
         ];
 
         if ($payload === false) {
@@ -224,7 +227,7 @@ class PageModel extends AdminModel
             return false;
         }
 
-        $pks = [$id];
+        $pks    = [$id];
         $result = $this->delete($pks);
 
         if ($result) {
@@ -276,7 +279,7 @@ class PageModel extends AdminModel
             $table->created_by = $user->id;
         }
 
-        $table->modified = $date->toSql();
+        $table->modified    = $date->toSql();
         $table->modified_by = $user->id;
     }
 
@@ -316,19 +319,19 @@ class PageModel extends AdminModel
         }
 
         return [
-            'id' => (int) $item->id,
-            'page_key' => (string) ($item->page_key ?? ''),
-            'title' => (string) ($item->title ?? ''),
+            'id'            => (int) $item->id,
+            'page_key'      => (string) ($item->page_key ?? ''),
+            'title'         => (string) ($item->title ?? ''),
             'use_menu_item' => (int) ($item->use_menu_item ?? 0),
-            'menu_item_id' => (int) ($item->menu_item_id ?? 0),
-            'url' => (string) ($item->url ?? ''),
-            'summary' => (string) ($item->summary ?? ''),
-            'page_type' => (string) ($item->page_type ?? ''),
-            'intent_ids' => (string) ($item->intent_ids ?? '[]'),
-            'priority' => (string) ($item->priority ?? ''),
-            'is_primary' => (int) ($item->is_primary ?? 0),
-            'state' => (int) ($item->state ?? 0),
-            'ordering' => (int) ($item->ordering ?? 0),
+            'menu_item_id'  => (int) ($item->menu_item_id ?? 0),
+            'url'           => (string) ($item->url ?? ''),
+            'summary'       => (string) ($item->summary ?? ''),
+            'page_type'     => (string) ($item->page_type ?? ''),
+            'intent_ids'    => (string) ($item->intent_ids ?? '[]'),
+            'priority'      => (string) ($item->priority ?? ''),
+            'is_primary'    => (int) ($item->is_primary ?? 0),
+            'state'         => (int) ($item->state ?? 0),
+            'ordering'      => (int) ($item->ordering ?? 0),
         ];
     }
 
@@ -346,7 +349,7 @@ class PageModel extends AdminModel
     {
         return match ($field) {
             'use_menu_item', 'menu_item_id', 'is_primary', 'state', 'ordering' => (int) $value,
-            'intent_ids' => is_array($value)
+            'intent_ids'                                                       => is_array($value)
                 ? json_encode(array_map('intval', array_values($value)), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
                 : (string) $value,
             default => (string) $value,

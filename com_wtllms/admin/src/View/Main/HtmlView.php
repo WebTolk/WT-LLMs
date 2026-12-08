@@ -10,8 +10,6 @@
 
 namespace Webtolk\Component\Wtllms\Administrator\View\Main;
 
-defined('_JEXEC') or die;
-
 use Joomla\CMS\Factory;
 use Joomla\CMS\Helper\ContentHelper;
 use Joomla\CMS\HTML\HTMLHelper;
@@ -20,6 +18,10 @@ use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 use Joomla\CMS\Uri\Uri;
 use Webtolk\Component\Wtllms\Administrator\Model\LlmstxtModel;
+
+// phpcs:disable PSR1.Files.SideEffects
+\defined('_JEXEC') or die;
+// phpcs:enable PSR1.Files.SideEffects
 
 /**
  * Html View implementation.
@@ -74,8 +76,8 @@ final class HtmlView extends BaseHtmlView
         /** @var LlmstxtModel $model */
         $model = $this->getModel('Llmstxt');
 
-        $this->item = $model->getItem() ?: (object) ['id' => 1, 'last_generated_at' => ''];
-        $this->files = $this->prepareFileCards($model->getDashboardFiles($this->item));
+        $this->item        = $model->getItem() ?: (object) ['id' => 1, 'last_generated_at' => ''];
+        $this->files       = $this->prepareFileCards($model->getDashboardFiles($this->item));
         $this->agentPrompt = $this->prepareAgentPrompt();
         $this->canGenerate = ContentHelper::getActions('com_wtllms')->get('core.edit')
             && Factory::getApplication()->getIdentity()->authorise('wtllms.generate', 'com_wtllms');
@@ -91,7 +93,7 @@ final class HtmlView extends BaseHtmlView
                 'com_wtllms.admin-dashboard-prompt.runtime',
                 'media/com_wtllms/js/admin-dashboard-prompt.js',
                 ['version' => 'auto'],
-                ['defer' => true]
+                ['defer'   => true]
             );
         }
 
@@ -132,7 +134,7 @@ final class HtmlView extends BaseHtmlView
     private function getAgentPromptPath(): string
     {
         $languageTag = Factory::getApplication()->getLanguage()->getTag();
-        $candidates = [];
+        $candidates  = [];
 
         if (str_starts_with(strtolower($languageTag), 'ru')) {
             $candidates[] = 'ru-RU';
@@ -165,9 +167,9 @@ final class HtmlView extends BaseHtmlView
         $siteUrl = rtrim(Uri::root(), '/') . '/';
 
         return [
-            '{{SITE_URL}}' => $siteUrl,
-            '{{SCHEMA_URL}}' => $siteUrl . 'api/index.php/v1/wtllms/llmsjson/schema',
-            '{{LLMS_TXT_URL}}' => $siteUrl . 'llms.txt',
+            '{{SITE_URL}}'      => $siteUrl,
+            '{{SCHEMA_URL}}'    => $siteUrl . 'api/index.php/v1/wtllms/llmsjson/schema',
+            '{{LLMS_TXT_URL}}'  => $siteUrl . 'llms.txt',
             '{{LLMS_JSON_URL}}' => $siteUrl . 'llms.json',
         ];
     }
@@ -184,18 +186,18 @@ final class HtmlView extends BaseHtmlView
     private function prepareFileCards(array $files): array
     {
         $titles = [
-            'llms_txt' => 'llms.txt',
+            'llms_txt'  => 'llms.txt',
             'llms_json' => 'llms.json',
         ];
 
         foreach ($files as $key => $file) {
-            $state = (string) ($file['state'] ?? 'missing');
-            $status = $state === 'ok' ? 'ready' : $state;
+            $state       = (string) ($file['state'] ?? 'missing');
+            $status      = $state === 'ok' ? 'ready' : $state;
             $generatedAt = trim((string) ($file['modified'] ?? ''));
-            $sizeBytes = array_key_exists('size', $file) ? $file['size'] : null;
+            $sizeBytes   = array_key_exists('size', $file) ? $file['size'] : null;
 
-            $files[$key]['title'] = $titles[$key] ?? (string) ($file['file'] ?? '');
-            $files[$key]['status'] = $status;
+            $files[$key]['title']      = $titles[$key] ?? (string) ($file['file'] ?? '');
+            $files[$key]['status']     = $status;
             $files[$key]['note_label'] = '';
 
             $files[$key]['generated_label'] = $generatedAt === ''
@@ -205,9 +207,9 @@ final class HtmlView extends BaseHtmlView
                 ? Text::_('COM_WTLLMS_MAIN_FILE_SIZE_UNKNOWN')
                 : Text::sprintf('COM_WTLLMS_MAIN_FILE_SIZE', $this->formatBytes((int) $sizeBytes));
             $files[$key]['status_label'] = match ($status) {
-                'ready' => '',
+                'ready'      => '',
                 'unreadable' => Text::_('COM_WTLLMS_MAIN_FILE_UNREADABLE'),
-                default => Text::_('COM_WTLLMS_MAIN_FILE_MISSING'),
+                default      => Text::_('COM_WTLLMS_MAIN_FILE_MISSING'),
             };
             $files[$key]['is_ready'] = $status === 'ready';
         }

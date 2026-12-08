@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<ruleset name="WT LLMs Joomla">
+    <description>Joomla CMS coding conventions for the WT LLMs extensions.</description>
+
+    <file>script.php</file>
+    <file>com_wtllms</file>
+    <file>plg_system_wtllmsadminmenu</file>
+    <file>plg_system_wtmdsitealternateversion</file>
+    <file>plg_webservices_wtllms</file>
+
+    <arg name="extensions" value="php"/>
+    <rule ref="PSR12"/>
+
+    <!-- Match the Joomla CMS ruleset's line length. -->
+    <rule ref="Generic.Files.LineLength">
+        <properties>
+            <property name="lineLimit" value="560"/>
+            <property name="absoluteLineLimit" value="560"/>
+        </properties>
+    </rule>
+
+    <!-- The table classes override Joomla Table::$_supportNullValue. -->
+    <rule ref="PSR2.Classes.PropertyDeclaration.Underscore">
+        <exclude-pattern>/com_wtllms/admin/src/Table/(Intent|Llmstxt|Page|Profile)Table\.php$</exclude-pattern>
+    </rule>
+
+    <!-- Preserve the existing component installer class name. -->
+    <rule ref="Squiz.Classes.ValidClassName.NotCamelCaps">
+        <exclude-pattern>/com_wtllms/script\.php$</exclude-pattern>
+    </rule>
+</ruleset>

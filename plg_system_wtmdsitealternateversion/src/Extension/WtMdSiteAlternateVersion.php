@@ -10,8 +10,6 @@
 
 namespace Webtolk\Plugin\System\WtMdSiteAlternateVersion\Extension;
 
-defined('_JEXEC') or die;
-
 use DOMDocument;
 use DOMElement;
 use DOMNode;
@@ -31,6 +29,10 @@ use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Event\SubscriberInterface;
 use Throwable;
+
+// phpcs:disable PSR1.Files.SideEffects
+\defined('_JEXEC') or die;
+// phpcs:enable PSR1.Files.SideEffects
 
 /**
  * Wt Md Site Alternate Version implementation.
@@ -253,13 +255,13 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         }
 
         if ($markdown === null) {
-            $html     = (string) $app->getBody();
-            $source   = $this->getSourceHtml($html);
-            $metadata = $this->getMetadata($html, $canonicalUrl);
+            $html        = (string) $app->getBody();
+            $source      = $this->getSourceHtml($html);
+            $metadata    = $this->getMetadata($html, $canonicalUrl);
             $breadcrumbs = $this->renderBreadcrumbs();
-            $content  = $this->htmlToMarkdown($source, $canonicalUrl);
-            $jsonLd   = $this->paramBool('include_jsonld', true) ? $this->extractJsonLd($html) : [];
-            $markdown = $this->buildMarkdownDocument($metadata, $breadcrumbs, $content, $jsonLd);
+            $content     = $this->htmlToMarkdown($source, $canonicalUrl);
+            $jsonLd      = $this->paramBool('include_jsonld', true) ? $this->extractJsonLd($html) : [];
+            $markdown    = $this->buildMarkdownDocument($metadata, $breadcrumbs, $content, $jsonLd);
 
             if ($useCache) {
                 $this->writeCache($cacheKey, $markdown);
@@ -535,7 +537,7 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         }
 
         $crumbs = $this->pathwayItemsToBreadcrumbs($items);
-        $home = $this->getHomeBreadcrumb();
+        $home   = $this->getHomeBreadcrumb();
 
         if ($home !== null) {
             array_unshift($crumbs, $home);
@@ -555,7 +557,7 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         }
 
         $lastKey = array_key_last($crumbs);
-        $items = [];
+        $items   = [];
 
         foreach ($crumbs as $key => $crumb) {
             if ($crumb['name'] === '') {
@@ -1004,31 +1006,31 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
             'strong', 'b'                                                => '**' . $content . '**',
             'em', 'i'                                                    => '*' . $content . '*',
             'code'                                                       => '`' . str_replace(
-                    '`',
-                    '\`',
-                    $content
-                ) . '`',
-            'pre'                                                        => "\n\n```\n" . trim(
-                    $node->textContent
-                ) . "\n```\n\n",
-            'blockquote'                                                 => "\n\n" . $this->prefixLines(
-                    $content,
-                    '> '
-                ) . "\n\n",
-            'a'                                                          => $this->linkMarkdown($node, $content),
-            'img'                                                        => $this->imageMarkdown($node),
-            'ul'                                                         => "\n" . $this->listMarkdown(
-                    $node,
-                    false
-                ) . "\n",
-            'ol'                                                         => "\n" . $this->listMarkdown(
-                    $node,
-                    true
-                ) . "\n",
-            'table'                                                      => "\n\n" . $this->tableMarkdown(
-                    $node
-                ) . "\n\n",
-            default                                                      => $content,
+                '`',
+                '\`',
+                $content
+            ) . '`',
+            'pre' => "\n\n```\n" . trim(
+                $node->textContent
+            ) . "\n```\n\n",
+            'blockquote' => "\n\n" . $this->prefixLines(
+                $content,
+                '> '
+            ) . "\n\n",
+            'a'   => $this->linkMarkdown($node, $content),
+            'img' => $this->imageMarkdown($node),
+            'ul'  => "\n" . $this->listMarkdown(
+                $node,
+                false
+            ) . "\n",
+            'ol' => "\n" . $this->listMarkdown(
+                $node,
+                true
+            ) . "\n",
+            'table' => "\n\n" . $this->tableMarkdown(
+                $node
+            ) . "\n\n",
+            default => $content,
         };
     }
 
@@ -1184,8 +1186,9 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
             $parts[] = implode("\n\n", $schema);
         }
 
-        return $this->normalizeMarkdown(implode("\n\n", array_filter($parts, static fn($part) => trim($part) !== ''))
-            ) . "\n";
+        return $this->normalizeMarkdown(
+            implode("\n\n", array_filter($parts, static fn ($part) => trim($part) !== ''))
+        ) . "\n";
     }
 
     /**
@@ -1341,8 +1344,8 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
                     $conditions[] = '@id = ' . $this->xpathLiteral($part[2]);
                 } else {
                     $conditions[] = 'contains(concat(" ", normalize-space(@class), " "), ' . $this->xpathLiteral(
-                            ' ' . $part[2] . ' '
-                        ) . ')';
+                        ' ' . $part[2] . ' '
+                    ) . ')';
                 }
             }
         }
@@ -1369,7 +1372,7 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
             return '"' . $value . '"';
         }
 
-        $parts = array_map(static fn($part) => "'" . $part . "'", explode("'", $value));
+        $parts = array_map(static fn ($part) => "'" . $part . "'", explode("'", $value));
 
         return 'concat(' . implode(', "\'", ', $parts) . ')';
     }
@@ -1593,7 +1596,7 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
 
         $parts = parse_url($baseUrl);
         $root  = ($parts['scheme'] ?? 'https') . '://' . ($parts['host'] ?? '');
-        $root  .= isset($parts['port']) ? ':' . $parts['port'] : '';
+        $root .= isset($parts['port']) ? ':' . $parts['port'] : '';
 
         if (str_starts_with($url, '/')) {
             return $root . $url;
@@ -1631,7 +1634,7 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
      */
     private function prefixLines(string $text, string $prefix): string
     {
-        return implode("\n", array_map(static fn($line) => $prefix . $line, preg_split('/\R/', $text) ?: []));
+        return implode("\n", array_map(static fn ($line) => $prefix . $line, preg_split('/\R/', $text) ?: []));
     }
 
     /**

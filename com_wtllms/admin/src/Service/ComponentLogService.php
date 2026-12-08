@@ -10,9 +10,11 @@
 
 namespace Webtolk\Component\Wtllms\Administrator\Service;
 
-defined('_JEXEC') or die;
-
 use Joomla\CMS\Log\Log;
+
+// phpcs:disable PSR1.Files.SideEffects
+\defined('_JEXEC') or die;
+// phpcs:enable PSR1.Files.SideEffects
 
 /**
  * Component Log service.
@@ -120,7 +122,7 @@ final class ComponentLogService
 
         Log::addLogger(
             [
-                'text_file' => 'com_wtllms.php',
+                'text_file'         => 'com_wtllms.php',
                 'text_entry_format' => '{DATETIME} {PRIORITY} {MESSAGE}',
             ],
             Log::ALL,

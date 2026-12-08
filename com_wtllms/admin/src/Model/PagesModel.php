@@ -10,10 +10,12 @@
 
 namespace Webtolk\Component\Wtllms\Administrator\Model;
 
-defined('_JEXEC') or die;
-
 use Joomla\CMS\MVC\Model\ListModel;
 use Webtolk\Component\Wtllms\Administrator\Trait\DebugErrorAwareTrait;
+
+// phpcs:disable PSR1.Files.SideEffects
+\defined('_JEXEC') or die;
+// phpcs:enable PSR1.Files.SideEffects
 
 /**
  * Pages model.
@@ -73,12 +75,12 @@ class PagesModel extends ListModel
      */
     protected function getListQuery()
     {
-        $db = $this->getDatabase();
+        $db    = $this->getDatabase();
         $query = $db->getQuery(true)
             ->select($db->quoteName(['id', 'page_key', 'title', 'use_menu_item', 'menu_item_id', 'url', 'summary', 'page_type', 'intent_ids', 'priority', 'is_primary', 'state', 'ordering']))
             ->from($db->quoteName('#__wtllms_pages'));
 
-        $orderCol = $this->state->get('list.ordering', 'ordering');
+        $orderCol  = $this->state->get('list.ordering', 'ordering');
         $orderDirn = $this->state->get('list.direction', 'asc');
         $query->order($db->escape($orderCol) . ' ' . $db->escape($orderDirn));
 
@@ -102,19 +104,19 @@ class PagesModel extends ListModel
                 $decodedIntentIds = json_decode((string) ($item->intent_ids ?? '[]'), true);
 
                 return [
-                    'id' => (int) ($item->id ?? 0),
-                    'page_key' => (string) ($item->page_key ?? ''),
-                    'title' => (string) ($item->title ?? ''),
+                    'id'            => (int) ($item->id ?? 0),
+                    'page_key'      => (string) ($item->page_key ?? ''),
+                    'title'         => (string) ($item->title ?? ''),
                     'use_menu_item' => (int) ($item->use_menu_item ?? 0),
-                    'menu_item_id' => (int) ($item->menu_item_id ?? 0),
-                    'url' => (string) ($item->url ?? ''),
-                    'summary' => (string) ($item->summary ?? ''),
-                    'page_type' => (string) ($item->page_type ?? ''),
-                    'intent_ids' => is_array($decodedIntentIds) ? array_map('intval', $decodedIntentIds) : [],
-                    'priority' => (string) ($item->priority ?? ''),
-                    'is_primary' => (int) ($item->is_primary ?? 0),
-                    'state' => (int) ($item->state ?? 0),
-                    'ordering' => (int) ($item->ordering ?? 0),
+                    'menu_item_id'  => (int) ($item->menu_item_id ?? 0),
+                    'url'           => (string) ($item->url ?? ''),
+                    'summary'       => (string) ($item->summary ?? ''),
+                    'page_type'     => (string) ($item->page_type ?? ''),
+                    'intent_ids'    => is_array($decodedIntentIds) ? array_map('intval', $decodedIntentIds) : [],
+                    'priority'      => (string) ($item->priority ?? ''),
+                    'is_primary'    => (int) ($item->is_primary ?? 0),
+                    'state'         => (int) ($item->state ?? 0),
+                    'ordering'      => (int) ($item->ordering ?? 0),
                 ];
             },
             $this->getItems()

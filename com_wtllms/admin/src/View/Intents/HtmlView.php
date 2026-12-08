@@ -7,9 +7,8 @@
  * @copyright   Copyright (c) 2026. All rights reserved.
  * @license     GNU General Public License version 2 or later
  */
-namespace Webtolk\Component\Wtllms\Administrator\View\Intents;
 
-defined('_JEXEC') or die;
+namespace Webtolk\Component\Wtllms\Administrator\View\Intents;
 
 use Joomla\CMS\Factory;
 use Joomla\CMS\Helper\ContentHelper;
@@ -17,6 +16,10 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Pagination\Pagination;
 use Joomla\CMS\Toolbar\ToolbarHelper;
+
+// phpcs:disable PSR1.Files.SideEffects
+\defined('_JEXEC') or die;
+// phpcs:enable PSR1.Files.SideEffects
 
 /**
  * Html View implementation.
@@ -60,11 +63,11 @@ final class HtmlView extends BaseHtmlView
      */
     public function display($tpl = null): void
     {
-        $model = $this->getModel();
-        $this->items = $model->getItems();
+        $model            = $this->getModel();
+        $this->items      = $model->getItems();
         $this->pagination = $model->getPagination();
-        $this->state = $model->getState();
-        $canDo = ContentHelper::getActions('com_wtllms');
+        $this->state      = $model->getState();
+        $canDo            = ContentHelper::getActions('com_wtllms');
 
         ToolbarHelper::title(Text::_('COM_WTLLMS_MANAGER_INTENTS'), 'list');
 

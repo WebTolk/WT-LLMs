@@ -10,14 +10,16 @@
 
 namespace Webtolk\Component\Wtllms\Administrator\Model;
 
-defined('_JEXEC') or die;
-
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Model\AdminModel;
 use Webtolk\Component\Wtllms\Administrator\Service\ComponentLogService;
 use Webtolk\Component\Wtllms\Administrator\Trait\DebugErrorAwareTrait;
+
+// phpcs:disable PSR1.Files.SideEffects
+\defined('_JEXEC') or die;
+// phpcs:enable PSR1.Files.SideEffects
 
 /**
  * Import model.
@@ -120,7 +122,7 @@ class ImportModel extends AdminModel
      */
     public function save($data): bool
     {
-        $data['id'] = 1;
+        $data['id']                = 1;
         $data['raw_json_override'] = (int) ($data['raw_json_override'] ?? 0);
 
         if ($data['raw_json_override'] === 1 && trim((string) ($data['raw_json'] ?? '')) !== '') {
@@ -154,10 +156,10 @@ class ImportModel extends AdminModel
         $item = $this->getItem(1) ?: (object) [];
 
         return [
-            'id' => 1,
+            'id'                => 1,
             'raw_json_override' => (int) ($item->raw_json_override ?? 0),
-            'raw_json' => (string) ($item->raw_json ?? ''),
-            'modified' => (string) ($item->modified ?? ''),
+            'raw_json'          => (string) ($item->raw_json ?? ''),
+            'modified'          => (string) ($item->modified ?? ''),
         ];
     }
 
@@ -180,7 +182,7 @@ class ImportModel extends AdminModel
             return false;
         }
 
-        $payload = (array) ($this->getItem(1) ?: (object) []);
+        $payload       = (array) ($this->getItem(1) ?: (object) []);
         $payload['id'] = 1;
 
         foreach ($writable as $field => $value) {
@@ -236,7 +238,7 @@ class ImportModel extends AdminModel
             $table->created_by = $user->id;
         }
 
-        $table->modified = $date->toSql();
+        $table->modified    = $date->toSql();
         $table->modified_by = $user->id;
     }
 }

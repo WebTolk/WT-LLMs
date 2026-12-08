@@ -10,12 +10,14 @@
 
 namespace Webtolk\Component\Wtllms\Administrator\Service;
 
-defined('_JEXEC') or die;
-
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\Database\DatabaseInterface;
+
+// phpcs:disable PSR1.Files.SideEffects
+\defined('_JEXEC') or die;
+// phpcs:enable PSR1.Files.SideEffects
 
 /**
  * Txt Builder service.
@@ -67,7 +69,7 @@ final class TxtBuilderService
     private function buildDocument(string $manualContent, string $currentFile): string
     {
         $this->loadGenerationLanguage();
-        $profile = $this->getBuilderSupport()->loadProfile();
+        $profile  = $this->getBuilderSupport()->loadProfile();
         $sections = [];
 
         $title = trim((string) ($profile->profile_name ?? ''));
@@ -102,7 +104,7 @@ final class TxtBuilderService
 
         $sections[] = $this->buildAiFilesMarkdown($currentFile);
 
-        return implode("\n\n", array_filter($sections, static fn($section) => trim($section) !== '')) . "\n";
+        return implode("\n\n", array_filter($sections, static fn ($section) => trim($section) !== '')) . "\n";
     }
 
     /**
@@ -116,9 +118,9 @@ final class TxtBuilderService
      */
     private function buildProfileMarkdown(object $profile): string
     {
-        $sections = [];
+        $sections    = [];
         $profileRows = [];
-        $helper = $this->getBuilderSupport();
+        $helper      = $this->getBuilderSupport();
 
         $this->appendRow($profileRows, 'COM_WTLLMS_TXT_PROFILE_TYPE', trim((string) ($profile->profile_type ?? '')));
         $this->appendRow($profileRows, 'COM_WTLLMS_TXT_AUDIENCE', $this->joinList($helper->splitCsv((string) ($profile->audience ?? ''), true)));
@@ -183,13 +185,13 @@ final class TxtBuilderService
     private function buildAiFilesMarkdown(string $currentFile): string
     {
         $files = [
-            'llms.txt' => 'COM_WTLLMS_TXT_LINK_LLMS_TXT',
+            'llms.txt'  => 'COM_WTLLMS_TXT_LINK_LLMS_TXT',
             'llms.json' => 'COM_WTLLMS_TXT_LINK_LLMS_JSON',
         ];
         $rows = ['## ' . Text::_('COM_WTLLMS_TXT_SECTION_AI_FILES')];
 
         foreach ($files as $file => $descriptionKey) {
-            $label = $file === $currentFile ? $file . ' (' . Text::_('COM_WTLLMS_TXT_CURRENT_FILE') . ')' : $file;
+            $label  = $file === $currentFile ? $file . ' (' . Text::_('COM_WTLLMS_TXT_CURRENT_FILE') . ')' : $file;
             $rows[] = '- [' . $label . '](' . $this->getPublicUrlService()->buildRootFileUrl($file) . '): ' . Text::_($descriptionKey);
         }
 
@@ -227,7 +229,7 @@ final class TxtBuilderService
     {
         $lines = $this->getBuilderSupport()->splitLines($value, true);
 
-        return implode("\n", array_map(static fn($line) => '> ' . $line, $lines));
+        return implode("\n", array_map(static fn ($line) => '> ' . $line, $lines));
     }
 
     /**
@@ -312,16 +314,18 @@ final class TxtBuilderService
      */
     private function appendOfficeRows(array &$rows, array $office): void
     {
-        $helper = $this->getBuilderSupport();
-        $name = $helper->renderPlain((string) ($office['name'] ?? ''), 'com_wtllms.txt');
+        $helper  = $this->getBuilderSupport();
+        $name    = $helper->renderPlain((string) ($office['name'] ?? ''), 'com_wtllms.txt');
         $details = [];
 
-        foreach ([
-            'phone' => 'COM_WTLLMS_TXT_PHONE',
-            'email' => 'COM_WTLLMS_TXT_EMAIL',
-            'address' => 'COM_WTLLMS_TXT_ADDRESS',
+        foreach (
+            [
+            'phone'         => 'COM_WTLLMS_TXT_PHONE',
+            'email'         => 'COM_WTLLMS_TXT_EMAIL',
+            'address'       => 'COM_WTLLMS_TXT_ADDRESS',
             'working_hours' => 'COM_WTLLMS_TXT_WORKING_HOURS',
-        ] as $field => $labelKey) {
+            ] as $field => $labelKey
+        ) {
             $value = $helper->renderPlain((string) ($office[$field] ?? ''), 'com_wtllms.txt');
 
             if ($value !== '') {

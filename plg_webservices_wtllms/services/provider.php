@@ -7,7 +7,6 @@
  * @copyright   Copyright (c) 2026. All rights reserved.
  * @license     GNU General Public License version 2 or later
  */
-defined('_JEXEC') or die;
 
 use Joomla\CMS\Extension\PluginInterface;
 use Joomla\CMS\Factory;
@@ -15,6 +14,8 @@ use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\DI\Container;
 use Joomla\DI\ServiceProviderInterface;
 use Webtolk\Plugin\WebServices\Wtllms\Extension\Wtllms;
+
+\defined('_JEXEC') or die;
 
 return new class () implements ServiceProviderInterface {
     /**

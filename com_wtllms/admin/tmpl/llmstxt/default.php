@@ -8,11 +8,11 @@
  * @license     GNU General Public License version 2 or later
  */
 
-defined('_JEXEC') or die;
-
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
+
+\defined('_JEXEC') or die;
 
 HTMLHelper::_('behavior.keepalive');
 
@@ -25,18 +25,18 @@ $status = $this->fileStatus ?? [];
 
 <?php if ($status !== []) : ?>
     <?php
-    $state = $status['state'] ?? 'missing';
+    $state      = $status['state'] ?? 'missing';
     $alertClass = match ($state) {
-        'ok' => 'alert-success',
-        'stale' => 'alert-warning',
+        'ok'         => 'alert-success',
+        'stale'      => 'alert-warning',
         'unreadable' => 'alert-danger',
-        default => 'alert-info',
+        default      => 'alert-info',
     };
     $messageKey = match ($state) {
-        'ok' => 'COM_WTLLMS_ROOT_FILE_STATUS_IN_SYNC',
-        'stale' => 'COM_WTLLMS_ROOT_FILE_STATUS_DIFFERENT',
+        'ok'         => 'COM_WTLLMS_ROOT_FILE_STATUS_IN_SYNC',
+        'stale'      => 'COM_WTLLMS_ROOT_FILE_STATUS_DIFFERENT',
         'unreadable' => 'COM_WTLLMS_ROOT_FILE_STATUS_UNREADABLE',
-        default => 'COM_WTLLMS_ROOT_FILE_STATUS_MISSING',
+        default      => 'COM_WTLLMS_ROOT_FILE_STATUS_MISSING',
     };
     ?>
     <div class="alert <?php echo $alertClass; ?>" role="status">

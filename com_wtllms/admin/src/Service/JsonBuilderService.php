@@ -10,8 +10,6 @@
 
 namespace Webtolk\Component\Wtllms\Administrator\Service;
 
-defined('_JEXEC') or die;
-
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
@@ -19,6 +17,10 @@ use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Event\Event;
 use RuntimeException;
+
+// phpcs:disable PSR1.Files.SideEffects
+\defined('_JEXEC') or die;
+// phpcs:enable PSR1.Files.SideEffects
 
 /**
  * Json Builder service.
@@ -72,7 +74,7 @@ final class JsonBuilderService
 
         $json = [
             'schema_version' => '1.0',
-            'generated_at' => Factory::getDate()->format(DATE_ATOM),
+            'generated_at'   => Factory::getDate()->format(DATE_ATOM),
         ];
 
         $this->setIfNotEmpty($json, 'language', $this->normalizeLanguage((string) ($profile->language ?? '*')));
@@ -127,7 +129,7 @@ final class JsonBuilderService
      */
     private function buildProfile(object $profile): array
     {
-        $data = [];
+        $data   = [];
         $helper = $this->getBuilderSupport();
 
         $this->setIfNotEmpty($data, 'name', trim((string) ($profile->profile_name ?? '')));
@@ -150,7 +152,7 @@ final class JsonBuilderService
      */
     private function buildGeo(object $profile): array
     {
-        $data = [];
+        $data   = [];
         $helper = $this->getBuilderSupport();
 
         if ((int) ($profile->is_location_bound ?? 0) === 1) {
@@ -176,7 +178,7 @@ final class JsonBuilderService
      */
     private function buildContacts(object $profile): array
     {
-        $data = [];
+        $data   = [];
         $helper = $this->getBuilderSupport();
 
         $this->setIfNotEmpty($data, 'primary_url', $helper->buildContactsPrimaryUrl($profile));
@@ -231,13 +233,13 @@ final class JsonBuilderService
             ->where($this->db->quoteName('state') . ' = 1')
             ->order($this->db->quoteName('ordering') . ' ASC, ' . $this->db->quoteName('title') . ' ASC');
 
-        $rows = $this->db->setQuery($query)->loadObjectList();
+        $rows    = $this->db->setQuery($query)->loadObjectList();
         $intents = [];
-        $helper = $this->getBuilderSupport();
+        $helper  = $this->getBuilderSupport();
 
         foreach ($rows as $row) {
             $intent = [
-                'id' => (string) $row->intent_key,
+                'id'   => (string) $row->intent_key,
                 'name' => (string) $row->title,
             ];
 
@@ -261,21 +263,21 @@ final class JsonBuilderService
     private function loadPages(): array
     {
         $intentMap = $this->loadIntentKeyMap();
-        $query = $this->db->getQuery(true)
+        $query     = $this->db->getQuery(true)
             ->select($this->db->quoteName(['page_key', 'title', 'use_menu_item', 'menu_item_id', 'url', 'summary', 'page_type', 'intent_ids', 'priority', 'is_primary']))
             ->from($this->db->quoteName('#__wtllms_pages'))
             ->where($this->db->quoteName('state') . ' = 1')
             ->order($this->db->quoteName('ordering') . ' ASC, ' . $this->db->quoteName('title') . ' ASC');
 
-        $rows = $this->db->setQuery($query)->loadObjectList();
-        $pages = [];
+        $rows   = $this->db->setQuery($query)->loadObjectList();
+        $pages  = [];
         $helper = $this->getBuilderSupport();
 
         foreach ($rows as $row) {
             $page = [
-                'id' => (string) $row->page_key,
+                'id'   => (string) $row->page_key,
                 'name' => (string) $row->title,
-                'url' => $this->buildPageUrl($row),
+                'url'  => $this->buildPageUrl($row),
             ];
 
             $this->setIfNotEmpty($page, 'summary', trim((string) $row->summary));
@@ -338,7 +340,7 @@ final class JsonBuilderService
             ->where($this->db->quoteName('state') . ' = 1');
 
         $rows = $this->db->setQuery($query)->loadObjectList();
-        $map = [];
+        $map  = [];
 
         foreach ($rows as $row) {
             $map[(int) $row->id] = (string) $row->intent_key;
@@ -368,7 +370,7 @@ final class JsonBuilderService
                 'subject' => &$json,
                 'llmstxt' => $llmstxt,
                 'profile' => $profile,
-                'params' => ComponentHelper::getParams('com_wtllms'),
+                'params'  => ComponentHelper::getParams('com_wtllms'),
             ]
         );
 

@@ -8,11 +8,11 @@
  * @license     GNU General Public License version 2 or later
  */
 
-defined('_JEXEC') or die;
-
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
+
+\defined('_JEXEC') or die;
 
 ?>
 <div class="container-fluid">
