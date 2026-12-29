@@ -22,6 +22,8 @@ use Joomla\CMS\Event\Application\BeforeRenderEvent;
 use Joomla\CMS\Event\Model\AfterChangeStateEvent;
 use Joomla\CMS\Event\Model\AfterDeleteEvent;
 use Joomla\CMS\Event\Model\AfterSaveEvent;
+use Joomla\CMS\Event\PageCache\GetKeyEvent;
+use Joomla\CMS\Event\PageCache\SetCachingEvent;
 use Joomla\CMS\Language\Multilanguage;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Plugin\CMSPlugin;
@@ -122,13 +124,15 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
     public static function getSubscribedEvents(): array
     {
         return [
-            'onAfterInitialise'    => 'handleAfterInitialise',
-            'onBeforeRender'       => 'handleBeforeRender',
-            'onBeforeCompileHead'  => 'handleBeforeCompileHead',
-            'onAfterRender'        => 'handleAfterRender',
-            'onContentAfterSave'   => 'clearMarkdownCache',
-            'onContentAfterDelete' => 'clearMarkdownCache',
-            'onContentChangeState' => 'clearMarkdownCache',
+            'onAfterInitialise'     => 'handleAfterInitialise',
+            'onPageCacheSetCaching' => 'handlePageCacheSetCaching',
+            'onPageCacheGetKey'     => 'handlePageCacheGetKey',
+            'onBeforeRender'        => 'handleBeforeRender',
+            'onBeforeCompileHead'   => 'handleBeforeCompileHead',
+            'onAfterRender'         => 'handleAfterRender',
+            'onContentAfterSave'    => 'clearMarkdownCache',
+            'onContentAfterDelete'  => 'clearMarkdownCache',
+            'onContentChangeState'  => 'clearMarkdownCache',
         ];
     }
 
@@ -149,11 +153,30 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
             return;
         }
 
-        $this->markdownRequest = $this->isMarkdownRequest();
+        $this->markdownRequest = $this->detectMarkdownRequest();
 
         if ($this->suffixRequest) {
             $this->stripMarkdownSuffixFromRequest();
         }
+    }
+
+    /**
+     * Let Markdown requests use the plugin's own cache without reading or writing Page Cache.
+     */
+    public function handlePageCacheSetCaching(SetCachingEvent $event): void
+    {
+        if ($this->markdownRequest) {
+            $event->addResult(false);
+        }
+    }
+
+    /**
+     * Version the Page Cache keys so existing mixed-format entries are no longer used.
+     */
+    public function handlePageCacheGetKey(GetKeyEvent $event): void
+    {
+        $format = $this->markdownRequest ? 'markdown' : 'html';
+        $event->addResult('wtmdsitealternateversion:v2:' . $format);
     }
 
     /**
@@ -169,7 +192,7 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
     {
         $app = $event->getApplication();
 
-        if (!$this->shouldRunForApplication($app) || !$this->isMarkdownRequest()) {
+        if (!$this->shouldRunForApplication($app) || !$this->markdownRequest) {
             return;
         }
 
@@ -204,7 +227,7 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         if (
             !$this->shouldRunForApplication($app)
             || !$this->paramBool('add_alternate_link', true)
-            || $this->isMarkdownRequest()
+            || $this->markdownRequest
         ) {
             return;
         }
@@ -237,7 +260,8 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
             return;
         }
 
-        if (!$this->isMarkdownRequest()) {
+        if (!$this->markdownRequest) {
+            $app->setHeader('Vary', 'Accept', false);
             return;
         }
 
@@ -315,18 +339,14 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
     }
 
     /**
-     * Is Markdown Request.
+     * Detect the response format before the router and Page Cache run.
      *
      * @return  bool  True on success; false otherwise.
      *
      * @since   1.0.0
      */
-    private function isMarkdownRequest(): bool
+    private function detectMarkdownRequest(): bool
     {
-        if ($this->markdownRequest) {
-            return true;
-        }
-
         $app   = $this->getApplication();
         $input = $app->getInput();
         $path  = Uri::getInstance()->getPath();
@@ -334,8 +354,6 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         $this->suffixRequest = (bool)preg_match('/\.md$/i', $path);
 
         if ($this->suffixRequest || $input->getBool('markdown', false)) {
-            $this->markdownRequest = true;
-
             return true;
         }
 
@@ -343,8 +361,6 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
 
         foreach (explode(',', $accept) as $type) {
             if (trim(strtok($type, ';')) === 'text/markdown') {
-                $this->markdownRequest = true;
-
                 return true;
             }
         }
