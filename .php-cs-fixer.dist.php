@@ -12,7 +12,7 @@ $finder = Finder::create()
         __DIR__ . '/plg_system_wtmdsitealternateversion',
         __DIR__ . '/plg_webservices_wtllms',
     ])
-    ->append([__DIR__ . '/script.php']);
+    ->append([__DIR__ . '/script.php', ...glob(__DIR__ . '/tests/*.php')]);
 
 return (new Config())
     ->setFinder($finder)

@@ -10,8 +10,9 @@
 
 namespace Webtolk\Component\Wtllms\Administrator\Model;
 
+use Joomla\CMS\MVC\Factory\MVCFactoryInterface;
 use Joomla\CMS\MVC\Model\ListModel;
-use Webtolk\Component\Wtllms\Administrator\Trait\DebugErrorAwareTrait;
+use Joomla\Database\QueryInterface;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -24,16 +25,15 @@ use Webtolk\Component\Wtllms\Administrator\Trait\DebugErrorAwareTrait;
  */
 class PagesModel extends ListModel
 {
-    use DebugErrorAwareTrait;
-
     /**
      * Initialise the object.
      *
-     * @param   mixed  $config            The configuration options.
+     * @param   array                 $config   The configuration options.
+     * @param   ?MVCFactoryInterface  $factory  The component MVC factory.
      *
      * @since   1.0.0
      */
-    public function __construct($config = [])
+    public function __construct($config = [], ?MVCFactoryInterface $factory = null)
     {
         $config['filter_fields'] = $config['filter_fields'] ?? [
             'id',
@@ -48,7 +48,7 @@ class PagesModel extends ListModel
             'ordering',
         ];
 
-        parent::__construct($config);
+        parent::__construct($config, $factory);
     }
 
     /**
@@ -69,20 +69,20 @@ class PagesModel extends ListModel
     /**
      * Get the list query.
      *
-     * @return  mixed  The resulting value.
+     * @return  QueryInterface  The list query.
      *
      * @since   1.0.0
      */
-    protected function getListQuery()
+    protected function getListQuery(): QueryInterface
     {
         $db    = $this->getDatabase();
-        $query = $db->getQuery(true)
+        $query = $db->createQuery()
             ->select($db->quoteName(['id', 'page_key', 'title', 'use_menu_item', 'menu_item_id', 'url', 'summary', 'page_type', 'intent_ids', 'priority', 'is_primary', 'state', 'ordering']))
             ->from($db->quoteName('#__wtllms_pages'));
 
-        $orderCol  = $this->state->get('list.ordering', 'ordering');
-        $orderDirn = $this->state->get('list.direction', 'asc');
-        $query->order($db->escape($orderCol) . ' ' . $db->escape($orderDirn));
+        $orderCol  = $this->getState('list.ordering', 'ordering');
+        $orderDirn = strtolower((string) $this->getState('list.direction')) === 'desc' ? 'DESC' : 'ASC';
+        $query->order($db->quoteName(in_array($orderCol, $this->filter_fields, true) ? $orderCol : 'ordering') . ' ' . $orderDirn);
 
         return $query;
     }

@@ -13,7 +13,7 @@ namespace Webtolk\Component\Wtllms\Administrator\Table;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Table\Table;
 use Joomla\CMS\Versioning\VersionableTableInterface;
-use Joomla\Database\DatabaseDriver;
+use Joomla\Database\DatabaseInterface;
 use Joomla\Event\DispatcherInterface;
 
 // phpcs:disable PSR1.Files.SideEffects
@@ -28,14 +28,6 @@ use Joomla\Event\DispatcherInterface;
 final class LlmstxtTable extends Table implements VersionableTableInterface
 {
     /**
-     * Whether null values are supported.
-     *
-     * @var    bool
-     * @since  1.0.0
-     */
-    protected $_supportNullValue = true;
-
-    /**
      * The content type alias.
      *
      * @var    string
@@ -46,13 +38,15 @@ final class LlmstxtTable extends Table implements VersionableTableInterface
     /**
      * Initialise the object.
      *
-     * @param   DatabaseDriver        $db                The database driver.
+     * @param   DatabaseInterface     $db                The database driver.
      * @param   ?DispatcherInterface  $dispatcher        The event dispatcher.
      *
      * @since   1.0.0
      */
-    public function __construct(DatabaseDriver $db, ?DispatcherInterface $dispatcher = null)
+    public function __construct(DatabaseInterface $db, ?DispatcherInterface $dispatcher = null)
     {
+        $this->_supportNullValue = true;
+
         parent::__construct('#__wtllms_llmstxt', 'id', $db, $dispatcher);
     }
 

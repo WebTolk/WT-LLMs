@@ -142,7 +142,7 @@ return new class () implements ServiceProviderInterface {
                     $plugin          = new stdClass();
                     $plugin->type    = 'plugin';
                     $plugin->element = $adapter->getElement();
-                    $plugin->folder  = (string) $adapter->getParent()->manifest->attributes()['group'];
+                    $plugin->folder  = (string) $adapter->getManifest()->attributes()['group'];
                     $plugin->enabled = 1;
 
                     $this->db->updateObject('#__extensions', $plugin, ['type', 'element', 'folder']);

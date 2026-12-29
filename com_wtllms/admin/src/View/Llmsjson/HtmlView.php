@@ -11,9 +11,7 @@
 namespace Webtolk\Component\Wtllms\Administrator\View\Llmsjson;
 
 use Joomla\CMS\Factory;
-use Joomla\CMS\Language\Text;
-use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
-use Joomla\CMS\Toolbar\ToolbarHelper;
+use Webtolk\Component\Wtllms\Administrator\View\AdministratorHtmlView;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -24,7 +22,7 @@ use Joomla\CMS\Toolbar\ToolbarHelper;
  *
  * @since  1.0.0
  */
-final class HtmlView extends BaseHtmlView
+final class HtmlView extends AdministratorHtmlView
 {
     /**
      * Display the view.
@@ -52,10 +50,6 @@ final class HtmlView extends BaseHtmlView
     private function addToolbar(): void
     {
         Factory::getApplication()->getInput()->set('hidemainmenu', true);
-        ToolbarHelper::title(Text::_('COM_WTLLMS_MANAGER_LLMS_JSON_EDIT'), 'code');
-
-        if (Factory::getApplication()->getIdentity()->authorise('core.admin', 'com_wtllms')) {
-            ToolbarHelper::preferences('com_wtllms');
-        }
+        $this->createToolbar('COM_WTLLMS_MANAGER_LLMS_JSON_EDIT', 'code');
     }
 }

@@ -10,12 +10,10 @@
 
 namespace Webtolk\Component\Wtllms\Administrator\View\Import;
 
-use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
 use Joomla\CMS\Helper\ContentHelper;
-use Joomla\CMS\Language\Text;
-use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
-use Joomla\CMS\Toolbar\ToolbarHelper;
+use Webtolk\Component\Wtllms\Administrator\Model\ImportModel;
+use Webtolk\Component\Wtllms\Administrator\View\AdministratorHtmlView;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -26,7 +24,7 @@ use Joomla\CMS\Toolbar\ToolbarHelper;
  *
  * @since  1.0.0
  */
-final class HtmlView extends BaseHtmlView
+final class HtmlView extends AdministratorHtmlView
 {
     /**
      * The current item.
@@ -55,22 +53,19 @@ final class HtmlView extends BaseHtmlView
      */
     public function display($tpl = null): void
     {
+        /** @var ImportModel $model */
         $model      = $this->getModel();
         $this->item = $model->getItem();
         $this->form = $model->getForm();
 
-        ToolbarHelper::title(Text::_('COM_WTLLMS_MANAGER_IMPORT_EDIT'), 'upload');
-
-        if (Factory::getApplication()->getIdentity()->authorise('core.admin', 'com_wtllms')) {
-            ToolbarHelper::preferences('com_wtllms');
-        }
+        $toolbar = $this->createToolbar('COM_WTLLMS_MANAGER_IMPORT_EDIT', 'upload');
 
         if (ContentHelper::getActions('com_wtllms')->get('core.edit')) {
-            ToolbarHelper::apply('import.apply');
-            ToolbarHelper::save('import.save');
+            $toolbar->apply('import.apply');
+            $toolbar->save('import.save');
         }
 
-        $this->getDocument()->getWebAssetManager()->useScript('form.validate');
+        $this->getDocument()->getWebAssetManager()->useScript('keepalive')->useScript('form.validate');
 
         parent::display($tpl);
     }

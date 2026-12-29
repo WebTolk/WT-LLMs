@@ -13,12 +13,12 @@ namespace Webtolk\Component\Wtllms\Administrator\Model;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\MVC\Model\AdminModel;
 use Joomla\CMS\Versioning\VersionableModelTrait;
+use Webtolk\Component\Wtllms\Administrator\Exception\RecordException;
 use Webtolk\Component\Wtllms\Administrator\Service\ComponentLogService;
+use Webtolk\Component\Wtllms\Administrator\Service\GenerationService;
 use Webtolk\Component\Wtllms\Administrator\Service\PublicUrlService;
 use Webtolk\Component\Wtllms\Administrator\Service\TxtBuilderService;
-use Webtolk\Component\Wtllms\Administrator\Trait\DebugErrorAwareTrait;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -29,9 +29,8 @@ use Webtolk\Component\Wtllms\Administrator\Trait\DebugErrorAwareTrait;
  *
  * @since  1.0.0
  */
-class LlmstxtModel extends AdminModel
+class LlmstxtModel extends RecordModel
 {
-    use DebugErrorAwareTrait;
     use VersionableModelTrait;
 
     /**
@@ -112,6 +111,16 @@ class LlmstxtModel extends AdminModel
     }
 
     /**
+     * Generate both public files using the database injected by Joomla's MVC factory.
+     *
+     * @since  __DEPLOY_VERSION__
+     */
+    public function generateFiles(): array
+    {
+        return (new GenerationService($this->getDatabase()))->generate(1);
+    }
+
+    /**
      * Get the api data.
      *
      * @return  object  The resulting object.
@@ -123,7 +132,7 @@ class LlmstxtModel extends AdminModel
         $item = $this->getItem(1);
 
         if (!$item || empty($item->id)) {
-            throw new \RuntimeException(Text::_('COM_WTLLMS_ERROR_LLMSTXT_NOT_FOUND'), 404);
+            throw new RecordException(Text::_('COM_WTLLMS_ERROR_LLMSTXT_NOT_FOUND'), 404);
         }
 
         $data          = $this->getApiStorageData($item);
@@ -145,12 +154,14 @@ class LlmstxtModel extends AdminModel
     {
         $payload = ['id' => 1, 'title' => Text::_('COM_WTLLMS_MENU_LLMS_TXT')];
 
-        if (array_key_exists('llms_txt', $data)) {
-            $payload['llms_txt'] = (string) $data['llms_txt'];
+        if (!array_key_exists('llms_txt', $data) && !array_key_exists('content', $data)) {
+            throw new RecordException(Text::_('COM_WTLLMS_ERROR_REST_LLMS_TXT_REQUIRED'), 400);
         }
 
+        $payload['llms_txt'] = (string) ($data['llms_txt'] ?? $data['content'] ?? '');
+
         if (!$this->save($payload)) {
-            throw new \RuntimeException((string) $this->getError(), 500);
+            throw new RecordException(Text::_('COM_WTLLMS_ERROR_SAVE_FAILED'), 500);
         }
 
         return $this->getApiData();
@@ -189,26 +200,6 @@ class LlmstxtModel extends AdminModel
             'llms_txt'  => $this->getDashboardFileInfo('llms.txt', $publicUrlService->buildRootFileUrl('llms.txt'), $fallbackGeneratedAt),
             'llms_json' => $this->getDashboardFileInfo('llms.json', $publicUrlService->buildRootFileUrl('llms.json'), $fallbackGeneratedAt),
         ];
-    }
-
-    /**
-     * Load the form data.
-     *
-     * @return  mixed  The resulting value.
-     *
-     * @since   1.0.0
-     */
-    protected function loadFormData(): mixed
-    {
-        $data = Factory::getApplication()->getUserState('com_wtllms.edit.llmstxt.data', []);
-
-        if (empty($data)) {
-            $data = $this->getItem($this->getState('llmstxt.id', 1));
-        }
-
-        $this->preprocessData('com_wtllms.llmstxt', $data);
-
-        return $data;
     }
 
     /**

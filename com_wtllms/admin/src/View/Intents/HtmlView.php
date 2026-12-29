@@ -10,12 +10,10 @@
 
 namespace Webtolk\Component\Wtllms\Administrator\View\Intents;
 
-use Joomla\CMS\Factory;
 use Joomla\CMS\Helper\ContentHelper;
-use Joomla\CMS\Language\Text;
-use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Pagination\Pagination;
-use Joomla\CMS\Toolbar\ToolbarHelper;
+use Webtolk\Component\Wtllms\Administrator\Model\IntentsModel;
+use Webtolk\Component\Wtllms\Administrator\View\AdministratorHtmlView;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -26,7 +24,7 @@ use Joomla\CMS\Toolbar\ToolbarHelper;
  *
  * @since  1.0.0
  */
-final class HtmlView extends BaseHtmlView
+final class HtmlView extends AdministratorHtmlView
 {
     /**
      * The list items.
@@ -63,34 +61,34 @@ final class HtmlView extends BaseHtmlView
      */
     public function display($tpl = null): void
     {
+        /** @var IntentsModel $model */
         $model            = $this->getModel();
         $this->items      = $model->getItems();
         $this->pagination = $model->getPagination();
         $this->state      = $model->getState();
         $canDo            = ContentHelper::getActions('com_wtllms');
 
-        ToolbarHelper::title(Text::_('COM_WTLLMS_MANAGER_INTENTS'), 'list');
-
-        if (Factory::getApplication()->getIdentity()->authorise('core.admin', 'com_wtllms')) {
-            ToolbarHelper::preferences('com_wtllms');
-        }
+        $toolbar = $this->createToolbar('COM_WTLLMS_MANAGER_INTENTS', 'list');
 
         if ($canDo->get('core.create')) {
-            ToolbarHelper::addNew('intent.add');
+            $toolbar->addNew('intent.add');
         }
 
         if ($canDo->get('core.edit')) {
-            ToolbarHelper::editList('intent.edit');
+            $toolbar->edit('intent.edit')->listCheck(true);
         }
 
         if ($canDo->get('core.edit.state')) {
-            ToolbarHelper::publish('intents.publish', 'JTOOLBAR_PUBLISH', true);
-            ToolbarHelper::unpublish('intents.unpublish', 'JTOOLBAR_UNPUBLISH', true);
+            $toolbar->publish('intents.publish')->listCheck(true);
+            $toolbar->unpublish('intents.unpublish')->listCheck(true);
         }
 
         if ($canDo->get('core.delete')) {
-            ToolbarHelper::deleteList('', 'intents.delete');
+            $toolbar->standardButton('delete', 'JTOOLBAR_DELETE', 'intents.delete')->listCheck(true);
         }
+
+        $this->getDocument()->getWebAssetManager()->useScript('multiselect');
+        $this->getDocument()->addScriptOptions('js-multiselect', ['formName' => 'adminForm']);
 
         parent::display($tpl);
     }

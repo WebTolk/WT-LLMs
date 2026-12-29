@@ -12,9 +12,8 @@ use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 
+/** @var \Webtolk\Component\Wtllms\Administrator\View\Llmstxt\HtmlView $this */
 \defined('_JEXEC') or die;
-
-HTMLHelper::_('behavior.keepalive');
 
 $status = $this->fileStatus ?? [];
 ?>

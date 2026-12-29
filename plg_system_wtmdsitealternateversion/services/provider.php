@@ -33,14 +33,16 @@ return new class () implements ServiceProviderInterface {
     {
         $container->set(
             PluginInterface::class,
-            static function (Container $container): PluginInterface {
-                $plugin = new WtMdSiteAlternateVersion(
-                    (array) PluginHelper::getPlugin('system', 'wtmdsitealternateversion'),
-                    $container->get(CacheControllerFactoryInterface::class)
-                );
+            static function (Container $container): WtMdSiteAlternateVersion {
+                $config = (array) PluginHelper::getPlugin('system', 'wtmdsitealternateversion');
 
+                // Joomla 5.0-5.2 require the dispatcher. From 5.3 CMSPlugin takes only the configuration.
+                $plugin = new WtMdSiteAlternateVersion(
+                    $config,
+                    $container->get(CacheControllerFactoryInterface::class),
+                    version_compare(JVERSION, '5.3.0', '<') ? $container->get(DispatcherInterface::class) : null
+                );
                 $plugin->setApplication(Factory::getApplication());
-                $plugin->setDispatcher($container->get(DispatcherInterface::class));
 
                 return $plugin;
             }

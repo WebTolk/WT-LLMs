@@ -10,9 +10,6 @@
 
 namespace Webtolk\Component\Wtllms\Administrator\Controller;
 
-use Joomla\CMS\MVC\Controller\FormController;
-use Joomla\CMS\Router\Route;
-
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
 // phpcs:enable PSR1.Files.SideEffects
@@ -22,7 +19,7 @@ use Joomla\CMS\Router\Route;
  *
  * @since  1.0.0
  */
-final class LlmstxtController extends FormController
+final class LlmstxtController extends SingletonController
 {
     /**
      * The language string prefix.
@@ -45,48 +42,4 @@ final class LlmstxtController extends FormController
      * @since  1.0.0
      */
     protected $view_list = 'llmstxt';
-
-    /**
-     * Get the redirect to item append.
-     *
-     * @param   mixed  $recordId          The record id.
-     * @param   mixed  $urlVar            The url var.
-     *
-     * @return  string  The resulting string.
-     *
-     * @since   1.0.0
-     */
-    protected function getRedirectToItemAppend($recordId = null, $urlVar = 'id'): string
-    {
-        return '&view=llmstxt&id=1';
-    }
-
-    /**
-     * Get the redirect to list append.
-     *
-     * @return  string  The resulting string.
-     *
-     * @since   1.0.0
-     */
-    protected function getRedirectToListAppend(): string
-    {
-        return '&view=llmstxt&id=1';
-    }
-
-    /**
-     * Cancel editing and redirect to the component.
-     *
-     * @param   mixed  $key               The key.
-     *
-     * @return  bool  True on success; false otherwise.
-     *
-     * @since   1.0.0
-     */
-    public function cancel($key = null): bool
-    {
-        $result = parent::cancel($key);
-        $this->setRedirect(Route::_('index.php?option=com_wtllms&view=llmstxt&id=1', false));
-
-        return $result;
-    }
 }

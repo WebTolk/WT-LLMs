@@ -21,8 +21,6 @@ use Joomla\Event\SubscriberInterface;
 
 final class WtllmsAdminMenu extends CMSPlugin implements SubscriberInterface
 {
-    protected $autoloadLanguage = true;
-
     private const JSON_PARENT_KEY = 'com_wtllms:llmsjson';
 
     private const CHILD_KEYS = [

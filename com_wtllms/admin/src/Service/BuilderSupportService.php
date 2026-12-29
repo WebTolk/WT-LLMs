@@ -50,7 +50,7 @@ final class BuilderSupportService
      */
     public function loadProfile(): object
     {
-        $query = $this->db->getQuery(true)
+        $query = $this->db->createQuery()
             ->select('*')
             ->from($this->db->quoteName('#__wtllms_profiles'))
             ->where($this->db->quoteName('id') . ' = 1');

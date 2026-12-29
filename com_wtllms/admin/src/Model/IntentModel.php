@@ -13,9 +13,8 @@ namespace Webtolk\Component\Wtllms\Administrator\Model;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\MVC\Model\AdminModel;
+use Webtolk\Component\Wtllms\Administrator\Exception\RecordException;
 use Webtolk\Component\Wtllms\Administrator\Service\ComponentLogService;
-use Webtolk\Component\Wtllms\Administrator\Trait\DebugErrorAwareTrait;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -26,10 +25,8 @@ use Webtolk\Component\Wtllms\Administrator\Trait\DebugErrorAwareTrait;
  *
  * @since  1.0.0
  */
-class IntentModel extends AdminModel
+class IntentModel extends RecordModel
 {
-    use DebugErrorAwareTrait;
-
     /**
      * The fields accepted by the REST API.
      *
@@ -97,18 +94,16 @@ class IntentModel extends AdminModel
      *
      * @param   integer  $id                The record identifier.
      *
-     * @return  array|false  The resulting value.
+     * @return  array  The resulting value.
      *
      * @since   1.0.0
      */
-    public function getApiData(int $id): array|false
+    public function getApiData(int $id): array
     {
         $item = parent::getItem($id);
 
         if (!$item || (int) ($item->id ?? 0) !== $id) {
-            $this->setError(Text::_('COM_WTLLMS_ERROR_INTENT_NOT_FOUND'));
-
-            return false;
+            throw new RecordException(Text::_('COM_WTLLMS_ERROR_INTENT_NOT_FOUND'), 404);
         }
 
         return [
@@ -130,28 +125,26 @@ class IntentModel extends AdminModel
      * @param   array    $data              The submitted data.
      * @param   integer  $id                The record identifier.
      *
-     * @return  integer|false  The resulting value.
+     * @return  integer  The resulting value.
      *
      * @since   1.0.0
      */
-    public function saveApi(array $data, int $id = 0): int|false
+    public function saveApi(array $data, int $id = 0): int
     {
         $payload = $id > 0 ? $this->getApiStorageData($id) : ['priority' => 'medium', 'state' => 1, 'ordering' => 0];
-
-        if ($payload === false) {
-            return false;
-        }
 
         $writable = array_intersect_key($data, array_flip(self::API_FIELDS));
 
         if ($writable === []) {
-            $this->setError(Text::_('COM_WTLLMS_ERROR_REST_NO_WRITABLE_FIELDS'));
-
-            return false;
+            throw new RecordException(Text::_('COM_WTLLMS_ERROR_REST_NO_WRITABLE_FIELDS'), 400);
         }
 
         foreach ($writable as $field => $value) {
             $payload[$field] = $this->normalizeApiValue($field, $value);
+        }
+
+        if (trim((string) ($payload['title'] ?? '')) === '') {
+            throw new RecordException(Text::_('COM_WTLLMS_ERROR_INTENT_TITLE_REQUIRED'), 400);
         }
 
         if ($id > 0) {
@@ -159,7 +152,7 @@ class IntentModel extends AdminModel
         }
 
         if (!$this->save($payload)) {
-            return false;
+            throw new RecordException(Text::_('COM_WTLLMS_ERROR_SAVE_FAILED'), 500);
         }
 
         return (int) $this->getState($this->getName() . '.id');
@@ -176,9 +169,7 @@ class IntentModel extends AdminModel
      */
     public function deleteApi(int $id): bool
     {
-        if ($this->getApiData($id) === false) {
-            return false;
-        }
+        $this->getApiData($id);
 
         $pks    = [$id];
         $result = $this->delete($pks);
@@ -188,26 +179,6 @@ class IntentModel extends AdminModel
         }
 
         return $result;
-    }
-
-    /**
-     * Load the form data.
-     *
-     * @return  mixed  The resulting value.
-     *
-     * @since   1.0.0
-     */
-    protected function loadFormData(): mixed
-    {
-        $data = Factory::getApplication()->getUserState('com_wtllms.edit.intent.data', []);
-
-        if (empty($data)) {
-            $data = $this->getItem();
-        }
-
-        $this->preprocessData('com_wtllms.intent', $data);
-
-        return $data;
     }
 
     /**
@@ -241,18 +212,16 @@ class IntentModel extends AdminModel
      *
      * @param   integer  $id                The record identifier.
      *
-     * @return  array|false  The resulting value.
+     * @return  array  The resulting value.
      *
      * @since   1.0.0
      */
-    private function getApiStorageData(int $id): array|false
+    private function getApiStorageData(int $id): array
     {
         $item = parent::getItem($id);
 
         if (!$item || (int) ($item->id ?? 0) !== $id) {
-            $this->setError(Text::_('COM_WTLLMS_ERROR_INTENT_NOT_FOUND'));
-
-            return false;
+            throw new RecordException(Text::_('COM_WTLLMS_ERROR_INTENT_NOT_FOUND'), 404);
         }
 
         return [

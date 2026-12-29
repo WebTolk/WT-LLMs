@@ -10,6 +10,7 @@
 
 namespace Webtolk\Component\Wtllms\Administrator\Service;
 
+use Joomla\CMS\Application\CMSWebApplicationInterface;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Menu\MenuItem;
 use Joomla\CMS\Router\Route;
@@ -70,7 +71,13 @@ final class PublicUrlService
             return '';
         }
 
-        $item = Factory::getApplication()->getMenu('site')->getItem($itemId);
+        $app = Factory::getApplication();
+
+        if (!$app instanceof CMSWebApplicationInterface) {
+            return '';
+        }
+
+        $item = $app->getMenu('site')->getItem($itemId);
 
         if (!$item instanceof MenuItem) {
             return '';

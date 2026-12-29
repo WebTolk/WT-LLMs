@@ -10,12 +10,10 @@
 
 namespace Webtolk\Component\Wtllms\Administrator\View\Intent;
 
-use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
 use Joomla\CMS\Helper\ContentHelper;
-use Joomla\CMS\Language\Text;
-use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
-use Joomla\CMS\Toolbar\ToolbarHelper;
+use Webtolk\Component\Wtllms\Administrator\Model\IntentModel;
+use Webtolk\Component\Wtllms\Administrator\View\AdministratorHtmlView;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -26,7 +24,7 @@ use Joomla\CMS\Toolbar\ToolbarHelper;
  *
  * @since  1.0.0
  */
-final class HtmlView extends BaseHtmlView
+final class HtmlView extends AdministratorHtmlView
 {
     /**
      * The current item.
@@ -55,26 +53,23 @@ final class HtmlView extends BaseHtmlView
      */
     public function display($tpl = null): void
     {
+        /** @var IntentModel $model */
         $model      = $this->getModel();
         $this->item = $model->getItem();
         $this->form = $model->getForm();
         $canDo      = ContentHelper::getActions('com_wtllms');
         $canSave    = (int) ($this->item->id ?? 0) > 0 ? $canDo->get('core.edit') : $canDo->get('core.create');
 
-        ToolbarHelper::title(Text::_('COM_WTLLMS_MANAGER_INTENT_EDIT'), 'list');
-
-        if (Factory::getApplication()->getIdentity()->authorise('core.admin', 'com_wtllms')) {
-            ToolbarHelper::preferences('com_wtllms');
-        }
+        $toolbar = $this->createToolbar('COM_WTLLMS_MANAGER_INTENT_EDIT', 'list');
 
         if ($canSave) {
-            ToolbarHelper::apply('intent.apply');
-            ToolbarHelper::save('intent.save');
+            $toolbar->apply('intent.apply');
+            $toolbar->save('intent.save');
         }
 
-        ToolbarHelper::cancel('intent.cancel');
+        $toolbar->cancel('intent.cancel', 'JTOOLBAR_CANCEL');
 
-        $this->getDocument()->getWebAssetManager()->useScript('form.validate');
+        $this->getDocument()->getWebAssetManager()->useScript('keepalive')->useScript('form.validate');
 
         parent::display($tpl);
     }

@@ -10,12 +10,9 @@
 
 namespace Webtolk\Component\Wtllms\Administrator\View\Llmstxt;
 
-use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
-use Joomla\CMS\Language\Text;
-use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
-use Joomla\CMS\Toolbar\ToolbarHelper;
 use Webtolk\Component\Wtllms\Administrator\Model\LlmstxtModel;
+use Webtolk\Component\Wtllms\Administrator\View\AdministratorHtmlView;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -26,7 +23,7 @@ use Webtolk\Component\Wtllms\Administrator\Model\LlmstxtModel;
  *
  * @since  1.0.0
  */
-final class HtmlView extends BaseHtmlView
+final class HtmlView extends AdministratorHtmlView
 {
     /**
      * The form instance.
@@ -71,7 +68,7 @@ final class HtmlView extends BaseHtmlView
         $this->fileStatus = $model->getLlmsTxtFileStatus($this->item);
 
         $this->addToolbar();
-        $this->getDocument()->getWebAssetManager()->useScript('form.validate');
+        $this->getDocument()->getWebAssetManager()->useScript('keepalive')->useScript('form.validate');
 
         parent::display($tpl);
     }
@@ -85,19 +82,15 @@ final class HtmlView extends BaseHtmlView
      */
     private function addToolbar(): void
     {
-        ToolbarHelper::title(Text::_('COM_WTLLMS_MANAGER_LLMS_TXT_EDIT'), 'file-alt');
+        $toolbar = $this->createToolbar('COM_WTLLMS_MANAGER_LLMS_TXT_EDIT', 'file-alt');
 
-        if (Factory::getApplication()->getIdentity()->authorise('core.admin', 'com_wtllms')) {
-            ToolbarHelper::preferences('com_wtllms');
-        }
-
-        if (Factory::getApplication()->getIdentity()->authorise('core.edit', 'com_wtllms')) {
-            ToolbarHelper::apply('llmstxt.apply');
-            ToolbarHelper::save('llmstxt.save');
+        if ($this->getCurrentUser()->authorise('core.edit', 'com_wtllms')) {
+            $toolbar->apply('llmstxt.apply');
+            $toolbar->save('llmstxt.save');
         }
 
         if (!empty($this->item->id)) {
-            $this->getDocument()->getToolbar()->versions('com_wtllms.llmstxt', $this->item->id);
+            $toolbar->versions('com_wtllms.llmstxt', $this->item->id);
         }
     }
 }

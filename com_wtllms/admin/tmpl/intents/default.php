@@ -12,9 +12,9 @@ use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 
+/** @var \Webtolk\Component\Wtllms\Administrator\View\Intents\HtmlView $this */
 \defined('_JEXEC') or die;
 
-HTMLHelper::_('behavior.multiselect');
 ?>
 <div class="alert alert-info wtllms-view-info" role="note">
     <h2 class="h5"><?php echo Text::_('COM_WTLLMS_VIEWINFO_INTENTS_TITLE'); ?></h2>
