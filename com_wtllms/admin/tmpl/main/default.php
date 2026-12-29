@@ -12,6 +12,7 @@ use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 
+/** @var \Webtolk\Component\Wtllms\Administrator\View\Main\HtmlView $this */
 \defined('_JEXEC') or die;
 
 ?>

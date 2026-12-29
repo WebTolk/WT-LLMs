@@ -13,11 +13,10 @@ namespace Webtolk\Component\Wtllms\Administrator\Model;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\MVC\Model\AdminModel;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Database\ParameterType;
+use Webtolk\Component\Wtllms\Administrator\Exception\RecordException;
 use Webtolk\Component\Wtllms\Administrator\Service\ComponentLogService;
-use Webtolk\Component\Wtllms\Administrator\Trait\DebugErrorAwareTrait;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -28,10 +27,8 @@ use Webtolk\Component\Wtllms\Administrator\Trait\DebugErrorAwareTrait;
  *
  * @since  1.0.0
  */
-class ProfileModel extends AdminModel
+class ProfileModel extends RecordModel
 {
-    use DebugErrorAwareTrait;
-
     /**
      * The fixed profile singleton identifier.
      *
@@ -189,9 +186,7 @@ class ProfileModel extends AdminModel
         $writable = array_intersect_key($data, array_flip(self::API_FIELDS));
 
         if ($writable === []) {
-            $this->setError(Text::_('COM_WTLLMS_ERROR_REST_NO_WRITABLE_FIELDS'));
-
-            return false;
+            throw new RecordException(Text::_('COM_WTLLMS_ERROR_REST_NO_WRITABLE_FIELDS'), 400);
         }
 
         $payload = $this->getApiStorageData();
@@ -200,7 +195,11 @@ class ProfileModel extends AdminModel
             $payload[$field] = $this->normalizeApiValue($field, $value);
         }
 
-        return $this->save($payload);
+        if (!$this->save($payload)) {
+            throw new RecordException(Text::_('COM_WTLLMS_ERROR_SAVE_FAILED'), 500);
+        }
+
+        return true;
     }
 
     /**
@@ -221,13 +220,7 @@ class ProfileModel extends AdminModel
         $isMissing = !$table->load(self::PROFILE_SINGLETON_ID);
 
         if ($isMissing) {
-            $singletonId = $this->ensureProfileSingletonId();
-
-            if ($singletonId === null) {
-                return false;
-            }
-
-            $payload['id'] = $singletonId;
+            $payload['id'] = $this->ensureProfileSingletonId();
         } else {
             $payload['id'] = self::PROFILE_SINGLETON_ID;
         }
@@ -244,9 +237,7 @@ class ProfileModel extends AdminModel
             json_decode((string) $payload['extensions_json']);
 
             if (json_last_error() !== JSON_ERROR_NONE) {
-                $this->setError(sprintf('%s is not valid JSON: %s', 'extensions_json', json_last_error_msg()));
-
-                return false;
+                throw new RecordException(Text::_('COM_WTLLMS_ERROR_EXTENSIONS_JSON_INVALID'), 400);
             }
         }
 
@@ -261,26 +252,6 @@ class ProfileModel extends AdminModel
         }
 
         return $result;
-    }
-
-    /**
-     * Load the form data.
-     *
-     * @return  mixed  The resulting value.
-     *
-     * @since   1.0.0
-     */
-    protected function loadFormData(): mixed
-    {
-        $data = Factory::getApplication()->getUserState('com_wtllms.edit.profile.data', []);
-
-        if (empty($data)) {
-            $data = $this->getItem(self::PROFILE_SINGLETON_ID);
-        }
-
-        $this->preprocessData('com_wtllms.profile', $data);
-
-        return $data;
     }
 
     /**
@@ -602,20 +573,18 @@ class ProfileModel extends AdminModel
      * @param   integer  $targetId          The record identifier.
      * @param   integer  $actualId          The record identifier.
      *
-     * @return  bool  True on success; false otherwise.
+     * @return  void
      *
      * @since   1.0.0
      */
-    private function setSavedProfileId(int $targetId, int $actualId): bool
+    private function setSavedProfileId(int $targetId, int $actualId): void
     {
         if ($actualId <= 0) {
-            $this->setError(Text::_('JLIB_DATABASE_ERROR_NO_ROWS_SELECTED'));
-
-            return false;
+            throw new RecordException(Text::_('JLIB_DATABASE_ERROR_NO_ROWS_SELECTED'), 400);
         }
 
         $db    = $this->getDatabase();
-        $query = $db->getQuery(true)
+        $query = $db->createQuery()
             ->update($db->quoteName('#__wtllms_profiles'))
             ->set($db->quoteName('id') . ' = :targetId')
             ->where($db->quoteName('id') . ' = :actualId');
@@ -623,58 +592,52 @@ class ProfileModel extends AdminModel
         $query->bind(':targetId', $targetId, ParameterType::INTEGER);
         $query->bind(':actualId', $actualId, ParameterType::INTEGER);
 
-        try {
-            $db->setQuery($query)->execute();
-        } catch (\Exception $e) {
-            $this->setError($e->getMessage());
+        $db->setQuery($query)->execute();
 
-            return false;
+        if ($db->getAffectedRows() === 0) {
+            throw new RecordException(Text::_('COM_WTLLMS_ERROR_SAVE_FAILED'), 500);
         }
-
-        return $db->getAffectedRows() > 0;
     }
 
     /**
      * Ensure Profile Singleton Id.
      *
-     * @return  ?integer  The resulting value.
+     * @return  integer  The resulting value.
      *
      * @since   1.0.0
      */
-    private function ensureProfileSingletonId(): ?int
+    private function ensureProfileSingletonId(): int
     {
         $db = $this->getDatabase();
 
-        $query = $db->getQuery(true)
+        $query = $db->createQuery()
             ->select($db->quoteName('id'))
             ->from($db->quoteName('#__wtllms_profiles'))
             ->where($db->quoteName('id') . ' = :id');
         $profileId = self::PROFILE_SINGLETON_ID;
         $query->bind(':id', $profileId, ParameterType::INTEGER);
 
-        $db->setQuery($query, 0, 1);
+        $db->setQuery($query->setLimit(1));
         $existingId = (int) $db->loadResult();
 
         if ($existingId === self::PROFILE_SINGLETON_ID) {
             return self::PROFILE_SINGLETON_ID;
         }
 
-        $query = $db->getQuery(true)
+        $query = $db->createQuery()
             ->select($db->quoteName('id'))
             ->from($db->quoteName('#__wtllms_profiles'))
             ->order($db->quoteName('id') . ' ASC');
 
-        $db->setQuery($query, 0, 1);
+        $db->setQuery($query->setLimit(1));
         $sourceId = (int) $db->loadResult();
 
         if ($sourceId <= 0 || $sourceId === self::PROFILE_SINGLETON_ID) {
             return self::PROFILE_SINGLETON_ID;
         }
 
-        if ($this->setSavedProfileId(self::PROFILE_SINGLETON_ID, $sourceId)) {
-            return self::PROFILE_SINGLETON_ID;
-        }
+        $this->setSavedProfileId(self::PROFILE_SINGLETON_ID, $sourceId);
 
-        return null;
+        return self::PROFILE_SINGLETON_ID;
     }
 }

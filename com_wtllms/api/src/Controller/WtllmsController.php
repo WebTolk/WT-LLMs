@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package     Joomla.Administrator
+ * @package     Joomla.Api
  * @subpackage  com_wtllms
  *
  * @copyright   Copyright (c) 2026. All rights reserved.
@@ -10,9 +10,7 @@
 
 namespace Webtolk\Component\Wtllms\Api\Controller;
 
-use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
-use Joomla\Database\DatabaseInterface;
 use Webtolk\Component\Wtllms\Administrator\Model\ImportModel;
 use Webtolk\Component\Wtllms\Administrator\Model\IntentModel;
 use Webtolk\Component\Wtllms\Administrator\Model\IntentsModel;
@@ -20,7 +18,6 @@ use Webtolk\Component\Wtllms\Administrator\Model\LlmstxtModel;
 use Webtolk\Component\Wtllms\Administrator\Model\PageModel;
 use Webtolk\Component\Wtllms\Administrator\Model\PagesModel;
 use Webtolk\Component\Wtllms\Administrator\Model\ProfileModel;
-use Webtolk\Component\Wtllms\Administrator\Service\GenerationService;
 use Webtolk\Component\Wtllms\Administrator\Service\SchemaDescriptorService;
 
 // phpcs:disable PSR1.Files.SideEffects
@@ -93,9 +90,7 @@ final class WtllmsController extends AbstractApiController
         /** @var ProfileModel $model */
         $model = $this->getAdministratorModel('Profile', ProfileModel::class);
 
-        if (!$model->saveApi($this->getJsonInput())) {
-            $this->failJson($this->getModelError($model), 400);
-        }
+        $model->saveApi($this->getJsonInput());
 
         $this->sendJson(['data' => $model->getApiData()]);
     }
@@ -118,10 +113,6 @@ final class WtllmsController extends AbstractApiController
         $model = $this->getAdministratorModel('Llmstxt', LlmstxtModel::class);
         $item  = $model->getApiData();
 
-        if ($item === false) {
-            $this->failJson($this->getModelError($model), 404);
-        }
-
         $this->sendJson(['data' => $item]);
 
         return $this;
@@ -141,11 +132,6 @@ final class WtllmsController extends AbstractApiController
         /** @var LlmstxtModel $model */
         $model = $this->getAdministratorModel('Llmstxt', LlmstxtModel::class);
         $item  = $model->saveApi($this->getJsonInput());
-
-        if ($item === false) {
-            $status = $this->getModelError($model) === Text::_('COM_WTLLMS_ERROR_LLMSTXT_NOT_FOUND') ? 404 : 400;
-            $this->failJson($this->getModelError($model), $status);
-        }
 
         $this->sendJson(['data' => $item]);
     }
@@ -185,10 +171,6 @@ final class WtllmsController extends AbstractApiController
         /** @var ImportModel $model */
         $model = $this->getAdministratorModel('Import', ImportModel::class);
         $item  = $model->saveApi($this->getJsonInput());
-
-        if ($item === false) {
-            $this->failJson($this->getModelError($model), 400);
-        }
 
         $this->sendJson(['data' => $item]);
     }
@@ -232,10 +214,6 @@ final class WtllmsController extends AbstractApiController
         $model = $this->getAdministratorModel('Intent', IntentModel::class);
         $item  = $model->getApiData($this->requireId());
 
-        if ($item === false) {
-            $this->failJson($this->getModelError($model), 404);
-        }
-
         $this->sendJson(['data' => $item]);
 
         return $this;
@@ -256,10 +234,6 @@ final class WtllmsController extends AbstractApiController
         $model   = $this->getAdministratorModel('Intent', IntentModel::class);
         $savedId = $model->saveApi($this->getJsonInput(), 0);
 
-        if ($savedId === false) {
-            $this->failJson($this->getModelError($model), 400);
-        }
-
         $item = $model->getApiData((int) $savedId);
 
         $this->sendJson(['data' => $item], 201);
@@ -279,11 +253,6 @@ final class WtllmsController extends AbstractApiController
         /** @var IntentModel $model */
         $model   = $this->getAdministratorModel('Intent', IntentModel::class);
         $savedId = $model->saveApi($this->getJsonInput(), $this->requireId());
-
-        if ($savedId === false) {
-            $status = $this->getModelError($model) === Text::_('COM_WTLLMS_ERROR_INTENT_NOT_FOUND') ? 404 : 400;
-            $this->failJson($this->getModelError($model), $status);
-        }
 
         $item = $model->getApiData((int) $savedId);
 
@@ -306,7 +275,7 @@ final class WtllmsController extends AbstractApiController
         $id    = $this->requireId();
 
         if (!$model->deleteApi($id)) {
-            $this->failJson($this->getModelError($model), 404);
+            $this->failJson(Text::_('JERROR_AN_ERROR_HAS_OCCURRED'), 500);
         }
 
         $this->sendJson(['success' => true, 'data' => ['id' => $id]]);
@@ -351,10 +320,6 @@ final class WtllmsController extends AbstractApiController
         $model = $this->getAdministratorModel('Page', PageModel::class);
         $item  = $model->getApiData($this->requireId());
 
-        if ($item === false) {
-            $this->failJson($this->getModelError($model), 404);
-        }
-
         $this->sendJson(['data' => $item]);
 
         return $this;
@@ -375,10 +340,6 @@ final class WtllmsController extends AbstractApiController
         $model   = $this->getAdministratorModel('Page', PageModel::class);
         $savedId = $model->saveApi($this->getJsonInput(), 0);
 
-        if ($savedId === false) {
-            $this->failJson($this->getModelError($model), 400);
-        }
-
         $item = $model->getApiData((int) $savedId);
 
         $this->sendJson(['data' => $item], 201);
@@ -398,11 +359,6 @@ final class WtllmsController extends AbstractApiController
         /** @var PageModel $model */
         $model   = $this->getAdministratorModel('Page', PageModel::class);
         $savedId = $model->saveApi($this->getJsonInput(), $this->requireId());
-
-        if ($savedId === false) {
-            $status = $this->getModelError($model) === Text::_('COM_WTLLMS_ERROR_PAGE_NOT_FOUND') ? 404 : 400;
-            $this->failJson($this->getModelError($model), $status);
-        }
 
         $item = $model->getApiData((int) $savedId);
 
@@ -425,7 +381,7 @@ final class WtllmsController extends AbstractApiController
         $id    = $this->requireId();
 
         if (!$model->deleteApi($id)) {
-            $this->failJson($this->getModelError($model), 404);
+            $this->failJson(Text::_('JERROR_AN_ERROR_HAS_OCCURRED'), 500);
         }
 
         $this->sendJson(['success' => true, 'data' => ['id' => $id]]);
@@ -442,16 +398,13 @@ final class WtllmsController extends AbstractApiController
     {
         $this->assertAccess(self::ACTION_GENERATE);
 
-        $service    = new GenerationService(Factory::getContainer()->get(DatabaseInterface::class));
-        $publicUrls = $service->generate(1);
-
         /** @var LlmstxtModel $model */
         $model = $this->getAdministratorModel('Llmstxt', LlmstxtModel::class);
 
         $this->sendJson([
             'success' => true,
             'data'    => [
-                'urls'    => $publicUrls,
+                'urls'    => $model->generateFiles(),
                 'llmstxt' => $model->getApiData(),
             ],
         ]);

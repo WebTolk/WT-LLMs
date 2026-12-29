@@ -10,14 +10,12 @@
 
 namespace Webtolk\Component\Wtllms\Administrator\View\Main;
 
-use Joomla\CMS\Factory;
 use Joomla\CMS\Helper\ContentHelper;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
-use Joomla\CMS\Toolbar\ToolbarHelper;
 use Joomla\CMS\Uri\Uri;
 use Webtolk\Component\Wtllms\Administrator\Model\LlmstxtModel;
+use Webtolk\Component\Wtllms\Administrator\View\AdministratorHtmlView;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -28,7 +26,7 @@ use Webtolk\Component\Wtllms\Administrator\Model\LlmstxtModel;
  *
  * @since  1.0.0
  */
-final class HtmlView extends BaseHtmlView
+final class HtmlView extends AdministratorHtmlView
 {
     /**
      * The current item.
@@ -80,21 +78,12 @@ final class HtmlView extends BaseHtmlView
         $this->files       = $this->prepareFileCards($model->getDashboardFiles($this->item));
         $this->agentPrompt = $this->prepareAgentPrompt();
         $this->canGenerate = ContentHelper::getActions('com_wtllms')->get('core.edit')
-            && Factory::getApplication()->getIdentity()->authorise('wtllms.generate', 'com_wtllms');
+            && $this->getCurrentUser()->authorise('wtllms.generate', 'com_wtllms');
 
-        ToolbarHelper::title(Text::_('COM_WTLLMS_MANAGER_MAIN'), 'home');
-
-        if (Factory::getApplication()->getIdentity()->authorise('core.admin', 'com_wtllms')) {
-            ToolbarHelper::preferences('com_wtllms');
-        }
+        $this->createToolbar('COM_WTLLMS_MANAGER_MAIN', 'home');
 
         if ($this->agentPrompt !== '') {
-            $this->getDocument()->getWebAssetManager()->registerAndUseScript(
-                'com_wtllms.admin-dashboard-prompt.runtime',
-                'media/com_wtllms/js/admin-dashboard-prompt.js',
-                ['version' => 'auto'],
-                ['defer'   => true]
-            );
+            $this->getDocument()->getWebAssetManager()->useScript('com_wtllms.admin-dashboard-prompt');
         }
 
         parent::display($tpl);
@@ -133,7 +122,7 @@ final class HtmlView extends BaseHtmlView
      */
     private function getAgentPromptPath(): string
     {
-        $languageTag = Factory::getApplication()->getLanguage()->getTag();
+        $languageTag = $this->getLanguage()->getTag();
         $candidates  = [];
 
         if (str_starts_with(strtolower($languageTag), 'ru')) {

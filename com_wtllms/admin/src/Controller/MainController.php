@@ -10,12 +10,10 @@
 
 namespace Webtolk\Component\Wtllms\Administrator\Controller;
 
-use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Controller\BaseController;
 use Joomla\CMS\Router\Route;
-use Joomla\Database\DatabaseInterface;
-use Webtolk\Component\Wtllms\Administrator\Service\GenerationService;
+use Webtolk\Component\Wtllms\Administrator\Model\LlmstxtModel;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -37,13 +35,17 @@ final class MainController extends BaseController
      */
     public function generate(): void
     {
-        $tokenMethod = Factory::getApplication()->getInput()->getMethod() === 'POST' ? 'post' : 'get';
-        $this->checkToken($tokenMethod);
+        $this->checkToken('post');
 
         $this->checkAccess();
 
-        $service    = new GenerationService(Factory::getContainer()->get(DatabaseInterface::class));
-        $publicUrls = $service->generate(1);
+        $model = $this->getModel('Llmstxt');
+
+        if (!$model instanceof LlmstxtModel) {
+            throw new \RuntimeException(Text::_('JLIB_APPLICATION_ERROR_MODEL_CREATE'), 500);
+        }
+
+        $publicUrls = $model->generateFiles();
 
         $this->setMessage(Text::sprintf(
             'COM_WTLLMS_GENERATE_SUCCESS',
@@ -62,7 +64,7 @@ final class MainController extends BaseController
      */
     private function checkAccess(): void
     {
-        if (!Factory::getApplication()->getIdentity()->authorise('wtllms.generate', 'com_wtllms')) {
+        if (!$this->app->getIdentity()->authorise('wtllms.generate', 'com_wtllms')) {
             throw new \RuntimeException(Text::_('JERROR_ALERTNOAUTHOR'), 403);
         }
     }

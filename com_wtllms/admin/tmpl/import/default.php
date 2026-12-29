@@ -13,9 +13,8 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
 
+/** @var \Webtolk\Component\Wtllms\Administrator\View\Import\HtmlView $this */
 \defined('_JEXEC') or die;
-
-HTMLHelper::_('behavior.keepalive');
 
 $schemaUrl = Uri::root() . 'api/index.php/v1/wtllms/llmsjson/schema';
 ?>

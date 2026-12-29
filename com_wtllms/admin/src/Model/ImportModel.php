@@ -13,9 +13,8 @@ namespace Webtolk\Component\Wtllms\Administrator\Model;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\MVC\Model\AdminModel;
+use Webtolk\Component\Wtllms\Administrator\Exception\RecordException;
 use Webtolk\Component\Wtllms\Administrator\Service\ComponentLogService;
-use Webtolk\Component\Wtllms\Administrator\Trait\DebugErrorAwareTrait;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -26,10 +25,8 @@ use Webtolk\Component\Wtllms\Administrator\Trait\DebugErrorAwareTrait;
  *
  * @since  1.0.0
  */
-class ImportModel extends AdminModel
+class ImportModel extends RecordModel
 {
-    use DebugErrorAwareTrait;
-
     /**
      * The fields accepted by the REST API.
      *
@@ -129,9 +126,7 @@ class ImportModel extends AdminModel
             json_decode((string) $data['raw_json']);
 
             if (json_last_error() !== JSON_ERROR_NONE) {
-                $this->setError(sprintf('%s is not valid JSON: %s', 'raw_json', json_last_error_msg()));
-
-                return false;
+                throw new RecordException(Text::_('COM_WTLLMS_ERROR_RAW_JSON_OVERRIDE_INVALID'), 400);
             }
         }
 
@@ -168,18 +163,16 @@ class ImportModel extends AdminModel
      *
      * @param   array  $data              The submitted data.
      *
-     * @return  array|false  The resulting value.
+     * @return  array  The resulting value.
      *
      * @since   1.0.0
      */
-    public function saveApi(array $data): array|false
+    public function saveApi(array $data): array
     {
         $writable = array_intersect_key($data, array_flip(self::API_FIELDS));
 
         if ($writable === []) {
-            $this->setError(Text::_('COM_WTLLMS_ERROR_REST_NO_WRITABLE_FIELDS'));
-
-            return false;
+            throw new RecordException(Text::_('COM_WTLLMS_ERROR_REST_NO_WRITABLE_FIELDS'), 400);
         }
 
         $payload       = (array) ($this->getItem(1) ?: (object) []);
@@ -190,30 +183,10 @@ class ImportModel extends AdminModel
         }
 
         if (!$this->save($payload)) {
-            return false;
+            throw new RecordException(Text::_('COM_WTLLMS_ERROR_SAVE_FAILED'), 500);
         }
 
         return $this->getApiData();
-    }
-
-    /**
-     * Load the form data.
-     *
-     * @return  mixed  The resulting value.
-     *
-     * @since   1.0.0
-     */
-    protected function loadFormData(): mixed
-    {
-        $data = Factory::getApplication()->getUserState('com_wtllms.edit.import.data', []);
-
-        if (empty($data)) {
-            $data = $this->getItem(1);
-        }
-
-        $this->preprocessData('com_wtllms.import', $data);
-
-        return $data;
     }
 
     /**

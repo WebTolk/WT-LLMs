@@ -15,6 +15,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Table\Table;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Event\DispatcherInterface;
+use Webtolk\Component\Wtllms\Administrator\Exception\RecordException;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -28,14 +29,6 @@ use Joomla\Event\DispatcherInterface;
 final class IntentTable extends Table
 {
     /**
-     * Whether null values are supported.
-     *
-     * @var    bool
-     * @since  1.0.0
-     */
-    protected $_supportNullValue = true;
-
-    /**
      * Initialise the object.
      *
      * @param   DatabaseInterface     $db                The database driver.
@@ -45,6 +38,8 @@ final class IntentTable extends Table
      */
     public function __construct(DatabaseInterface $db, ?DispatcherInterface $dispatcher = null)
     {
+        $this->_supportNullValue = true;
+
         parent::__construct('#__wtllms_intents', 'id', $db, $dispatcher);
     }
 
@@ -57,10 +52,8 @@ final class IntentTable extends Table
      */
     public function check(): bool
     {
-        if (trim((string) $this->title) === '') {
-            $this->setError(Text::_('COM_WTLLMS_ERROR_INTENT_TITLE_REQUIRED'));
-
-            return false;
+        if (trim((string) ($this->title ?? '')) === '') {
+            throw new RecordException(Text::_('COM_WTLLMS_ERROR_INTENT_TITLE_REQUIRED'), 400);
         }
 
         if (trim((string) $this->intent_key) === '') {

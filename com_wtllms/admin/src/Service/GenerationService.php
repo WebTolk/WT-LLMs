@@ -74,7 +74,7 @@ final class GenerationService
         $table->last_generated_at = (new Date())->toSql();
 
         if (!$table->store()) {
-            throw new RuntimeException($table->getError() ?: Text::_('JLIB_DATABASE_ERROR_STORE_FAILED'), 500);
+            throw new RuntimeException(Text::_('COM_WTLLMS_ERROR_SAVE_FAILED'), 500);
         }
 
         $publicUrls = $publicUrlService->buildGeneratedFilesUrls();

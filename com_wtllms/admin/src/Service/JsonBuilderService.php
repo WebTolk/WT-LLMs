@@ -227,7 +227,7 @@ final class JsonBuilderService
      */
     private function loadIntents(): array
     {
-        $query = $this->db->getQuery(true)
+        $query = $this->db->createQuery()
             ->select($this->db->quoteName(['intent_key', 'title', 'category', 'user_questions', 'priority', 'notes']))
             ->from($this->db->quoteName('#__wtllms_intents'))
             ->where($this->db->quoteName('state') . ' = 1')
@@ -263,7 +263,7 @@ final class JsonBuilderService
     private function loadPages(): array
     {
         $intentMap = $this->loadIntentKeyMap();
-        $query     = $this->db->getQuery(true)
+        $query     = $this->db->createQuery()
             ->select($this->db->quoteName(['page_key', 'title', 'use_menu_item', 'menu_item_id', 'url', 'summary', 'page_type', 'intent_ids', 'priority', 'is_primary']))
             ->from($this->db->quoteName('#__wtllms_pages'))
             ->where($this->db->quoteName('state') . ' = 1')
@@ -334,7 +334,7 @@ final class JsonBuilderService
      */
     private function loadIntentKeyMap(): array
     {
-        $query = $this->db->getQuery(true)
+        $query = $this->db->createQuery()
             ->select($this->db->quoteName(['id', 'intent_key']))
             ->from($this->db->quoteName('#__wtllms_intents'))
             ->where($this->db->quoteName('state') . ' = 1');

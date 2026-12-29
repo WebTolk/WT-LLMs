@@ -1,8 +1,8 @@
 <?php
 
 /**
- * @package     Joomla.Administrator
- * @subpackage  com_wtllms
+ * @package     Joomla.Plugin
+ * @subpackage  System.wtllmsadminmenu
  *
  * @copyright   Copyright (c) 2026. All rights reserved.
  * @license     GNU General Public License version 2 or later
@@ -23,11 +23,14 @@ return new class () implements ServiceProviderInterface {
     {
         $container->set(
             PluginInterface::class,
-            static function (Container $container): PluginInterface {
-                $plugin = new WtllmsAdminMenu((array) PluginHelper::getPlugin('system', 'wtllmsadminmenu'));
+            static function (Container $container): WtllmsAdminMenu {
+                $config = (array) PluginHelper::getPlugin('system', 'wtllmsadminmenu');
 
+                // Joomla 5.0-5.2 require the dispatcher. From 5.3 CMSPlugin takes only the configuration.
+                $plugin = version_compare(JVERSION, '5.3.0', '<')
+                    ? new WtllmsAdminMenu($container->get(DispatcherInterface::class), $config)
+                    : new WtllmsAdminMenu($config);
                 $plugin->setApplication(Factory::getApplication());
-                $plugin->setDispatcher($container->get(DispatcherInterface::class));
 
                 return $plugin;
             }

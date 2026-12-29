@@ -47,7 +47,9 @@ final class DisplayController extends BaseController
         $viewName = $view->getName();
 
         if (in_array($viewName, ['main', 'llmstxt', 'llmsjson'], true)) {
-            if ($model = $this->getModel('Llmstxt', '', ['base_path' => $this->basePath])) {
+            $model = $this->getModel('Llmstxt', 'Administrator');
+
+            if ($model && method_exists($view, 'setModel')) {
                 $view->setModel($model, true);
             }
 

@@ -2,7 +2,7 @@
 <extension type="package" method="upgrade">
     <name>PKG_WTLLMS</name>
     <packagename>wtllms</packagename>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <creationDate>21.06.2026</creationDate>
     <author>WebTolk</author>
     <authorEmail>info@web-tolk.ru</authorEmail>

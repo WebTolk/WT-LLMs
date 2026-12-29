@@ -12,9 +12,9 @@ use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 
+/** @var \Webtolk\Component\Wtllms\Administrator\View\Page\HtmlView $this */
 \defined('_JEXEC') or die;
 
-HTMLHelper::_('behavior.keepalive');
 ?>
 <div class="alert alert-info wtllms-view-info" role="note">
     <h2 class="h5"><?php echo Text::_('COM_WTLLMS_VIEWINFO_PAGE_TITLE'); ?></h2>

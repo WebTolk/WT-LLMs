@@ -26,14 +26,6 @@ use Joomla\Event\DispatcherInterface;
 final class ProfileTable extends Table
 {
     /**
-     * Whether null values are supported.
-     *
-     * @var    bool
-     * @since  1.0.0
-     */
-    protected $_supportNullValue = true;
-
-    /**
      * Initialise the object.
      *
      * @param   DatabaseInterface     $db                The database driver.
@@ -43,6 +35,8 @@ final class ProfileTable extends Table
      */
     public function __construct(DatabaseInterface $db, ?DispatcherInterface $dispatcher = null)
     {
+        $this->_supportNullValue = true;
+
         parent::__construct('#__wtllms_profiles', 'id', $db, $dispatcher);
     }
 }

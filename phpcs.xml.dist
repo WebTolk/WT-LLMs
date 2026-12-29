@@ -3,6 +3,8 @@
     <description>Joomla CMS coding conventions for the WT LLMs extensions.</description>
 
     <file>script.php</file>
+    <file>tests</file>
+    <exclude-pattern>*/tests/vendor/*</exclude-pattern>
     <file>com_wtllms</file>
     <file>plg_system_wtllmsadminmenu</file>
     <file>plg_system_wtmdsitealternateversion</file>
@@ -17,15 +19,5 @@
             <property name="lineLimit" value="560"/>
             <property name="absoluteLineLimit" value="560"/>
         </properties>
-    </rule>
-
-    <!-- The table classes override Joomla Table::$_supportNullValue. -->
-    <rule ref="PSR2.Classes.PropertyDeclaration.Underscore">
-        <exclude-pattern>/com_wtllms/admin/src/Table/(Intent|Llmstxt|Page|Profile)Table\.php$</exclude-pattern>
-    </rule>
-
-    <!-- Preserve the existing component installer class name. -->
-    <rule ref="Squiz.Classes.ValidClassName.NotCamelCaps">
-        <exclude-pattern>/com_wtllms/script\.php$</exclude-pattern>
     </rule>
 </ruleset>

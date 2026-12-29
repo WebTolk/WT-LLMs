@@ -13,9 +13,8 @@ namespace Webtolk\Component\Wtllms\Administrator\Model;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\MVC\Model\AdminModel;
+use Webtolk\Component\Wtllms\Administrator\Exception\RecordException;
 use Webtolk\Component\Wtllms\Administrator\Service\ComponentLogService;
-use Webtolk\Component\Wtllms\Administrator\Trait\DebugErrorAwareTrait;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -26,10 +25,8 @@ use Webtolk\Component\Wtllms\Administrator\Trait\DebugErrorAwareTrait;
  *
  * @since  1.0.0
  */
-class PageModel extends AdminModel
+class PageModel extends RecordModel
 {
-    use DebugErrorAwareTrait;
-
     /**
      * The fields accepted by the REST API.
      *
@@ -128,18 +125,16 @@ class PageModel extends AdminModel
      *
      * @param   integer  $id                The record identifier.
      *
-     * @return  array|false  The resulting value.
+     * @return  array  The resulting value.
      *
      * @since   1.0.0
      */
-    public function getApiData(int $id): array|false
+    public function getApiData(int $id): array
     {
         $item = $this->getItem($id);
 
         if (!$item || (int) ($item->id ?? 0) !== $id) {
-            $this->setError(Text::_('COM_WTLLMS_ERROR_PAGE_NOT_FOUND'));
-
-            return false;
+            throw new RecordException(Text::_('COM_WTLLMS_ERROR_PAGE_NOT_FOUND'), 404);
         }
 
         return [
@@ -165,11 +160,11 @@ class PageModel extends AdminModel
      * @param   array    $data              The submitted data.
      * @param   integer  $id                The record identifier.
      *
-     * @return  integer|false  The resulting value.
+     * @return  integer  The resulting value.
      *
      * @since   1.0.0
      */
-    public function saveApi(array $data, int $id = 0): int|false
+    public function saveApi(array $data, int $id = 0): int
     {
         $payload = $id > 0 ? $this->getApiStorageData($id) : [
             'use_menu_item' => 1,
@@ -181,24 +176,20 @@ class PageModel extends AdminModel
             'ordering'      => 0,
         ];
 
-        if ($payload === false) {
-            return false;
-        }
-
         $writable = array_intersect_key($data, array_flip(self::API_FIELDS));
 
         if ($writable === []) {
-            $this->setError(Text::_('COM_WTLLMS_ERROR_REST_NO_WRITABLE_FIELDS'));
-
-            return false;
+            throw new RecordException(Text::_('COM_WTLLMS_ERROR_REST_NO_WRITABLE_FIELDS'), 400);
         }
 
         foreach ($writable as $field => $value) {
             $payload[$field] = $this->normalizeApiValue($field, $value);
         }
 
-        if (!$this->validateApiLinkData($payload)) {
-            return false;
+        $this->validateApiLinkData($payload);
+
+        if (trim((string) ($payload['title'] ?? '')) === '') {
+            throw new RecordException(Text::_('COM_WTLLMS_ERROR_PAGE_TITLE_REQUIRED'), 400);
         }
 
         if ($id > 0) {
@@ -206,7 +197,7 @@ class PageModel extends AdminModel
         }
 
         if (!$this->save($payload)) {
-            return false;
+            throw new RecordException(Text::_('COM_WTLLMS_ERROR_SAVE_FAILED'), 500);
         }
 
         return (int) $this->getState($this->getName() . '.id');
@@ -223,9 +214,7 @@ class PageModel extends AdminModel
      */
     public function deleteApi(int $id): bool
     {
-        if ($this->getApiData($id) === false) {
-            return false;
-        }
+        $this->getApiData($id);
 
         $pks    = [$id];
         $result = $this->delete($pks);
@@ -235,26 +224,6 @@ class PageModel extends AdminModel
         }
 
         return $result;
-    }
-
-    /**
-     * Load the form data.
-     *
-     * @return  mixed  The resulting value.
-     *
-     * @since   1.0.0
-     */
-    protected function loadFormData(): mixed
-    {
-        $data = Factory::getApplication()->getUserState('com_wtllms.edit.page.data', []);
-
-        if (empty($data)) {
-            $data = $this->getItem();
-        }
-
-        $this->preprocessData('com_wtllms.page', $data);
-
-        return $data;
     }
 
     /**
@@ -304,18 +273,16 @@ class PageModel extends AdminModel
      *
      * @param   integer  $id                The record identifier.
      *
-     * @return  array|false  The resulting value.
+     * @return  array  The resulting value.
      *
      * @since   1.0.0
      */
-    private function getApiStorageData(int $id): array|false
+    private function getApiStorageData(int $id): array
     {
         $item = parent::getItem($id);
 
         if (!$item || (int) ($item->id ?? 0) !== $id) {
-            $this->setError(Text::_('COM_WTLLMS_ERROR_PAGE_NOT_FOUND'));
-
-            return false;
+            throw new RecordException(Text::_('COM_WTLLMS_ERROR_PAGE_NOT_FOUND'), 404);
         }
 
         return [
@@ -361,26 +328,20 @@ class PageModel extends AdminModel
      *
      * @param   array  $payload           The API payload.
      *
-     * @return  bool  True on success; false otherwise.
+     * @return  void
      *
      * @since   1.0.0
      */
-    private function validateApiLinkData(array $payload): bool
+    private function validateApiLinkData(array $payload): void
     {
         $useMenuItem = (int) ($payload['use_menu_item'] ?? 0) === 1;
 
         if ($useMenuItem && (int) ($payload['menu_item_id'] ?? 0) <= 0) {
-            $this->setError(Text::_('COM_WTLLMS_ERROR_REST_MENU_ITEM_REQUIRED'));
-
-            return false;
+            throw new RecordException(Text::_('COM_WTLLMS_ERROR_REST_MENU_ITEM_REQUIRED'), 400);
         }
 
         if (!$useMenuItem && trim((string) ($payload['url'] ?? '')) === '') {
-            $this->setError(Text::_('COM_WTLLMS_ERROR_REST_URL_REQUIRED'));
-
-            return false;
+            throw new RecordException(Text::_('COM_WTLLMS_ERROR_REST_URL_REQUIRED'), 400);
         }
-
-        return true;
     }
 }

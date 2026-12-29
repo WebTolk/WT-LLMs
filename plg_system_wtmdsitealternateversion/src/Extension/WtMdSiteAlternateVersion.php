@@ -14,19 +14,26 @@ use DOMDocument;
 use DOMElement;
 use DOMNode;
 use DOMXPath;
+use Joomla\CMS\Application\SiteApplication;
 use Joomla\CMS\Cache\CacheControllerFactoryInterface;
+use Joomla\CMS\Document\HtmlDocument;
 use Joomla\CMS\Event\Application\AfterInitialiseEvent;
 use Joomla\CMS\Event\Application\AfterRenderEvent;
+use Joomla\CMS\Event\Application\AfterRouteEvent;
 use Joomla\CMS\Event\Application\BeforeCompileHeadEvent;
 use Joomla\CMS\Event\Application\BeforeRenderEvent;
 use Joomla\CMS\Event\Model\AfterChangeStateEvent;
 use Joomla\CMS\Event\Model\AfterDeleteEvent;
 use Joomla\CMS\Event\Model\AfterSaveEvent;
+use Joomla\CMS\Event\Result\ResultAwareInterface;
 use Joomla\CMS\Language\Multilanguage;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
+use Joomla\Event\DispatcherInterface;
+use Joomla\Event\Event;
+use Joomla\Event\Priority;
 use Joomla\Event\SubscriberInterface;
 use Throwable;
 
@@ -66,12 +73,11 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
     private const ROOT_ATTRIBUTE = 'data-wtmd-root';
 
     /**
-     * The autoload language.
+     * Only requests admitted after routing may populate the Markdown cache.
      *
-     * @var    bool
-     * @since  1.0.0
+     * @since  __DEPLOY_VERSION__
      */
-    protected $autoloadLanguage = true;
+    private ?string $cacheKey = null;
 
     /**
      * The markdown request.
@@ -100,15 +106,23 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
     /**
      * Initialise the object.
      *
-     * @param   array                            $config            The configuration options.
-     * @param   CacheControllerFactoryInterface  $cacheControllerFactory The cache controller factory.
+     * @param   array                            $config                  Plugin configuration.
+     * @param   CacheControllerFactoryInterface  $cacheControllerFactory  Cache controller factory.
+     * @param   ?DispatcherInterface             $dispatcher              Required only by Joomla 5.0-5.2.
      *
      * @since   1.0.0
      */
     public function __construct(
         array $config,
-        private readonly CacheControllerFactoryInterface $cacheControllerFactory
+        private readonly CacheControllerFactoryInterface $cacheControllerFactory,
+        ?DispatcherInterface $dispatcher = null
     ) {
+        if (version_compare(JVERSION, '5.3.0', '<')) {
+            parent::__construct($dispatcher, $config);
+
+            return;
+        }
+
         parent::__construct($config);
     }
 
@@ -122,13 +136,16 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
     public static function getSubscribedEvents(): array
     {
         return [
-            'onAfterInitialise'    => 'handleAfterInitialise',
-            'onBeforeRender'       => 'handleBeforeRender',
-            'onBeforeCompileHead'  => 'handleBeforeCompileHead',
-            'onAfterRender'        => 'handleAfterRender',
-            'onContentAfterSave'   => 'clearMarkdownCache',
-            'onContentAfterDelete' => 'clearMarkdownCache',
-            'onContentChangeState' => 'clearMarkdownCache',
+            'onAfterInitialise'     => 'handleAfterInitialise',
+            'onPageCacheSetCaching' => 'handlePageCacheSetCaching',
+            'onPageCacheGetKey'     => 'handlePageCacheGetKey',
+            'onAfterRoute'          => ['handleAfterRoute', Priority::LOW],
+            'onBeforeRender'        => 'handleBeforeRender',
+            'onBeforeCompileHead'   => 'handleBeforeCompileHead',
+            'onAfterRender'         => 'handleAfterRender',
+            'onContentAfterSave'    => 'clearMarkdownCache',
+            'onContentAfterDelete'  => 'clearMarkdownCache',
+            'onContentChangeState'  => 'clearMarkdownCache',
         ];
     }
 
@@ -145,8 +162,25 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
     {
         $app = $event->getApplication();
 
-        if (!$this->shouldRunForApplication($app)) {
+        if (!$app instanceof SiteApplication || !$this->paramBool('enabled_markdown', true)) {
             return;
+        }
+
+        // Both representations vary, including HTML served directly by System - Page Cache.
+        $app->setHeader('Vary', 'Accept', false);
+
+        // Joomla sends repeated Vary fields with replacement. Compression can leave only
+        // Accept-Encoding, even on a Page Cache hit which bypasses onBeforeRespond.
+        if ($app->get('gzip') && !headers_sent()) {
+            header_register_callback(static function (): void {
+                foreach (headers_list() as $header) {
+                    if (strcasecmp($header, 'Vary: Accept-Encoding') === 0) {
+                        header('Vary: Accept', false);
+
+                        break;
+                    }
+                }
+            });
         }
 
         $this->markdownRequest = $this->isMarkdownRequest();
@@ -154,6 +188,79 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         if ($this->suffixRequest) {
             $this->stripMarkdownSuffixFromRequest();
         }
+    }
+
+    /**
+     * Do not let Joomla read or write a page for any Markdown request, even with our own cache disabled.
+     *
+     * @since  __DEPLOY_VERSION__
+     */
+    public function handlePageCacheSetCaching(Event $event): void
+    {
+        if ($this->markdownRequest) {
+            $this->addPageCacheResult($event, false);
+        }
+    }
+
+    /**
+     * Separate browser validators and skip old page entries that may already contain Markdown.
+     *
+     * @since  __DEPLOY_VERSION__
+     */
+    public function handlePageCacheGetKey(Event $event): void
+    {
+        $advertise = $this->paramBool('enabled_markdown', true) && $this->paramBool('add_alternate_link', true);
+        $this->addPageCacheResult($event, $this->markdownRequest ? 'wtmd:markdown' : 'wtmd:html:' . (int) $advertise);
+    }
+
+    /**
+     * Joomla 5.0 dispatches generic page cache events. Preserve the results of other listeners.
+     *
+     * @since  __DEPLOY_VERSION__
+     */
+    private function addPageCacheResult(Event $event, bool|string $result): void
+    {
+        if ($event instanceof ResultAwareInterface) {
+            $event->addResult($result);
+
+            return;
+        }
+
+        $results   = $event->getArgument('result', []);
+        $results[] = $result;
+        $event->setArgument('result', $results);
+    }
+
+    /**
+     * Serve a hit after language selection and routing, before component dispatch and rendering.
+     *
+     * @since  __DEPLOY_VERSION__
+     */
+    public function handleAfterRoute(AfterRouteEvent $event): void
+    {
+        $app = $event->getApplication();
+
+        if (!$this->markdownRequest || !$app instanceof SiteApplication || !$this->isPageResponse($app) || !$this->canUseCache($app)) {
+            return;
+        }
+
+        // SiteApplication normally checks menu access immediately after this event.
+        if (!$app->getMenu()->authorise($app->getInput()->getInt('Itemid', 0))) {
+            return;
+        }
+
+        $canonicalUrl   = $this->getCanonicalUrl();
+        $this->cacheKey = $this->getCacheKey($canonicalUrl);
+        $markdown       = $this->readCache($this->cacheKey);
+
+        if (!is_string($markdown) || trim($markdown) === '') {
+            return;
+        }
+
+        $this->setMarkdownHeaders($app, $canonicalUrl, $markdown);
+        $app->setBody($markdown);
+        echo $app->toString((bool) $app->get('gzip'));
+        $app->close();
     }
 
     /**
@@ -169,14 +276,14 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
     {
         $app = $event->getApplication();
 
-        if (!$this->shouldRunForApplication($app) || !$this->isMarkdownRequest()) {
+        if (!$this->markdownRequest || !$app instanceof SiteApplication || !$this->isPageResponse($app) || $this->params->get('extraction_method', 'component') !== 'component') {
             return;
         }
 
         try {
             $document = $app->getDocument();
 
-            if (method_exists($document, 'getBuffer')) {
+            if ($document instanceof HtmlDocument) {
                 $buffer = (string) $document->getBuffer('component');
 
                 if (trim($buffer) !== '') {
@@ -202,22 +309,22 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         $app = $event->getApplication();
 
         if (
-            !$this->shouldRunForApplication($app)
+            !$app instanceof SiteApplication || !$this->paramBool('enabled_markdown', true)
             || !$this->paramBool('add_alternate_link', true)
-            || $this->isMarkdownRequest()
+            || $this->markdownRequest
         ) {
             return;
         }
 
         $document = $event->getDocument();
 
-        if (!method_exists($document, 'addHeadLink')) {
+        if (!$document instanceof HtmlDocument) {
             return;
         }
 
         $document->addHeadLink($this->getMarkdownUrl(), 'alternate', 'rel', ['type' => 'text/markdown']);
-        $document->addHeadLink('/llms.txt', 'llms-txt', 'rel', ['type' => 'text/plain']);
-        $document->addHeadLink('/llms.json', 'alternate', 'rel', ['type' => 'application/json', 'title' => 'llms.json']);
+        $document->addHeadLink(Uri::root(true) . '/llms.txt', 'llms-txt', 'rel', ['type' => 'text/plain']);
+        $document->addHeadLink(Uri::root(true) . '/llms.json', 'alternate', 'rel', ['type' => 'application/json', 'title' => 'llms.json']);
     }
 
     /**
@@ -233,42 +340,24 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
     {
         $app = $event->getApplication();
 
-        if (!$this->shouldRunForApplication($app)) {
-            return;
-        }
-
-        if (!$this->isMarkdownRequest()) {
+        if (!$this->markdownRequest || !$app instanceof SiteApplication || !$this->isPageResponse($app)) {
             return;
         }
 
         $canonicalUrl = $this->getCanonicalUrl();
-        $cacheKey     = $this->getCacheKey($canonicalUrl);
-        $useCache     = $this->canUseCache($app);
-        $markdown     = null;
+        $html         = (string) $app->getBody();
+        $source       = $this->getSourceHtml($html);
+        $metadata     = $this->getMetadata($app, $html, $canonicalUrl);
+        $breadcrumbs  = $this->renderBreadcrumbs();
+        $content      = $this->htmlToMarkdown($source, $canonicalUrl);
+        $jsonLd       = $this->paramBool('include_jsonld', true) ? $this->extractJsonLd($html) : [];
+        $markdown     = $this->buildMarkdownDocument($metadata, $breadcrumbs, $content, $jsonLd);
 
-        if ($useCache) {
-            $cached = $this->readCache($cacheKey);
-
-            if (is_string($cached) && trim($cached) !== '') {
-                $markdown = $cached;
-            }
+        if ($this->cacheKey !== null && $this->canUseCache($app)) {
+            $this->writeCache($this->cacheKey, $markdown);
         }
 
-        if ($markdown === null) {
-            $html        = (string) $app->getBody();
-            $source      = $this->getSourceHtml($html);
-            $metadata    = $this->getMetadata($html, $canonicalUrl);
-            $breadcrumbs = $this->renderBreadcrumbs();
-            $content     = $this->htmlToMarkdown($source, $canonicalUrl);
-            $jsonLd      = $this->paramBool('include_jsonld', true) ? $this->extractJsonLd($html) : [];
-            $markdown    = $this->buildMarkdownDocument($metadata, $breadcrumbs, $content, $jsonLd);
-
-            if ($useCache) {
-                $this->writeCache($cacheKey, $markdown);
-            }
-        }
-
-        $this->setMarkdownHeaders($canonicalUrl, $markdown);
+        $this->setMarkdownHeaders($app, $canonicalUrl, $markdown);
         $app->setBody($markdown);
     }
 
@@ -286,32 +375,12 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
     ): void {
         unset($event);
 
-        if (!$this->paramBool('enable_cache', true)) {
-            return;
-        }
-
         try {
             $this->cacheControllerFactory
                 ->createCacheController('output', ['defaultgroup' => self::CACHE_GROUP])
                 ->clean(self::CACHE_GROUP);
         } catch (Throwable) {
         }
-    }
-
-    /**
-     * Should Run For Application.
-     *
-     * @param   object  $app               The application instance.
-     *
-     * @return  bool  True on success; false otherwise.
-     *
-     * @since   1.0.0
-     */
-    private function shouldRunForApplication(object $app): bool
-    {
-        return $this->paramBool('enabled_markdown', true)
-            && method_exists($app, 'isClient')
-            && $app->isClient('site');
     }
 
     /**
@@ -323,10 +392,6 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
      */
     private function isMarkdownRequest(): bool
     {
-        if ($this->markdownRequest) {
-            return true;
-        }
-
         $app   = $this->getApplication();
         $input = $app->getInput();
         $path  = Uri::getInstance()->getPath();
@@ -334,22 +399,27 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
         $this->suffixRequest = (bool)preg_match('/\.md$/i', $path);
 
         if ($this->suffixRequest || $input->getBool('markdown', false)) {
-            $this->markdownRequest = true;
-
             return true;
         }
 
         $accept = strtolower($input->server->getString('HTTP_ACCEPT', ''));
 
-        foreach (explode(',', $accept) as $type) {
-            if (trim(strtok($type, ';')) === 'text/markdown') {
-                $this->markdownRequest = true;
+        if (!str_contains($accept, 'text/markdown')) {
+            return false;
+        }
 
-                return true;
+        $quality = ['text/markdown' => 0.0, 'text/html' => 0.0];
+
+        foreach (explode(',', $accept) as $range) {
+            $type = trim(explode(';', $range, 2)[0]);
+
+            if (isset($quality[$type])) {
+                $q              = preg_match('/;\s*q\s*=\s*([^;\s]+)/', $range, $matches) ? (float) $matches[1] : 1.0;
+                $quality[$type] = max($quality[$type], $q);
             }
         }
 
-        return false;
+        return $quality['text/markdown'] > 0 && $quality['text/markdown'] >= $quality['text/html'];
     }
 
     /**
@@ -415,9 +485,8 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
     /**
      * @return array{title: string, description: string, url: string, date: string, language: string}
      */
-    private function getMetadata(string $html, string $canonicalUrl): array
+    private function getMetadata(SiteApplication $app, string $html, string $canonicalUrl): array
     {
-        $app      = $this->getApplication();
         $document = $app->getDocument();
         $title    = method_exists($document, 'getTitle') ? trim((string) $document->getTitle()) : '';
         $desc     = method_exists($document, 'getDescription') ? trim((string) $document->getDescription()) : '';
@@ -602,6 +671,10 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
     {
         $app = $this->getApplication();
 
+        if (!$app instanceof SiteApplication) {
+            return null;
+        }
+
         try {
             $menu = $app->getMenu();
             $home = Multilanguage::isEnabled()
@@ -615,7 +688,11 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
             return null;
         }
 
-        $name = Text::_('PLG_SYSTEM_WTMDSITEALTERNATEVERSION_HOME_LABEL');
+        // The site language may change during routing. Load the plugin's own files only when needed.
+        $language = $app->getLanguage();
+        $language->load('plg_system_wtmdsitealternateversion', JPATH_PLUGINS . '/system/wtmdsitealternateversion');
+        $key  = 'PLG_SYSTEM_WTMDSITEALTERNATEVERSION_HOME_LABEL';
+        $name = $language->hasKey($key) ? Text::_($key) : (string) $home->title;
 
         return [
             'name' => $this->decodeBreadcrumbName($name),
@@ -1445,40 +1522,55 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
      */
     private function getCacheKey(string $canonicalUrl): string
     {
-        $language = method_exists($this->getApplication(), 'getLanguage')
-            ? $this->getApplication()->getLanguage()->getTag()
-            : '';
+        return 'md:v2:' . hash('sha256', serialize([
+            $canonicalUrl,
+            $this->getApplication()->getLanguage()->getTag(),
+            (string) $this->params->get('extraction_method', 'component'),
+            (string) $this->params->get('css_selector', ''),
+            (string) $this->params->get('strip_selectors', ''),
+            (string) $this->params->get('preserve_selectors', ''),
+            $this->paramBool('include_jsonld', true),
+        ]));
+    }
 
-        return 'md:' . hash('sha256', implode('|', [
-                $canonicalUrl,
-                $language,
-                (string) $this->params->get('extraction_method', 'component'),
-                (string) $this->params->get('css_selector', ''),
-                (string) $this->params->get('strip_selectors', ''),
-                (string) $this->params->get('preserve_selectors', ''),
-            ]));
+    /**
+     * Leave redirects, offline pages, errors and non-HTML responses to Joomla.
+     * The application can set the HTTP status through a header as well as the PSR response.
+     *
+     * @since  __DEPLOY_VERSION__
+     */
+    private function isPageResponse(SiteApplication $app): bool
+    {
+        $response = $app->getResponse();
+        $type     = strtolower(trim(explode(';', $response->getHeaderLine('Content-Type'), 2)[0]));
+
+        return !$app->get('offline')
+            && $app->getInput()->getCmd('format', 'html') === 'html'
+            && ($type === '' || $type === 'text/html')
+            && $response->getStatusCode() === 200
+            && (!$response->hasHeader('Status') || (int) $response->getHeaderLine('Status') === 200)
+            && !$response->hasHeader('Location');
     }
 
     /**
      * Can Use Cache.
      *
-     * @param   object  $app               The application instance.
+     * @param   SiteApplication  $app  The site application.
      *
      * @return  bool  True on success; false otherwise.
      *
      * @since   1.0.0
      */
-    private function canUseCache(object $app): bool
+    private function canUseCache(SiteApplication $app): bool
     {
-        if (!$this->paramBool('enable_cache', true)) {
-            return false;
-        }
+        $input = $app->getInput();
 
-        if (!method_exists($app, 'getIdentity')) {
-            return false;
-        }
-
-        return (bool) $app->getIdentity()->guest;
+        return $this->paramBool('enable_cache', true)
+            && $input->getMethod() === 'GET'
+            && $input->getCmd('task', '') === ''
+            && !$app->get('debug')
+            && $app->getIdentity()->guest
+            && !$app->getMessageQueue();
     }
 
     /**
@@ -1499,7 +1591,7 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
             );
             $cache->setCaching(true);
 
-            return $cache->contains($cacheKey) ? $cache->get($cacheKey) : false;
+            return $cache->get($cacheKey);
         } catch (Throwable) {
             return false;
         }
@@ -1531,6 +1623,7 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
     /**
      * Set the markdown headers.
      *
+     * @param   SiteApplication  $app  The site application.
      * @param   string  $canonicalUrl      The canonical url.
      * @param   string  $markdown          The markdown.
      *
@@ -1538,13 +1631,10 @@ final class WtMdSiteAlternateVersion extends CMSPlugin implements SubscriberInte
      *
      * @since   1.0.0
      */
-    private function setMarkdownHeaders(string $canonicalUrl, string $markdown): void
+    private function setMarkdownHeaders(SiteApplication $app, string $canonicalUrl, string $markdown): void
     {
-        $app = $this->getApplication();
-
         $app->setHeader('Content-Type', 'text/markdown; charset=utf-8', true);
         $app->setHeader('X-Markdown-Tokens', (string) $this->estimateTokens($markdown), true);
-        $app->setHeader('Vary', 'Accept', false);
         $app->setHeader('X-Robots-Tag', 'noindex, nofollow', true);
         $app->setHeader('Link', '<' . $canonicalUrl . '>; rel="canonical"', true);
     }

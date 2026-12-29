@@ -10,12 +10,10 @@
 
 namespace Webtolk\Component\Wtllms\Administrator\View\Pages;
 
-use Joomla\CMS\Factory;
 use Joomla\CMS\Helper\ContentHelper;
-use Joomla\CMS\Language\Text;
-use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Pagination\Pagination;
-use Joomla\CMS\Toolbar\ToolbarHelper;
+use Webtolk\Component\Wtllms\Administrator\Model\PagesModel;
+use Webtolk\Component\Wtllms\Administrator\View\AdministratorHtmlView;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -26,7 +24,7 @@ use Joomla\CMS\Toolbar\ToolbarHelper;
  *
  * @since  1.0.0
  */
-final class HtmlView extends BaseHtmlView
+final class HtmlView extends AdministratorHtmlView
 {
     /**
      * The list items.
@@ -63,34 +61,34 @@ final class HtmlView extends BaseHtmlView
      */
     public function display($tpl = null): void
     {
+        /** @var PagesModel $model */
         $model            = $this->getModel();
         $this->items      = $model->getItems();
         $this->pagination = $model->getPagination();
         $this->state      = $model->getState();
         $canDo            = ContentHelper::getActions('com_wtllms');
 
-        ToolbarHelper::title(Text::_('COM_WTLLMS_MANAGER_PAGES'), 'file-alt');
-
-        if (Factory::getApplication()->getIdentity()->authorise('core.admin', 'com_wtllms')) {
-            ToolbarHelper::preferences('com_wtllms');
-        }
+        $toolbar = $this->createToolbar('COM_WTLLMS_MANAGER_PAGES', 'file-alt');
 
         if ($canDo->get('core.create')) {
-            ToolbarHelper::addNew('page.add');
+            $toolbar->addNew('page.add');
         }
 
         if ($canDo->get('core.edit')) {
-            ToolbarHelper::editList('page.edit');
+            $toolbar->edit('page.edit')->listCheck(true);
         }
 
         if ($canDo->get('core.edit.state')) {
-            ToolbarHelper::publish('pages.publish', 'JTOOLBAR_PUBLISH', true);
-            ToolbarHelper::unpublish('pages.unpublish', 'JTOOLBAR_UNPUBLISH', true);
+            $toolbar->publish('pages.publish')->listCheck(true);
+            $toolbar->unpublish('pages.unpublish')->listCheck(true);
         }
 
         if ($canDo->get('core.delete')) {
-            ToolbarHelper::deleteList('', 'pages.delete');
+            $toolbar->standardButton('delete', 'JTOOLBAR_DELETE', 'pages.delete')->listCheck(true);
         }
+
+        $this->getDocument()->getWebAssetManager()->useScript('multiselect');
+        $this->getDocument()->addScriptOptions('js-multiselect', ['formName' => 'adminForm']);
 
         parent::display($tpl);
     }

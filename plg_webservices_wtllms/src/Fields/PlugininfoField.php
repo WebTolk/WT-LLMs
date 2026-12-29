@@ -14,6 +14,7 @@
 
 namespace Webtolk\Plugin\WebServices\Wtllms\Fields;
 
+use Joomla\CMS\Application\CMSWebApplicationInterface;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Field\NoteField;
 use Joomla\CMS\Language\Text;
@@ -51,7 +52,13 @@ class PlugininfoField extends NoteField
         $data    = $this->form->getData();
         $element = $data->get('element');
         $folder  = $data->get('folder');
-        $wa      = Factory::getApplication()->getDocument()->getWebAssetManager();
+        $app     = Factory::getApplication();
+
+        if (!$app instanceof CMSWebApplicationInterface) {
+            return '';
+        }
+
+        $wa = $app->getDocument()->getWebAssetManager();
         $wa->addInlineStyle("
 			.plugin-info-img-svg:hover * {
 				cursor:pointer;

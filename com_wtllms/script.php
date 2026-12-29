@@ -8,49 +8,40 @@
  * @license     GNU General Public License version 2 or later
  */
 
-namespace Webtolk\Component\Wtllms\Administrator;
+declare(strict_types=1);
 
-// phpcs:disable PSR1.Files.SideEffects
+use Joomla\CMS\Installer\InstallerAdapter;
+use Joomla\CMS\Installer\InstallerScriptInterface;
+use Joomla\Filesystem\File;
+
 \defined('_JEXEC') or die;
-// phpcs:enable PSR1.Files.SideEffects
 
-/**
- * Com  Wtllms Installer Script implementation.
- *
- * @since  1.0.0
- */
-final class Com_WtllmsInstallerScript
-{
-    /**
-     * Install.
-     *
-     * @return  void
-     *
-     * @since   1.0.0
-     */
-    public function install(): void
+return new class () implements InstallerScriptInterface {
+    public function preflight(string $type, InstallerAdapter $adapter): bool
     {
+        return true;
     }
 
-    /**
-     * Update.
-     *
-     * @return  void
-     *
-     * @since   1.0.0
-     */
-    public function update(): void
+    public function install(InstallerAdapter $adapter): bool
     {
+        return true;
     }
 
-    /**
-     * Uninstall.
-     *
-     * @return  void
-     *
-     * @since   1.0.0
-     */
-    public function uninstall(): void
+    public function update(InstallerAdapter $adapter): bool
     {
+        // Joomla replaces the src folder contents without pruning individual obsolete files.
+        $oldTrait = JPATH_ADMINISTRATOR . '/components/com_wtllms/src/Trait/DebugErrorAwareTrait.php';
+
+        return !is_file($oldTrait) || File::delete($oldTrait);
     }
-}
+
+    public function uninstall(InstallerAdapter $adapter): bool
+    {
+        return true;
+    }
+
+    public function postflight(string $type, InstallerAdapter $adapter): bool
+    {
+        return true;
+    }
+};

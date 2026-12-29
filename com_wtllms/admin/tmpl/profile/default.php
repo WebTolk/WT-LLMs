@@ -12,9 +12,8 @@ use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 
+/** @var \Webtolk\Component\Wtllms\Administrator\View\Profile\HtmlView $this */
 \defined('_JEXEC') or die;
-
-HTMLHelper::_('behavior.keepalive');
 
 $fieldsetNames      = ['profile', 'geo', 'contacts', 'ai_rules'];
 $fieldsets          = $this->form->getFieldsets();
